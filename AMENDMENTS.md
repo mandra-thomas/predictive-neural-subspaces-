@@ -11,7 +11,7 @@ exploratory* applies to A13, A14 and A15. Their designs and reading rules were l
 data were analysed, and their headings below say "pre-registered", but they were written on 21 and 22 November, after
 the 20 November analysis freeze in the proposal, so the report and `RESULTS.md` use the narrower label. *Post hoc*
 means designed after the relevant results were seen: D10 (a bug fix), P1h, the two A14 post hoc additions, A16,
-A17 (A17 executes extensions listed in the proposal, with post hoc specifics), A18 and A19. *AI-agent review*
+A17 (A17 executes extensions listed in the proposal, with post hoc specifics), A18, A19 and A20. *AI-agent review*
 means a review by Claude subagents, not by a person; no independent human review of the analysis has taken place.
 
 | # | First recorded | Status | RESULTS.md section | Code |
@@ -48,6 +48,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A18 part B | 2026-11-24 (`1a233eb`), before any latent-model result; result note `371a43c` | post hoc | Calibrated simulation (A18 part B) | `pns.sim_a18.lds_readout`, `pns.lds`, `27_lds_sim_A18.py` |
 | A19 | 2026-11-25 (`9cd4a62`), before any A19 number; results `97b272b` | post hoc (sensitivity, one session) | Sensitivity to one session (A19) | `28_sensitivity_A19.py` |
 | Notes | 2026-11-25 | record-keeping and corrections after AI-agent reviews | (throughout) | none |
+| A20 | 2026-12-01, before any A20 outcome | post hoc | Long horizons and open checks (A20) | `29_A20.py`, `pns.sim_a18` opt-in options |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1072,3 +1073,119 @@ on 2026-11-25. No registered result changes. Recorded here:
       sensitivity analysis and the latent model moved to the appendix with one main-text sentence each; one
       sentence relating the 20 November freeze to the 23 November tag; a band-pass objective mentioned as future work
       only (not run).
+
+## A20 (post hoc): the timescale explanation tested at long horizons, and the open checks (written 2026-12-01, before any A20 outcome was computed)
+
+**Why.** An audit of the repository and the working-session records on 2026-11-30 (AI-agent review, not human review)
+found that the report's explanation of the failed P2, "the prior forgets within about a minute while drift stays
+predictable at every horizon, so no horizon favours the prior", was never tested where it could be tested. A18
+simulated only the registered lags (0.5 to 30 s), although the A17 plan called for the long-lag configuration; the
+4 min sweep on the recordings (A17 part 2) ran only on the two drift-removed copies; and the stimulus-side,
+elapsed-time and geometry results at long lags were computed but never summarised. The same audit listed checks that
+were proposed and never run: the power of the P2 test (the "power about 0.2" quoted in working documents has no
+committed source), whether the percentile bootstrap over 13 mice under-covers, a stimulus memory longer than one
+trial (A18 fixed it), the latent model refitted without the trial-history inputs that may have absorbed the prior
+(note 10), and subspaces fitted inside the decoder's training folds. On 2026-11-30 the author lifted the 25 November
+restriction on further simulation, latent-model and neural-data runs for this amendment. Everything here is post hoc;
+no registered result, A17 rule or earlier reading changes, whatever A20 shows.
+
+**Code.** `scripts/29_A20.py` (stages listed in its docstring), and two opt-in options in `pns.sim_a18` whose
+defaults leave every earlier output unchanged: `analyse_session` also records the paired-null change from the
+shortest lag at every lag (`change_{lag}`), and `lds_readout`/`lds_inputs` accept `history=False` (drift inputs
+only). Before this entry was committed, the stages `sim_longlag` and `lds_refit` were smoke-tested on seed 990 only
+(outside the sweep seeds 1000 to 1031; outputs deleted, log rows kept), and the fold-wise decoder was checked to equal
+`pns.decode.r2_cv` on random data. No A20 outcome below was computed before the commit. All outputs go to
+`results/a20/` and `results_a20_longlag_raw/`.
+
+**Part 1. The calibrated simulation at long horizons.** The A18 simulated sessions (the same calibrated parameters,
+seeds 1000 to 1031, two seeds per recorded task) analysed with `config_a17_longlag.yaml` (lags 0.5, 2, 8, 30 s and 1,
+2, 4 min; alpha chosen over the registered lags only). Conditions: no drift; no drift with a 3x prior (positive
+control); low-rank drift at 1/3 and 1x the calibrated strength; strong stimulus memory with no prior; no prior and no
+memory (null). The cosine-detrended copy is also analysed for no drift and drift 1x. Summaries are at the task level
+(two seeds averaged, 16 tasks), with 10,000 task resamples (seed 0) for intervals.
+- *Reproduction check (must pass before anything is read):* every quantity at the registered lags, and the
+  full-population score, equals `results/a18/sim_seeds.csv` within 1e-9 (the 30 s paired-null change equals A18's
+  `p2_change`).
+- *R1, validity:* in the null condition, a lag is read only if fewer than 12 of 16 tasks score above zero there.
+- *R2, the report's claim that no horizon up to 4 min selects the prior under drift:* at the calibrated drift, a
+  long horizon (1, 2 or 4 min) "carries the prior" if at least 12 of 16 tasks score above zero and the mean is at
+  least a quarter of the full-population mean. Supported if no long horizon carries it; contradicted otherwise.
+- *R3, what the horizon does without drift:* for 2 and 4 min separately, the task-level difference (30 s score minus
+  long-horizon score). "Prior content falls beyond the prior's timescale" if the 30 s score is higher in at least 12
+  of 16 tasks at both 2 and 4 min; "contradicted" if the long horizon is higher in at least 12 of 16 tasks at either;
+  otherwise "no clear change". Stated in advance: if R3 is contradicted, the report must not say that longer
+  horizons cannot help because the prior forgets; it must say that, without drift, longer horizons keep selecting the
+  prior because selection depends on how predictable each signal is relative to the others, not on how slow it is.
+- *Descriptive, no reading:* per-lag prior, current-side and elapsed-time scores in every condition; the
+  detrended copies against the recorded detrended sweep (A17 part 2); Spearman correlation of the no-drift profile
+  with the prior's squared autocorrelation.
+
+**Part 2. The recordings at long horizons, raw data.** Scripts 04 and 05 with `config_a17_longlag.yaml` on the raw
+data, to the new root `results_a20_longlag_raw` (with `PNS_FIGURES=figures/a20_longlag_raw`). Reproduction check
+(must pass): alpha and every registered-lag, PCA and random score, real and null, equal `results/` within 1e-9. Then,
+for the raw root and both A17 drift-removed roots, per lag: corrected prior, current side and elapsed time (mouse
+means, bootstrap intervals over mice), and the paired-null change of the prior from 0.5 s and from PCA (one-sided
+Wilcoxon over mice; descriptive at every lag except the one reading below); geometry from the files script 04
+already writes (split-half angle within each lag, angle to the 0.5 s and 30 s subspaces, readout basis, session
+alpha) beside the angle expected between random 5-dimensional subspaces. *Reading:* the A17 part 2 rule applied to
+the raw root: "band selection" only if the 60 s prior exceeds both the 0.5 s prior and PCA (paired-null, one-sided
+Wilcoxon, p < 0.05 each); otherwise "no band selection". This does not change the A17 reading, which concerned the
+detrended copies.
+
+**Part 3. Power of P2 and a second interval method (committed results only).** The registered P2 per-mouse values
+(the script stops unless they reproduce `results/stats/d5/primary.csv` exactly).
+- *Power, recorded spread:* centre the 13 mouse values at their mean (primary) or median (sensitivity), add a true
+  rise delta from 0 to 0.20 in steps of 0.01, resample 13 mice with replacement 10,000 times (seed 0), and record how
+  often the one-sided Wilcoxon gives p < 0.05, raw and after Holm with the recorded P1 and P3 p-values. Reported: the
+  smallest delta with 80% power, and power at 0.025, 0.05, 0.10 and 0.15.
+- *Power, simulated:* the same test on 13 distinct simulated tasks (one seed each, 10,000 draws) using the A18
+  per-session horizon changes in no drift, 3x prior, and drift 1/3 and 1x, with each condition's mean change and
+  between-session spread beside the recorded spread.
+- *Intervals:* beside the registered percentile bootstrap, a t interval, a BCa bootstrap (10,000, seed 0) and the
+  Hodges-Lehmann interval for the median change; and the coverage of the percentile and t intervals at n = 13,
+  estimated by treating the 13 recorded values as the population (2,000 outer by 2,000 inner resamples). No reading;
+  these qualify the registered interval.
+
+**Part 4. Longer stimulus memory.** The A18 memory term weights the last 10 stimuli by exp(-(j-1)/tau) with tau = 1
+trial. Two new conditions, tau = 3 and tau = 6 trials with 20 stimuli kept, no prior, drift and every other setting
+at the A18 low-rank calibration; the memory gain alone is re-fitted (the A18 damped iteration, calibration seeds 900
+to 915) so that the full-population previous-side decodability matches the recordings' session median. Sweep seeds
+1000 to 1031, registered lags. Readings, per tau:
+- *M1, memory alone mimics the prior score:* at least 12 of 16 tasks positive and a mean at least half the recordings'
+  session median (0.108), the A18 B2 rule.
+- *M2, memory escapes the history control* (the last 5 sides regressed out of the target): the history-controlled
+  score positive in at least 12 of 16 tasks. If so, the report must say the history control cannot exclude memories
+  longer than about five trials. Also reported: how often a median of 16 simulated sessions is at or below the
+  recordings' history-controlled median (−0.061), one seed per task, 20,000 draws.
+- A condition whose calibration misses the acceptance band (25%) is reported as not calibrated, and its readings are
+  not used.
+
+**Part 5. The latent model without trial-history inputs, with a positive control.** The A18 part B model
+(trial-indexed, 8 latents, instantaneous readout, same restarts and seeds) refitted with the >= 20 min cosine drift
+inputs only. Conditions: 3x prior without drift (positive control), no drift, drift 1x, strong memory alone, null;
+and the 3x prior condition with the original inputs (does the original specification pass a positive control?).
+Rules, at the task level, as A18 part B: positive control passes if at least 12 of 16 tasks are positive and the mean
+is at least half that condition's full-population score; B1, B2 and the null check unchanged. If the null check
+fails, stop; if the positive control fails, stop ("the refitted model does not recover a strong prior without
+drift"); if B1 and B2 pass, apply the refitted model to the 16 recorded sessions (stage `lds_real`, the script 05
+pseudo draws, seed from the session id) with the reading "latent model finds prior content in the recordings" if
+the one-sided Wilcoxon over 13 mice of the corrected score gives p < 0.05, otherwise "not found", reported beside
+the full-population score. Otherwise stop, with the failing rule named.
+
+**Part 6. Subspaces fitted inside the decoder's folds (recordings, registered lags).** For each session and each of
+the five contiguous trial folds of the prior decoder, the RRR subspaces (lags 0.5, 2, 8 and 30 s, the session's
+registered alpha) and PCA are refitted with the test fold's time span plus the 5 s embargo removed (pairs never cross
+the gap; z-scoring from the training bins), and the prior is decoded from each fold's own subspace with the
+registered ridge decoder and the script 05 pseudo sessions. Reproduction check (must pass): the same code with the
+registered whole-session subspaces reproduces `results/decoding` prior scores within 1e-9. Reported: in-fold and
+whole-session corrected scores and the paired-null 30 s minus 0.5 s change (mouse means, intervals). *Reading:* if
+the in-fold change is positive (one-sided Wilcoxon over mice, p < 0.05), "contradicts: whole-session fitting hid a
+rise"; otherwise "whole-session fitting does not explain the negative P2". Expected, not a reading: in-fold scores at
+or below whole-session scores, because fitting on the whole session can only help the decoder.
+
+**What A20 can and cannot change.** The registered P1 to P3 results, their tests and the A17 to A19 readings stand.
+A20 can change the report's explanation, its wording of what long horizons do, its statement of power and interval
+coverage, its account of stimulus memory and of the latent model, and the description of whole-session fitting. Each
+reading above is reported whichever way it falls. Multiplicity: A20 adds 12 readings (R1 to R3, the raw band rule,
+M1 and M2 for two kernels, the latent-model chain, the in-fold rule) to those listed in A17 to A19; none is corrected
+for multiplicity.

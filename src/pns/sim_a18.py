@@ -153,6 +153,9 @@ def analyse_session(pre: dict, cfg: dict, side_null: np.ndarray, prior_null: np.
     short, long_ = f"rrr_{lags[0]}", f"rrr_{lags[-1]}"
     dn = raw[long_][1:] - raw[short][1:]
     out["p2_change"] = float((raw[long_][0] - raw[short][0]) - np.median(dn))      # paired-null, as P2
+    for lag in lags[1:]:                          # A20: paired-null change from the shortest lag, at every lag
+        dl = raw[f"rrr_{lag}"][1:] - raw[short][1:]
+        out[f"change_{lag}"] = float((raw[f"rrr_{lag}"][0] - raw[short][0]) - np.median(dl))
 
     win, tr3, _ = targets["cur_side"]
     Z3 = zs.transform(window_S(pre, win))[tr3]
@@ -186,12 +189,15 @@ def analyse_session(pre: dict, cfg: dict, side_null: np.ndarray, prior_null: np.
 
 
 # ----------------------------------------------------------------------------- A18 part B: latent model on simulations
-def lds_inputs(pre: dict, cfg: dict, tr: np.ndarray) -> np.ndarray:
-    """Known inputs per trial: the >= 20 min cosine basis of the pre-stimulus window time (explicit drift term) and the
-    previous trial's side, choice and reward (0 for the first trial)."""
+def lds_inputs(pre: dict, cfg: dict, tr: np.ndarray, history: bool = True) -> np.ndarray:
+    """Known inputs per trial: the >= 20 min cosine basis of the pre-stimulus window time (explicit drift term) and,
+    when history is True (the A18 specification), the previous trial's side, choice and reward (0 for the first
+    trial). A20 part 5 refits with history=False (drift inputs only)."""
     tc, _, t0, length = epoch_minutes(pre)
     spec = cfg["windows"]["pre_stim"]
     tw = (np.asarray(pre[spec["event"]], float)[tr] + 0.5 * sum(spec["win"])) / 60.0
+    if not history:
+        return cosine_design(tw, t0, length)
     prev = []
     for key in ("side", "choice", "feedbackType"):
         v = np.nan_to_num(np.asarray(pre[key], float), nan=0.0)
@@ -200,7 +206,7 @@ def lds_inputs(pre: dict, cfg: dict, tr: np.ndarray) -> np.ndarray:
 
 
 def lds_readout(pre: dict, cfg: dict, side_null: np.ndarray, prior_null: np.ndarray, rng: np.random.Generator,
-                K: int = 8, n_restarts: int = 3, max_iter: int = 300) -> dict:
+                K: int = 8, n_restarts: int = 3, max_iter: int = 300, history: bool = True) -> dict:
     """Fit the trial-indexed latent model to the pre-stimulus windows of every trial with a valid window, then decode
     the prior from each trial's instantaneous latent estimate (no filtering across trials), exactly as the subspace
     scores are decoded (ridge, contiguous folds, the same pseudo sessions)."""
@@ -210,7 +216,7 @@ def lds_readout(pre: dict, cfg: dict, side_null: np.ndarray, prior_null: np.ndar
     rows = np.flatnonzero(~np.any(np.isnan(W), axis=1))
     Y = W[rows]
     Y = (Y - Y.mean(0)) / np.where(Y.std(0) > 1e-9, Y.std(0), 1.0)
-    U = lds_inputs(pre, cfg, rows)
+    U = lds_inputs(pre, cfg, rows, history)
     fit = fit_lds(Y, U, K, n_restarts=n_restarts, max_iter=max_iter, rng=rng)
     Zs = instantaneous_scores(Y, U, fit.params)
     tau = fit.params.tau()

@@ -120,3 +120,6 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-11-25 11:00 | 3518b9f-dirty | 3d83323a46 | 26_sim_A18 task_intervals | A18 post hoc presentation fix: task-resampled 95% intervals for the report's simulation figure and table (reads sim_seeds.csv only) |
 | 2026-11-25 11:00 | 3518b9f-dirty | 3d83323a46 | 26_sim_A18 task_intervals | A18 post hoc presentation fix: task-resampled 95% intervals for the report's simulation figure and table (reads sim_seeds.csv only) |
 | 2026-11-25 | - | - | note | The two 26_sim_A18 task_intervals rows: the first run lacked the capture row, the second added it; the committed task_intervals.csv is the second. Both read the committed sim_seeds.csv only; no simulation was run. The stage was committed unchanged afterwards. |
+| 2026-12-01 00:08 | 0efbd5f-dirty | 3d83323a46 | 29_A20 sim_longlag | A20 part 1: 6 cells x 1 seeds, 8 rows -> smoke_sim_longlag_seeds.csv |
+| 2026-12-01 00:09 | 0efbd5f-dirty | 3d83323a46 | 29_A20 lds_refit | A20 part 5: 6 latent-model fits -> smoke_lds_refit_seeds.csv |
+| 2026-12-01 | - | - | note | The two 29_A20 rows above were smoke tests on seed 990 (outside the A20 sweep seeds 1000-1031), run before the A20 entry was committed; their outputs were deleted unread. pytest: 84 passed, 1 skipped. |
