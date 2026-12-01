@@ -1,0 +1,13 @@
+{
+  "target_prev_side_auc_minus_half": 0.0631711559813033,
+  "tau_3": {
+    "history_gain": 0.06053289369661116,
+    "ratio": 0.9437431431592599,
+    "accepted": true
+  },
+  "tau_6": {
+    "history_gain": 0.08869398289184666,
+    "ratio": 0.9630844850416244,
+    "accepted": true
+  }
+}

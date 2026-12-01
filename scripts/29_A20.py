@@ -69,6 +69,9 @@ def extra(p):
                    choices=["reanalysis", "sim_longlag", "sim_longlag_summary", "longlag_summary", "memory_calibrate",
                             "memory_sweep", "memory_summary", "lds_refit", "lds_summary", "lds_real", "infold"])
     p.add_argument("--seeds", type=int, nargs="*", default=None, help="override seeds (smoke tests only)")
+    p.add_argument("--reuse-power-curve", action="store_true",
+                   help="reanalysis: read power_curve.csv written by an earlier run of this stage instead of "
+                        "recomputing it (same code and seeds; added after the first run crashed after writing it)")
 
 
 def _s26():
@@ -138,7 +141,7 @@ def hodges_lehmann_ci(x, level=0.95):
     return [float(w[k]), float(w[len(w) - 1 - k])], float(np.median(w))
 
 
-def stage_reanalysis(cfg):
+def stage_reanalysis(cfg, reuse_curve=False):
     mm = registered_p2_mice()
     x = mm.to_numpy()
     prim = pd.read_csv(ROOT / "results" / "stats" / "d5" / "primary.csv")
@@ -172,6 +175,8 @@ def stage_reanalysis(cfg):
         cov_t += (s.mean() - tq * sse) <= mu <= (s.mean() + tq * sse)
     out["coverage_estimate"] = {"percentile": cov_p / R, "t": cov_t / R, "outer": R, "inner": B,
                                 "note": "recorded mouse values treated as the population (double bootstrap)"}
+    if reuse_curve:
+        return _finish_reanalysis(cfg, out, pd.read_csv(OUT / "power_curve.csv"))
     # --- power (a): recorded spread, shifted
     rows = []
     rng = np.random.default_rng(0)
@@ -205,14 +210,26 @@ def stage_reanalysis(cfg):
                      "power_raw": sim_info[cell]["power_raw"], "power_holm": sim_info[cell]["power_holm"]})
     curve = pd.DataFrame(rows)
     curve.to_csv(OUT / "power_curve.csv", index=False)
-    out["power_simulated"] = sim_info
+    return _finish_reanalysis(cfg, out, curve)
+
+
+def _finish_reanalysis(cfg, out, curve):
+    ss = pd.read_csv(A18 / "sim_seeds.csv")
+    ss = ss[ss.pipeline == "raw"]
+    out["power_simulated"] = {}
+    for cell in ("nodrift", "favourable", "lowrank_x0.33", "lowrank_x1"):
+        r = curve[curve.method == f"simulated_{cell}"].iloc[0]
+        v = ss[ss.cell == cell].p2_change.to_numpy()
+        out["power_simulated"][cell] = {"mean": float(r.delta), "session_sd": float(v.std(ddof=1)),
+                                        "power_raw": float(r.power_raw), "power_holm": float(r.power_holm)}
     for centre in ("mean", "median"):
         c = curve[curve.method == f"recorded_spread_{centre}_centred"]
         for col in ("power_raw", "power_holm"):
             hit = c[c[col] >= 0.8]
             out.setdefault("min_delta_power80", {})[f"{centre}_{col}"] = float(hit.delta.min()) if len(hit) else None
-        out.setdefault("power_at", {})[centre] = {f"{d:.3f}": c.set_index("delta").loc[d, ["power_raw", "power_holm"]]
-                                                  .to_dict() for d in (0.025, 0.05, 0.1, 0.15)}
+        out.setdefault("power_at", {})[centre] = {
+            f"{d:.2f}": c.iloc[int(np.argmin(np.abs(c.delta.to_numpy() - d)))][["power_raw", "power_holm"]]
+            .astype(float).to_dict() for d in (0.05, 0.1, 0.15, 0.2)}
     write_json(OUT / "power_intervals.json", out)
     print(json.dumps(out, indent=1, default=float))
     log_run(cfg, "29_A20 reanalysis", f"A20 part 3: power and intervals (reads committed results only); "
@@ -726,7 +743,7 @@ def main():
     args, cfg, n_jobs = setup(__doc__, extra)
     OUT.mkdir(parents=True, exist_ok=True)
     seeds = args.seeds or SEEDS
-    {"reanalysis": lambda: stage_reanalysis(cfg),
+    {"reanalysis": lambda: stage_reanalysis(cfg, args.reuse_power_curve),
      "sim_longlag": lambda: stage_sim_longlag(cfg, n_jobs, seeds),
      "sim_longlag_summary": lambda: stage_sim_longlag_summary(cfg),
      "longlag_summary": lambda: stage_longlag_summary(cfg),

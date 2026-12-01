@@ -1,0 +1,22 @@
+{
+  "raw_reproduction": {
+    "alpha_equal": true,
+    "decoding_rows_matched": true,
+    "decoding_max_abs_diff": 4.6629367034256575e-15,
+    "null_rows_matched": true,
+    "null_max_abs_diff": 3.907985046680551e-14,
+    "passed": true
+  },
+  "chance_mean_angle_deg": 73.54932823963591,
+  "raw_reading": "no band selection",
+  "raw_tests_60s": {
+    "vs_0.5s": {
+      "mean": -0.10602540099399976,
+      "p": 0.952880859375
+    },
+    "vs_pca": {
+      "mean": -0.08131354229435638,
+      "p": 0.8472900390625
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "T": 6507,
+  "p": 52,
+  "d": 5,
+  "alpha": 0.31622776601683794,
+  "per_lag_alpha": {
+    "1": 0.1,
+    "4": 0.31622776601683794,
+    "16": 0.31622776601683794,
+    "60": 1.0,
+    "120": 1.0,
+    "240": 1.0,
+    "480": 1.0
+  },
+  "weak_lag": {
+    "1": false,
+    "4": false,
+    "16": false,
+    "60": false,
+    "120": false,
+    "240": false,
+    "480": false
+  },
+  "n_trials_masked": 484,
+  "prior_pleft_corr": 0.8687779308148874,
+  "median_trial_s": 3.6064183476878497,
+  "alpha_lags": [
+    1,
+    4,
+    16,
+    60
+  ],
+  "min_test_pairs_per_fold": {
+    "1": 1300,
+    "4": 1297,
+    "16": 1285,
+    "60": 1241,
+    "120": 1181,
+    "240": 1061,
+    "480": 821
+  },
+  "nest_short_contains_long_k1": 0.6904481444738747,
+  "nest_long_contains_short_k1": 0.4545977595405033,
+  "nest_short_contains_long_k2": 0.37228326392513766,
+  "nest_long_contains_short_k2": 0.368103911665582,
+  "floor_mean_deg_mean": 71.68023563172176,
+  "floor_mean_deg_q05": 67.03294934606033,
+  "floor_first_deg_mean": 54.52851478655086,
+  "floor_first_deg_q05": 44.49717345769747,
+  "floor_sum_sin2_mean": 4.337650677073487,
+  "floor_sum_sin2_q05": 4.029448194307739
+}

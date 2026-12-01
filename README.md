@@ -22,9 +22,19 @@ Post hoc follow-ups on the `pilot-timescale-fix` branch (the registered study is
   recordings.
 - **A19** checks one session with an implausible score (SWC_038): it does not drive the registered result, but did
   drive one post hoc reference value.
+- **A20** tests the explanation at long horizons and runs checks that were proposed but never run:
+  - *Long horizons.* No horizon up to 4 min selects the prior, in the raw recordings or in the calibrated simulation
+    with drift. Without drift, simulated prior content falls beyond 30 s.
+  - *Power.* The registered P2 test had 80% power only for a rise of about 0.19, larger than the full population's
+    own prior score. The registered bootstrap interval covers about 90% rather than 95%.
+  - *Stimulus memory.* A 6-trial memory with no prior can exceed the recorded prior score; the history control
+    removes it.
+  - *Latent model.* Without its trial-history inputs it keeps the prior without drift, but still loses it under
+    calibrated drift.
+  - *In-fold subspaces.* Fitting the subspaces inside the decoder's folds leaves P2 negative.
 
 All reviews of this repository so far were AI-agent reviews (Claude subagents), not independent human review. The
-report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19 (draft; the AI-use
+report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, and updated on 1 December with A20 (draft; the AI-use
 statement is left for the author).
 
 ## Where to find what
@@ -32,7 +42,7 @@ statement is left for the author).
 | File or folder | Contents |
 |---|---|
 | `RESULTS.md` | Every reported number, with its source file, the averaging used, and the interpretation |
-| `AMENDMENTS.md` | The dated pre-registration record: deviations from the proposal (D1 to D10), additions (A1 to A19), the post hoc robustness check (P1h) and dated correction notes. An index at the top gives each entry's date and status |
+| `AMENDMENTS.md` | The dated pre-registration record: deviations from the proposal (D1 to D10), additions (A1 to A20), the post hoc robustness check (P1h) and dated correction notes. An index at the top gives each entry's date and status |
 | `ANALYSIS_LOG.md` | Append-only log; every script run adds a row |
 | `report/` | Final report (`main.tex`, `main.pdf`) |
 | `slides/` | Final presentation (`slides.tex`, `slides.pdf`, `slides_notes.pdf`) and the office-hours notes of 24 November (`office_hours_2026-11-24.md`) |
@@ -43,7 +53,7 @@ Three labels are used throughout. **Pre-registered** means written in a timestam
 were analysed; it applies to the primary tests, the deviations, and additions A1 to A12. **Prospectively documented
 exploratory** applies to A13 to A15: each design and reading rule was committed before its data were analysed, but
 after the 20 November analysis freeze. **Post hoc** applies to D10 (a bug fix), P1h, the two A14 post hoc checks, A16,
-A17, A18 and A19, which were designed after the relevant results were seen.
+A17, A18, A19 and A20, which were designed after the relevant results were seen.
 
 ## Setup
 
@@ -121,7 +131,7 @@ script that applies the reading rule written in `AMENDMENTS.md`.
 | `21_build_detrend.py` | A16, post hoc | Builds `data_detrend_q/` (quadratic detrend) and `data_detrend_c/` (cosine detrend, periods of at least 20 min) |
 | `22_pilot_A16.py` | A16, post hoc | Detrend-and-refit reading, same-scale prior reference, split-half reproducibility of the leading 30 s direction, step sessions. Writes `results/a16/` |
 
-### Timescale follow-ups (A17, scripts 23 to 25), the calibrated simulation (A18, scripts 26 and 27) and the sensitivity check (A19, script 28); all post hoc
+### Timescale follow-ups (A17, scripts 23 to 25), the calibrated simulation (A18, scripts 26 and 27), the sensitivity check (A19, script 28) and the long-horizon and open checks (A20, scripts 29 and 30); all post hoc
 
 A17 asks whether any prediction horizon could have favoured the block prior over the slow drift. Everything in it is
 post hoc (`AMENDMENTS.md`, A17, including the review note of 24 November). Results are summarised in `RESULTS.md`.
@@ -134,6 +144,10 @@ post hoc (`AMENDMENTS.md`, A17, including the review note of 24 November). Resul
 | `26_sim_A18.py` | A18 part A, post hoc | Calibrated simulation. Stages: `targets` (real-data calibration statistics), `calibrate`, `calibrate_neg`, `sweep` (11 conditions x 32 paired seeds through the registered pipeline), `summary` (pre-set readings and figure), `audit` and `task_intervals` (post hoc task-level counts and intervals, from committed outputs only). Writes `results/a18/` |
 | `27_lds_sim_A18.py` | A18 part B, post hoc | The latent state-space model on simulated sessions only, with a pre-set gate and stopping rule (the gate failed; not run on real data). Writes `results/a18/lds_sim_seeds.csv`, `lds_gate.json` |
 | `28_sensitivity_A19.py` | A19, post hoc | Stages: `sensitivity` (registered P2, the A16 reference and the A18 comparisons with and without session `4d8c7767`; reads committed results only), `derived` (A18 profile reading for every simulated condition; committed results only), `sources` (prior against previous stimulus sides; task data only). Writes `results/a19/` |
+
+| `29_A20.py` | A20, post hoc | Stages: `longlag_summary` (raw, cosine and quadratic roots at horizons to 4 min, with reproduction check and geometry), `reanalysis` (P2 power, second interval methods and coverage; committed results only; `--reuse-power-curve` finishes from a saved curve), `sim_longlag` and `sim_longlag_summary` (A18 simulated sessions at long horizons), `infold` (subspaces refitted inside the decoder folds), `memory_calibrate`, `memory_sweep`, `memory_summary` (3- and 6-trial stimulus memory), `lds_refit`, `lds_summary`, `lds_real` (latent model without history inputs; `lds_real` runs only if the gate passes, and it did not). Writes `results/a20/` |
+| `30_sources_A20.py` | post hoc, task data only (written after the A20 commit) | Timescales of the prior, the true block probability and the within-block prior; their correlations with recent sides; effective number of independent prior values. Writes `results/a20/task_sources.{csv,json}` |
+| `run_A20_overnight.sh` | A20 | Runs every A20 stage in order (raw long-lag refit with scripts 04 and 05 into `results_a20_longlag_raw/`, then script 29), logging to `logs/a20/` |
 
 A17 part 6 (block-switch alignment, planned as `28_switch_A17.py`) was never written and is dropped. Scripts 26 and 27
 use no recorded spikes in the simulation itself, but they read each recorded session's task and unit firing rates
@@ -159,6 +173,8 @@ for s in targets calibrate calibrate_neg sweep summary audit task_intervals; do
 done
 OMP_NUM_THREADS=1 python scripts/27_lds_sim_A18.py --n-jobs 14              # about 25 min
 for s in sensitivity derived sources; do python scripts/28_sensitivity_A19.py --stage $s; done   # seconds
+python scripts/30_sources_A20.py                                             # seconds
+mkdir -p logs/a20 && nohup bash scripts/run_A20_overnight.sh > logs/a20/driver.log 2>&1 &   # A20; about 5.5 h, 5 h of it the power stage
 ```
 
 Each long-lag refit takes about 15 to 20 minutes on a laptop. Do not run script 21 in a scratch setting: it writes

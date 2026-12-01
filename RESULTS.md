@@ -963,6 +963,202 @@ simulation's calibration target for the full-population prior score from 0.108 t
 targets move by 10% or less); the simulation was not re-run. Only this session exceeds 1 in absolute value in the
 files checked.
 
+## Long horizons and the open checks (amendment A20, post hoc, run locally)
+
+A20 was committed (`9cdd449`) before any of its outcomes was computed. It tests the report's explanation of the
+failed P2 at horizons where it could be tested, and runs checks proposed earlier but never run. It changes no
+registered result and no earlier reading. Everything below ran unattended overnight on 1 December
+(`scripts/run_A20_overnight.sh`). All outputs are in `results/a20/` unless stated. Every reproduction check passed
+before anything was read.
+
+### Part 1: the calibrated simulation at horizons to 4 min
+
+Source: `sim_longlag.json`, `sim_longlag_cells.csv` (per-seed rows in `sim_longlag_seeds.csv`). The A18 simulated
+sessions (seeds 1000 to 1031, two per recorded task) were reanalysed at horizons 0.5, 2, 8, 30 s and 1, 2, 4 min.
+At the registered horizons, all 256 rows equal `results/a18/sim_seeds.csv` exactly. Values are task means of the
+corrected prior R², with the tasks positive (of 16) in parentheses.
+
+| Horizon | No drift | Drift 1/3 | Drift 1x | No prior, strong memory | No prior, no memory | 3x prior, no drift |
+|---|---|---|---|---|---|---|
+| 0.5 s | 0.019 (11) | 0.019 (11) | −0.033 (5) | −0.023 (6) | −0.053 (7) | 0.449 (16) |
+| 2 s | 0.074 (15) | 0.048 (14) | −0.003 (7) | −0.007 (8) | −0.028 (7) | 0.543 (16) |
+| 8 s | 0.086 (15) | 0.048 (13) | −0.010 (7) | −0.014 (8) | −0.041 (5) | 0.542 (16) |
+| 30 s | 0.069 (14) | 0.047 (13) | −0.006 (8) | −0.010 (8) | −0.036 (5) | 0.537 (16) |
+| 1 min | 0.053 (15) | 0.053 (14) | −0.008 (7) | −0.004 (9) | −0.035 (5) | 0.505 (16) |
+| 2 min | 0.033 (15) | 0.036 (14) | −0.004 (9) | −0.001 (9) | −0.022 (6) | 0.280 (16) |
+| 4 min | 0.031 (13) | 0.039 (14) | 0.009 (9) | 0.001 (9) | −0.012 (9) | 0.316 (16) |
+| Full population | 0.170 | 0.174 | 0.167 | 0.078 | −0.043 | 0.632 |
+
+Readings fixed in advance:
+
+- **R1 (validity).** With no prior and no memory, at most 9 of 16 tasks are positive at any horizon, so every
+  horizon is valid to read.
+- **R2 (drift 1x).** No long horizon (1, 2 or 4 min) carries the prior. "Supported: no long horizon carries the
+  prior under calibrated drift."
+- **R3 (no drift).** The 30 s score exceeds the 2 min and the 4 min scores in 13 of 16 tasks each. "Supported:
+  without drift, prior content falls from 30 s to 2 and 4 min."
+
+Descriptive results:
+
+- **The no-drift profile.** It rises from 0.5 s to a peak near 8 s, then falls. Its Spearman correlation with the
+  prior's squared autocorrelation is therefore only 0.18 (0.64 for the 3x prior).
+- **The cosine-detrended copies.** With drift 1x, these score 0.002 to 0.021 at every horizon (7 to 10 tasks
+  positive). The recordings' cosine-detrended copy scores 0.03 to 0.05 (A17).
+
+### Part 2: the raw recordings at horizons to 4 min
+
+Sources: `longlag_roots.csv`, `longlag_roots.json` and `longlag_geometry.csv`; the fits are in
+`results_a20_longlag_raw/`. Reproduction against `results/` passed: the alphas are equal, and the largest score
+difference is 4e-14.
+
+The pre-set reading is "no band selection". At 60 s, the prior minus its 0.5 s value is −0.106 (one-sided Wilcoxon
+p = 0.95), and the prior minus PCA is −0.081 (p = 0.85).
+
+All values are mouse means. Corrected prior R² is given with its 95% CI.
+
+| Horizon | Corrected prior R² | Current-side AUC gain | Elapsed-time R² | Mice above 0.5 s |
+|---|---|---|---|---|
+| 0.5 s | 0.054 [0.005, 0.105] | 0.218 | 0.821 | |
+| 2 s | −0.027 [−0.121, 0.058] | 0.161 | 0.834 | 5 |
+| 8 s | −0.057 [−0.179, 0.055] | 0.144 | 0.839 | 6 |
+| 30 s | −0.046 [−0.156, 0.060] | 0.158 | 0.841 | 4 |
+| 1 min | −0.057 [−0.168, 0.047] | 0.150 | 0.842 | 5 |
+| 2 min | −0.002 [−0.067, 0.060] | 0.155 | 0.842 | 2 |
+| 4 min | −0.056 [−0.163, 0.038] | 0.175 | 0.840 | 2 |
+| PCA | 0.013 [−0.028, 0.046] | 0.240 | 0.800 | |
+| Random | −0.030 [−0.062, 0.001] | 0.218 | 0.641 | |
+
+Geometry, as mean principal angles:
+
+- **Split-half angle within a horizon.** 58.9° at 0.5 s, 65.3° at 2 s, and 68.0° to 68.6° from 8 s to 4 min.
+- **Angle from each horizon to the 0.5 s subspace.** 67.2° to 72.4°.
+- **References.** Uniformly random 5-dimensional subspaces sit 73.5° apart. The covariance-matched chance used for
+  P1 is 67.9°, and it is the relevant floor.
+
+The detrended copies' current-side gain is 0.19 to 0.21 (cosine) and 0.15 to 0.18 (quadratic) at long horizons.
+Their elapsed-time R² is negative there, because detrending removed the time signal.
+
+### Part 3: power and intervals for the registered P2
+
+Sources: `power_intervals.json` and `power_curve.csv`. The 13 registered mouse values were reproduced exactly.
+
+**Power.** Each draw resamples 13 mice with replacement, after the recorded values are centred and a true rise δ is
+added; there are 10,000 draws. The test is the registered one-sided Wilcoxon, at p < 0.05. Holm correction gives
+identical numbers, because P2 has the largest p.
+
+| True rise δ | Power, centred at mean (primary) | Power, centred at median |
+|---|---|---|
+| 0 | 15.6% | 4.3% |
+| 0.05 | 27.4% | 16.2% |
+| 0.10 | 48.5% | 25.3% |
+| 0.15 | 75.3% | 41.1% |
+| 0.20 | 86.8% | 69.1% |
+
+Power first reaches 80% at δ = 0.19 when the values are centred at the mean. Centred at the median, it does not
+reach 80% by 0.20. The recorded values are skewed: centring at the mean leaves their median positive, so that version
+rejects 15.6% of the time at δ = 0. The median-centred version is the better-calibrated of the two.
+
+For comparison, the full population's own prior score is 0.108 as a session median.
+
+The simulated per-session changes (13 distinct tasks per draw) give:
+
+| Simulated condition | Mean change | SD of the per-session change | Power |
+|---|---|---|---|
+| No drift | +0.050 | 0.049 | 100% |
+| 3x prior | +0.089 | 0.104 | 100% |
+| Drift 1/3 | +0.027 | 0.050 | 58% |
+| Drift 1x | +0.027 | 0.112 | 15% |
+
+The recorded SD over mice is 0.211.
+
+**Intervals for the mean change:**
+
+| Interval | Lower | Upper |
+|---|---|---|
+| Percentile bootstrap (registered) | −0.218 | 0.002 |
+| t | −0.226 | 0.029 |
+| BCa | −0.243 | −0.012 |
+
+The Hodges–Lehmann estimate of the median change is −0.045, with interval [−0.223, 0.027].
+
+**Coverage.** A double bootstrap (2,000 by 2,000) treated the 13 recorded values as the population. The percentile
+interval covered the true mean 90.5% of the time, and the t interval 92.3%.
+
+**Crash and deviation.** The first run crashed after writing `power_curve.csv`, on a lookup at δ = 0.025 (the
+amendment named that value, but it is not on the 0.01 grid). The stage was finished from the saved curve; see the
+`ANALYSIS_LOG.md` note of 1 December.
+
+### Part 4: longer stimulus memory
+
+Sources: `memory_calibration.json`, `memory_calibration_trace.csv`, `memory_seeds.csv` and `memory.json`. Each
+condition has no prior, and the memory gain was refitted so that previous-side decodability matches the recordings.
+
+| Memory length | Calibrated gain | Fraction of target | Full-population prior score (tasks positive) | Fraction of recorded 0.108 | History-controlled score (tasks positive) | M1 mimics | M2 escapes control |
+|---|---|---|---|---|---|---|---|
+| 1 trial (A18) | 0.061 | — | 0.078 (12) | 72% | −0.017 (8) | (A18: yes) | no |
+| 3 trials | 0.061 | 94% | 0.037 (10) | 34% | −0.011 (5) | no | no |
+| 6 trials | 0.089 | 96% | 0.171 (13) | 158% | 0.003 (8) | yes | no |
+
+- **What the history control can exclude.** The history control (the last five sides regressed out of the target)
+  removes memories up to six trials long.
+- **A recorded value the simulation does not match.** The recordings' history-controlled median is −0.061. In no
+  simulated condition, with or without a prior, did a median over 16 sessions fall that low (probability 0 in 20,000
+  draws).
+
+### Part 5: the latent model without trial-history inputs
+
+Sources: `lds_refit.json` and `lds_refit_seeds.csv`. This is the A18 part B model with only the cosine drift
+inputs. Values are task means of the all-latent readout, with tasks positive (of 16) and the full population.
+
+| Condition | Inputs | Latent readout | Tasks positive | Full population |
+|---|---|---|---|---|
+| 3x prior, no drift | drift only | 0.489 | 16 | 0.632 |
+| 3x prior, no drift | drift + history (original) | 0.418 | 16 | 0.632 |
+| No drift | drift only | 0.113 | 15 | 0.170 |
+| Drift 1x | drift only | 0.022 | 10 | 0.167 |
+| No prior, strong memory | drift only | −0.002 | 7 | 0.078 |
+| No prior, no memory | drift only | −0.018 | 7 | −0.043 |
+
+- **Readings.** The positive control passed, the null check passed and B2 passed. B1 failed (0.022, against a
+  threshold of 12 tasks and half of 0.167), so the stage `lds_real` stopped. The model was not applied to the
+  recordings.
+- **What changed from A18.** With the history inputs, A18 kept 0.026 without drift. So the inputs did absorb most of
+  the prior, but removing them does not rescue the model under drift of the recorded size.
+
+### Part 6: subspaces fitted inside the decoder's folds
+
+Sources: `infold.json` and `infold_sessions.csv`. The same code with the whole-session subspaces reproduced
+`results/decoding` (largest difference 4e-15). All values are mouse means with 95% CI.
+
+| Feature set | Whole session | In fold |
+|---|---|---|
+| 0.5 s | 0.054 [0.005, 0.105] | 0.007 [−0.060, 0.074] |
+| 30 s | −0.046 [−0.154, 0.060] | −0.210 [−0.543, −0.003] |
+| PCA | 0.013 [−0.028, 0.045] | 0.024 [−0.007, 0.055] |
+| 30 s minus 0.5 s (paired null) | −0.099 [−0.217, −0.001] | −0.212 [−0.509, −0.029] |
+
+- **Reading.** "Whole-session fitting does not explain the negative P2": the in-fold change has 4 of 13 mice
+  positive (one-sided p = 0.97).
+- **One session dominates the in-fold mean.** NYU-30 scores −1.83, an example of the unbounded corrected score. The
+  session median of the change is −0.070.
+
+### Task-data sources of the prior's memory (script 30, post hoc, written after the A20 commit)
+
+Sources: `task_sources.json` and `task_sources.csv`. These are session medians.
+
+| Quantity | Value |
+|---|---|
+| Prior's integrated timescale | 12.2 trials |
+| True block probability's integrated timescale | 13.6 trials |
+| Prior with the block regressed out: timescale | 2.8 trials |
+| Prior with the block regressed out: share of the prior's variance | 24% |
+| Correlation, prior with block probability | 0.87 |
+| Correlation, prior with mean of the last 5 sides | 0.89 |
+| Correlation, block probability with mean of the last 5 sides | 0.77 |
+| Effectively independent prior values per session (trials divided by twice the timescale) | 30 |
+
+The prior's short memory therefore comes mainly from blocks alternating, not from updating after each stimulus.
+
 ## Where the session-time mode stands
 
 Taking A12 to A16 together:
@@ -997,6 +1193,8 @@ cognitive, and it is not explained by any single recording artifact tested.
    analysis, a ground-truth simulation with known drift and a known prior, and a drift-robust objective. The
    simulation is done (A18 part A). The explicit-drift latent state-space model was tested on the simulated sessions
    (A18 part B) and failed its gate: it does not retain the prior under calibrated drift, so it was not run on the
+   recordings. Refitted without its trial-history inputs (A20 part 5), it passed a positive control and kept
+   most of the prior without drift, but still lost it under calibrated drift, so it was again not run on the
    recordings.
 5. **A block-transition-aligned analysis**, asking how the population prior signal changes trial by trial after a
    switch. Specified as A17 part 6 but not done; dropped on 25 November and left as future work.

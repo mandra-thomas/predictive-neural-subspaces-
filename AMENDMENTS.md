@@ -48,7 +48,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A18 part B | 2026-11-24 (`1a233eb`), before any latent-model result; result note `371a43c` | post hoc | Calibrated simulation (A18 part B) | `pns.sim_a18.lds_readout`, `pns.lds`, `27_lds_sim_A18.py` |
 | A19 | 2026-11-25 (`9cd4a62`), before any A19 number; results `97b272b` | post hoc (sensitivity, one session) | Sensitivity to one session (A19) | `28_sensitivity_A19.py` |
 | Notes | 2026-11-25 | record-keeping and corrections after AI-agent reviews | (throughout) | none |
-| A20 | 2026-12-01, before any A20 outcome | post hoc | Long horizons and open checks (A20) | `29_A20.py`, `pns.sim_a18` opt-in options |
+| A20 | 2026-12-01 (`9cdd449`), before any A20 outcome; result note 2026-12-01 | post hoc | Long horizons and open checks (A20) | `29_A20.py`, `pns.sim_a18` opt-in options |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1189,3 +1189,42 @@ coverage, its account of stimulus memory and of the latent model, and the descri
 reading above is reported whichever way it falls. Multiplicity: A20 adds 12 readings (R1 to R3, the raw band rule,
 M1 and M2 for two kernels, the latent-model chain, the in-fold rule) to those listed in A17 to A19; none is corrected
 for multiplicity.
+
+**A20 result note (written 2026-12-01, after every A20 stage had run; post hoc).** Every reproduction check passed
+before its stage was read: simulation at the registered horizons against A18 (256 rows, exact); raw long-lag refit
+against `results/` (alpha equal, scores within 4e-14); in-fold code with whole-session subspaces against
+`results/decoding` (4e-15); registered P2 mouse values exact. The readings, in the order committed:
+- Part 1. R1 valid at every horizon (null at most 9 of 16 tasks positive). R2 "supported: no long horizon carries
+  the prior under calibrated drift". R3 "supported: without drift, prior content falls from 30 s to 2 and 4 min"
+  (13 of 16 tasks at each). Not foreseen: without drift the profile peaks near 8 s and the 0.5 s score is low, so its
+  Spearman correlation with the squared prior autocorrelation is only 0.18.
+- Part 2. Raw root: "no band selection" (60 s against 0.5 s: −0.106, p = 0.95; against PCA: −0.081, p = 0.85).
+- Part 3. No reading. Power reaches 80% at a true rise of 0.19 (mean-centred), and not by 0.20 when median-centred;
+  the mean-centred version rejects 15.6% of the time at zero because the recorded values are skewed, so it overstates
+  power. Coverage of the registered percentile interval about 90.5%, t interval 92.3%. BCa interval −0.243 to −0.012.
+- Part 4. Both memories calibrated (94% and 96% of the target). tau = 3: M1 not met (0.037, 10 tasks), M2 not met.
+  tau = 6: M1 met (0.171, 13 tasks, 158% of the recorded median), M2 not met. So the history control excludes
+  memories up to six trials; it is still blunt for a genuine prior.
+- Part 5. Positive control passed (0.489, 16 tasks; with the original inputs 0.418, 16), null and B2 passed, B1
+  failed (0.022, 10 tasks, against a full-population 0.167): "positive control passed but the prior is not retained
+  under calibrated drift: stop". `lds_real` did not run on the recordings. Without drift the refit kept 0.113 of
+  0.170, against 0.026 with the history inputs, so note 10's suspected mechanism was real but not sufficient.
+- Part 6. "Whole-session fitting does not explain the negative P2" (in-fold change −0.212 [−0.509, −0.029], 4 of 13
+  mice positive, p = 0.97; mean driven by NYU-30 at −1.83, session median −0.070).
+
+Deviations and record-keeping:
+- *Power at 0.025.* The power stage was told to report power at delta = 0.025, which is not on the committed 0.01
+  grid. Its lookup crashed after the five-hour computation had written `power_curve.csv`. The lookup was changed to
+  report the grid values 0.05 to 0.20 (0.02 and 0.03 are in the curve file). A `--reuse-power-curve` option finished
+  the stage from the saved curve (same code and seeds; the file was checked unchanged).
+- *Driver status.* The overnight driver recorded `exit=0` for every stage, whatever the stage did, because `$?` was
+  read after a command substitution. Success was judged from each stage's log, and the driver is now fixed.
+- *Script 30.* `scripts/30_sources_A20.py` (task data only: the timescales of the prior, the true block probability
+  and the within-block prior) was written after this entry's commit, to check the report's explanation of why the
+  prior's memory is short. It has no reading. It showed that the explanation was wrong (blocks alternating, not
+  per-stimulus updating, set the memory), and the report was corrected.
+- *Report.* The report was updated in the same commit as this note. The main text gained the raw long-horizon
+  result, the simulation at long horizons, power and the second intervals, longer memories, the refit and the in-fold
+  result, with details in a new appendix subsection. To stay within length, it lost two sentences on the per-unit
+  drift reading and the jointly fitted memory (both remain in the appendix), the band-pass suggestion, and the freeze
+  sentence of the introduction (stated in the appendix).

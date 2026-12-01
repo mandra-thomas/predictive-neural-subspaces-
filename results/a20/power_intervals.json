@@ -1,0 +1,111 @@
+{
+  "n_mice": 13,
+  "registered": {
+    "mean": -0.098634941303111,
+    "median": -0.041398182270099504,
+    "sd": 0.21063328297176873,
+    "p": 0.891845703125,
+    "percentile_ci": [
+      -0.2179123982038513,
+      0.0016995950457802
+    ]
+  },
+  "intervals": {
+    "percentile_registered": [
+      -0.2179123982038513,
+      0.0016995950457802
+    ],
+    "t": [
+      -0.22591936030912246,
+      0.02864947770290048
+    ],
+    "bca": [
+      -0.24250808953244496,
+      -0.01240741493609468
+    ],
+    "hodges_lehmann": {
+      "estimate": -0.045256433457932954,
+      "ci": [
+        -0.22319948616306778,
+        0.02704517701209025
+      ]
+    }
+  },
+  "coverage_estimate": {
+    "percentile": 0.905,
+    "t": 0.923,
+    "outer": 2000,
+    "inner": 2000,
+    "note": "recorded mouse values treated as the population (double bootstrap)"
+  },
+  "power_simulated": {
+    "nodrift": {
+      "mean": 0.0499154134466793,
+      "session_sd": 0.04912970881503149,
+      "power_raw": 1.0,
+      "power_holm": 1.0
+    },
+    "favourable": {
+      "mean": 0.0888210084505654,
+      "session_sd": 0.10403678957957942,
+      "power_raw": 1.0,
+      "power_holm": 1.0
+    },
+    "lowrank_x0.33": {
+      "mean": 0.027415468477674,
+      "session_sd": 0.049768343204178486,
+      "power_raw": 0.5839,
+      "power_holm": 0.5839
+    },
+    "lowrank_x1": {
+      "mean": 0.027081508278245,
+      "session_sd": 0.11169923998982562,
+      "power_raw": 0.1511,
+      "power_holm": 0.1511
+    }
+  },
+  "min_delta_power80": {
+    "mean_power_raw": 0.19,
+    "mean_power_holm": 0.19,
+    "median_power_raw": null,
+    "median_power_holm": null
+  },
+  "power_at": {
+    "mean": {
+      "0.05": {
+        "power_raw": 0.2741,
+        "power_holm": 0.2741
+      },
+      "0.10": {
+        "power_raw": 0.4849,
+        "power_holm": 0.4849
+      },
+      "0.15": {
+        "power_raw": 0.753,
+        "power_holm": 0.753
+      },
+      "0.20": {
+        "power_raw": 0.8684,
+        "power_holm": 0.8684
+      }
+    },
+    "median": {
+      "0.05": {
+        "power_raw": 0.1619,
+        "power_holm": 0.1619
+      },
+      "0.10": {
+        "power_raw": 0.2527,
+        "power_holm": 0.2527
+      },
+      "0.15": {
+        "power_raw": 0.4105,
+        "power_holm": 0.4105
+      },
+      "0.20": {
+        "power_raw": 0.6907,
+        "power_holm": 0.6907
+      }
+    }
+  }
+}

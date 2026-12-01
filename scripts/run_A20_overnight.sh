@@ -16,7 +16,8 @@ run() {   # run <name> <command...>
   local name=$1; shift
   echo "$(date '+%F %T') start $name" >> "$STATUS"
   "$@" > "logs/a20/$name.log" 2>&1
-  echo "$(date '+%F %T') end   $name exit=$?" >> "$STATUS"
+  local rc=$?   # read before the date substitution below, which would reset $?
+  echo "$(date '+%F %T') end   $name exit=$rc" >> "$STATUS"
 }
 
 caffeinate -i -s -w $$ &
