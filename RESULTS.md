@@ -1,6 +1,6 @@
 # Results summary: prediction horizon and the content of MOs population subspaces
 
-**Status as of 2026-12-03.** The main analysis was completed on 16 November (D10 bug fix in commit `c6893b1`; the
+**Status as of 2026-12-04.** The main analysis was completed on 16 November (D10 bug fix in commit `c6893b1`; the
 post-fix rerun logged in `8a15552`)
 and has not changed since. The exploratory pilots ran on 17 November (A12) and 21 to 22 November (A13 to A15), and
 the post hoc checks (A16) on 22 November (commit `439e7dc`). On the `pilot-timescale-fix` branch: the post hoc
@@ -14,7 +14,10 @@ an outside review (P2 wording, latent-model limits, task-resampled simulation in
 registered analysis were re-checked against the result files on 2026-11-22; numbers from A17 to A19 were re-checked
 by an AI-agent number audit on 2026-11-25. A20 ran on 1 December. On 3 December a further AI-agent audit
 independently recomputed the registered results and A12 to A20 from the per-session files; it found no error that
-changes a registered result and the corrections it led to are applied below and listed in `AMENDMENTS.md`, note 11.
+changes a registered result and the corrections it led to are applied below and listed in `AMENDMENTS.md`, note 11. On the
+night of 3 to 4 December the redesigned horizon test (A21; pre-registered in `AMENDMENTS.md` before any outcome,
+commit `4043dba`) ran on the `redesign-a21` branch: simulation gate, development set and the confirmatory pool of
+74 new mice (section "Redesigned horizon test" below).
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -107,6 +110,15 @@ score cannot by itself separate a block prior from memory of recent stimuli, a k
 finding. One session
 (SWC_038, `4d8c7767`) has an implausible corrected score (1.59); A19 shows it does not drive the registered P2 result
 but does drive the earlier mouse-mean reference of 0.159 (0.101 without it).
+
+A redesigned, pre-registered test (A21, post hoc, prospectively documented; 456 region-sessions from 74 new mice)
+asked the horizon question again with an objective that ranks directions by persistence rather than variance,
+decoders built for slow targets and a simulation gate fixed in advance. The current stimulus side is carried less at
+longer horizons, which is now supported in a confirmatory sample. The prior-related signal in the subspaces is small,
+the same at every horizon from 0.5 s to 4 min and carried at least as well by the mean of the last six stimuli, while
+the block belief beyond recent stimuli is at zero. The gate had already shown that a horizon slope cannot tell a block
+prior from a six-trial stimulus memory, so the prior readings are "inconclusive" by the pre-set rule; horizon
+selection does not isolate the prior because the signal has no horizon dependence to exploit.
 
 ## Data and design
 
@@ -402,6 +414,9 @@ remaining limitations are these:
 - Bootstrap intervals over 13 mice under-cover; the pilots and post hoc checks are exploratory and uncorrected; the
   detrended tests have limited power.
 - One analysis decision (D10) was made after results were seen. It is a bug fix and is reported in full above.
+- The 16 sessions replay only 5 distinct IBL pre-generated stimulus sequences (groups of 6, 5, 3, 1 and 1 sessions),
+  so for the prior the 13 mice are not independent replicates. With the sequence as the unit (post hoc, A21 Stage 4),
+  the registered P2 change is positive in 1 of 5 sequences (mean −0.039; exact sign-flip p = 0.78 for a rise).
 
 ## Pilot: is the slow mode recording drift or brain state? (amendment A12, pre-registered, run on PACE ICE)
 
@@ -1210,6 +1225,210 @@ Sources: `task_sources.json` and `task_sources.csv`. These are session medians.
 
 The prior's short memory therefore comes mainly from blocks alternating, not from updating after each stimulus.
 
+## Redesigned horizon test (A21, post hoc, prospectively documented)
+
+**Question and why it was asked.** An independent review on 3 December argued that the registered design could not
+have detected the hypothesised effect even if it exists. Lagged RRR keeps the directions that predict the most
+variance, and the prior is a tiny share of the population's variance (a median 0.27% of pre-stimulus variance after
+the pseudo-session correction, against 25% for a cubic trend in elapsed time). The registered decoder applied to a
+five-dimensional subspace is noisier than the signal it is meant to measure (the pseudo-session interquartile range is
+0.16 to 0.23, against a full-population prior score of 0.064). And 13 mice on 5 shared stimulus sequences are too few
+replicates. A21 therefore asks the horizon question again with every one of those problems addressed in advance, and
+fixes the rules before any outcome (`AMENDMENTS.md`, A21 pre-registration, commit `4043dba`). The registered P1 to P3
+results are not re-tested and stand.
+
+**Design in brief.**
+- *Nuisance removal.* Each unit's activity is first regressed on slow functions of elapsed time (cosines with periods
+  of 20 min or more) and on the stimulus, movement and feedback events. This removes a median 40% of the variance in
+  the development sessions.
+- *Objective.* Lagged ridge canonical correlation (O-CCA-nr) replaces lagged RRR. It ranks directions by how well the
+  present predicts the future relative to each direction's own variance, that is by persistence, so a small but
+  long-lasting signal can outrank a large but short-lived one. The registered RRR, on the raw data (O-RRR) and on the
+  nuisance-removed data (O-RRR-nr), is kept for comparison.
+- *Horizons.* 0.5 s to 4 min (ten values).
+- *Decoders.* Four ways to score how much of a target a subspace carries: D0, the registered decoder; D1, the same
+  ridge decoder with interleaved chunked folds, a 3-trial gap and slow trends removed inside each training fold;
+  D2, the correlation between the D1 predictions and the target within each test fold; and CAP, the share of the
+  target's population coding direction that lies inside the subspace.
+- *Targets.* The Bayes-optimal prior; the mean of the last six stimulus sides (a pure stimulus memory); the block
+  probability after removing what the last six sides explain (block information beyond recent memory); and the
+  current side, scored as the gain in AUC over a model that knows only the mouse's choice.
+- *Outcome per pair.* For each target, objective and decoder, the slope of the pseudo-corrected score against log2
+  of the horizon over 0.5 to 60 s.
+- *Hypotheses.* H1, the prior's slope under O-CCA-nr is positive; H2, the current side's slope is negative; H3, the
+  prior's slope is larger under O-CCA-nr than under O-RRR. Each is a one-sided Wilcoxon test over mouse means, with
+  Holm correction over the three. A reading of "supported" also needs a 95% interval over stimulus sequences that
+  excludes zero.
+- *Sample.* A new pool of 465 (session, region) pairs from 162 sessions and 74 mice in 119 regions. No mouse from the
+  development set is included, and the pool uses 12 distinct stimulus sequences.
+
+### Simulation gate
+
+**What was done.** Before any real-data A21 number was computed, the full analysis was run on 384 simulated sessions
+built from the A18 simulator. Each simulated session copies one of the 16 recorded tasks; 4 seeds were run for each
+task in each of 6 conditions:
+- a calibrated prior with no drift;
+- a calibrated prior with low-rank drift of the recorded size;
+- a calibrated prior with per-unit drift;
+- no prior, but a strong one-trial stimulus memory;
+- no prior, but a six-trial stimulus memory at the A20 gain;
+- neither a prior nor a memory.
+
+Every drift-bearing condition except the first carries the same low-rank drift. Rejection rates of the H1 test come
+from 1,000 resampled datasets of 74 simulated mice each. The rules, fixed in advance:
+- G0, the positive control: O-RRR must detect the prior's rise without drift for at least one decoder.
+- G1, eligibility: a decoder qualifies only if its O-CCA-nr false-positive rate is at most 0.07 in each of the three
+  no-prior conditions.
+
+**Findings.**
+
+| Decoder | G0: O-RRR detects a rise without drift | O-CCA-nr false positives: six-trial memory | one-trial memory | nothing | O-CCA-nr power: prior with low-rank drift | prior with per-unit drift |
+|---|---|---|---|---|---|---|
+| D0 (registered) | 1.00 | 0.99 | 0.64 | 0.04 | 0.94 | 0.01 |
+| D1 (chunked, detrended) | 0.93 | 0.69 | 0.67 | 0.07 | 0.64 | 0.02 |
+| D2 (fold-centred correlation) | 1.00 | 0.99 | 0.63 | 0.07 | 0.89 | 0.15 |
+| CAP (coding-direction capture) | 0.98 | 0.89 | 0.48 | 0.00 | 0.37 | 0.00 |
+
+G0 passed. No decoder passed G1. When the population carries only a memory of the last six stimuli and no block
+prior at all, every decoder reports a "rising prior" in 69% to 99% of simulated 74-mouse datasets. By the
+pre-registered rule, the decoder with the lowest worst-case false-positive rate (D1) was used for H1 and H3, and their
+readings are capped at "inconclusive" whatever the data show. The gate's power for H2 (current side) is 1.00, and its
+power for H3 is 0.07.
+
+Two features of the gate are post hoc observations, not pre-set readings. First, with a genuine prior and no drift,
+the O-CCA-nr prior slope is never significantly positive (rate 0.00 for every decoder) and its median over simulated
+sessions is negative (−0.003 under D1), while the O-RRR slope is positive (rate 0.93 under D1). A likely reading is
+that the persistence-ranked objective already captures the prior at short horizons, so its score can only fall once
+the horizon exceeds the prior's own memory (about 12 trials). Positive O-CCA-nr slopes appear only when drift is
+present, and they appear as readily with a six-trial memory and no prior as with the prior. So H1's predicted
+direction was not what the generating model produces without drift, and a positive slope would not have identified
+a block prior. Second, a prior of the calibrated size is almost undetectable
+under per-unit drift with any decoder (power 0.00 to 0.15). The per-unit calibration also did not converge in 4
+updates: its final full-population prior score was 1.66 times the recorded 0.108, so this condition's prior is, if
+anything, too strong.
+
+The block target (block probability beyond what the last six sides explain) was built to separate a belief about the
+block from recent-stimulus memory. Under O-CCA-nr its false-positive rate in the six-trial-memory condition is low
+(0.00 to 0.15), but so is its power in the prior conditions (0.00 to 0.16). The block information beyond recent
+memory is too small to measure with these subspaces.
+
+**Interpretation.** The gate answers the design question on its own. With linear predictive subspaces at the
+recorded signal sizes, the horizon slope of a prior-like target cannot tell a block prior from a six-trial stimulus
+memory, which explains 81% of the prior's variance. That is true under the registered objective and under the
+persistence-ranked one, whichever decoder is used.
+
+### Development set (16 MOs sessions, 13 mice; descriptive)
+
+**Reproduction.** The registered decoder, re-run through the A21 code on the registered subspaces and pseudo-sessions,
+reproduces the registered scores to within $2\times10^{-14}$.
+
+**Findings (decoder D1, O-CCA-nr unless stated).**
+- *Prior (H1).* The median corrected slope over mice is −0.004 per doubling of the horizon. It is positive in 5 of 13
+  mice, with one-sided p = 0.83. The registered RRR objective gives a median of −0.008 (4 of 13 positive).
+- *Current side (H2).* The slope is negative, as predicted: median −0.0015 AUC per doubling, negative in 10 of 13 mice,
+  p = 0.013 (Holm 0.040). The sequence-level interval excludes zero.
+- *Persistence ranking against variance ranking (H3).* Median +0.006, positive in 8 of 13 mice, p = 0.11
+  (Holm 0.22).
+- *Secondary analyses.* The prior's score at 4 min is below its best value between 8 and 60 s (S1, p = 0.002). The
+  block-beyond-memory target's slope has a median of +0.0007 (9 of 13 positive, p = 0.21), and the six-trial-memory
+  target's slope has a median of −0.0009 (5 of 13 positive, p = 0.77).
+
+One session (SWC_038, `1e45d992`) gives D1 scores between −10 and −160 at every horizon, so means and the mixed model
+are dominated by it. The medians and the rank tests above are not. The cause is in the implementation, not in the
+data. D1 removes slow trends inside each training fold with an unpenalised least-squares fit on 7 cosines. When the
+held-out chunk is the session's last stretch, that fit extrapolates beyond the training trials: the training design's
+condition number is 1,380, against 14 for the whole session, and the fitted trend reaches 190 standard deviations at
+the final trial. The problem appears in 36 of the 384 simulated sessions, all built on two of the 16 recorded tasks (this one and `2e6e179c`), and in 3 of the 456 pool pairs. The registered pipeline was not changed after the gate (see the A21 result
+note in `AMENDMENTS.md`).
+
+**Registered P2, re-examined (post hoc).**
+- *With D1 in place of the registered decoder.* The registered 30 s minus 0.5 s change has a median of −0.073 over mice
+  (5 of 13 positive, p = 0.94), against −0.041 (4 of 13) with the registered decoder.
+- *With the 5 stimulus sequences as the unit.* The sequence means are −0.186, −0.020, −0.041, +0.141 and −0.088; their
+  mean is −0.039, with an exact sign-flip p of 0.78 for a rise.
+
+Neither changes the registered reading.
+
+### Confirmatory pool
+
+**What was done.** All 465 pre-listed pairs were downloaded and checked. Nine were excluded by the pre-set inclusion
+rule, each having 17 to 19 units after the firing-rate filter against a minimum of 20, and none failed to download.
+The confirmatory analysis therefore covers 456 pairs from 162 sessions, 74 mice, 118 regions and 12 stimulus
+sequences. It was run once, after every pair was accounted for, with decoder D1 as the gate required.
+
+**Primary results.**
+
+| Hypothesis | Mouse median of the corrected slope | Mice in the predicted direction | One-sided p (Holm) | 95% interval over the 12 sequences | Gate power | Reading |
+|---|---|---|---|---|---|---|
+| H1: prior rises with horizon under O-CCA-nr | +0.0002 | 38 of 74 | 0.45 (0.91) | −0.0007 to 0.0083 | 0.64 | inconclusive (capped by the gate) |
+| H2: current side falls with horizon under O-CCA-nr | −0.0005 AUC | 52 of 74 | 0.0007 (0.002) | −0.0009 to −0.0001 | 1.00 | **supported** |
+| H3: prior slope larger under O-CCA-nr than O-RRR | −0.0001 | 36 of 74 | 0.75 (0.91) | −0.0075 to 0.0116 | 0.07 | inconclusive (capped by the gate) |
+
+Slopes are changes in the pseudo-corrected score per doubling of the horizon, fitted over 0.5 to 60 s. The mixed
+models agree: the H2 estimate is −0.0006, two-sided p below $10^{-6}$; H1 gives +0.006, p = 0.19; and H3 gives
++0.006, p = 0.33. Under the registered objective (O-RRR) the prior slope is also flat, with a median of −0.0001 and 36
+of 74 mice positive.
+
+**The horizon profiles.** For each horizon, the corrected D1 score was averaged within each mouse, and the median over
+mice was taken.
+- *Prior.* Under O-CCA-nr the score is small but above the pseudo-session null at every horizon: between 0.013 and
+  0.024, positive in 59% to 69% of mice. It has no trend from 0.5 s to 4 min (0.024 at 0.5 s, 0.022 at 60 s, 0.020 at
+  4 min). O-RRR gives the same picture (0.024, 0.020, 0.012).
+- *Six-trial stimulus memory.* The mean of the last six sides is carried at least as well as the prior (0.017 to
+  0.030), and it is just as flat.
+- *Block beyond recent memory.* The block probability after removing what the last six sides explain is at zero at
+  every horizon (median −0.005 to +0.0004, positive in 43% to 50% of mice).
+- *Current side.* The gain in AUC over a choice-only model is largest at 0.5 s (0.012, positive in 85% of mice),
+  falls to about 0.007 by 8 to 15 s, and then stays near 0.008 to 0.009.
+
+**Secondary results (uncorrected).**
+- *S1, inverted U.* The prior's score at 4 min is below its best value between 8 and 60 s (p = $6\times10^{-9}$). This
+  test turned out to be uninformative by construction (noticed after the run, post hoc). The maximum of four noisy
+  values exceeds a single further value most of the time even when the profile is flat, which is what the profiles
+  above show. It should not be read as evidence of a peak.
+- *S2, which content is there.* The block-beyond-memory slope has a median of +0.0005 (40 of 74 mice, p = 0.12). The
+  six-trial-memory slope has a median of −0.0006 (36 of 74, p = 0.59; the sequence-level sign-flip p is 0.046, one
+  of several uncorrected tests).
+- *S3, regions.* None of the 9 regions with at least 10 mice has an interval that excludes zero. They are APN, CA1,
+  CP, IRN, LP, MRN, PO, SCm and VISa.
+- *S4, feasibility budget.* Across pairs, the prior's share of variance relative to the fifth predicted-variance
+  share is unrelated to the slope (Spearman ρ = −0.03 for O-RRR and +0.04 for O-CCA-nr; p ≥ 0.43).
+- *Budget sizes.* In the pool the prior is a median 0.09% of pre-stimulus variance on the raw data (0.16% after
+  nuisance removal), smaller than in MOs.
+
+Only 3 of the 456 pairs show the D1 extrapolation problem described above. The rank-based tests that set the
+readings are unaffected by them.
+
+### What A21 shows
+
+The redesigned test answers the original question as far as these data can. In 74 new mice across 118 regions, the
+current stimulus side is carried most strongly at short horizons and less at longer ones. This is the fast half of
+the original hypothesis, now supported in a confirmatory sample (H2). The prior half is not.
+- *No horizon dependence.* The prior-like signal in a five-dimensional predictive subspace is small (a corrected R²
+  of about 0.02) and is the same at every horizon from 0.5 s to 4 min. That holds whether directions are ranked by
+  predicted variance or by persistence, and after slow trends and task events are removed.
+- *No separable block belief.* What is there is carried at least as well by the mean of the last six stimuli. The
+  part of the block belief that recent stimuli do not explain is at zero at every horizon.
+
+Two qualifications set how far this goes. First, the readings for the prior are "inconclusive" by the pre-set rule,
+not "not supported". The simulation gate showed beforehand that a positive horizon slope could come from a six-trial
+memory alone, and that without drift a real prior gives a flat-to-falling slope under the persistence-ranked
+objective. So a flat slope is what a block prior and a short stimulus memory would both produce, and this test
+cannot tell them apart. Second, the decoder D1 has a numerical fragility (unpenalised in-fold detrending that
+extrapolates at session ends). It affected 3 of the 456 pool pairs and does not drive the rank-based readings, but
+it should be fixed before D1 is reused.
+
+What the A21 results support saying is narrower than the proposal's hypothesis but firmer than the registered
+result:
+- *Where the prior-related signal sits.* Across many regions, it is a small, horizon-independent component that is
+  indistinguishable from recent-stimulus memory.
+- *What horizon selection does.* It does not isolate it. That is because the signal has no horizon dependence to
+  exploit, not only because variance ranking hides it.
+
+Separating a block belief from stimulus memory needs a design that changes the two independently, such as
+trial-by-trial alignment to block switches or a behaviour-fitted prior with a long kernel (S6 and S7, not run
+overnight). Horizon selection is not that design.
+
 ## Where the session-time mode stands
 
 Taking A12 to A16 together:
@@ -1255,14 +1474,19 @@ cognitive, and it is not explained by any single recording artifact tested.
    recordings. Refitted without its trial-history inputs (A20 part 5), it passed a positive control and kept
    most of the prior without drift, but still lost it under calibrated drift, so it was again not run on the
    recordings.
-5. **A block-transition-aligned analysis**, asking how the population prior signal changes trial by trial after a
+5. **Separating a block belief from stimulus memory** (after A21): a switch-aligned analysis and a
+   behaviour-fitted prior with a long kernel (A21 S6 and S7, specified but not run), which change the two
+   independently in a way horizon selection cannot; and a fix to the D1 decoder's in-fold detrending (penalise or
+   clip the trend fit at session ends) before D1 is reused.
+6. **A block-transition-aligned analysis**, asking how the population prior signal changes trial by trial after a
    switch. Specified as A17 part 6 but not done; dropped on 25 November and left as future work.
 
 Done already: the stationarity control (A12), the engagement, satiety, amplitude and multi-unit checks (A13), the
 amplitude-corrected refits (A14), the same-session second-area run (A15), the detrended refits (A16), and the
 timescale measurements and long-lag sweep (A17 parts 0 to 2), the calibrated simulation and latent-model gate (A18),
 the one-session sensitivity analysis (A19), and the long-horizon, power, memory, latent-model and in-fold checks
-(A20).
+(A20),
+and the redesigned horizon test with a simulation gate on 74 new mice (A21).
 
 The presented talk is `slides/slides.tex`; the earlier suggested slide outline in this file was superseded by it and
 has been removed.

@@ -52,6 +52,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | Note 11 | 2026-12-03 (`7c2f722`) | corrections after an independent AI-agent audit | (throughout) | none |
 | Note 12 | 2026-12-03 | corrections from the A19/A20/script 30 part of the same audit | (throughout) | none |
 | A21 | 2026-12-03, before any A21 outcome on simulated or real data | post hoc relative to the registered study; prospectively documented; confirmatory only on a new pool of sessions | Redesigned horizon test (A21) | `pns.a21`, `31_census_pool.py` to `35_confirm_A21.py` |
+| A21 result note | 2026-12-04 (after all A21 stages) | records the A21 readings, deviations and what did not run | Redesigned horizon test (A21) | `results_a21_sim/`, `results_a21_dev/`, `results_a21_pool/` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1409,3 +1410,55 @@ The A19, A20 and script 30 numbers were recomputed independently (the A20 power 
   (the pre-fix driver bug), so it must not be trusted; each stage's own log is correct. `power_curve.csv` was written
   by the pre-fix run and finished from the saved curve (disclosed in the A20 note). Two development sessions
   (ZM_2241, ZM_2245) have identical task arrays (part of the 5-sequence disclosure of note 11).
+
+## A21 result note (2026-12-04; written after every A21 stage had run)
+
+**What ran.** On the `redesign-a21` branch, overnight 3 to 4 December, in the pre-registered order:
+- *Stage 3, simulation gate.* Run 23:53 to 00:55; commit `d9a75ae`.
+- *Stage 4, development set and its post hoc additions.* Run 00:55 to 00:59; commit `021149d`.
+- *Stages 5 and 6, the confirmatory pool.* Downloads ran from about 22:45 to 03:54. The analysis was run on each pair
+  as it arrived, with no outcome aggregated before Stage 6. Stage 6 ran once at 03:55; commit `6ebd93c`.
+
+**Readings, in the committed order.**
+- *Gate.* G0 passed: O-RRR detects a rise without drift for every decoder (rates 0.93 to 1.00). G1 failed for every
+  decoder: the worst-case O-CCA-nr false-positive rates are D0 0.99, D1 0.69, D2 0.99 and CAP 0.89, all reached in
+  the six-trial-memory condition. By the pre-set rule, D1 (the lowest worst case) was used and the H1 and H3
+  readings are capped at "inconclusive". Gate power: H1 0.64 (D1, `lowrank_x1`), H2 1.00, H3 0.07.
+- *Confirmatory pool.* 465 pairs listed, 456 included; 9 were excluded for 17 to 19 units against the minimum of 20,
+  and there were no download failures. That leaves 74 mice and 12 sequences.
+  - H1: median slope +0.0002, 38 of 74 mice, p = 0.45, Holm 0.91: **inconclusive** (capped).
+  - H2: median −0.0005, 52 of 74, p = 0.0007, Holm 0.002, sequence interval −0.0009 to −0.0001: **supported**.
+  - H3: median −0.0001, 36 of 74, p = 0.75, Holm 0.91: **inconclusive** (capped).
+- *Secondaries (uncorrected).* S1 p = $6\times10^{-9}$, but uninformative by construction (see the deviations).
+  S2: block_resid p = 0.12 and hist6 p = 0.59. S3: no region's interval excludes 0. S4: ρ = −0.03 and +0.04.
+- *Development set (descriptive).* H1 5 of 13 mice positive, H2 10 of 13 negative (Holm 0.040), H3 8 of 13 positive.
+  The registered decoder was reproduced to $2\times10^{-14}$. The registered P2 at the level of the 5 sequences is
+  positive in 1 of 5 (sign-flip p = 0.78).
+
+**Deviations and problems.**
+1. *Per-unit calibration not accepted.* The per-unit-drift condition's prior gain did not reach the 10% tolerance in
+   4 updates (final gain 0.227; full-population score 1.66 times the target 0.108; trace 0.240, 0.053, 0.134,
+   0.165, 0.180). The sweep proceeded as the entry specifies, with the prior in that condition stronger than
+   calibrated.
+2. *D1 numerical fragility, found after the gate and not fixed.* D1's in-fold detrend is an unpenalised
+   least-squares fit on 7 cosines. When a held-out chunk is the session's end, that fit extrapolates past the
+   training trials (training condition number 1,380 against 14 for the whole session in `1e45d992`, with fitted
+   values up to 190 standard deviations). The result is corrected scores of −10 to −160 in 36 of 384 simulated
+   sessions (2 of the 16 tasks), 1 of 16 development sessions and 3 of 456 pool pairs. The registered code path was
+   left unchanged, because changing a decoder after its gate had failed would amount to a second attempt at the
+   gate. The rank-based tests that set the readings are robust to these values; means, bootstrap intervals and the
+   mixed models are not.
+3. *S1 is uninformative.* As specified, S1 compares the 4 min score with the maximum over four horizons (8 to 60 s).
+   The maximum of four exchangeable noisy values exceeds a fifth most of the time, so a flat profile gives a
+   significant "inverted U". This was noticed after the run, and S1 is reported with that caveat.
+4. *Process.* Two downloaders were used (forward and reverse order), and the per-pair analysis ran in a loop while
+   downloads continued; neither changes any computation. `block_resid` was residualised in-sample on the selected
+   trials (task variables only), as noted in the plan. S5 was dropped before the pre-registration.
+5. *Not run.* S6 (switch-aligned) and S7 (behaviour-fitted prior) were optional "if time allows" and were not run;
+   CPU went to the confirmatory analysis.
+
+**Post hoc observation from the gate (not a pre-set reading).** With a genuine prior and no drift, the O-CCA-nr prior
+slope is never significantly positive and its median is negative, while O-RRR's is positive. So H1's predicted
+direction does not follow from the generating model under the persistence-ranked objective. Together with G1, this
+means a horizon slope cannot identify a block prior at these signal sizes.
+

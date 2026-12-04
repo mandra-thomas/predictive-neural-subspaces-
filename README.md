@@ -182,7 +182,7 @@ mkdir -p logs/a20 && nohup bash scripts/run_A20_overnight.sh > logs/a20/driver.l
 Each long-lag refit takes about 15 to 20 minutes on a laptop. Do not run script 21 in a scratch setting: it writes
 `data_detrend_*` relative to the working directory.
 
-### Redesigned horizon test (A21, scripts 31 to 36) and audit clean-up (script 37); post hoc, prospectively documented
+### Redesigned horizon test (A21, scripts 31 to 36 and 38) and audit clean-up (script 37); post hoc, prospectively documented
 
 A21 (`AMENDMENTS.md`, pre-registered on 3 December before any A21 outcome) re-asks the horizon question with an
 objective that ranks directions by persistence (lagged ridge CCA after nuisance removal), decoders built for slow
@@ -198,6 +198,7 @@ followed is `reports/overnight_plan_2026-12-03.md`.
 | `34_run_A21.py` | A21 | The session analysis (`pns.a21.analyse_session`) on the development set (`--set dev`) or the pool (`--set pool`). Writes `results_a21_{set}/sessions/` |
 | `35_confirm_A21.py` | A21 | H1 to H3 with Holm, sequence-level and mixed-model robustness, the readings, and secondaries S1 to S4. Refuses to run on the pool until every pair has a status and every included pair is analysed. Writes `results_a21_{set}/confirm.json` |
 | `36_dev_posthoc_A21.py` | A21 Stage 4, post hoc | Registered P2 recomputed with the gate-selected decoder (with a reproduction check of the registered decoder) and at the level of the 5 stimulus sequences. Writes `results_a21_dev/posthoc.json` |
+| `38_figures_A21.py` | A21 figure; reads committed results only | `report/figures/rfig_a21_profiles.pdf` (pool horizon profiles per target and objective) |
 | `37_isolated_per_unit_A14.py` | post hoc (audit of 3 December) | Per-unit isolated-spike fraction for A14 (the stored column is per session). Writes `results/a14/isolated_per_unit.csv` |
 
 ```bash
