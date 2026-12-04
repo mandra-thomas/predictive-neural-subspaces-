@@ -1,0 +1,20 @@
+{
+  "key": "ff4187b5-4176-4e39-8894-53a24b7cf36b",
+  "subject": "ZM_2241",
+  "region": "MOs",
+  "T": 7873,
+  "p": 69,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.0031622776601683794
+  },
+  "nuisance_r2": 0.39865960705881265,
+  "n_trials_r2": 556,
+  "n_trials_block": 504,
+  "n_trials_side": 494,
+  "prior_share_raw": 0.0023596864480881167,
+  "prior_share_nr": 0.0026838093694651856,
+  "seconds": 63.357821226119995
+}

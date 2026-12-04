@@ -1,0 +1,22 @@
+{
+  "key": "46794e05-3f6a-4d35-afb3-9165091a5a74__GRN",
+  "subject": "CSHL045",
+  "region": "GRN",
+  "sequence_id": "c58488c495",
+  "eid": "46794e05-3f6a-4d35-afb3-9165091a5a74",
+  "T": 7875,
+  "p": 28,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 1.0
+  },
+  "nuisance_r2": 0.6531473274690147,
+  "n_trials_r2": 531,
+  "n_trials_block": 477,
+  "n_trials_side": 467,
+  "prior_share_raw": -0.001875364153388394,
+  "prior_share_nr": 0.0007147787476965758,
+  "seconds": 77.7021598815918
+}

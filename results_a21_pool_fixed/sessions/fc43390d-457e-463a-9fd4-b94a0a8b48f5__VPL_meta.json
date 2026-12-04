@@ -1,0 +1,22 @@
+{
+  "key": "fc43390d-457e-463a-9fd4-b94a0a8b48f5__VPL",
+  "subject": "NYU-47",
+  "region": "VPL",
+  "sequence_id": "3641bea11d",
+  "eid": "fc43390d-457e-463a-9fd4-b94a0a8b48f5",
+  "T": 5830,
+  "p": 39,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.36843972276706083,
+  "n_trials_r2": 408,
+  "n_trials_block": 365,
+  "n_trials_side": 366,
+  "prior_share_raw": 0.006907709343733823,
+  "prior_share_nr": 0.006372108706322591,
+  "seconds": 292.86016488075256
+}

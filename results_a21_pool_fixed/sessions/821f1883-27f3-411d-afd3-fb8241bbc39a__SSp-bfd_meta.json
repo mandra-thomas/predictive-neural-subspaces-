@@ -1,0 +1,22 @@
+{
+  "key": "821f1883-27f3-411d-afd3-fb8241bbc39a__SSp-bfd",
+  "subject": "ibl_witten_29",
+  "region": "SSp-bfd",
+  "sequence_id": "b690e93720",
+  "eid": "821f1883-27f3-411d-afd3-fb8241bbc39a",
+  "T": 5449,
+  "p": 40,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.3013015479415475,
+  "n_trials_r2": 471,
+  "n_trials_block": 393,
+  "n_trials_side": 434,
+  "prior_share_raw": 0.008714814724008577,
+  "prior_share_nr": 0.00591130909337608,
+  "seconds": 73.58151388168335
+}

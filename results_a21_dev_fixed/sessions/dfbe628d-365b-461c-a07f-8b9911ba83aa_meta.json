@@ -1,0 +1,20 @@
+{
+  "key": "dfbe628d-365b-461c-a07f-8b9911ba83aa",
+  "subject": "KS046",
+  "region": "MOs",
+  "T": 8039,
+  "p": 48,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.1765599056717454,
+  "n_trials_r2": 512,
+  "n_trials_block": 450,
+  "n_trials_side": 459,
+  "prior_share_raw": 0.006005990656025976,
+  "prior_share_nr": 0.00775840913554557,
+  "seconds": 74.6479868888855
+}

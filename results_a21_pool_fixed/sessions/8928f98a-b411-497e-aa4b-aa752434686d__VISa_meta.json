@@ -1,0 +1,22 @@
+{
+  "key": "8928f98a-b411-497e-aa4b-aa752434686d__VISa",
+  "subject": "KS096",
+  "region": "VISa",
+  "sequence_id": "9a5745959c",
+  "eid": "8928f98a-b411-497e-aa4b-aa752434686d",
+  "T": 6368,
+  "p": 29,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.23121024538568813,
+  "n_trials_r2": 467,
+  "n_trials_block": 409,
+  "n_trials_side": 418,
+  "prior_share_raw": 0.003959279476209628,
+  "prior_share_nr": 0.005589138548984398,
+  "seconds": 73.91053199768066
+}

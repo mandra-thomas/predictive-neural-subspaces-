@@ -1,0 +1,22 @@
+{
+  "key": "493170a6-fd94-4ee4-884f-cc018c17eeb9__PIR",
+  "subject": "SWC_061",
+  "region": "PIR",
+  "sequence_id": "21a72942d0",
+  "eid": "493170a6-fd94-4ee4-884f-cc018c17eeb9",
+  "T": 7067,
+  "p": 55,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.20704044425368362,
+  "n_trials_r2": 530,
+  "n_trials_block": 456,
+  "n_trials_side": 467,
+  "prior_share_raw": -0.0004884621422519206,
+  "prior_share_nr": 0.0009469136356439764,
+  "seconds": 308.07172989845276
+}

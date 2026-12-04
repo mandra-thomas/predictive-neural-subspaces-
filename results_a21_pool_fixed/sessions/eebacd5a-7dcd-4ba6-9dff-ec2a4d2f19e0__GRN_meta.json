@@ -1,0 +1,22 @@
+{
+  "key": "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0__GRN",
+  "subject": "SWC_054",
+  "region": "GRN",
+  "sequence_id": "1a99842a10",
+  "eid": "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0",
+  "T": 5347,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4783006410906988,
+  "n_trials_r2": 471,
+  "n_trials_block": 405,
+  "n_trials_side": 432,
+  "prior_share_raw": 0.0018722524369061489,
+  "prior_share_nr": 0.0055634911068561865,
+  "seconds": 70.82119417190552
+}

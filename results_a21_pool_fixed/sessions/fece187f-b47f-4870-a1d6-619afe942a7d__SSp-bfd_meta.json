@@ -1,0 +1,22 @@
+{
+  "key": "fece187f-b47f-4870-a1d6-619afe942a7d__SSp-bfd",
+  "subject": "CSH_ZAD_029",
+  "region": "SSp-bfd",
+  "sequence_id": "9583cb62e2",
+  "eid": "fece187f-b47f-4870-a1d6-619afe942a7d",
+  "T": 12021,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.4317371076382637,
+  "n_trials_r2": 1409,
+  "n_trials_block": 1333,
+  "n_trials_side": 1243,
+  "prior_share_raw": -0.0003906722649077742,
+  "prior_share_nr": 9.040416928837399e-05,
+  "seconds": 502.28968024253845
+}

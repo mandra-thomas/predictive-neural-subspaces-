@@ -1,0 +1,22 @@
+{
+  "key": "eacc49a9-f3a1-49f1-b87f-0972f90ee837__MRN",
+  "subject": "NR_0020",
+  "region": "MRN",
+  "sequence_id": "9a5745959c",
+  "eid": "eacc49a9-f3a1-49f1-b87f-0972f90ee837",
+  "T": 6312,
+  "p": 43,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.490711506677344,
+  "n_trials_r2": 654,
+  "n_trials_block": 590,
+  "n_trials_side": 588,
+  "prior_share_raw": -0.002330473706864466,
+  "prior_share_nr": 0.0011576179414913863,
+  "seconds": 80.30474996566772
+}

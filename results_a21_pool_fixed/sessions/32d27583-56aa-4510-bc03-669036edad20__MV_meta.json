@@ -1,0 +1,22 @@
+{
+  "key": "32d27583-56aa-4510-bc03-669036edad20__MV",
+  "subject": "UCLA033",
+  "region": "MV",
+  "sequence_id": "21a72942d0",
+  "eid": "32d27583-56aa-4510-bc03-669036edad20",
+  "T": 6809,
+  "p": 64,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4865669823689365,
+  "n_trials_r2": 519,
+  "n_trials_block": 476,
+  "n_trials_side": 458,
+  "prior_share_raw": 0.0014173156103105926,
+  "prior_share_nr": 0.0011876306518292159,
+  "seconds": 300.8444559574127
+}

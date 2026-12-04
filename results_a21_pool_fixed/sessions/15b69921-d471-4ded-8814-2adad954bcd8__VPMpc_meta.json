@@ -1,0 +1,22 @@
+{
+  "key": "15b69921-d471-4ded-8814-2adad954bcd8__VPMpc",
+  "subject": "MFD_07",
+  "region": "VPMpc",
+  "sequence_id": "21a72942d0",
+  "eid": "15b69921-d471-4ded-8814-2adad954bcd8",
+  "T": 7332,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.5285888334630583,
+  "n_trials_r2": 604,
+  "n_trials_block": 540,
+  "n_trials_side": 532,
+  "prior_share_raw": 0.007220691664683672,
+  "prior_share_nr": 0.0069098345821889265,
+  "seconds": 71.31025099754333
+}

@@ -1,0 +1,22 @@
+{
+  "key": "c728f6fd-58e2-448d-aefb-a72c637b604c__IP",
+  "subject": "ibl_witten_27",
+  "region": "IP",
+  "sequence_id": "02b913207d",
+  "eid": "c728f6fd-58e2-448d-aefb-a72c637b604c",
+  "T": 5264,
+  "p": 23,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.03162277660168379,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.6287206264036345,
+  "n_trials_r2": 412,
+  "n_trials_block": 353,
+  "n_trials_side": 389,
+  "prior_share_raw": -0.00193767206962906,
+  "prior_share_nr": -0.00024393885566152684,
+  "seconds": 264.52046275138855
+}

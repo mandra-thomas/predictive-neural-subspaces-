@@ -1,0 +1,22 @@
+{
+  "key": "3663d82b-f197-4e8b-b299-7b803a155b84__SSp-un",
+  "subject": "CSHL052",
+  "region": "SSp-un",
+  "sequence_id": "9a5745959c",
+  "eid": "3663d82b-f197-4e8b-b299-7b803a155b84",
+  "T": 7768,
+  "p": 43,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.23296079555107674,
+  "n_trials_r2": 592,
+  "n_trials_block": 534,
+  "n_trials_side": 524,
+  "prior_share_raw": 0.0031634838113770527,
+  "prior_share_nr": 0.003385399661252092,
+  "seconds": 301.47545528411865
+}

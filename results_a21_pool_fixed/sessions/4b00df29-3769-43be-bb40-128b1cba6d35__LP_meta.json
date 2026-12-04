@@ -1,0 +1,22 @@
+{
+  "key": "4b00df29-3769-43be-bb40-128b1cba6d35__LP",
+  "subject": "CSHL052",
+  "region": "LP",
+  "sequence_id": "c58488c495",
+  "eid": "4b00df29-3769-43be-bb40-128b1cba6d35",
+  "T": 6839,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.11932013125930985,
+  "n_trials_r2": 546,
+  "n_trials_block": 489,
+  "n_trials_side": 484,
+  "prior_share_raw": 0.0007159194629244967,
+  "prior_share_nr": 0.0018098542966011192,
+  "seconds": 72.53852224349976
+}

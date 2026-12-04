@@ -1,0 +1,22 @@
+{
+  "key": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9__AUDv",
+  "subject": "CSH_ZAD_025",
+  "region": "AUDv",
+  "sequence_id": "c58488c495",
+  "eid": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9",
+  "T": 8730,
+  "p": 54,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.3106301513841868,
+  "n_trials_r2": 731,
+  "n_trials_block": 655,
+  "n_trials_side": 664,
+  "prior_share_raw": 0.002188119291775816,
+  "prior_share_nr": 0.0029676610289694565,
+  "seconds": 89.95972108840942
+}

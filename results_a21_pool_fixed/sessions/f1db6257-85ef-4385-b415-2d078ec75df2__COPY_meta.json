@@ -1,0 +1,22 @@
+{
+  "key": "f1db6257-85ef-4385-b415-2d078ec75df2__COPY",
+  "subject": "SWC_058",
+  "region": "COPY",
+  "sequence_id": "8fba0832cc",
+  "eid": "f1db6257-85ef-4385-b415-2d078ec75df2",
+  "T": 8069,
+  "p": 46,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.0031622776601683794
+  },
+  "nuisance_r2": 0.5233042355801398,
+  "n_trials_r2": 432,
+  "n_trials_block": 381,
+  "n_trials_side": 387,
+  "prior_share_raw": 0.007690694976457976,
+  "prior_share_nr": 0.0015674561644471669,
+  "seconds": 78.52109003067017
+}

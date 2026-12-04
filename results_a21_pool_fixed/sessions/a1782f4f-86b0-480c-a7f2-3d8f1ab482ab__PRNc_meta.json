@@ -1,0 +1,22 @@
+{
+  "key": "a1782f4f-86b0-480c-a7f2-3d8f1ab482ab__PRNc",
+  "subject": "MFD_06",
+  "region": "PRNc",
+  "sequence_id": "8fba0832cc",
+  "eid": "a1782f4f-86b0-480c-a7f2-3d8f1ab482ab",
+  "T": 7130,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.4213712199398486,
+  "n_trials_r2": 509,
+  "n_trials_block": 456,
+  "n_trials_side": 455,
+  "prior_share_raw": 0.009216292547716269,
+  "prior_share_nr": 0.002470082366819028,
+  "seconds": 52.93168807029724
+}

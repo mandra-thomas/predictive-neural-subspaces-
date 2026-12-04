@@ -1,0 +1,22 @@
+{
+  "key": "09394481-8dd2-4d5c-9327-f2753ede92d7__PARN",
+  "subject": "ibl_witten_26",
+  "region": "PARN",
+  "sequence_id": "40ee82e92f",
+  "eid": "09394481-8dd2-4d5c-9327-f2753ede92d7",
+  "T": 8081,
+  "p": 35,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.6251568813284892,
+  "n_trials_r2": 432,
+  "n_trials_block": 389,
+  "n_trials_side": 380,
+  "prior_share_raw": -0.003266134607293302,
+  "prior_share_nr": -4.307064985261625e-05,
+  "seconds": 72.94268989562988
+}

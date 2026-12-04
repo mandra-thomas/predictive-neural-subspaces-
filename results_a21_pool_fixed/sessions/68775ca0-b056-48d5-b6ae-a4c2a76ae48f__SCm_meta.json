@@ -1,0 +1,22 @@
+{
+  "key": "68775ca0-b056-48d5-b6ae-a4c2a76ae48f__SCm",
+  "subject": "PL017",
+  "region": "SCm",
+  "sequence_id": "c58488c495",
+  "eid": "68775ca0-b056-48d5-b6ae-a4c2a76ae48f",
+  "T": 6872,
+  "p": 47,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.5665477366882521,
+  "n_trials_r2": 573,
+  "n_trials_block": 512,
+  "n_trials_side": 493,
+  "prior_share_raw": -0.002747769695367583,
+  "prior_share_nr": -0.0003543406942165348,
+  "seconds": 75.85273766517639
+}

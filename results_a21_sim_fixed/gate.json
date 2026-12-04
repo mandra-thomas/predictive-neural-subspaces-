@@ -1,0 +1,40 @@
+{
+ "n_mice": 74,
+ "G0_rrr_nodrift_rate_by_metric": {
+  "D0": 1.0,
+  "D1": 1.0,
+  "D2": 1.0,
+  "CAP": 0.978
+ },
+ "G0_passed": true,
+ "max_fpr_cca_by_metric": {
+  "D0": 0.994,
+  "D1": 0.947,
+  "D2": 0.95,
+  "CAP": 0.865
+ },
+ "eligible": [],
+ "power_lowrank_x1_cca": {
+  "D0": 0.935,
+  "D1": 0.91,
+  "D2": 0.909,
+  "CAP": 0.362
+ },
+ "power_perunit_x1_cca": {
+  "D0": 0.011,
+  "D1": 0.021,
+  "D2": 0.126,
+  "CAP": 0.001
+ },
+ "null_iqr_cca_prior": {
+  "CAP": 0.15618586397584944,
+  "D0": 0.09920898163199046,
+  "D1": 0.12139683041794247,
+  "D2": 0.22511094869173034
+ },
+ "selected_metric": "CAP",
+ "readings_capped_inconclusive": true,
+ "H1_H3_stopped": false,
+ "power_selected_lowrank_x1": 0.362,
+ "power_selected_perunit_x1": 0.001
+}

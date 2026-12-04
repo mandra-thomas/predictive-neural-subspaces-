@@ -1,0 +1,22 @@
+{
+  "key": "8db36de1-8f17-4446-b527-b5d91909b45a__CUL4 5",
+  "subject": "CSH_ZAD_022",
+  "region": "CUL4 5",
+  "sequence_id": "8fba0832cc",
+  "eid": "8db36de1-8f17-4446-b527-b5d91909b45a",
+  "T": 13315,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.385015387840851,
+  "n_trials_r2": 830,
+  "n_trials_block": 780,
+  "n_trials_side": 748,
+  "prior_share_raw": 0.0006727786072605883,
+  "prior_share_nr": 0.0004355705227497876,
+  "seconds": 377.10159492492676
+}

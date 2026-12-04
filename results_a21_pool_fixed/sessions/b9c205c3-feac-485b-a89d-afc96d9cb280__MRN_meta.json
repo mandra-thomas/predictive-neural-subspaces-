@@ -1,0 +1,22 @@
+{
+  "key": "b9c205c3-feac-485b-a89d-afc96d9cb280__MRN",
+  "subject": "KS014",
+  "region": "MRN",
+  "sequence_id": "40ee82e92f",
+  "eid": "b9c205c3-feac-485b-a89d-afc96d9cb280",
+  "T": 7096,
+  "p": 33,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.0031622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.518389171096933,
+  "n_trials_r2": 406,
+  "n_trials_block": 348,
+  "n_trials_side": 400,
+  "prior_share_raw": 0.000933335172328389,
+  "prior_share_nr": 0.0021036799947803672,
+  "seconds": 69.65971398353577
+}

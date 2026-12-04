@@ -1,0 +1,22 @@
+{
+  "key": "5b44c40f-80f4-44fb-abfb-c7f19e27a6ca__POST",
+  "subject": "CSH_ZAD_011",
+  "region": "POST",
+  "sequence_id": "21a72942d0",
+  "eid": "5b44c40f-80f4-44fb-abfb-c7f19e27a6ca",
+  "T": 7942,
+  "p": 29,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.38964853849847714,
+  "n_trials_r2": 432,
+  "n_trials_block": 367,
+  "n_trials_side": 410,
+  "prior_share_raw": 0.0016471256023948512,
+  "prior_share_nr": 0.00831742356304855,
+  "seconds": 71.01112127304077
+}

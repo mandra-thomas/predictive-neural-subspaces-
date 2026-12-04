@@ -1,0 +1,22 @@
+{
+  "key": "5d6aa933-4b00-4e99-ae2d-5003657592e9__VISl",
+  "subject": "ZFM-01577",
+  "region": "VISl",
+  "sequence_id": "21a72942d0",
+  "eid": "5d6aa933-4b00-4e99-ae2d-5003657592e9",
+  "T": 10269,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4807580702547246,
+  "n_trials_r2": 637,
+  "n_trials_block": 576,
+  "n_trials_side": 586,
+  "prior_share_raw": -0.0028904963994171463,
+  "prior_share_nr": -0.0018173854238151214,
+  "seconds": 301.4152309894562
+}

@@ -1,0 +1,22 @@
+{
+  "key": "034e726f-b35f-41e0-8d6c-a22cc32391fb__VAL",
+  "subject": "CSHL045",
+  "region": "VAL",
+  "sequence_id": "9a5745959c",
+  "eid": "034e726f-b35f-41e0-8d6c-a22cc32391fb",
+  "T": 5540,
+  "p": 36,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4091294437368689,
+  "n_trials_r2": 435,
+  "n_trials_block": 377,
+  "n_trials_side": 388,
+  "prior_share_raw": 0.0013511719439008273,
+  "prior_share_nr": 0.0016834310561945984,
+  "seconds": 253.47943115234375
+}

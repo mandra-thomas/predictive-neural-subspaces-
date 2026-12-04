@@ -1,0 +1,22 @@
+{
+  "key": "15b69921-d471-4ded-8814-2adad954bcd8__VISa",
+  "subject": "MFD_07",
+  "region": "VISa",
+  "sequence_id": "21a72942d0",
+  "eid": "15b69921-d471-4ded-8814-2adad954bcd8",
+  "T": 7332,
+  "p": 29,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.5480566537206526,
+  "n_trials_r2": 604,
+  "n_trials_block": 540,
+  "n_trials_side": 532,
+  "prior_share_raw": -0.0008979092713048012,
+  "prior_share_nr": -0.00208753572507764,
+  "seconds": 78.65121006965637
+}

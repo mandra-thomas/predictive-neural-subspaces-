@@ -1,0 +1,22 @@
+{
+  "key": "d23b005f-46f5-4fe1-870c-f55f6eb9533d__CS",
+  "subject": "PL037",
+  "region": "CS",
+  "sequence_id": "8fba0832cc",
+  "eid": "d23b005f-46f5-4fe1-870c-f55f6eb9533d",
+  "T": 5318,
+  "p": 52,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.4003155074512743,
+  "n_trials_r2": 409,
+  "n_trials_block": 355,
+  "n_trials_side": 360,
+  "prior_share_raw": 0.0026160598457969997,
+  "prior_share_nr": 0.006810060877017548,
+  "seconds": 72.84638810157776
+}

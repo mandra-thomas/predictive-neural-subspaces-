@@ -1,0 +1,22 @@
+{
+  "key": "f56194bc-8215-4ae8-bc6a-89781ad8e050__SCm",
+  "subject": "NR_0028",
+  "region": "SCm",
+  "sequence_id": "1a99842a10",
+  "eid": "f56194bc-8215-4ae8-bc6a-89781ad8e050",
+  "T": 7257,
+  "p": 48,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.0031622776601683794
+  },
+  "nuisance_r2": 0.5525930040397133,
+  "n_trials_r2": 485,
+  "n_trials_block": 428,
+  "n_trials_side": 440,
+  "prior_share_raw": 0.00021142036842578763,
+  "prior_share_nr": -0.001683778189909931,
+  "seconds": 290.94142389297485
+}

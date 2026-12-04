@@ -1,0 +1,22 @@
+{
+  "key": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce__PRNr",
+  "subject": "DY_018",
+  "region": "PRNr",
+  "sequence_id": "9a5745959c",
+  "eid": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+  "T": 5439,
+  "p": 36,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.34320387381118755,
+  "n_trials_r2": 429,
+  "n_trials_block": 370,
+  "n_trials_side": 379,
+  "prior_share_raw": 0.006489084566122991,
+  "prior_share_nr": 0.005418450373633245,
+  "seconds": 74.92964506149292
+}

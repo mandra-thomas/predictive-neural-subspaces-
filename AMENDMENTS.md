@@ -1696,3 +1696,15 @@ block more slowly than the ideal prior; over trials 0 to 30 the averaged traject
 stimulus memory, 0.91 with a 4-trial choice memory, 0.90 with the behaviour prior and 0.71 with the ideal prior. S5:
 the ideal prior (median 0.015, 57 of 74 mice positive) and the behaviour prior (0.018, 63 of 74) are both decodable
 from full populations (p < 1e-8); strongest regions with at least 9 pairs: MRN, SCm, GRN.
+
+**Note 14 outcome (2026-12-04, after the full rerun with both fixes; `results_a21_{sim,dev,pool}_fixed/`).** Gate:
+still no eligible decoder. D1's largest false-positive rate in the no-prior conditions rose from 0.688 to 0.947 and
+its power under low-rank drift from 0.64 to 0.91 (the bugs had damped both); G0 passed for every decoder. By the
+registered rule (no eligible decoder: the one with the lowest false-positive rate) the selected decoder changes from
+D1 to CAP (0.865), and H1 and H3 stay capped at "inconclusive". Pool, selected decoder CAP: H1 median -0.0037 (24 of
+74 mice in the predicted direction), Holm 1.0; H2 median -0.0006 (55 of 74), Holm 0.0008, sequence interval
+[-0.0009, -0.0001], supported; H3 -0.0019 (30 of 74), Holm 1.0. With the fixed D1, for comparison with the committed
+run: H1 -0.0004 (34 of 74, p 0.84), H3 -0.0001 (36 of 74, p 0.84); D2 H1 -0.0021 (29 of 74); D0 H1 +0.0009 (46 of
+74, uncorrected p 0.036, from the decoder whose gate false-positive rate is 0.994). Development set: the same
+readings (H2 supported, Holm 0.032). No reading changes; H2 is slightly stronger. The registered max-based S1 is still
+biased by construction (Note 13).

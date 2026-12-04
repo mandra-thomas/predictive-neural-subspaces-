@@ -1,0 +1,22 @@
+{
+  "key": "35eeb752-8f4f-4040-9714-ba0f5b7ccdfe__SCm",
+  "subject": "MFD_06",
+  "region": "SCm",
+  "sequence_id": "21a72942d0",
+  "eid": "35eeb752-8f4f-4040-9714-ba0f5b7ccdfe",
+  "T": 7065,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.27875916005723156,
+  "n_trials_r2": 537,
+  "n_trials_block": 485,
+  "n_trials_side": 467,
+  "prior_share_raw": 0.007844096340799333,
+  "prior_share_nr": 0.009528745747048328,
+  "seconds": 68.84545111656189
+}

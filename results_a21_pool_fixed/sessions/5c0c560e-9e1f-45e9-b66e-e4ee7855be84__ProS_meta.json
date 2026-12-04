@@ -1,0 +1,22 @@
+{
+  "key": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84__ProS",
+  "subject": "NR_0028",
+  "region": "ProS",
+  "sequence_id": "9a5745959c",
+  "eid": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84",
+  "T": 10145,
+  "p": 23,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.4913228589143681,
+  "n_trials_r2": 838,
+  "n_trials_block": 776,
+  "n_trials_side": 758,
+  "prior_share_raw": 0.004944794229667133,
+  "prior_share_nr": 0.000383003918859242,
+  "seconds": 92.92819404602051
+}

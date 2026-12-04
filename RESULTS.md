@@ -1405,6 +1405,16 @@ mice was taken.
 Only 3 of the 456 pairs show the D1 extrapolation problem described above. The rank-based tests that set the
 readings are unaffected by them.
 
+### A21 rerun with both decoder fixes (notes 13 and 14)
+
+Two bugs in the A21 decoders were found and fixed after the confirmatory run: the in-fold detrend extrapolated at
+session ends, and per-fold feature scaling inflated held-out values of features nearly constant in a training fold
+(which also explained the outlier session a7763417). Everything was rerun with both fixes into
+`results_a21_*_fixed/`. No reading changes. The gate still finds no eligible decoder, so H1 and H3 stay capped. By
+the registered rule the selected decoder becomes CAP: with it, H1 is -0.0037 (24 of 74 mice in the predicted
+direction), and with the fixed D1 it is -0.0004 (34 of 74). H2 is supported more firmly (55 of 74 mice, Holm
+p = 0.0008, sequence interval excluding zero).
+
 ### What A21 shows
 
 The redesigned test answers the original question as far as these data can. In 74 new mice across 118 regions, the

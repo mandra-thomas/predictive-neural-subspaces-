@@ -1,0 +1,22 @@
+{
+  "key": "c4432264-e1ae-446f-8a07-6280abade813__APN",
+  "subject": "ZFM-01576",
+  "region": "APN",
+  "sequence_id": "21a72942d0",
+  "eid": "c4432264-e1ae-446f-8a07-6280abade813",
+  "T": 8034,
+  "p": 25,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.5015566957335902,
+  "n_trials_r2": 592,
+  "n_trials_block": 534,
+  "n_trials_side": 535,
+  "prior_share_raw": -0.0012729286170705379,
+  "prior_share_nr": -0.0011234508077919954,
+  "seconds": 77.76474905014038
+}

@@ -1,0 +1,20 @@
+{
+  "key": "d2918f52-8280-43c0-924b-029b2317e62c",
+  "subject": "CSHL049",
+  "region": "MOs",
+  "T": 7739,
+  "p": 51,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 1.0
+  },
+  "nuisance_r2": 0.40125002544481314,
+  "n_trials_r2": 588,
+  "n_trials_block": 528,
+  "n_trials_side": 531,
+  "prior_share_raw": 0.0037591593718314005,
+  "prior_share_nr": 0.0024968820976080594,
+  "seconds": 80.60697197914124
+}

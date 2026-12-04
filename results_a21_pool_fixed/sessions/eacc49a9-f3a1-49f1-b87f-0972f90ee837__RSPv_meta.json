@@ -1,0 +1,22 @@
+{
+  "key": "eacc49a9-f3a1-49f1-b87f-0972f90ee837__RSPv",
+  "subject": "NR_0020",
+  "region": "RSPv",
+  "sequence_id": "9a5745959c",
+  "eid": "eacc49a9-f3a1-49f1-b87f-0972f90ee837",
+  "T": 6312,
+  "p": 24,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4666883633131024,
+  "n_trials_r2": 654,
+  "n_trials_block": 590,
+  "n_trials_side": 588,
+  "prior_share_raw": -0.0007021829067643546,
+  "prior_share_nr": -0.0007718591995179705,
+  "seconds": 79.88844537734985
+}

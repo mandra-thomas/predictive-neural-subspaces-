@@ -1,0 +1,22 @@
+{
+  "key": "3f71aa98-08c6-4e79-b4c8-00eae4f03eff__ENTm",
+  "subject": "MFD_06",
+  "region": "ENTm",
+  "sequence_id": "9a5745959c",
+  "eid": "3f71aa98-08c6-4e79-b4c8-00eae4f03eff",
+  "T": 5969,
+  "p": 132,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.16133338678487097,
+  "n_trials_r2": 464,
+  "n_trials_block": 403,
+  "n_trials_side": 409,
+  "prior_share_raw": 2.739080823503182e-05,
+  "prior_share_nr": 0.00043412304095795514,
+  "seconds": 380.1955089569092
+}

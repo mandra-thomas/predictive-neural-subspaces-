@@ -1,0 +1,37 @@
+{
+ "target": 0.10838247588409528,
+ "trace": [
+  {
+   "iter": 0,
+   "prior_gain": 0.29109613042182164,
+   "full_prior_corr_median": 0.23994602156618067,
+   "ratio": 2.2138820838783944
+  },
+  {
+   "iter": 1,
+   "prior_gain": 0.22041054191558415,
+   "full_prior_corr_median": 0.052711750325990625,
+   "ratio": 0.4863493834774619
+  },
+  {
+   "iter": 2,
+   "prior_gain": 0.2836615247228946,
+   "full_prior_corr_median": 0.13450776748419863,
+   "ratio": 1.241047193164713
+  },
+  {
+   "iter": 3,
+   "prior_gain": 0.2630113734204364,
+   "full_prior_corr_median": 0.16536837829284012,
+   "ratio": 1.5257852059929489
+  },
+  {
+   "iter": 4,
+   "prior_gain": 0.22685681960449935,
+   "full_prior_corr_median": 0.179677958047403,
+   "ratio": 1.6578137432434321
+  }
+ ],
+ "prior_gain": 0.22685681960449935,
+ "accepted": false
+}

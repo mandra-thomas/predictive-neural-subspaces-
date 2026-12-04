@@ -1,0 +1,22 @@
+{
+  "key": "46794e05-3f6a-4d35-afb3-9165091a5a74__PRP",
+  "subject": "CSHL045",
+  "region": "PRP",
+  "sequence_id": "c58488c495",
+  "eid": "46794e05-3f6a-4d35-afb3-9165091a5a74",
+  "T": 7875,
+  "p": 25,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.6645421798327824,
+  "n_trials_r2": 531,
+  "n_trials_block": 477,
+  "n_trials_side": 467,
+  "prior_share_raw": -0.0005024014329809666,
+  "prior_share_nr": 0.0023320282121134447,
+  "seconds": 80.3583710193634
+}

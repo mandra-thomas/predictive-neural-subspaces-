@@ -1,0 +1,22 @@
+{
+  "key": "510b1a50-825d-44ce-86f6-9678f5396e02__RSPagl",
+  "subject": "ZM_2240",
+  "region": "RSPagl",
+  "sequence_id": "1a99842a10",
+  "eid": "510b1a50-825d-44ce-86f6-9678f5396e02",
+  "T": 9655,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.42902300982595476,
+  "n_trials_r2": 620,
+  "n_trials_block": 559,
+  "n_trials_side": 544,
+  "prior_share_raw": 0.0011287103939333727,
+  "prior_share_nr": 0.0007276441483066551,
+  "seconds": 76.15060782432556
+}

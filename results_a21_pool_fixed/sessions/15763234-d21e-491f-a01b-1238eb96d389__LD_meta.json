@@ -1,0 +1,22 @@
+{
+  "key": "15763234-d21e-491f-a01b-1238eb96d389__LD",
+  "subject": "CSH_ZAD_026",
+  "region": "LD",
+  "sequence_id": "b690e93720",
+  "eid": "15763234-d21e-491f-a01b-1238eb96d389",
+  "T": 9618,
+  "p": 47,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.0031622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.3698451723178733,
+  "n_trials_r2": 565,
+  "n_trials_block": 510,
+  "n_trials_side": 516,
+  "prior_share_raw": 0.008307973544273654,
+  "prior_share_nr": 0.001716760387733517,
+  "seconds": 81.85231924057007
+}

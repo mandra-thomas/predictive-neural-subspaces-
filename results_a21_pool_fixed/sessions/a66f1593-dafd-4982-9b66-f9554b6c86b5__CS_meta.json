@@ -1,0 +1,22 @@
+{
+  "key": "a66f1593-dafd-4982-9b66-f9554b6c86b5__CS",
+  "subject": "CSH_ZAD_022",
+  "region": "CS",
+  "sequence_id": "c58488c495",
+  "eid": "a66f1593-dafd-4982-9b66-f9554b6c86b5",
+  "T": 10675,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.5593711131991332,
+  "n_trials_r2": 400,
+  "n_trials_block": 360,
+  "n_trials_side": 365,
+  "prior_share_raw": -0.005298020832422184,
+  "prior_share_nr": -0.003012970792523372,
+  "seconds": 69.23367023468018
+}

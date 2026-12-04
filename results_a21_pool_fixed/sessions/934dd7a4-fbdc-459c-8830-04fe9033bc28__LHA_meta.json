@@ -1,0 +1,22 @@
+{
+  "key": "934dd7a4-fbdc-459c-8830-04fe9033bc28__LHA",
+  "subject": "ZM_3003",
+  "region": "LHA",
+  "sequence_id": "21a72942d0",
+  "eid": "934dd7a4-fbdc-459c-8830-04fe9033bc28",
+  "T": 6335,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.21639766636021496,
+  "n_trials_r2": 531,
+  "n_trials_block": 464,
+  "n_trials_side": 473,
+  "prior_share_raw": 7.97475357247608e-05,
+  "prior_share_nr": 0.002201118374981661,
+  "seconds": 66.50639271736145
+}

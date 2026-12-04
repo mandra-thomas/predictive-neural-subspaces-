@@ -1,0 +1,22 @@
+{
+  "key": "bb099402-fb31-4cfd-824e-1c97530a0875__POST",
+  "subject": "UCLA017",
+  "region": "POST",
+  "sequence_id": "9a5745959c",
+  "eid": "bb099402-fb31-4cfd-824e-1c97530a0875",
+  "T": 10386,
+  "p": 24,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4026380797509789,
+  "n_trials_r2": 451,
+  "n_trials_block": 406,
+  "n_trials_side": 408,
+  "prior_share_raw": -1.3178132289916843e-05,
+  "prior_share_nr": -1.1740213286428117e-05,
+  "seconds": 275.5276520252228
+}

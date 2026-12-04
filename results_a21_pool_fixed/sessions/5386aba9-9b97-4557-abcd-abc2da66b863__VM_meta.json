@@ -1,0 +1,22 @@
+{
+  "key": "5386aba9-9b97-4557-abcd-abc2da66b863__VM",
+  "subject": "CSHL052",
+  "region": "VM",
+  "sequence_id": "1a99842a10",
+  "eid": "5386aba9-9b97-4557-abcd-abc2da66b863",
+  "T": 9016,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.4229142363267473,
+  "n_trials_r2": 681,
+  "n_trials_block": 629,
+  "n_trials_side": 604,
+  "prior_share_raw": -0.000797612305694531,
+  "prior_share_nr": 0.0010251044443596795,
+  "seconds": 302.2500717639923
+}

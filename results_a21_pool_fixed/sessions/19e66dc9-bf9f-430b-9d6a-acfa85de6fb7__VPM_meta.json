@@ -1,0 +1,22 @@
+{
+  "key": "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7__VPM",
+  "subject": "UCLA006",
+  "region": "VPM",
+  "sequence_id": "21a72942d0",
+  "eid": "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7",
+  "T": 7332,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.1992737778100051,
+  "n_trials_r2": 412,
+  "n_trials_block": 373,
+  "n_trials_side": 353,
+  "prior_share_raw": 0.0020831006377415202,
+  "prior_share_nr": 0.002625387267977672,
+  "seconds": 263.1837329864502
+}

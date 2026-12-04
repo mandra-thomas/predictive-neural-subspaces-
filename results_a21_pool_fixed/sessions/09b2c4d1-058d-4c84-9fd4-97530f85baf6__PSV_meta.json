@@ -1,0 +1,22 @@
+{
+  "key": "09b2c4d1-058d-4c84-9fd4-97530f85baf6__PSV",
+  "subject": "ZFM-01577",
+  "region": "PSV",
+  "sequence_id": "9a5745959c",
+  "eid": "09b2c4d1-058d-4c84-9fd4-97530f85baf6",
+  "T": 7827,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.45563883826968077,
+  "n_trials_r2": 418,
+  "n_trials_block": 355,
+  "n_trials_side": 387,
+  "prior_share_raw": -0.0011427164431143805,
+  "prior_share_nr": 0.0034938149379220825,
+  "seconds": 70.84321713447571
+}

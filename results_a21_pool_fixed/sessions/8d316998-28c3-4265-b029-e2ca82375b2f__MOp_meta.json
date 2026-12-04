@@ -1,0 +1,22 @@
+{
+  "key": "8d316998-28c3-4265-b029-e2ca82375b2f__MOp",
+  "subject": "UCLA037",
+  "region": "MOp",
+  "sequence_id": "9a5745959c",
+  "eid": "8d316998-28c3-4265-b029-e2ca82375b2f",
+  "T": 5272,
+  "p": 208,
+  "d": 5,
+  "alpha": {
+    "rrr": 1.0,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.2576700767233071,
+  "n_trials_r2": 402,
+  "n_trials_block": 353,
+  "n_trials_side": 362,
+  "prior_share_raw": 0.0008126423799553152,
+  "prior_share_nr": 0.002029800774289648,
+  "seconds": 136.54110884666443
+}

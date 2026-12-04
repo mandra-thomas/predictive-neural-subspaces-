@@ -1,0 +1,22 @@
+{
+  "key": "49368f16-de69-4647-9a7a-761e94517821__LSr",
+  "subject": "ibl_witten_13",
+  "region": "LSr",
+  "sequence_id": "21a72942d0",
+  "eid": "49368f16-de69-4647-9a7a-761e94517821",
+  "T": 7556,
+  "p": 47,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.2382100625244582,
+  "n_trials_r2": 403,
+  "n_trials_block": 332,
+  "n_trials_side": 370,
+  "prior_share_raw": 0.0010578328639364127,
+  "prior_share_nr": 0.00047505113027868,
+  "seconds": 69.92845273017883
+}
