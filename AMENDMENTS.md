@@ -1414,7 +1414,7 @@ The A19, A20 and script 30 numbers were recomputed independently (the A20 power 
 ## A21 result note (2026-12-04; written after every A21 stage had run)
 
 **What ran.** On the `redesign-a21` branch, overnight 3 to 4 December, in the pre-registered order:
-- *Stage 3, simulation gate.* Run 23:53 to 00:55; commit `d9a75ae`.
+- *Stage 3, simulation gate.* Run 23:53 to 00:55; commit `3e98426`.
 - *Stage 4, development set and its post hoc additions.* Run 00:55 to 00:59; commit `021149d`.
 - *Stages 5 and 6, the confirmatory pool.* Downloads ran from about 22:45 to 03:54. The analysis was run on each pair
   as it arrived, with no outcome aggregated before Stage 6. Stage 6 ran once at 03:55; commit `6ebd93c`.

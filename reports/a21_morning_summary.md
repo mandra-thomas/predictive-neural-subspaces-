@@ -44,7 +44,7 @@ Each was tested with a one-sided Wilcoxon test over mouse means, with Holm corre
 | Stage | When | Result | Commit |
 |---|---|---|---|
 | Downloads of the pool | about 22:45 to 03:54 | 465 of 465 pairs accounted for; 456 included, 9 below 20 units, 0 failures | (data gitignored) |
-| Simulation gate | 23:53 to 00:55 | positive control passed; no decoder passed the false-positive rule | `d9a75ae` |
+| Simulation gate | 23:53 to 00:55 | positive control passed; no decoder passed the false-positive rule | `3e98426` |
 | Development set (16 original sessions) | 00:55 to 00:59 | descriptive; registered decoder reproduced exactly | `021149d` |
 | Confirmatory analysis | 03:55 (run once) | H2 supported; H1 and H3 inconclusive | `6ebd93c` |
 | Write-up | 04:00 onward | RESULTS, AMENDMENTS result note, report appendix, README | final commit |
