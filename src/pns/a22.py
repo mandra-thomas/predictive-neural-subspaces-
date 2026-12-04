@@ -229,14 +229,17 @@ def _ridge_path(Xa: np.ndarray, Ya: np.ndarray, Xb: np.ndarray, alphas: np.ndarr
     return np.stack([XbV @ ((s / (s ** 2 + a))[:, None] * UtY) for a in alphas])
 
 
-def ridge_cv(F: np.ndarray, Y: np.ndarray, folds, C: np.ndarray, alphas: np.ndarray = None):
+def ridge_cv(F: np.ndarray, Y: np.ndarray, folds, C: np.ndarray, alphas: np.ndarray = None, return_base: bool = False):
     """Out-of-fold predictions (n, m) and pooled R^2 (m,) of a ridge decoder. Features are detrended inside each
     training fold on [1, C] (pns.a21._detrend_fold, fixed ridge) and centred on the training trials; the ridge
     penalty is chosen separately for every target column (real and pseudo alike) by 4-fold contiguous inner
-    cross-validation on the training trials. Embargoed trials are never predicted."""
+    cross-validation on the training trials. Embargoed trials are never predicted. With return_base, also the
+    training-fold target mean added to each held-out prediction: with contiguous folds and a blocked target it moves
+    against the held-out chunk's block, so the readout itself is pred - base."""
     alphas = ALPHAS if alphas is None else alphas
     n, m = Y.shape
     pred = np.full((n, m), np.nan)
+    base = np.full((n, m), np.nan)
     sse, sst = np.zeros(m), np.zeros(m)
     for tr, te in folds:
         Fd = _detrend_fold(F, C, tr)
@@ -254,15 +257,17 @@ def ridge_cv(F: np.ndarray, Y: np.ndarray, folds, C: np.ndarray, alphas: np.ndar
         ym = Ytr.mean(0)
         P = _ridge_path(Xtr, Ytr - ym, Xte, alphas)                    # (n_alpha, n_te, m)
         pred[te] = P[pick, :, np.arange(m)].T + ym
+        base[te] = ym
         sse += np.sum((Y[te] - pred[te]) ** 2, 0)
         sst += np.sum((Y[te] - ym) ** 2, 0)
     with np.errstate(invalid="ignore", divide="ignore"):
         r2 = np.where(sst > 1e-12, 1 - sse / sst, np.nan)
-    return pred, r2
+    return (pred, r2, base) if return_base else (pred, r2)
 
 
 def score_targets(F: np.ndarray, T: dict, pre: dict) -> tuple[pd.DataFrame, np.ndarray]:
-    """Corrected R^2 of every target. Returns the score table and the real out-of-fold prior prediction."""
+    """Corrected R^2 of every target. Returns the score table and the real out-of-fold prior readout (prediction
+    minus the training-fold mean, see ridge_cv)."""
     tr = T["tr"]
     tmin = _trial_minutes(pre)[tr]
     _, _, t0, length = epoch_minutes(pre)
@@ -271,7 +276,7 @@ def score_targets(F: np.ndarray, T: dict, pre: dict) -> tuple[pd.DataFrame, np.n
     names = list(T["Y"])
     m1 = T["Y"][names[0]].shape[0]
     Ycat = np.hstack([T["Y"][k].T for k in names])                     # (n_tr, n_targets * m1)
-    pred, r2 = ridge_cv(F[tr], Ycat, folds, C)
+    pred, r2, base = ridge_cv(F[tr], Ycat, folds, C, return_base=True)
     rows = []
     for j, k in enumerate(names):
         v = r2[j * m1:(j + 1) * m1]
@@ -283,7 +288,8 @@ def score_targets(F: np.ndarray, T: dict, pre: dict) -> tuple[pd.DataFrame, np.n
                      "p": float((1 + np.sum(nul >= real)) / (1 + len(nul))) if len(nul) else np.nan})
     df = pd.DataFrame(rows)
     df["corrected"] = df["real"] - df["null_median"]
-    return df, pred[:, names.index("prior") * m1]
+    j0 = names.index("prior") * m1
+    return df, pred[:, j0] - base[:, j0]
 
 
 def switch_aligned(pred: np.ndarray, T: dict, win=SWITCH_WIN) -> pd.DataFrame:

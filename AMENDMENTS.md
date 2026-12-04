@@ -1669,3 +1669,30 @@ choice memory against stimulus memory at matched time constants (suggested by th
 to 0.34 of null resamples under the revised version, because short choice memories have a small consistent excess
 under the null (mean rank score +0.03 to +0.05 at 1 to 8 trials against about +0.01 for stimulus memories), so it is
 reported only descriptively. Both versions are reported for every test; the revised one is the calibrated one.
+
+## A22 result note (2026-12-04; after the A22 pool run)
+
+**Run.** 456 of 456 pool pairs analysed, no errors (`results_a22_pool/`). Deviation after the run: the
+block-switch-aligned trajectories (S4) first used the held-out prediction, which includes the training-fold target
+mean; with contiguous folds and a blocked target that mean moves against the held-out chunk's block and dominated the
+average (the "neural" trace fell after switches). S4 now uses the readout (prediction minus that mean); the pool was
+rerun and every score is identical (9,120 of 9,120 rows), only S4 changed.
+
+**Confirmatory tests.** Registered version (corrected R^2, mouse-level Wilcoxon, Holm): K1 median -0.0046 (21 of 74
+mice positive), K2 -0.0008 (33), K3 -0.0001 (36), K4 +0.0003 (38), all Holm p = 1.0; K5 +0.0019 (44 of 74), Holm
+0.63. Revised version (rank score, sign-flip over 12 sequences, Holm): K1 +0.019 (6 of 12 sequences), K2 -0.003 (6),
+K3 +0.026 (9), K4 +0.030 (7), K5 +0.019 (7); Holm p 0.93, 0.93, 0.93, 0.62, 0.93. Readings, the same under both
+versions: K1 to K4 inconclusive (not detected; underpowered by the gate); K5 not supported (powered: activity does
+not follow the mouse's fitted prior detectably better than the ideal observer's).
+
+**Secondary.** S1: memories of past stimuli and past choices are both decodable at every time constant up to 32
+trials (mouse-level Wilcoxon p <= 0.003); stimulus memory peaks at 4 trials (median corrected R^2 0.021, 59 of 74
+mice positive) and choice memory at 2 (0.024, 62 of 74); both fall to about a third by 16 to 32 trials. S2: the
+choice model with memories of past sides and choices beats the ideal prior in 160 of 161 sessions (median 0.023
+nats per trial); choice memory alone beats stimulus memory alone in 88%; fitted choice time constants are mostly 2 to
+8 trials. S3: across 69 mice, the neural and behavioural choice time constants are unrelated (Spearman 0.07, p
+0.57; both medians 4 trials). S4 (descriptive): after a biased-to-biased switch the readout moves towards the new
+block more slowly than the ideal prior; over trials 0 to 30 the averaged trajectory correlates 0.94 with a 16-trial
+stimulus memory, 0.91 with a 4-trial choice memory, 0.90 with the behaviour prior and 0.71 with the ideal prior. S5:
+the ideal prior (median 0.015, 57 of 74 mice positive) and the behaviour prior (0.018, 63 of 74) are both decodable
+from full populations (p < 1e-8); strongest regions with at least 9 pairs: MRN, SCm, GRN.

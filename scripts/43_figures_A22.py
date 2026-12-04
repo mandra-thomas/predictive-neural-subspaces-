@@ -74,7 +74,7 @@ def main():
     ax = axes[2]
     avg = sw.groupby(["series", "offset"]).value.mean().unstack("series")
     avg = (avg - avg.loc[-10:-1].mean()) / (avg.loc[20:30].mean() - avg.loc[-10:-1].mean())
-    for k, lab in (("prior", "ideal prior"), ("act_4", "choice memory (4)"), ("stim_16", "stimulus memory (16)"),
+    for k, lab in (("prior", "ideal prior"), ("act_4", "choice memory (4)"), ("stim_16", "stimulus memory (16)"), ("beh_prior", "behaviour prior"),
                    ("neural", "decoded from activity")):
         ax.plot(avg.index, avg[k], color=COL[k], lw=2.2 if k == "neural" else 1.4, label=lab)
     ax.axvline(0, color="0.6", lw=0.8)
@@ -83,7 +83,7 @@ def main():
     ax.axhline(1, color="0.8", lw=0.8)
     ax.set_ylabel("fraction of the switch completed")
     ax.set_title("c  Update after block switches", loc="left")
-    ax.legend(frameon=False, fontsize=6.5, loc="lower right")
+    ax.legend(frameon=True, framealpha=0.95, edgecolor="none", fontsize=6, loc="lower right")
     ax.grid(axis="y", color="0.92", lw=0.6)
 
     out = ROOT / "report" / "figures" / ("rfig_a22_kernel.pdf" if args.set == "pool" else "rfig_a22_kernel_dev.pdf")

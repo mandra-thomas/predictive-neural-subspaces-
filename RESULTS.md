@@ -17,7 +17,9 @@ independently recomputed the registered results and A12 to A20 from the per-sess
 changes a registered result and the corrections it led to are applied below and listed in `AMENDMENTS.md`, note 11. On the
 night of 3 to 4 December the redesigned horizon test (A21; pre-registered in `AMENDMENTS.md` before any outcome,
 commit `4043dba`) ran on the `redesign-a21` branch: simulation gate, development set and the confirmatory pool of
-74 new mice (section "Redesigned horizon test" below).
+74 new mice (section "Redesigned horizon test" below). On 4 December two decoder bugs in A21 were fixed and measured
+(`AMENDMENTS.md` notes 13 and 14), and the history-kernel test (A22; pre-registered before any pool outcome,
+commit `d013db5`, gate `c22b23d`) ran on the same pool.
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -1433,6 +1435,68 @@ Separating a block belief from stimulus memory needs a design that changes the t
 trial-by-trial alignment to block switches or a behaviour-fitted prior with a long kernel (S6 and S7, not run
 overnight). Horizon selection is not that design.
 
+## Which history kernel does pre-stimulus activity carry? (A22, post hoc, prospectively documented)
+
+**Why.** A21 could not separate a block belief from recent-stimulus memory. A task-only calculation shows why: in
+this task the Bayes-optimal block prior is itself close to a short memory of past stimuli. Its correlation with an
+exponential memory of the last few sides (time constant 4 trials) is 0.93. A linear mix of such memories with time
+constants from 1 to 64 trials leaves only about 10% of its variance. So "block belief or stimulus memory?" is mostly
+a question about the shape of the history kernel. Horizon selection is blind to that. A22 (`AMENDMENTS.md`, written
+before any pool outcome) asks directly which function of the trial history the full pre-stimulus population follows.
+
+**Design.** Each of the 456 pool pairs is decoded with a ridge decoder whose penalty is chosen by inner
+cross-validation (20 contiguous chunks, slow-trend removal inside each training fold, features clipped at 4 SD).
+There is no subspace. The targets are:
+- *Priors.* The ideal prior, and a behaviour prior: the history term of a choice model fitted to the mouse's own
+  choices.
+- *Memories.* Exponential memories of past stimulus sides and of the mouse's past choices, at time constants of 1 to
+  64 trials.
+- *Residual targets* that separate the accounts:
+  - K1: the Bayesian part of the ideal prior that no linear memory explains.
+  - K2: choice memory beyond stimulus memory.
+  - K3: stimulus memory beyond choice memory.
+  - K4: memory longer than about 8 trials beyond the short ones.
+
+K5 compares the behaviour prior with the ideal prior. Every target is scored against 100 pseudo-sessions.
+
+**Simulation gate first.** Known signals were planted into pool activity rotated in trial order, which destroys its
+alignment with the task, at a realistic and a strong amplitude.
+- *Residual tests can't see realistic signals.* None of the residual targets is detectable at the realistic amplitude,
+  even when planted. Power was 0.00 to 0.36 under every version of the test.
+- *The registered mouse-level test is miscalibrated.* Its score is skewed. Also, the 74 mice ran only 12 stimulus
+  sequences, and mice sharing a sequence share its quirks.
+- *The fix.* A revised test was fixed before the pool run: a rank score per pair and an exact sign-flip test over the
+  12 sequences. It is calibrated, with a largest false-positive rate of 0.094. Only K5 is powered (0.99).
+
+| Test | Registered: mouse median, mice in predicted direction | Revised: sequences in predicted direction, Holm p | Reading |
+|---|---|---|---|
+| K1 Bayesian beyond memories | -0.0046, 21 of 74 | 6 of 12, 0.93 | inconclusive (underpowered) |
+| K2 choices beyond stimuli | -0.0008, 33 of 74 | 6 of 12, 0.93 | inconclusive (underpowered) |
+| K3 stimuli beyond choices | -0.0001, 36 of 74 | 9 of 12, 0.93 | inconclusive (underpowered) |
+| K4 beyond 8 trials | +0.0003, 38 of 74 | 7 of 12, 0.62 | inconclusive (underpowered) |
+| K5 behaviour prior minus ideal prior | +0.0019, 44 of 74 (Holm 0.63) | 7 of 12, 0.93 | not supported (powered) |
+
+**What else the pool shows** (secondary; figure `report/figures/rfig_a22_kernel.pdf`):
+- *Timescale.* Memories of past stimuli and of past choices are both decodable across the 74 mice. They peak at 2 to
+  4 trials (median corrected R² 0.021 for stimuli, 0.024 for choices) and fall to about a third by 16 to 32 trials.
+  The neural history signal therefore has the ideal prior's own effective timescale, and the behavioural timescale
+  (median 4 trials). Per mouse, though, neural and behavioural timescales are unrelated (Spearman 0.07).
+  A direct choice-against-stimulus contrast was dropped before the run because the gate showed a false-positive
+  excess for short choice memories.
+- *Behaviour.* The mice themselves do not use the ideal prior. In 160 of 161 sessions their choices are better
+  predicted by memories of past sides and of their own past choices (time constants mostly 2 to 8 trials).
+- *After block switches.* The decoded readout moves towards the new block more slowly than the ideal observer
+  (descriptive, noisy per pair). Over 30 trials it tracks slower memories and the behaviour prior (correlation 0.90 to
+  0.94) better than the ideal prior (0.71).
+
+**What A22 shows.** The history signal in pre-stimulus activity is real, widespread and short: it reflects the last
+few trials. At the signal sizes present, though, these data cannot say whether it is a Bayesian block belief or a
+linear memory, nor whether it is a memory of stimuli or of the mouse's own choices. The gate shows that this holds
+even when the answer is planted. The one powered comparison finds no sign that activity follows the mouse's fitted
+prior better than the ideal observer's. So the question is not unanswerable in principle, but answering it needs
+either much stronger single-session signals or designs that manipulate the two candidates independently, for
+example sessions with different block statistics or hazard rates. More sessions from the same task would not help.
+
 ## Where the session-time mode stands
 
 Taking A12 to A16 together:
@@ -1478,19 +1542,18 @@ cognitive, and it is not explained by any single recording artifact tested.
    recordings. Refitted without its trial-history inputs (A20 part 5), it passed a positive control and kept
    most of the prior without drift, but still lost it under calibrated drift, so it was again not run on the
    recordings.
-5. **Separating a block belief from stimulus memory** (after A21): a switch-aligned analysis and a
-   behaviour-fitted prior with a long kernel (A21 S6 and S7, specified but not run), which change the two
-   independently in a way horizon selection cannot; and a fix to the D1 decoder's in-fold detrending (penalise or
-   clip the trend fit at session ends) before D1 is reused.
-6. **A block-transition-aligned analysis**, asking how the population prior signal changes trial by trial after a
-   switch. Specified as A17 part 6 but not done; dropped on 25 November and left as future work.
+5. **Separating a block belief from stimulus memory**: done as A22, inconclusive by its own gate (above). What could
+   still separate them is not more sessions of this task but designs where the candidates come apart: tasks with
+   different block lengths or hazard rates (the ideal prior's kernel changes, a fixed memory does not), or many
+   more trials per session. The A21 decoder fixes (notes 13 and 14) are in `pns.a21`.
+6. **A block-transition-aligned analysis**: done descriptively as A22 S4 (above).
 
 Done already: the stationarity control (A12), the engagement, satiety, amplitude and multi-unit checks (A13), the
 amplitude-corrected refits (A14), the same-session second-area run (A15), the detrended refits (A16), and the
 timescale measurements and long-lag sweep (A17 parts 0 to 2), the calibrated simulation and latent-model gate (A18),
 the one-session sensitivity analysis (A19), and the long-horizon, power, memory, latent-model and in-fold checks
 (A20),
-and the redesigned horizon test with a simulation gate on 74 new mice (A21).
+the redesigned horizon test with a simulation gate on 74 new mice (A21), and the history-kernel test (A22).
 
 The presented talk is `slides/slides.tex`; the earlier suggested slide outline in this file was superseded by it and
 has been removed.
