@@ -1,0 +1,20 @@
+{
+  "key": "8207abc6-6b23-4762-92b4-82e05bed5143",
+  "subject": "CSH_ZAD_024",
+  "region": "MOs",
+  "T": 11895,
+  "p": 51,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.3717465417659146,
+  "n_trials_r2": 486,
+  "n_trials_block": 437,
+  "n_trials_side": 454,
+  "prior_share_raw": 0.0024750491901206787,
+  "prior_share_nr": 0.0034955061022603874,
+  "seconds": 97.29209280014038
+}

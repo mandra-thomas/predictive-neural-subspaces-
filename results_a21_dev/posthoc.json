@@ -1,0 +1,161 @@
+{
+ "selected_metric": "D1",
+ "max_reproduction_error": 1.687538997430238e-14,
+ "reproduction_ok": true,
+ "P2_D0": {
+  "mouse_mean": -0.0986349413031101,
+  "mouse_median": -0.04139818227009917,
+  "n_positive": 4,
+  "n_mice": 13,
+  "p_greater": 0.891845703125
+ },
+ "P2_D1": {
+  "mouse_mean": -1.048256189708884,
+  "mouse_median": -0.07344141905618268,
+  "n_positive": 5,
+  "n_mice": 13,
+  "p_greater": 0.9364013671875
+ },
+ "P2_registered_by_sequence": {
+  "n_sequences": 5,
+  "values": [
+   -0.186,
+   -0.0196,
+   -0.0414,
+   0.1405,
+   -0.0877
+  ],
+  "mean": -0.03884379491860281,
+  "signflip_p_greater": 0.78125
+ },
+ "sessions": [
+  {
+   "eid": "d2918f52-8280-43c0-924b-029b2317e62c",
+   "reproduction_max_abs_err": 3.774758283725532e-15,
+   "sequence_id": "310e2a51c3",
+   "p2_D0": -0.006236011933644314,
+   "p2_D1": -0.17184182093890132,
+   "subject": "CSHL049"
+  },
+  {
+   "eid": "fb70ebf7-8175-42b0-9b7a-7c6e8612226e",
+   "reproduction_max_abs_err": 2.886579864025407e-15,
+   "sequence_id": "310e2a51c3",
+   "p2_D0": -0.04525643345793251,
+   "p2_D1": -0.07597727796233766,
+   "subject": "CSHL058"
+  },
+  {
+   "eid": "2e6e179c-fccc-4e8f-9448-ce5b6858a183",
+   "reproduction_max_abs_err": 8.881784197001252e-16,
+   "sequence_id": "4865bf3665",
+   "p2_D0": -0.10139178175315045,
+   "p2_D1": -7.608423327360133,
+   "subject": "CSHL060"
+  },
+  {
+   "eid": "8207abc6-6b23-4762-92b4-82e05bed5143",
+   "reproduction_max_abs_err": 8.881784197001252e-16,
+   "sequence_id": "81898be50d",
+   "p2_D0": -0.3433913386510903,
+   "p2_D1": -0.017752203764786256,
+   "subject": "CSH_ZAD_024"
+  },
+  {
+   "eid": "ee8b36de-779f-4dea-901f-e0141c95722b",
+   "reproduction_max_abs_err": 8.881784197001252e-16,
+   "sequence_id": "5fb84ea36b",
+   "p2_D0": -0.04139818227009917,
+   "p2_D1": -0.07344141905618268,
+   "subject": "DY_014"
+  },
+  {
+   "eid": "a4000c2f-fa75-4b3e-8f06-a7cf599b87ad",
+   "reproduction_max_abs_err": 8.881784197001252e-16,
+   "sequence_id": "81898be50d",
+   "p2_D0": 0.13996257059886308,
+   "p2_D1": 0.034685308189985276,
+   "subject": "KS023"
+  },
+  {
+   "eid": "aad23144-0e52-4eac-80c5-c4ee2decb198",
+   "reproduction_max_abs_err": 6.661338147750939e-16,
+   "sequence_id": "4865bf3665",
+   "p2_D0": -0.09358928177580356,
+   "p2_D1": -0.18933074171882647,
+   "subject": "KS023"
+  },
+  {
+   "eid": "dfbe628d-365b-461c-a07f-8b9911ba83aa",
+   "reproduction_max_abs_err": 6.661338147750939e-16,
+   "sequence_id": "4865bf3665",
+   "p2_D0": 0.12324878483480123,
+   "p2_D1": 0.031968913549355826,
+   "subject": "KS046"
+  },
+  {
+   "eid": "0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde",
+   "reproduction_max_abs_err": 1.1102230246251565e-15,
+   "sequence_id": "60ead42314",
+   "p2_D0": 0.14051251273132903,
+   "p2_D1": 0.0550141379981165,
+   "subject": "NR_0027"
+  },
+  {
+   "eid": "ae8787b1-4229-4d56-b0c2-566b61a25b77",
+   "reproduction_max_abs_err": 1.1102230246251565e-15,
+   "sequence_id": "4865bf3665",
+   "p2_D0": -0.018873523226943023,
+   "p2_D1": -0.003178648201321188,
+   "subject": "NR_0027"
+  },
+  {
+   "eid": "5ec72172-3901-4771-8777-6e9490ca51fc",
+   "reproduction_max_abs_err": 3.1086244689504383e-15,
+   "sequence_id": "310e2a51c3",
+   "p2_D0": -0.3867940244633479,
+   "p2_D1": 0.0671265895471902,
+   "subject": "NYU-30"
+  },
+  {
+   "eid": "4d8c7767-981c-4347-8e5e-5d5fffe38534",
+   "reproduction_max_abs_err": 8.881784197001252e-15,
+   "sequence_id": "4865bf3665",
+   "p2_D0": -0.27462347087704875,
+   "p2_D1": 0.02276319219927697,
+   "subject": "SWC_038"
+  },
+  {
+   "eid": "1e45d992-c356-40e1-9be1-a506d944896f",
+   "reproduction_max_abs_err": 5.995204332975845e-15,
+   "sequence_id": "4865bf3665",
+   "p2_D0": 0.24747571064668483,
+   "p2_D1": -11.603422714315798,
+   "subject": "SWC_038"
+  },
+  {
+   "eid": "f3ce3197-d534-4618-bf81-b687555d1883",
+   "reproduction_max_abs_err": 8.881784197001252e-16,
+   "sequence_id": "81898be50d",
+   "p2_D0": -0.059604947862786806,
+   "p2_D1": 0.03795924469164391,
+   "subject": "SWC_043"
+  },
+  {
+   "eid": "ff4187b5-4176-4e39-8894-53a24b7cf36b",
+   "reproduction_max_abs_err": 1.1102230246251565e-15,
+   "sequence_id": "310e2a51c3",
+   "p2_D0": 0.09548853629428078,
+   "p2_D1": 0.12441526924765145,
+   "subject": "ZM_2241"
+  },
+  {
+   "eid": "cb2ad999-a6cb-42ff-bf71-1774c57e5308",
+   "reproduction_max_abs_err": 1.687538997430238e-14,
+   "sequence_id": "310e2a51c3",
+   "p2_D0": -0.5873510967260026,
+   "p2_D1": -0.0996297012447096,
+   "subject": "ZM_2245"
+  }
+ ]
+}

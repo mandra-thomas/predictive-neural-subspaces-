@@ -1,0 +1,20 @@
+{
+  "key": "ae8787b1-4229-4d56-b0c2-566b61a25b77",
+  "subject": "NR_0027",
+  "region": "MOs",
+  "T": 8100,
+  "p": 44,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.40401161165926547,
+  "n_trials_r2": 546,
+  "n_trials_block": 474,
+  "n_trials_side": 496,
+  "prior_share_raw": 0.014266396882389386,
+  "prior_share_nr": -0.00032290605660882047,
+  "seconds": 79.41807985305786
+}

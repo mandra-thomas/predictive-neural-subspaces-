@@ -1,0 +1,20 @@
+{
+  "key": "aad23144-0e52-4eac-80c5-c4ee2decb198",
+  "subject": "KS023",
+  "region": "MOs",
+  "T": 6507,
+  "p": 52,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.19708616129129908,
+  "n_trials_r2": 480,
+  "n_trials_block": 405,
+  "n_trials_side": 440,
+  "prior_share_raw": 0.0016564848490223834,
+  "prior_share_nr": 0.0024157808925330555,
+  "seconds": 74.56539487838745
+}
