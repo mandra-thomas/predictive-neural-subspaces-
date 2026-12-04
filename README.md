@@ -26,8 +26,9 @@ Post hoc follow-ups on the `pilot-timescale-fix` branch (the registered study is
 - **A20** tests the explanation at long horizons and runs checks that were proposed but never run:
   - *Long horizons.* No horizon up to 4 min selects the prior, in the raw recordings or in the calibrated simulation
     with drift. Without drift, simulated prior content falls beyond 30 s.
-  - *Power.* The registered P2 test had 80% power only for a rise of about 0.19, larger than the full population's
-    own prior score. The registered bootstrap interval covers about 90% rather than 95%.
+  - *Power.* The registered P2 test did not reach 80% power even for a rise of 0.20 by the better-calibrated
+    (median-centred) estimate; the mean-centred estimate (80% at 0.19) overstates power. Either way the rise needed is
+    larger than the full population's own prior score. The registered bootstrap interval covers about 90% rather than 95%.
   - *Stimulus memory.* A 6-trial memory with no prior can exceed the recorded prior score; the history control
     removes it.
   - *Latent model.* Without its trial-history inputs it keeps the prior without drift, but still loses it under

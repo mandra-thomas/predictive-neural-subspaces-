@@ -49,6 +49,9 @@ means a review by Claude subagents, not by a person; no independent human review
 | A19 | 2026-11-25 (`9cd4a62`), before any A19 number; results `97b272b` | post hoc (sensitivity, one session) | Sensitivity to one session (A19) | `28_sensitivity_A19.py` |
 | Notes | 2026-11-25 | record-keeping and corrections after AI-agent reviews | (throughout) | none |
 | A20 | 2026-12-01 (`9cdd449`), before any A20 outcome; result note 2026-12-01 | post hoc | Long horizons and open checks (A20) | `29_A20.py`, `pns.sim_a18` opt-in options |
+| Note 11 | 2026-12-03 (`7c2f722`) | corrections after an independent AI-agent audit | (throughout) | none |
+| Note 12 | 2026-12-03 | corrections from the A19/A20/script 30 part of the same audit | (throughout) | none |
+| A21 | 2026-12-03, before any A21 outcome on simulated or real data | post hoc relative to the registered study; prospectively documented; confirmatory only on a new pool of sessions | Redesigned horizon test (A21) | `pns.a21`, `31_census_pool.py` to `35_confirm_A21.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1282,3 +1285,127 @@ corrections, if any, go in a later note. Corrections made in `RESULTS.md`, `READ
   RESULTS header is dated 3 December and lists A20 as post hoc; README names the deviations D1 to D9.
 - **Slides.** The presented slides are left unchanged; `slides/ERRATA.md` lists their corrections (the withdrawn
   0.159 reference and capture ratios, the speaker note on a persistent prior, labels, and the items above).
+
+## A21: redesigned horizon test on a new pool of Brain-Wide Map sessions (written 2026-12-03, before any A21 outcome on simulated or real data; post hoc relative to the registered study, prospectively documented)
+
+**Why.** An independent review on 3 December (`reports/overnight_plan_2026-12-03.md`, "Why this plan exists") found
+that the registered design could not have detected the hypothesised effect even if it exists: (1) lagged RRR ranks
+directions by predicted variance, so a small persistent signal (the prior: a median 0.27% of pre-stimulus population
+variance after pseudo-session correction) cannot outrank a large slow one (a cubic elapsed-time trend: 25%) at any
+horizon; (2) the Bayes-optimal prior is 81% explained by the mean of the last six sides, and blocks last about 46
+trials; (3) the per-subspace prior decoder is noisier than the signal (pseudo-session interquartile range 0.16 to 0.23
+against a full-population score of 0.064); (4) 13 mice and 5 shared stimulus sequences gave too few replicates, with
+no power analysis in advance. A21 changes the objective, the decoder, the targets, the horizons and the sample, and
+sets power in simulation before any real outcome. The registered P1 to P3 results are not re-tested and stand.
+
+**What was done before this entry was written.** Computed, with no outcome: the pool census and its frozen list,
+and downloading and preprocessing of pool sessions (scripts 31 and 32; inclusion checks only). Computed on two
+synthetic sessions from the default simulator (not the A18 tasks) to time and debug the code: per-session scores of
+the new metrics, whose numbers are not used for any decision here. No A21 metric has been computed on any real
+session or on any A18-task simulated session.
+
+**Data.** Development set: the 16 MOs sessions (exploratory; Stage 4 only). Confirmatory set: the frozen pool
+`data_pool/meta/pool.json` (`31_census_pool.py`, seed 21): every (session, Beryl region) pair with at least 20 good
+units (QC 1), at least 400 masked trials, at most 2 probes, region not root or void, and no session of the 13
+development mice: 465 pairs, 162 sessions, 74 mice, 119 regions, 12 distinct stimulus sequences (identified by the
+first 400 trials' sides and contrasts). Preprocessing and inclusion checks are those of `02_preprocess.py`
+(`32_fetch_pool.py`). Pairs that fail download after retries or fail an inclusion check are excluded and listed; the
+confirmatory analysis runs once, after every pair has a status file and every included pair is analysed
+(`35_confirm_A21.py` refuses otherwise).
+
+**Session analysis** (`pns.a21.analyse_session`, d = 5, 100 pseudo-sessions per session from
+`pns.prior.pseudo_sides`, shared across objectives, horizons, targets and metrics; seed from the pair key).
+- *Nuisance removal* (no labels): each unit's square-root counts regressed (ridge 1, valid bins) on a cosine basis of
+  elapsed time with periods of at least 20 min plus the A11 event design (stimulus onset, first movement, feedback;
+  raised cosines from -1 to 2 s); the same coefficients are applied to the trial windows at their centres.
+- *Objectives* at horizons 0.5, 1, 2, 4, 8, 15, 30, 60, 120 and 240 s (`LAGS` 1 to 480 bins): O-RRR, the registered
+  lagged RRR on the raw z-scored data; O-RRR-nr, the same on nuisance-removed data; O-CCA-nr, lagged ridge canonical
+  correlation on nuisance-removed data (lambda = alpha tr(C)/p on each side; readout basis = orthonormalised top-d
+  canonical weights of the present). One ridge multiplier per session and objective, shared by all horizons, chosen
+  over the registered lags (0.5, 2, 8, 30 s) with purged contiguous folds: held-out rank-d R^2 for RRR (registered
+  grid), held-out mean canonical correlation for CCA (10^-3 to 10). Baselines: PCA (raw and nuisance-removed) and a
+  covariance-matched random subspace.
+- *Targets*, pre-stimulus window, masked trials with finite windows and at least 6 earlier trials: `prior` (the
+  Bayes-optimal prior), `hist6` (mean of the last 6 sides), `block_resid` (the block probability on trials 90 onward
+  minus its least-squares fit on an intercept and the last 6 sides, fitted on those trials; pseudo versions built
+  identically from pseudo blocks and sides). `side`: current side on nonzero-contrast trials with a choice,
+  post-stimulus window, scored as AUC gained over a choice-only logistic model (registered C).
+- *Metrics* for the r2 targets: D0, the registered decoder (ridge 1, five contiguous folds, pooled R^2); D1, 20
+  contiguous chunks of trials assigned round-robin to five folds with 3 trials of embargo, the subspace features
+  regressed on a cosine basis of trial time (periods at least 20 min) fitted on training trials only, ridge 1, pooled
+  R^2; D2, the D1 predictions scored by the correlation between prediction and target after centring both within each
+  test fold; CAP, cross-fitted coding-direction capture (per D1 fold, the unit-norm regression direction of the
+  detrended trial-window activity on the target, from training trials; the squared norm of its projection onto the
+  subspace, averaged over folds). Side uses the D1 folds and detrending.
+- *Corrected horizon slope*: for each objective, target and metric, the least-squares slope of the score on log2 of
+  the horizon over 0.5 to 60 s (8 horizons), computed for the real target and every pseudo target; corrected slope =
+  real slope minus the median pseudo slope (the paired null of A6). H3 uses the paired difference of the O-CCA-nr and
+  O-RRR slopes, corrected the same way.
+
+**Primary hypotheses** (confirmatory set; Holm over three; one-sided Wilcoxon signed-rank over mouse means of the
+corrected slopes of a mouse's pairs). H1: the prior slope under O-CCA-nr, with the metric selected by the gate, is
+greater than 0. H2: the side slope under O-CCA-nr is less than 0. H3: the prior slope difference, O-CCA-nr minus
+O-RRR, is greater than 0.
+
+**Required robustness and readings.** Each primary test is repeated at the level of stimulus sequences (mean over
+pairs within each sequence; exact sign-flip test and a bootstrap 95% interval over sequences) and with a mixed model
+(intercept only; mouse groups; a sequence variance component; reported, not part of the reading). A hypothesis is
+read **"supported"** if its Holm p < 0.05 and the sequence-level interval excludes 0 in the predicted direction;
+otherwise **"not supported, informative"** if the gate's power for that test in the calibrated-drift condition was at
+least 0.8, else **"inconclusive"**.
+
+**Secondary, uncorrected.** S1, inverted U: under O-CCA-nr, the corrected prior score at 240 s minus its maximum over
+8 to 60 s, one-sided Wilcoxon over mice (less than 0). S2: the H1 slope with `block_resid` and with `hist6` (a block
+belief predicts block_resid positive; a pure stimulus memory predicts hist6 positive and block_resid flat). S3:
+per-region H1 slopes for regions with at least 10 mice (descriptive). S4: rank correlation across pairs between the
+feasibility budget (pseudo-corrected prior share of pre-stimulus variance over the 5th predicted-variance share of
+RRR at 30 s, raw for O-RRR and nuisance-removed for O-CCA-nr) and the H1-style slope. S6, switch-aligned check, and
+S7, behaviour-fitted prior, as in the plan, only if time allows; if run, they are reported with this label. (The
+plan's S5, d = 10, is dropped: the runner fixes d = 5.)
+
+**Simulation gate** (`33_sim_gate_A21.py`, run before any real-data A21 metric). The A18 simulator on the 16
+recorded MOs tasks, 4 seeds per task (seeds 2100 to 2163), A18 calibrated gains, through the same session analysis.
+Conditions: `nodrift` (calibrated prior, no drift); `lowrank_x1` (calibrated prior and low-rank drift); `perunit_x1`
+(per-unit drift with the prior gain recalibrated, A18 rule, at most 4 updates, to the recorded full-population prior
+score 0.108, fixing the A18 audit finding); `mem1_strong` (no prior, one-trial memory at the A18 B2 gain);
+`mem6` (no prior, six-trial memory at the A20 gain); `null` (no prior, no memory). Rejection rates of the H1 test are
+estimated from 1,000 resampled datasets of 74 pseudo-mice (one simulated session each, drawn with replacement):
+power at alpha = 0.0167 in the prior conditions, false-positive rate at alpha = 0.05 in the no-prior conditions.
+- G0: in `nodrift`, the O-RRR H1 rejection rate is at least 0.9 for at least one metric. If not, H1 and H3 are
+  stopped (reported as such) and H2 and the secondary analyses still run.
+- G1: a metric is eligible if its O-CCA-nr H1 false-positive rate is at most 0.07 in each of `mem1_strong`, `mem6` and
+  `null`.
+- Selection: the eligible metric with the highest O-CCA-nr H1 power in `lowrank_x1` (ties: `perunit_x1`, then the
+  smaller median null interquartile range). If none is eligible, the metric with the lowest maximum false-positive
+  rate is used and H1 and H3 readings are capped at "inconclusive".
+The gate's power for H2 and H3 (side under O-CCA-nr; the H3 difference) in `lowrank_x1` is the power used in their
+readings.
+
+**Development set (exploratory).** The same analysis on the 16 MOs sessions, descriptive only; post hoc additions
+there (the registered P2 recomputed with the selected decoder; the registered P2 at the level of the 5 sequences) are
+labelled post hoc.
+
+**What A21 can and cannot change.** It cannot change the registered P1 to P3 results. It can show whether the
+horizon hypothesis holds once the objective ranks by persistence, in a sample about six times larger with no overlap
+with the registered data. Every reading is reported whichever way it falls. Multiplicity: three primary tests (Holm),
+the gate's rules, and the uncorrected secondary analyses.
+
+## Note 12 (2026-12-03): corrections from the A19, A20 and script 30 part of the 3 December audit (post hoc; record-keeping)
+
+The A19, A20 and script 30 numbers were recomputed independently (the A20 power curve was reproduced: 16.4%, 48.8% and
+83.2% at a rise of 0, 0.10 and 0.19, mean-centred). No reading changes. Corrections:
+- **Power headline.** "80% power only for a rise of about 0.19" quoted the mean-centred estimate, which the A20 note
+  itself says overstates power (it rejects 16% at no rise). The median-centred estimate is 69% at 0.20, and centring
+  at the Hodges–Lehmann estimate (5.1% at no rise) gives 68% at 0.20. The abstract, the report's registered-results
+  paragraph, README and the RESULTS Summary now say power stayed below 80% up to a rise of 0.20.
+- **Interval edge.** The whole-session P2 change appears as [−0.218, 0.002] (registered), [−0.217, 0.000] (A19) and
+  [−0.217, −0.001] (A20 part 6) for the same 13 values: whether the upper end is above or below zero depends only on
+  the bootstrap seed. Stated in RESULTS and the report.
+- **Smaller items.** Effectively independent prior values per session: 30 counting all trials, about 22 over the
+  decoded trials. Current-side gain range 0.14 (not 0.15) to 0.18. "The history control can exclude memories up to
+  six trials" labelled a post hoc inference at the calibrated gains. RESULTS "Done already" now lists A20. The
+  speaker script's 0.159 claim is added to `slides/ERRATA.md`.
+- **Process facts recorded.** `logs/a20/status.txt` records `exit=0` for every stage including the one that crashed
+  (the pre-fix driver bug), so it must not be trusted; each stage's own log is correct. `power_curve.csv` was written
+  by the pre-fix run and finished from the saved curve (disclosed in the A20 note). Two development sessions
+  (ZM_2241, ZM_2245) have identical task arrays (part of the 5-sequence disclosure of note 11).

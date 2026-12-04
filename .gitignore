@@ -24,3 +24,6 @@ data_detrend_q/
 data_detrend_c/
 
 # results folders are committed (all files are small: ~48 MB in total, none over 1 MB)
+
+# A21 (post hoc redesign) derived data
+data_pool/

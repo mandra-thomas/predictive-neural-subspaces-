@@ -59,8 +59,8 @@ of 0.5 to 30\,s and tested, with pre-specified statistics, whether long-horizon 
 block prior. They did not: the prior was decodable from the full population, but there was no evidence that prior
 content rises with horizon (Holm-corrected $p = 0.89$). Post hoc measurements suggest why. The prior's own memory is
 about 12 trials, far shorter than a block, while a session-long drift carries about two orders of magnitude more
-variance, and horizons up to 4\,min selected no prior, in raw or detrended data. With 13 mice the test had 80\%
-power only for a rise of about 0.19, larger than the full population's own prior score. In a simulation calibrated
+variance, and horizons up to 4\,min selected no prior, in raw or detrended data. With 13 mice the test had little power: by the better-calibrated estimate it did not reach 80\% power even for a
+rise of 0.20, about twice the full population's own prior score. In a simulation calibrated
 to the recorded tasks, a prior of the recorded size is found at a 30\,s horizon without drift and lost at every
 horizon to 4\,min with drift of the recorded size, which is consistent with drift as the cause but does not
 establish it. The same simulation shows that a memory of recent
@@ -373,8 +373,10 @@ Section~\ref{sec:decode} it does not by itself establish a representation of the
 $-0.218$ to $0.002$, lies almost entirely below zero. Post hoc (Appendix~\ref{app:a20}), $t$ and Hodges--Lehmann
 intervals reach $+0.029$ and $+0.027$, this bootstrap was estimated to cover 90\% rather than 95\% with 13 mice, and
 its upper end depends on one session ($-0.205$ to $0.032$ without it; Appendix~\ref{app:a19}). The test also had
-little power: with the recorded spread over mice, 80\% power needs a true rise of 0.19, more than the full
-population's prior score. Refitting the subspaces without each test fold left the change negative ($-0.212$
+little power: with the recorded spread over mice, power stayed below 80\% up to a true rise of 0.20 (69\%, median-centred;
+the mean-centred version reaches 80\% at 0.19 but rejects 16\% of the time with no rise), about twice the full
+population's prior score. Whether the bootstrap interval's upper end falls just above or just below zero depends on
+the bootstrap seed ($0.002$, $0.000$ or $-0.001$ in different runs). Refitting the subspaces without each test fold left the change negative ($-0.212$
 [$-0.509$, $-0.029$]). After trial-locked responses were removed the interval lies below zero ($-0.154$ to
 $-0.038$); the test was one-sided for a rise, so this is reported, not tested. Subspace-level prior scores sit near
 the noise floor (Figure~\ref{fig:content}a; 0.054 at 0.5\,s, $-0.046$ at 30\,s, 0.013 for PCA). Post hoc, no rise
@@ -431,7 +433,8 @@ minute. The reason is that blocks alternate: the true block probability, which n
 almost the same memory (13.6 trials), because a signal that changes sign every block or so has lost most of its
 correlation within a quarter of a block. Updating after every stimulus adds a fast part (24\% of the prior's variance,
 memory 2.8 trials) that shortens the memory only slightly. A session therefore holds only about 30 effectively
-independent values of the prior (trials divided by $2\tau_\pi$; task data only).
+independent values of the prior (trials divided by $2\tau_\pi$, counting all trials; about 22 over the trials
+actually decoded; task data only).
 
 \paragraph{The prior carries little variance.} At the population level (session medians), periods of at least
 20\,min explain 22.6\% of the variance of the z-scored activity over all bins and trial-locked responses 8.6\%; the
@@ -1147,7 +1150,7 @@ positive), so the loss depends on drift strength. The cosine-detrended simulated
 \texttt{results\_a20\_longlag\_raw}) reproduced every registered-horizon score (largest difference $4\times10^{-14}$).
 The rule read ``no band selection'': the 60\,s prior score was below the 0.5\,s score by 0.106 ($p = 0.95$) and below
 PCA by 0.081 ($p = 0.85$); Table~\ref{tab:longlag} gives every horizon. Current-side AUC gain was 0.218 at 0.5\,s and
-0.15 to 0.18 from 2\,s to 4\,min (PCA 0.240). Split-half angles were $58.9^\circ$ at 0.5\,s, $65.3^\circ$ at 2\,s
+0.14 to 0.18 from 2\,s to 4\,min (PCA 0.240). Split-half angles were $58.9^\circ$ at 0.5\,s, $65.3^\circ$ at 2\,s
 and $68.0^\circ$ to $68.6^\circ$ from 8\,s to 4\,min, and every longer horizon's subspace sat $67^\circ$ to $72^\circ$
 from the 0.5\,s subspace. For scale, uniformly random 5-dimensional subspaces sit $73.5^\circ$ apart; the
 covariance-matched chance of Section~\ref{sec:results} ($67.9^\circ$) is the relevant floor for the recordings.
@@ -1172,7 +1175,8 @@ $t$ interval in 92.3\%. The amendment named power at $\delta = 0.025$, which is 
 re-calibrated to the recorded previous-side decodability (gains 0.061 and 0.089; 94\% and 96\% of the target). The
 3-trial memory gave a full-population prior score of 0.037 (10 of 16 tasks positive), so it does not mimic the prior
 by the A18 rule; the 6-trial memory gave 0.171 (13 of 16), 158\% of the recordings' session median, so it does. The
-history control removed both ($-0.011$, 5 tasks; 0.003, 8 tasks), so it can exclude memories up to six trials long. In
+history control removed both ($-0.011$, 5 tasks; 0.003, 8 tasks), so (a post hoc inference, at the calibrated gains
+only) it can exclude memories up to six trials long. In
 no simulated condition, with or without a prior, did a median over 16 sessions fall as low as the recordings'
 history-controlled median ($-0.061$), so that recorded value is not matched by the simulation.
 

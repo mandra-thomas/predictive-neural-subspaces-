@@ -74,7 +74,9 @@ recording causes tested, none accounts for most of it; the strictest unit filter
 One candidate explanation for why the hypothesis failed, tested only partly (A18), is variance ranking: lagged RRR keeps the
 directions that predict the most variance, and a large slow signal wins those dimensions before a small one like the
 prior. The registered P2 test shows no evidence of a rise: the bootstrap interval for the mean change (−0.218 to
-0.002) lies almost entirely below zero, so rises larger than a few hundredths are unlikely, but 13 mice under-cover
+0.002) lies almost entirely below zero, so the data give no sign of a rise; but the test had little power (below 80%
+even for a rise of 0.20 by the median-centred estimate, A20), whether the upper end is just above or below zero
+depends on the bootstrap seed, 13 mice under-cover
 and the upper end depends on one session (−0.205 to 0.032 without `4d8c7767`; A19). An earlier wording here ("wider
 than the reference, so modest rises are not excluded") read the interval backwards and was corrected on 25 November.
 
@@ -1083,7 +1085,8 @@ identical numbers, because P2 has the largest p.
 | 0.20 | 86.8% | 69.1% |
 
 Power first reaches 80% at δ = 0.19 when the values are centred at the mean. Centred at the median, it does not
-reach 80% by 0.20. The recorded values are skewed: centring at the mean leaves their median positive, so that version
+reach 80% by 0.20 (69%); centred at the Hodges–Lehmann estimate (the pseudo-median the Wilcoxon test targets; audit
+of 3 December) it rejects 5.1% at δ = 0 and gives 68% at 0.20. The headline is therefore "below 80% up to 0.20". The recorded values are skewed: centring at the mean leaves their median positive, so that version
 rejects 15.6% of the time at δ = 0. The median-centred version is the better-calibrated of the two.
 
 For comparison, the full population's own prior score is 0.108 as a session median.
@@ -1128,7 +1131,7 @@ condition has no prior, and the memory gain was refitted so that previous-side d
 | 6 trials | 0.089 | 96% | 0.171 (13) | 158% | 0.003 (8) | yes | no |
 
 - **What the history control can exclude.** The history control (the last five sides regressed out of the target)
-  removes memories up to six trials long.
+  removes memories up to six trials long (a post hoc inference from M2 not being met, at the calibrated gains only).
 - **A recorded value the simulation does not match.** The recordings' history-controlled median is −0.061. In no
   simulated condition, with or without a prior, did a median over 16 sessions fall that low (probability 0 in 20,000
   draws).
@@ -1163,7 +1166,10 @@ Sources: `infold.json` and `infold_sessions.csv`. The same code with the whole-s
 | 0.5 s | 0.054 [0.005, 0.105] | 0.007 [−0.060, 0.074] |
 | 30 s | −0.046 [−0.154, 0.060] | −0.210 [−0.543, −0.003] |
 | PCA | 0.013 [−0.028, 0.045] | 0.024 [−0.007, 0.055] |
-| 30 s minus 0.5 s (paired null) | −0.099 [−0.217, −0.001] | −0.212 [−0.509, −0.029] |
+| 30 s minus 0.5 s (paired null) | −0.099 [−0.217, −0.001]* | −0.212 [−0.509, −0.029] |
+
+\* The registered interval for the same 13 values is [−0.218, 0.002]; the upper end falls just above or just below
+zero depending only on the bootstrap seed, so "includes zero" is not a stable property of this interval.
 
 - **Reading.** "Whole-session fitting does not explain the negative P2": the in-fold change has 4 of 13 mice
   positive (one-sided p = 0.97).
@@ -1183,7 +1189,7 @@ Sources: `task_sources.json` and `task_sources.csv`. These are session medians.
 | Correlation, prior with block probability | 0.87 |
 | Correlation, prior with mean of the last 5 sides | 0.89 |
 | Correlation, block probability with mean of the last 5 sides | 0.77 |
-| Effectively independent prior values per session (trials divided by twice the timescale) | 30 |
+| Effectively independent prior values per session (trials divided by twice the timescale) | 30 (all trials; about 22 over the decoded trials) |
 
 The prior's short memory therefore comes mainly from blocks alternating, not from updating after each stimulus.
 
@@ -1233,7 +1239,8 @@ cognitive, and it is not explained by any single recording artifact tested.
 Done already: the stationarity control (A12), the engagement, satiety, amplitude and multi-unit checks (A13), the
 amplitude-corrected refits (A14), the same-session second-area run (A15), the detrended refits (A16), and the
 timescale measurements and long-lag sweep (A17 parts 0 to 2), the calibrated simulation and latent-model gate (A18),
-and the one-session sensitivity analysis (A19).
+the one-session sensitivity analysis (A19), and the long-horizon, power, memory, latent-model and in-fold checks
+(A20).
 
 The presented talk is `slides/slides.tex`; the earlier suggested slide outline in this file was superseded by it and
 has been removed.
