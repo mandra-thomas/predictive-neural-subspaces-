@@ -11,10 +11,10 @@ L=logs/a21_fixed
 mkdir -p $L results_a21_sim_fixed
 cp -n results_a21_sim/perunit_calibration.json results_a21_sim_fixed/
 run() { echo "== $* $(date)"; "$@"; local s=$?; echo "== exit=$s $(date)"; return $s; }
-run $P scripts/33_sim_gate_A21.py --stage sweep --n-jobs 14 > $L/gate_sweep.log 2>&1 || exit 1
+run $P scripts/33_sim_gate_A21.py --stage sweep --n-jobs ${NJ:-14} > $L/gate_sweep.log 2>&1 || exit 1
 run $P scripts/33_sim_gate_A21.py --stage gate > $L/gate.log 2>&1 || exit 1
-run $P scripts/34_run_A21.py --set dev --n-jobs 14 > $L/dev_run.log 2>&1 || exit 1
+run $P scripts/34_run_A21.py --set dev --n-jobs ${NJ:-14} > $L/dev_run.log 2>&1 || exit 1
 run $P scripts/35_confirm_A21.py --set dev > $L/dev_confirm.log 2>&1
-run $P scripts/34_run_A21.py --set pool --n-jobs 14 > $L/pool_run.log 2>&1 || exit 1
+run $P scripts/34_run_A21.py --set pool --n-jobs ${NJ:-14} > $L/pool_run.log 2>&1 || exit 1
 run $P scripts/35_confirm_A21.py --set pool > $L/pool_confirm.log 2>&1
 echo "ALL DONE $(date)"

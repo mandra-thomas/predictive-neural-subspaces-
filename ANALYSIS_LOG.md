@@ -162,3 +162,4 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-12-04 12:00 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 screen | A21 fix screen: susceptible pairs dev 4/16, pool 76/456 |
 | 2026-12-04 12:04 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 rerun | A21 fix rerun: 25 pairs (25 done) |
 | 2026-12-04 12:15 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 summary | A21 fix check summary written |
+| 2026-12-04 13:48 | dffbbf2-dirty | 3d83323a46 | 40_run_A22 dev | A22 dev: 16 pairs available; {'done': 16, 'skipped': 0, 'error': 0} |

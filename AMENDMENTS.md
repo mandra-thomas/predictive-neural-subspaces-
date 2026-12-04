@@ -54,6 +54,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A21 | 2026-12-03, before any A21 outcome on simulated or real data | post hoc relative to the registered study; prospectively documented; confirmatory only on a new pool of sessions | Redesigned horizon test (A21) | `pns.a21`, `31_census_pool.py` to `35_confirm_A21.py` |
 | A21 result note | 2026-12-04 (after all A21 stages) | records the A21 readings, deviations and what did not run | Redesigned horizon test (A21) | `results_a21_sim/`, `results_a21_dev/`, `results_a21_pool/` |
 | Note 13 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of the D1 in-fold detrend and its measured effect; S1 recomputed | Redesigned horizon test (A21) | `pns.a21._detrend_fold`, `39_fix_check_A21.py`, `results_a21_fix/` |
+| A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1503,3 +1504,102 @@ H1 and H3 almost certainly stands; `scripts/run_A21_fixed_overnight.sh` re-runs 
 the pool with the fix into `results_a21_*_fixed/` (about 1.5 to 2 h on 14 cores). (2) One session (`a7763417`,
 ibl_witten_20, 5 pool pairs) keeps very large scores after the fix, and also under D0 in one region (GRN), so a
 second, unidentified problem exists there; it is one mouse of 74 and does not move the rank-based tests.
+
+## A22: which history kernel does pre-stimulus activity carry? (written 2026-12-04, before any A22 outcome on pool data; post hoc relative to the registered study, prospectively documented)
+
+**Why.** A21 found that the prior-related signal has no horizon dependence and that horizon selection cannot separate
+a block belief from a memory of recent stimuli (A21 result note; Note 13). A task-only calculation (no neural data)
+shows why: in this task the Bayes-optimal block prior is itself close to a short stimulus memory. Over 20 pool
+sessions its correlation with an exponential memory of past sides with time constant 4 trials has median 0.93, and a
+linear combination of exponential memories with time constants 1 to 64 trials (of past sides and past choices)
+leaves about 10% of its variance (median 0.099 on the development set). "Block belief or stimulus memory?" is therefore
+mostly a question about the shape of the history kernel, and horizon selection is blind to it. A22 asks directly
+which function of the trial history the full pre-stimulus population follows, with targets built so that the
+candidate accounts make different predictions, and sets power in a simulation gate before any pool outcome.
+
+**What was done before this entry was written.** (1) The A22 code (`pns.a22`) was run on the 16 development MOs
+sessions (exploratory, as for A21): corrected R^2 of the ideal prior median 0.009 (mean 0.034); stimulus and choice
+memories decode best at time constants of 1 to 4 trials and are near zero by 16; the four residual targets have
+medians between -0.0004 and 0.0015; in all 16 sessions a choice model with memories of past sides and past choices
+beats the ideal prior by cross-validated likelihood (median 0.021 nats per trial). (2) The decoder was debugged and
+calibrated on pool activity rotated in trial order (alignment with the task destroyed): with a fixed ridge of 1 the
+full-population decoder overfits (null R^2 -0.1 to -0.3), so the penalty is chosen by inner cross-validation per
+target column; features are z-scored then clipped at 4 SD and the smallest penalty is 10^1.5, because two pairs gave
+held-out R^2 of -12 and -108 from a few non-stationary trials otherwise; the planted amplitude was calibrated on 24
+rotated pairs. (3) During that debugging one command also scored the unrotated features of one pool pair
+(64977c74, CA1); its output was filtered out unseen. No other A22 target has been scored on real, unrotated pool
+activity. The A21 pool results (prior and hist6 decodable from 5-dimensional subspaces at corrected R^2 about 0.02;
+block_resid about 0) were known.
+
+**Data.** Development: the 16 MOs sessions (exploratory). Confirmatory: the 456 included A21 pool pairs (74 mice, 12
+stimulus sequences), unchanged.
+
+**Session analysis** (`pns.a22.analyse_session`; seed from the pair key, salt "a22").
+- *Trials*: masked trials with finite pre-stimulus windows (-0.6 to -0.1 s from stimulus onset), from trial 30 on.
+- *Features*: square-root spike counts of every unit in that window, z-scored over the analysed trials, clipped at
+  +-4 SD. No subspace, no nuisance regression.
+- *Behaviour model* (choices only, never neural data): logistic regression of the choice on one indicator per
+  nonzero signed contrast plus a history term, fitted on trials from 30 on. History families: none; ideal (logit of
+  the ideal prior); stim (one exponential memory of past sides); act (one of past choices); both (one of each). Time
+  constants from TAUS = 1, 2, 4, 8, 16, 32, 64 trials; families and time constants compared by 5-fold contiguous
+  cross-validated log-likelihood. The best "both" model defines the behaviour prior and simulates pseudo-session
+  choices.
+- *Targets* (real sequence and 100 pseudo-sessions; pseudo block structure and sides from `pns.prior.pseudo_sides`,
+  pseudo choices simulated from the behaviour model with the real contrast magnitudes): `prior` (ideal);
+  `beh_prior`; `stim_tau` and `act_tau` for every tau in TAUS (exponential memory of trials before t);
+  `bayes_resid` (prior minus its least-squares fit on all 14 memories, the nonlinear Bayesian part); `act_resid`
+  (act_4 minus its fit on the 7 stimulus memories, choice memory beyond stimulus memory, driven by errors);
+  `stim_resid` (stim_4 minus its fit on the 7 choice memories); `long_resid` (stim_32 minus its fit on stimulus and
+  choice memories with tau <= 8). Residuals are computed per sequence, real and pseudo alike.
+- *Decoder*: ridge, 20 contiguous chunks in 5 folds with a 3-trial embargo, features detrended inside each training
+  fold on the slow cosine basis (`pns.a21._detrend_fold`, ridge 1), centred on the training trials; penalty chosen
+  per target column from 10^1.5 to 10^5 (8 values) by 4-fold contiguous inner cross-validation. Score: pooled
+  out-of-fold R^2; corrected score = real minus the median of the 100 pseudo scores.
+
+**Simulation gate** (`41_gate_A22.py`, before the pool run). Each pool pair's real activity is rotated by a random
+offset of at least 100 trials, re-z-scored and clipped, and a signal is planted along a random direction with per-unit
+amplitude 0.045 (realistic: median planted corrected R^2 about 0.01 to 0.02, as the development set's prior) or 0.06
+(strong). Conditions: null (nothing), short (stim_2), ideal (prior), long (stim_32), act (act_8), beh (behaviour
+prior). 1,000 resamples of 74 mice with replacement; the registered mouse-level test below at alpha 0.05.
+- A test is *eligible* for a positive reading if its rejection rate is at most 0.10 in every condition where its
+  effect is absent by construction, at both amplitudes (K1: null, short, long, act, beh; K2: null, short, ideal,
+  long; K3: null, act; K4: null, short, act; K5: null, two-sided).
+- A test is *powered* if it rejects in at least 0.80 of resamples in its target condition at amplitude 0.045 (K1
+  ideal, K2 act, K3 short, K4 long, K5 beh; K5 is also reported for the opposite sign under ideal).
+- The gate also reports whether the median timescale profiles (stim_tau, act_tau) peak where the plant puts them.
+
+**Confirmatory tests** (pool; `42_confirm_A22.py`). Per pair the corrected R^2; per mouse the mean over its pairs.
+- K1 `bayes_resid` > 0: activity carries the Bayesian (nonlinear) part of the ideal prior beyond any linear memory
+  of past sides and choices.
+- K2 `act_resid` > 0: activity carries a memory of the mouse's own choices beyond the stimulus memory.
+- K3 `stim_resid` > 0: activity carries a memory of past stimuli beyond the choice memory.
+- K4 `long_resid` > 0: activity carries memory over more than about 8 trials beyond the short memories.
+- K5 `beh_prior` minus `prior` (two-sided): which prior the activity follows better, the mouse's fitted one or the
+  ideal observer's.
+
+Mouse-level one-sided Wilcoxon signed-rank (K5 two-sided), Holm over K1 to K5. Robustness, reported with every test:
+the sequence-level mean with a bootstrap 95% interval and sign-flip p, and a mixed model (pair within mouse) as in
+A21. Readings: *supported* if Holm p < 0.05 and the test is eligible; *not supported* if Holm p >= 0.05 and the test is
+powered; *inconclusive* otherwise (a positive result from an ineligible test, or a null result from an unpowered
+one).
+
+**Secondary (descriptive unless stated).** S1 timescale profiles: the median over mice of the corrected R^2 of
+stim_tau and act_tau at every tau, with mouse-level Wilcoxon > 0 at each tau (uncorrected; descriptive). S2
+behaviour: per session, the cross-validated log-likelihood of none, ideal, stim, act and both; the share of sessions
+where "both" beats "ideal"; the distribution of fitted time constants. S3 neural against behavioural timescale: per
+mouse, the centroid time constant of the act profile (tau weighted by the positive part of the corrected R^2) against
+the mouse's median behavioural choice time constant (Spearman). S4 block-switch-aligned trajectories: the held-out
+prior-decoder output, averaged over real biased-to-biased switches (-10 to +30 trials, signed towards the new block),
+against the same average of the ideal prior, the behaviour prior and stimulus memories of tau 1, 4, 16 and 64:
+which candidate's trajectory correlates best with the neural one over offsets 0 to 30. S5 corrected R^2 of `prior`
+and `beh_prior` themselves (> 0, Wilcoxon), and by region (descriptive).
+
+**What would change the conclusion.** If K1 is supported, activity carries a block belief that no linear memory
+explains. If K1 is not supported but powered, the prior-related signal is consistent with a linear memory of recent
+trials; K2 and K3 then say whether that memory is of stimuli, of the mouse's own choices or both, S1 and S3 say over
+how many trials, and K5 says whether it follows the mouse's prior or the ideal observer's. If K1 is unpowered, A22
+cannot tell a Bayesian block belief from a short memory at these signal sizes, and that is the finding.
+
+**Rules.** The pool run (`40_run_A22.py --set pool`) starts only after this entry and the gate are committed; the
+gate's eligibility is read from `results_a22_gate/gate.json` by `42_confirm_A22.py`; the confirmatory analysis runs
+once, on every included pair.
