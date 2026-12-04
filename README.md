@@ -199,6 +199,8 @@ followed is `reports/overnight_plan_2026-12-03.md`.
 | `35_confirm_A21.py` | A21 | H1 to H3 with Holm, sequence-level and mixed-model robustness, the readings, and secondaries S1 to S4. Refuses to run on the pool until every pair has a status and every included pair is analysed. Writes `results_a21_{set}/confirm.json` |
 | `36_dev_posthoc_A21.py` | A21 Stage 4, post hoc | Registered P2 recomputed with the gate-selected decoder (with a reproduction check of the registered decoder) and at the level of the 5 stimulus sequences. Writes `results_a21_dev/posthoc.json` |
 | `38_figures_A21.py` | A21 figure; reads committed results only | `report/figures/rfig_a21_profiles.pdf` (pool horizon profiles per target and objective) |
+| `39_fix_check_A21.py` | post hoc (note 13) | Size of the D1 in-fold detrend bug: `screen` (task timing only), `rerun` (affected pairs with the fix, into `results_a21_fix/`), `summary` (tests with fixed pairs swapped in or susceptible pairs dropped; S1 with the mean). Writes `results_a21_fix/` |
+| `run_A21_fixed_overnight.sh` | post hoc (note 13) | Full rerun of the gate, development set and pool with the fix into `results_a21_*_fixed/` (`PNS_A21_SUFFIX=_fixed`); about 1.5 to 2 h on 14 cores |
 | `37_isolated_per_unit_A14.py` | post hoc (audit of 3 December) | Per-unit isolated-spike fraction for A14 (the stored column is per session). Writes `results/a14/isolated_per_unit.csv` |
 
 ```bash

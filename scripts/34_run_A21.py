@@ -9,6 +9,7 @@ Per pair it writes {key}_scores.parquet, {key}_slopes.parquet, {key}_spectra.par
 pairs are skipped. It prints and logs counts only, never an outcome summary (A21 rule 5).
 """
 import argparse
+import os
 import json
 import time
 
@@ -17,6 +18,9 @@ import numpy as np
 from pns.a21 import analyse_session
 from pns.config import ROOT, load_config, load_frozen, session_seed
 from pns.runner import load_npz, log_run, write_json
+
+# Output-folder suffix for the post hoc fixed rerun (PNS_A21_SUFFIX=_fixed); empty for the committed A21 run.
+SUF = os.environ.get("PNS_A21_SUFFIX", "")
 
 
 def jobs_for(which: str, cfg: dict) -> list[tuple[str, str, dict]]:
@@ -54,7 +58,7 @@ def main():
     ap.add_argument("--n-jobs", type=int, default=14)
     args = ap.parse_args()
     cfg = load_config()
-    out_dir = ROOT / f"results_a21_{args.set}" / "sessions"
+    out_dir = ROOT / f"results_a21_{args.set}{SUF}" / "sessions"
     out_dir.mkdir(parents=True, exist_ok=True)
     jobs = jobs_for(args.set, cfg)
     from joblib import Parallel, delayed

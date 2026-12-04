@@ -40,6 +40,11 @@ N_PSEUDO = 100
 HIST_K = 6
 N_CHUNKS, N_FOLDS, EMBARGO_TRIALS = 20, 5, 3
 RIDGE_DEC = 1.0                                         # registered decoder ridge
+# In-fold detrend ridge on the cosine coefficients (fix of 4 December 2026, post hoc). The A21 confirmatory run used
+# an unpenalised fit (0.0), which extrapolates when decoded trials stop minutes before the end of the recording epoch
+# that the cosine basis spans (AMENDMENTS.md, A21 result note, deviation 2). Set to 0.0 to reproduce the committed
+# results_a21_* outputs; 1.0 matches the nuisance-removal ridge.
+DETREND_RIDGE = 1.0
 C_LOGIT = 1.0                                           # registered logistic C
 OBJECTIVES = ("rrr", "rrr_nr", "cca_nr")
 R2_TARGETS = ("prior", "block_resid", "hist6")
@@ -173,10 +178,17 @@ def hist_mean(side: np.ndarray, tr: np.ndarray) -> np.ndarray:
 
 
 # ============================================================================ decoders and metrics
-def _detrend_fold(F: np.ndarray, C: np.ndarray, tr: np.ndarray) -> np.ndarray:
-    """Remove, from every row of F, its least-squares fit on [1, C] estimated on rows tr only."""
+def _detrend_fold(F: np.ndarray, C: np.ndarray, tr: np.ndarray, ridge: float | None = None) -> np.ndarray:
+    """Remove, from every row of F, its fit on [1, C] estimated on rows tr only: ridge on the cosine coefficients
+    (DETREND_RIDGE unless given; the intercept is not penalised), plain least squares if the ridge is 0."""
+    ridge = DETREND_RIDGE if ridge is None else ridge
     H = np.column_stack([np.ones(len(C)), C])
-    beta = np.linalg.lstsq(H[tr], F[tr], rcond=None)[0]
+    if ridge <= 0:
+        beta = np.linalg.lstsq(H[tr], F[tr], rcond=None)[0]
+    else:
+        P = ridge * np.eye(H.shape[1])
+        P[0, 0] = 0.0
+        beta = np.linalg.solve(H[tr].T @ H[tr] + P, H[tr].T @ F[tr])
     return F - H @ beta
 
 

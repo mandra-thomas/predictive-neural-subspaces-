@@ -53,6 +53,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | Note 12 | 2026-12-03 | corrections from the A19/A20/script 30 part of the same audit | (throughout) | none |
 | A21 | 2026-12-03, before any A21 outcome on simulated or real data | post hoc relative to the registered study; prospectively documented; confirmatory only on a new pool of sessions | Redesigned horizon test (A21) | `pns.a21`, `31_census_pool.py` to `35_confirm_A21.py` |
 | A21 result note | 2026-12-04 (after all A21 stages) | records the A21 readings, deviations and what did not run | Redesigned horizon test (A21) | `results_a21_sim/`, `results_a21_dev/`, `results_a21_pool/` |
+| Note 13 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of the D1 in-fold detrend and its measured effect; S1 recomputed | Redesigned horizon test (A21) | `pns.a21._detrend_fold`, `39_fix_check_A21.py`, `results_a21_fix/` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1462,3 +1463,43 @@ slope is never significantly positive and its median is negative, while O-RRR's 
 direction does not follow from the generating model under the persistence-ranked objective. Together with G1, this
 means a horizon slope cannot identify a block prior at these signal sizes.
 
+
+## Note 13 (2026-12-04): the D1 detrend fix and how much it mattered (post hoc; after the A21 confirmatory run)
+
+**Fix.** `pns.a21._detrend_fold` now fits the in-fold trend with a ridge of 1 on the cosine coefficients
+(`DETREND_RIDGE = 1.0`, the nuisance-removal ridge; the intercept is unpenalised). The cause of the old failure:
+the cosine basis spans the whole recording epoch, but in some sessions the decoded trials stop or thin out minutes
+before the epoch ends, so the unpenalised fit is poorly constrained there and extrapolates onto the held-out final
+chunk. `DETREND_RIDGE = 0.0` reproduces the committed `results_a21_*` outputs. Test:
+`test_detrend_fold_does_not_extrapolate_when_trials_end_early`. The same function serves D1, D2, the side AUC gain
+(H2) and CAP (training rows only, unaffected).
+
+**How widespread** (`39_fix_check_A21.py --stage screen`, task timing only, no outcome). With pure-noise features
+the old fit put a trend above 3 SD on held-out trials in 4 of 16 development pairs and 76 of 456 pool pairs (above
+10 SD in 2 and 18; up to 300 SD). This is wider than the 3 visible blow-ups recorded in the A21 result note.
+
+**How much it changed the results** (`--stage rerun --cut 10`, then `--stage summary`; `results_a21_fix/`). The 20
+worst pairs (2 development, 18 pool) and 5 unaffected control pairs were re-run with the fix, same seeds. The control
+pairs changed by at most 0.001 in any slope. Pool, mouse median slope / mice in the predicted direction / Holm p:
+
+| Test | Committed | 18 worst pairs re-run with the fix | All 76 susceptible pairs dropped (65 mice) |
+|---|---|---|---|
+| H1 prior | +0.0002 / 38 of 74 / 0.91 | +0.0003 / 39 of 74 / 0.77 | +0.0005 / 35 of 65 / 0.70 |
+| H2 current side | −0.0005 / 52 of 74 / 0.002 | −0.0006 / 52 of 74 / 0.001 | −0.0005 / 44 of 65 / 0.007 |
+| H3 O-CCA-nr minus O-RRR | −0.0001 / 36 of 74 / 0.91 | +0.0000 / 37 of 74 / 0.77 | +0.0003 / 35 of 65 / 0.70 |
+
+The H2 sequence interval excludes zero in every version (fixed: −0.0009 to −0.0001; susceptible dropped: −0.0008
+to −0.00001). No reading changes. The means and mixed-model estimates move (H1 mouse mean 0.0081 committed, 0.0044
+fixed), as expected from outliers. On the development set the bug drove the means entirely (H1 mouse mean −0.74
+committed, +0.001 fixed) while medians and readings did not change.
+
+**S1 corrected.** With the mean over 8 to 60 s in place of the maximum, the pool shows no inverted U: 40 of 74 mice
+below zero, p = 0.40 (the registered maximum version gave p = 6e-9 from the selection bias alone). The development
+set gives p = 0.03 (9 of 13; descriptive). `35_confirm_A21.py` now also reports `S1_mean_post_hoc`.
+
+**Not covered here.** (1) The gate was not re-run with the fixed D1. Its false-positive failure is driven by the
+six-trial-memory condition, where the registered decoder D0, which has no detrend, also reached 0.99, so the cap on
+H1 and H3 almost certainly stands; `scripts/run_A21_fixed_overnight.sh` re-runs the gate, the development set and
+the pool with the fix into `results_a21_*_fixed/` (about 1.5 to 2 h on 14 cores). (2) One session (`a7763417`,
+ibl_witten_20, 5 pool pairs) keeps very large scores after the fix, and also under D0 in one region (GRN), so a
+second, unidentified problem exists there; it is one mouse of 74 and does not move the rank-based tests.

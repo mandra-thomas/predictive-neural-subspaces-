@@ -159,3 +159,6 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-12-04 03:44 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 451 pairs available; {'done': 85, 'skipped': 366, 'error': 0} |
 | 2026-12-04 03:55 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 456 pairs available; {'done': 5, 'skipped': 451, 'error': 0} |
 | 2026-12-04 03:55 | 3a057b2-dirty | 3d83323a46 | 35_confirm_A21 pool | A21 H1: inconclusive (no metric passed the false-positive gate); H2: supported; H3: inconclusive (no metric passed the false-positive gate) |
+| 2026-12-04 12:00 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 screen | A21 fix screen: susceptible pairs dev 4/16, pool 76/456 |
+| 2026-12-04 12:04 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 rerun | A21 fix rerun: 25 pairs (25 done) |
+| 2026-12-04 12:15 | fc68f99-dirty | 3d83323a46 | 39_fix_check_A21 summary | A21 fix check summary written |

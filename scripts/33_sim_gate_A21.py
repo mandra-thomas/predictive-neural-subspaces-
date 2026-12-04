@@ -16,6 +16,7 @@ Stages: perunit_cal (recalibrate the per-unit regime's prior gain to the recorde
         sweep (6 conditions x 64 seeds), gate (rates, selection) -> results_a21_sim/
 """
 import argparse
+import os
 import importlib.util
 import json
 import time
@@ -29,7 +30,10 @@ from pns.a21 import analyse_session
 from pns.config import ROOT, load_config
 from pns.runner import log_run
 
-OUT = ROOT / "results_a21_sim"
+# Output-folder suffix for the post hoc fixed rerun (PNS_A21_SUFFIX=_fixed); empty for the committed A21 run.
+SUF = os.environ.get("PNS_A21_SUFFIX", "")
+
+OUT = ROOT / f"results_a21_sim{SUF}"
 SEEDS = list(range(2100, 2164))                     # 64 seeds: task (seed - 2100) mod 16, 4 per task
 CAL_SEEDS = list(range(900, 916))                   # the A18 calibration seeds
 N_RESAMPLE = 1000

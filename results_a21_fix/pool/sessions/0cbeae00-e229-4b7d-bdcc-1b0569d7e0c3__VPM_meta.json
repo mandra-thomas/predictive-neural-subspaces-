@@ -1,0 +1,22 @@
+{
+  "key": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3__VPM",
+  "subject": "CSHL055",
+  "region": "VPM",
+  "sequence_id": "1a99842a10",
+  "eid": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+  "T": 9124,
+  "p": 21,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.2452333624683889,
+  "n_trials_r2": 527,
+  "n_trials_block": 475,
+  "n_trials_side": 473,
+  "prior_share_raw": -0.0012077100494588783,
+  "prior_share_nr": -0.000427515862638189,
+  "fixed": true
+}

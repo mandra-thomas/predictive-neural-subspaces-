@@ -102,3 +102,20 @@ def test_slope_is_linear_in_log2_lag():
     lags = np.array([0.5, 1, 2, 4, 8])
     vals = (2.0 * np.log2(lags) + 1)[:, None]
     assert np.isclose(_slope(vals, lags)[0], 2.0)
+
+
+def test_detrend_fold_does_not_extrapolate_when_trials_end_early():
+    """Trials cover only the first 90% of the epoch the cosine basis spans; the held-out final chunk must not get a
+    trend far outside the data's scale (the unpenalised fit did, in session 1e45d992)."""
+    from pns.a21 import _detrend_fold
+    from pns.timescales import cosine_design
+    rng = np.random.default_rng(3)
+    n = 400
+    t = np.sort(rng.uniform(0, 0.9 * 80, n))                 # minutes; epoch is 80 min
+    C = cosine_design(t, 0.0, 80.0)
+    F = rng.standard_normal((n, 5))
+    tr = np.arange(n - 40)
+    fitted = F - _detrend_fold(F, C, tr)
+    assert np.abs(fitted[n - 40:]).max() < 3.0
+    fitted0 = F - _detrend_fold(F, C, tr, ridge=0.0)
+    assert np.abs(fitted0[:n - 40]).max() < 3.0               # the old fit is fine inside the training range

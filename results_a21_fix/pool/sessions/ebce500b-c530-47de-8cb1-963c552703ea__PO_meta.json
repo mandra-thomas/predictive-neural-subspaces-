@@ -1,0 +1,22 @@
+{
+  "key": "ebce500b-c530-47de-8cb1-963c552703ea__PO",
+  "subject": "MFD_09",
+  "region": "PO",
+  "sequence_id": "21a72942d0",
+  "eid": "ebce500b-c530-47de-8cb1-963c552703ea",
+  "T": 11580,
+  "p": 144,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 1.0
+  },
+  "nuisance_r2": 0.26102685317357777,
+  "n_trials_r2": 398,
+  "n_trials_block": 325,
+  "n_trials_side": 358,
+  "prior_share_raw": 0.00598862186338033,
+  "prior_share_nr": 0.0011355631000023961,
+  "fixed": true
+}

@@ -1339,7 +1339,11 @@ data. D1 removes slow trends inside each training fold with an unpenalised least
 held-out chunk is the session's last stretch, that fit extrapolates beyond the training trials: the training design's
 condition number is 1,380, against 14 for the whole session, and the fitted trend reaches 190 standard deviations at
 the final trial. The problem appears in 36 of the 384 simulated sessions, all built on two of the 16 recorded tasks (this one and `2e6e179c`), and in 3 of the 456 pool pairs. The registered pipeline was not changed after the gate (see the A21 result
-note in `AMENDMENTS.md`).
+note in `AMENDMENTS.md`). **Update, 4 December (post hoc, `AMENDMENTS.md` note 13).** The bug was fixed (a ridge
+on the in-fold trend fit) and its reach measured: 76 of the 456 pool pairs were susceptible to some degree. Re-running
+the 20 worst pairs with the fix, or dropping all 76 susceptible pairs, leaves every reading unchanged (H1 Holm 0.77
+or 0.70; H2 Holm 0.001 or 0.007 with the sequence interval still excluding zero; H3 Holm 0.77 or 0.70). Only the
+means and mixed-model estimates moved.
 
 **Registered P2, re-examined (post hoc).**
 - *With D1 in place of the registered decoder.* The registered 30 s minus 0.5 s change has a median of −0.073 over mice
@@ -1385,7 +1389,7 @@ mice was taken.
 - *S1, inverted U.* The prior's score at 4 min is below its best value between 8 and 60 s (p = $6\times10^{-9}$). This
   test turned out to be uninformative by construction (noticed after the run, post hoc). The maximum of four noisy
   values exceeds a single further value most of the time even when the profile is flat, which is what the profiles
-  above show. It should not be read as evidence of a peak.
+  above show. It should not be read as evidence of a peak. Recomputed with the mean over 8 to 60 s in place of the maximum, there is no inverted U (40 of 74 mice below zero, p = 0.40; note 13).
 - *S2, which content is there.* The block-beyond-memory slope has a median of +0.0005 (40 of 74 mice, p = 0.12). The
   six-trial-memory slope has a median of −0.0006 (36 of 74, p = 0.59; the sequence-level sign-flip p is 0.046, one
   of several uncorrected tests).

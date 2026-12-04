@@ -17,6 +17,7 @@ Secondary (uncorrected): S1 inverted U, S2 block_resid and hist6 slopes, S3 per-
 S4 budget-slope rank correlations.
 """
 import argparse
+import os
 import hashlib
 import itertools
 import json
@@ -27,6 +28,9 @@ from scipy.stats import spearmanr, wilcoxon
 
 from pns.config import ROOT, load_config
 from pns.runner import log_run
+
+# Output-folder suffix for the post hoc fixed rerun (PNS_A21_SUFFIX=_fixed); empty for the committed A21 run.
+SUF = os.environ.get("PNS_A21_SUFFIX", "")
 
 
 def corrected_slopes(sl: pd.DataFrame) -> pd.DataFrame:
@@ -95,7 +99,7 @@ def test(df: pd.DataFrame, col: str, sign: int, rng) -> dict:
 
 
 def load(which: str):
-    base = ROOT / f"results_a21_{which}" / "sessions"
+    base = ROOT / f"results_a21_{which}{SUF}" / "sessions"
     sl = pd.concat([pd.read_parquet(f) for f in sorted(base.glob("*_slopes.parquet"))])
     sc = pd.concat([pd.read_parquet(f) for f in sorted(base.glob("*_scores.parquet"))])
     sp = pd.concat([pd.read_parquet(f) for f in sorted(base.glob("*_spectra.parquet"))])
@@ -125,7 +129,7 @@ def completeness():
             failed.append({"key": key, "reason": s.get("reason", "")})
             continue
         included += 1
-        done += (ROOT / "results_a21_pool" / "sessions" / f"{key}_meta.json").exists()
+        done += (ROOT / f"results_a21_pool{SUF}" / "sessions" / f"{key}_meta.json").exists()
     return {"n_pairs": len(pool["pairs"]), "missing_status": missing, "failed_or_excluded": failed,
             "included": included, "analysed": done}
 
@@ -140,8 +144,8 @@ def main():
         if comp["missing_status"] or comp["analysed"] < comp["included"]:
             raise SystemExit(f"pool incomplete: {len(comp['missing_status'])} pairs without status, "
                              f"{comp['included'] - comp['analysed']} included pairs not analysed. Not computing.")
-    gate = json.loads((ROOT / "results_a21_sim" / "gate.json").read_text())
-    rates = pd.read_csv(ROOT / "results_a21_sim" / "gate_rates.csv")
+    gate = json.loads((ROOT / f"results_a21_sim{SUF}" / "gate.json").read_text())
+    rates = pd.read_csv(ROOT / f"results_a21_sim{SUF}" / "gate_rates.csv")
     metric = gate["selected_metric"]
     sl, sc, sp, meta = load(args.set)
     info = meta.set_index("key")[["subject", "sequence_id", "region"]]
@@ -186,6 +190,12 @@ def main():
         m = u.groupby("subject")["u"].mean()
         sec["S1_inverted_u"] = {"mouse_mean": float(m.mean()), "n_mice": int(len(m)),
                                 "p_less": float(wilcoxon(m.to_numpy(), alternative="less").pvalue)}
+        # post hoc (4 December): the maximum of four noisy values exceeds a fifth by construction; the mean does not
+        u2 = (piv[480] - piv[[16, 30, 60, 120]].mean(1)).rename("u").to_frame().join(info)
+        m2 = u2.groupby("subject")["u"].mean()
+        sec["S1_mean_post_hoc"] = {"mouse_mean": float(m2.mean()), "mouse_median": float(m2.median()),
+                                   "n_mice": int(len(m2)),
+                                   "p_less": float(wilcoxon(m2.to_numpy(), alternative="less").pvalue)}
     for tgt in ("block_resid", "hist6"):
         d = cs[(cs.target == tgt) & (cs.metric == metric)]
         sec[f"S2_{tgt}"] = test(d, "cca_nr", +1, rng)
@@ -206,7 +216,7 @@ def main():
     res["secondary"] = sec
     if args.set == "pool":
         res["completeness"] = completeness()
-    out = ROOT / f"results_a21_{args.set}" / "confirm.json"
+    out = ROOT / f"results_a21_{args.set}{SUF}" / "confirm.json"
     out.write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps({h: {k: res[h][k] for k in ("mouse_mean", "p", "p_holm", "reading", "sequence_ci")}
                       for h in ("H1", "H2", "H3")}, indent=1))
