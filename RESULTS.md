@@ -509,7 +509,8 @@ where a unit's spikes are 10% smaller than usual, it fires about 16% more, since
 
 One known mechanism that could produce this sign is burst attenuation: spikes shrink during bursts and fast firing,
 an effect of rate on amplitude. The post hoc check therefore used only isolated spikes, each at least 50 ms after the same unit's previous
-spike (a median of 51% of each session's spikes, range 40 to 67%; an earlier version said "46.5% of each unit's
+spike (a median of 51% of each session's spikes, range 40 to 67%; per unit, a median of 69% of each unit's spikes,
+`results/a14/isolated_per_unit.csv`, script 37; an earlier version said "46.5% of each unit's
 spikes", but the stored fraction is one value per session, and 46.5% was the value of the session with the most
 units). The coupling is still negative (mean $-1.32$, median $-0.97$, p = 0.98), so burst attenuation does not hide a
 positive detection coupling, and it also does not explain the negative sign, which remains unexplained.
@@ -764,6 +765,22 @@ subspace and PCA (paired-null differences, one-sided Wilcoxon over 13 mice, p < 
 - quadratic copy, 60 s over PCA: 6 of 13 mice, p = 0.53.
 
 The reading is **no band selection**.
+
+**Current side per lag (requested by A17 part 2, not reported until the audit of 3 December).** Corrected
+current-side AUC (mouse means, 95% intervals; `results/a17/longlag_{c,q}.csv`). As in the registered data, it is
+highest at 0.5 s, falls by about 0.05 by 2 s, and then stays flat to 4 min, below PCA and the random subspace.
+
+| Subspace | Cosine detrend | Quadratic detrend |
+|---|---|---|
+| RRR 0.5 s | 0.260 [0.192, 0.326] | 0.218 [0.159, 0.276] |
+| RRR 2 s | 0.214 [0.163, 0.268] | 0.180 [0.137, 0.223] |
+| RRR 8 s | 0.211 [0.146, 0.281] | 0.167 [0.111, 0.232] |
+| RRR 30 s | 0.200 [0.138, 0.268] | 0.182 [0.128, 0.240] |
+| RRR 60 s | 0.189 [0.136, 0.243] | 0.169 [0.119, 0.221] |
+| RRR 2 min | 0.190 [0.124, 0.258] | 0.153 [0.075, 0.227] |
+| RRR 4 min | 0.204 [0.143, 0.266] | 0.171 [0.112, 0.233] |
+| PCA | 0.265 [0.201, 0.327] | 0.224 [0.154, 0.294] |
+| Random | 0.249 [0.180, 0.316] | 0.254 [0.196, 0.313] |
 
 **A prediction not confirmed at this precision.** A17 predicted that the corrected prior would fall with lag, roughly following the fraction
 still predictable, and reach about zero by 2 minutes. It did not. In the cosine copy it is flat at 0.03 to 0.05 from
@@ -1201,8 +1218,13 @@ Taking A12 to A16 together:
   cluster assignment and rigid probe motion (A13), spike-amplitude change and detection loss (A14). The
   session-permutation tests (probe motion, pupil) had little power against ramp-shaped signals, so for those the
   accurate statement is that the tests could not tell, not that the causes explain little. Whether `spikes.depths`
-  are in drift-registered coordinates, which A13 said it would check and report, was never established; if they
-  are, the rigid-shift test may be blind to motion that was already corrected.
+  are in drift-registered coordinates, which A13 said it would check and report, was checked on 3 December from
+  source code and remains unresolved: the ALF export (phylib `EphysAlfCreator.make_depths`, called by ibllib
+  `ks2_to_alf`) computes depths from static channel positions weighted by each spike's first principal-component
+  features and never applies `drift.um.npy`; but Kilosort 2.5-style registration ("datashift") shifts the raw
+  data before detection, so those features, and hence the depths, may already be in registered coordinates. The
+  ibl-sorter source and the IBL white paper were not read. If the depths are registered, the rigid-shift test may
+  be blind to motion that was already corrected.
 - **The main unresolved challenge.** In the 5 sessions that keep 20 or more units stable in both rate and amplitude,
   elapsed-time decoding falls from 0.73 to 0.49 in the same sessions, while PCA falls from 0.68 to 0.43. Separating "fewer
   units" from "the mode lives in unstable units" needs matched-unit-count, stability-stratified resampling, which has not
