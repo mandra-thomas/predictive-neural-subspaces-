@@ -59,7 +59,7 @@ of 0.5 to 30\,s and tested, with pre-specified statistics, whether long-horizon 
 block prior. They did not: the prior was decodable from the full population, but there was no evidence that prior
 content rises with horizon (Holm-corrected $p = 0.89$). Post hoc measurements suggest why. The prior's own memory is
 about 12 trials, far shorter than a block, while a session-long drift carries about two orders of magnitude more
-variance, and horizons up to 4\,min selected no prior, in raw or drift-removed data. With 13 mice the test had 80\%
+variance, and horizons up to 4\,min selected no prior, in raw or detrended data. With 13 mice the test had 80\%
 power only for a rise of about 0.19, larger than the full population's own prior score. In a simulation calibrated
 to the recorded tasks, a prior of the recorded size is found at a 30\,s horizon without drift and lost at every
 horizon to 4\,min with drift of the recorded size, which is consistent with drift as the cause but does not
@@ -128,7 +128,9 @@ for its contrast, and $t^{\mathrm{on}}_k$ for the stimulus onset time.
 between 0.2 and 0.8 in uncued blocks whose lengths are drawn from an exponential distribution with mean 60 trials,
 redrawn until they fall between 20 and 100 trials. A mouse that tracks the block can beat chance on 0\% trials, so a
 running belief about the block is behaviourally useful; that belief is what the block prior models. In these sessions
-the median completed block lasted 46 trials, or 3.6\,min (215 completed blocks).
+the median completed block lasted 46 trials, or 3.6\,min (215 completed blocks). IBL reuses pre-generated stimulus
+sequences: the 16 sessions use only 5 distinct sequences (groups of 6, 5 and 3 sessions and two singletons), so the
+same blocks recur across sessions.
 
 \paragraph{Data.} I used the public IBL Brain-Wide Map release \citep{ibl2025bwm} (aggregate tag
 \texttt{2024\_Q2\_IBL\_et\_al\_BWM}, spike-sorting revision 2024-05-06), keeping units that pass all of IBL's
@@ -155,7 +157,7 @@ about a minute, and the dominant slow variation unfolds over tens of minutes.
     Registered prediction horizons $\Delta$ & 0.5, 2, 8, 30\,s (1, 4, 16, 60 bins) & design \\
     Stimulus-to-stimulus interval & 3.9\,s & \texttt{timescales.json} \\
     Prior's integrated timescale, per trial & 12.2 trials (IQR 10.9--13.8) & same \\
-    Prior's integrated timescale, per 0.5\,s bin & 67\,s (IQR 55--75), i.e.\ 16.9 trials & same \\
+    Prior's integrated timescale, per 0.5\,s bin & 67\,s (IQR 55--75), about 13 trials at the mean 5.1\,s interval & same \\
     Completed block & 46 trials, 3.6\,min & same \\
     Post hoc horizons & 60\,s, 2\,min, 4\,min & post hoc config \\
     Slow component removed by detrending & periods $\ge 20$\,min & post hoc detrending \\
@@ -295,9 +297,12 @@ and contrasts between horizons are corrected by the null of the same paired diff
 the real score exceeds the null median by 0.05 on that decoder's scale; it is not 5\% of variance explained.
 
 \paragraph{Two limitations of the correction.} First, with contiguous folds a slowly varying target is extrapolated
-across fold boundaries, so raw $R^2$ is typically negative (session means $-0.13$ to $-0.29$ for the subspaces), and
+across fold boundaries, so raw $R^2$ is typically negative (session means $-0.13$ to $-0.29$ for the four RRR subspaces), and
 when both terms of \eqref{eq:corrected} are strongly negative the difference has no upper bound: one session has a
-corrected full-population score of 1.59. Rank-based tests and medians are robust to this; means are not. A
+corrected full-population score of 1.59. Rank-based tests and medians are robust to this; means are not. The correction also removes the bias but not the
+noise: for a single subspace, the pseudo-session scores have a median interquartile range of 0.16 (0.5\,s) to 0.23
+(30\,s) across sessions, and over 90\% of them are below zero, so subspace-level prior scores cannot resolve
+differences much smaller than about three times the full-population prior score. A
 sensitivity analysis specified before computing (Appendix~\ref{app:a19}) shows that the registered P2 conclusion does
 not depend on that session, while the post hoc full-population reference does (mouse mean 0.159, or 0.101 without it),
 so post hoc reference values are quoted as session medians (0.108). Second, the pseudo targets come with pseudo sides, so the null removes what any block-like sequence
@@ -419,9 +424,9 @@ over sessions of the per-session $\rho_\pi^2$). The integrated timescale
 \begin{equation}
   \tau_\pi = \delta\Big(\sum_{j=0}^{k_0-1} \rho_\pi(j\delta) - \tfrac12\Big) ,
 \end{equation}
-with $\delta$ the bin width and $k_0$ the first lag at which $\rho_\pi$ reaches zero, is 67\,s (16.9 trials) per bin,
-and 12.2 trials when the same quantity is computed on the trial sequence (the per-bin value is longer because the
-prior is constant through long inter-trial gaps). A block lasts 46 trials, yet the prior forgets itself in about a
+with $\delta$ the bin width and $k_0$ the first lag at which $\rho_\pi$ reaches zero, is 67\,s per bin,
+and 12.2 trials when the same quantity is computed on the trial sequence. The two agree: at the mean stimulus interval
+(5.1\,s; the median is 3.9\,s) 67\,s is about 13 trials. A block lasts 46 trials, yet the prior forgets itself in about a
 minute. The reason is that blocks alternate: the true block probability, which never changes within a block, has
 almost the same memory (13.6 trials), because a signal that changes sign every block or so has lost most of its
 correlation within a quarter of a block. Updating after every stimulus adds a fast part (24\% of the prior's variance,
@@ -510,7 +515,8 @@ slower competes.
 \paragraph{Drift of the recorded size removes it from the 30\,s subspace.} With low-rank drift calibrated to the
 recorded slow share, the 30\,s subspace's prior score fell to about zero ($-0.006$; positive in 8 of 16 tasks against
 14 of 16 without drift), as did the 0.5\,s, PCA and random scores, while the full population still decoded the prior
-(0.167, positive in 16 of 16 tasks). $\Delta_\pi$ stayed near zero (median $+0.015$, positive in 9 of 16 tasks). The
+(0.167, positive in 16 of 16 tasks). $\Delta_\pi$ stayed near zero (median $+0.015$ over 32 seeds and $+0.007$ over
+the 16 tasks; positive in 9 of 16 tasks). The
 pre-set rule therefore read ``intermediate'' (capture halved, but $\Delta_\pi$ did not fall). The recordings do not discriminate further. Their own $\Delta_\pi$ is
 $-0.099$ as a mouse mean, $-0.041$ as a median and $+0.001$ under the Lasso decoder, a range that includes the
 simulated value, and the no-prior conditions below match the recordings' profile of eight summary features about as
@@ -524,7 +530,7 @@ tasks positive).
 \paragraph{Stimulus memory can mimic the prior score.} With neither prior nor memory the score is $-0.043$, so the null
 is calibrated. But if there is no prior, the recorded previous-side decodability must come from memory alone; a one-trial memory strong
 enough to supply it (gain 0.061) gave a corrected prior score of $+0.078$ [0.012, 0.154] (positive in 12 of 16 tasks,
-$p = 0.038$), 72\% of the recordings' session median. Memory length matters: re-calibrated memories of 3 and 6 trials gave
+$p = 0.038$); its median (0.075 over seeds, 0.059 over tasks) is 55--69\% of the recordings' session median. Memory length matters: re-calibrated memories of 3 and 6 trials gave
 0.037 (34\%; 10 of 16 tasks) and 0.171 (158\%; 13 of 16). Regressing each target on its own last five sides before decoding removes this leak, for all three memory lengths, but also most of a genuine
 prior (0.026 against 0.170), since the prior is 81\% predictable from those sides; in the recordings this
 history-controlled score is $-0.061$, indistinguishable from zero (6 of 16 sessions positive, $p = 0.70$). The recorded prior score therefore
@@ -551,7 +557,7 @@ memory, about 12 trials, not the 46-trial block. \emph{Was there a loss on the p
 prior, by design. Behaviour-aware alternatives exist, such as preferential subspace identification
 \citep{sani2021} or demixed PCA \citep{kobak2016}; the latent model tested here has a prior over dynamics but no loss on
 the task prior. \emph{Why not minutes?} Because the prior itself is unpredictable beyond about 2\,min; horizons to 4\,min
-selected nothing in raw or drift-removed recordings, and in simulation without drift they held less prior than 30\,s. \emph{Separate representations?} No: the 0.5\,s subspace contains 92\% of the 30\,s
+selected nothing in raw or detrended recordings, and in simulation without drift they held less prior than 30\,s. \emph{Separate representations?} No: the 0.5\,s subspace contains 92\% of the 30\,s
 subspace's leading direction. \emph{Is RRR the only model?} PCA, random subspaces and full-rank ridge were baselines, and one
 latent state-space model, with or without trial-history inputs, lost the prior to simulated drift; slow feature analysis
 \citep{wiskott2002} and DCA \citep{clark2019} were not run.
@@ -560,13 +566,14 @@ latent state-space model, with or without trial-history inputs, lost the prior t
 decoding, quantified here), and the only memory control removes most of a genuine prior. Every prior here is the ideal
 observer's: a mouse whose belief weighs fewer past trials would have a shorter memory and a weaker link to the block,
 which would change both the decoded target and the timescale argument. The corrected $R^2$ is
-unbounded, so means can be driven by one session. P2 rests on 13 mice, with little power, and its interval depends on one session.
+unbounded, so means can be driven by one session. P2 rests on 13 mice, with little power, and its interval depends on one session. The 16 sessions share 5 stimulus
+sequences, so for the prior target the mice are not independent replicates and the effective sample is smaller.
 The simulation varied only drift strength and memory length, and its calibration is exactly identified. The data are acute recordings from one region in 13 mice, with linear decoders.
 Post hoc analyses are uncorrected for multiplicity, and the reviews described in the repository were AI-agent
 reviews, not independent human review. A switch-aligned or behaviour-supervised analysis would address belief versus
 memory more directly than horizon selection can.
 
-\paragraph{Conclusion.} From 0.5\,s to 4\,min, in raw and drift-removed data, lagged reduced-rank regression in mouse MOs did not select the block
+\paragraph{Conclusion.} From 0.5\,s to 4\,min, in raw and detrended data, lagged reduced-rank regression in mouse MOs did not select the block
 prior, whose memory is about a minute and whose variance is small next to a session-long drift. In simulation such
 drift removes a realistic prior from a 30\,s subspace, which the recordings are consistent with but do not establish,
 and the decoded prior score alone cannot distinguish a block belief from a memory of recent stimuli.
@@ -633,7 +640,7 @@ A17 to A20 come after it.
     A11 & Trial-locked residual rerun & Sensitivity & pre-specified \\
     D10 & z-score SD floor raised from $10^{-3}$ to 0.218 & Bug (Section~\ref{sec:preproc}) & post hoc (bug fix) \\
     P1h & Leave-one-mouse-out and flagged-session robustness & Robustness only & post hoc \\
-    A12 & Pilot: stable units, probe motion, pupil (17 Nov) & What is the slow mode? & exploratory \\
+    A12 & Pilot: stable units, probe motion, pupil (17 Nov) & What is the slow mode? & exploratory (pre-registered) \\
     A13 & Pilot: engagement, satiety, amplitude, multi-unit (21 Nov) & Ramp-independent evidence & exploratory \\
     A14 & Pilot: amplitude-rate coupling, corrected refits, timing (22 Nov) & Is amplitude loss sufficient? & exploratory; 2 post hoc checks \\
     A15 & Neighbouring areas, cross-area slow mode, behaviour (22 Nov) & Does it generalize? & exploratory \\
@@ -668,7 +675,7 @@ as such in \texttt{AMENDMENTS.md}: one A17 descriptive addendum was committed af
 \paragraph{The post-registration bug fix (D10).} The z-scoring floor on the standard deviation ($10^{-3}$) let a unit
 silent across a training fold but active in its test fold dominate the pooled held-out variance, corrupting
 cross-validated $R^2$ and the chosen $\alpha$. The floor was raised to 0.218, the standard deviation of the
-square-root count of a unit at the 0.1\,Hz inclusion rate. It changed $\alpha$ in 2 sessions (4 in the residual run)
+square-root count of a unit at the 0.1\,Hz inclusion rate. At $d=5$ it changed $\alpha$ in 2 sessions (4 in the residual run; 4 of 16 at $d=3$, 4 of 12 at $d=10$)
 and no whole-session z-score. Raw $d=5$ primary and raw leave-one-mouse-out $p$-values did not move. These Holm
 $p$-values moved: residual P1 0.048 to 0.013 and P3 0.012 to 0.0051; residual worst leave-one-mouse-out P1 0.092 (not
 significant) to 0.027 and P3 0.024 to 0.010; $d=3$ P1 0.049 to 0.032. P2 values changed slightly (residual 0.999 to
@@ -730,13 +737,13 @@ second branch (amplitude-stable refit not ``survives'' and the amplitude-loading
 misnomer: the most direct sorting test, the multi-unit refit, reproduced the mode, and the rule had not anticipated
 amplitude loss acting through spike detection. A14 then tested detection loss directly and read ``amplitude cannot
 account for the mode'': the coupling had the wrong sign and maximal corrections left the mode largely intact. Its
-prospectively specified conservative arm used the session-median coupling, which is negative (median $-1.43$), so it corrects in
+prospectively specified conservative arm used the session-median coupling, which is negative in 15 of 16 sessions (median over mice $-1.43$), so it corrects in
 the wrong direction and is not a test of detection loss. A15 met its four pre-set criteria (described here as corroboration).
 Same-session originals for the subset refits (post hoc comparisons): stable units 0.77 vs 0.83, multi-unit 0.74 vs
 0.88, amplitude-stable 0.49 vs 0.73 (PCA 0.43 vs 0.68).
 
 \begin{table}[H]
-  \caption{Follow-up pilots (exploratory; uncorrected one-sided Wilcoxon across mice). ``$R^2$'': elapsed-time
+  \caption{Follow-up pilots (exploratory; uncorrected one-sided Wilcoxon across mice, except the rigid-shift row, a Fisher combination across sessions, and the sign-consistency entries, two-sided). ``$R^2$'': elapsed-time
   decoding by the 30\,s subspace after refitting on the modified data (original 0.84; same-session originals in
   Figure~\ref{fig:controls}).}
   \label{tab:pilots}
@@ -769,7 +776,8 @@ reading rule written before running gave ``not masked'' for both (Table~\ref{tab
 \begin{table}[H]
   \caption{Detrend-and-refit (post hoc). Corrected prior $R^2$ per subspace (means over mice), P2 change from 0.5\,s
   to 30\,s with 95\% bootstrap CI, Holm $p$ for the primary tests, and elapsed-time $R^2$. No session was drift-flagged
-  after either detrend. In the last two rows the quadratic values come first, then the cosine values.}
+  after either detrend (the drift flag marks a session whose 30\,s subspace decodes elapsed time better than both
+  PCA and the random subspace while its own prior score is not significant). In the last two rows the quadratic values come first, then the cosine values.}
   \label{tab:detrend}
   \centering\small
   \begin{tabular}{lcccc}
@@ -830,7 +838,7 @@ cluster firing at about 141\,Hz, likely multi-unit.
 
 \begin{table}[H]
   \caption{Decoding from each subspace (means over 13 mice; raw data, then trial-locked residuals). AUC and side
-  variables marked ``corr.'' are real minus pseudo-session median; the gain row is AUC gained over a prior-only model.}
+  variables marked ``corr.'' are real minus pseudo-session median; the gain row is AUC gained over a prior-only model, also null-corrected.}
   \label{tab:content}
   \centering\footnotesize
   \begin{tabular}{lcccccc}
@@ -1087,7 +1095,7 @@ Table~\ref{tab:primary}.
     0.5\,s subspace / full population (session medians) & 0.62 & 0.72 \\
     30\,s subspace / full population (session medians) & 0.06 & 0.17 \\
     PCA / full population (session medians) & 0.18 & 0.25 \\
-    Memory-alone simulation / recorded session median & 72\% & 89\% \\
+    Memory-alone simulation (mean) / recorded session median & 72\% & 89\% \\
     Recordings' history-controlled score (session median) & $-0.061$ & $-0.050$ \\
     Simulated low-rank profile features inside recorded intervals & 6 of 8 & 7 of 8 \\
     \bottomrule

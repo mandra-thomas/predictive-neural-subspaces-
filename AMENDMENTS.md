@@ -1228,3 +1228,57 @@ Deviations and record-keeping:
   result, with details in a new appendix subsection. To stay within length, it lost two sentences on the per-unit
   drift reading and the jointly fitted memory (both remain in the appendix), the band-pass suggestion, and the freeze
   sentence of the introduction (stated in the appendix).
+
+## Note 11 (2026-12-03): corrections after an independent AI-agent audit of every reported number (post hoc; record-keeping)
+
+On 3 December an AI-agent audit (Claude, the main session plus six subagents briefed without the repository's earlier
+review conclusions; not human review) recomputed, with its own code, the registered results and the numbers of A12 to
+A18 from the per-session and per-seed files, and checked the documents against the code. The registered P1 to P3
+results, the gate, and every pre-set reading of A12 to A18 reproduced. No correction below changes a registered
+result or a pre-set reading. The A19, A20 and script 30 audit was still running when this note was written; its
+corrections, if any, go in a later note. Corrections made in `RESULTS.md`, `README.md` and `report/main.tex`:
+
+- **A18 wording.** "The pre-set reading is intermediate, so drift is a sufficient explanation in the model" reversed
+  the rule: "drift sufficient" is a separate pre-set reading, not reached by the low-rank regime because the median
+  horizon change stayed at +0.015. Now stated as such (RESULTS Summary, README, report).
+- **A18 "72%".** It divided the memory-alone simulation's mean (0.078) by the recorded session median (0.108).
+  Medians compared with medians give 69% (seed median 0.075) or 55% (task median 0.059). Corrected where quoted; the
+  A19 table row is labelled as a mean.
+- **A18 intervals and levels.** Prose intervals that were still seed-resampled replaced by the task-resampled ones
+  in `task_intervals.csv` (30 s score, horizon change, per-unit x3 change, capture, per-unit capture); the horizon
+  change's median stated over seeds (+0.015) and tasks (+0.007); the drop from no drift to recorded drift is also
+  significant at the task level (13 of 16 tasks, one-sided Wilcoxon p = 0.003), which the text had implied it was
+  not; 0.017 corrected to 0.015; the "19 to 39% wider" statement qualified.
+- **A18 per-unit regime (disclosure).** Its prior gain was not refitted with its drift gains, so its full-population
+  prior score was 0.240 at calibration (2.2 times the target) and 0.063 in the sweep; it does not have a prior of
+  the recorded size.
+- **A17 timescale in trials.** The "16.9 trials" per-bin value and its explanation (the prior constant through long
+  gaps) were an artefact of converting 67 s with the median stimulus interval (3.9 s); with the mean interval
+  (5.1 s) it is about 13 trials, agreeing with the trial-indexed 12.2.
+- **A16/A17 "drift-removed".** The quadratic copy keeps a median 4.8% of variance in periods of 20 min or longer
+  (about 50 times the prior's share), so "drift-removed" now reads "detrended", and the claim that the quadratic
+  result contradicts the variance-ranking account is withdrawn. "A failed prediction" (A17) renamed "a prediction not
+  confirmed at this precision".
+- **Shared stimulus sequences (new disclosure).** The 16 sessions use only 5 distinct IBL pre-generated stimulus
+  sequences (groups of 6, 5 and 3 sessions and two singletons), so for the prior the 13 mice are not independent
+  replicates. Added to RESULTS (A17 timescales), the report (task description and limitations).
+- **Noise of the corrected prior score (new disclosure).** For a single subspace the pseudo-session prior scores have
+  a median interquartile range of 0.16 (0.5 s) to 0.23 (30 s) across sessions, with over 90% below zero, about three
+  times the full-population prior score. Added to the report's limitations of the correction.
+- **A14.** "A median 46.5% of each unit's spikes" (isolated spikes) was the value of one session repeated on every
+  unit row; the median over sessions is 51% (range 40 to 67%). "Almost exactly linear (index -0.02)" replaced by the
+  session range (-1 to +1; 7 of 16 with magnitude at least 0.73). "At most about 15% of the ramp" replaced by the
+  session median, mouse means (18 and 21%) and the maximum (41%). Burst attenuation is no longer called "the known
+  cause" of the negative coupling, since the isolated-spike check stays negative. The conservative coefficient is
+  negative in 15 of 16 sessions (report).
+- **A12/A13.** Mean absolute correlations 0.74 and 0.35 labelled as session means (mouse means 0.73 and 0.34); the
+  15.6% amplitude change is over the 678 units with finite medians in both fifths; the pupil test removed a linear,
+  not a quadratic, trend; the A13 commitment to check whether `spikes.depths` are drift-registered was never met and
+  is now stated as open; the permutation tests "could not tell" rather than showing the causes "explain little".
+- **Registered-analysis wording.** "All p at most 0.005" is 0.0053; the D10 penalty change also affected d = 3 and
+  d = 10; the gain-over-prior row is null-corrected; the raw R^2 range in the report applies to the four RRR
+  subspaces; "median 133" windows is 132; the report defines the drift flag; the pilot-table caption names the two
+  tests that are not one-sided Wilcoxon tests; A12's label reads "exploratory (pre-registered)" in the report; the
+  RESULTS header is dated 3 December and lists A20 as post hoc; README names the deviations D1 to D9.
+- **Slides.** The presented slides are left unchanged; `slides/ERRATA.md` lists their corrections (the withdrawn
+  0.159 reference and capture ratios, the speaker note on a persistent prior, labels, and the items above).

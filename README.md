@@ -10,13 +10,14 @@ with horizon, and every low-dimensional summary, long-horizon or not, is dominat
 Post hoc follow-ups on the `pilot-timescale-fix` branch (the registered study is frozen on `master` and at tag
 `freeze-2026-11-23-post-talk`):
 - **A17** measures the timescales: the prior's own autocorrelation timescale is about 12 trials counted per trial
-  (67 s counted per 0.5 s bin), far shorter than a block, and extending the lags to 4 minutes on drift-removed data
+  (67 s counted per 0.5 s bin), far shorter than a block, and extending the lags to 4 minutes on detrended data
   selects no prior.
 - **A18** is a calibrated simulation on the recorded tasks. Without drift, a prior of the recorded size is picked up
   by the 30 s subspace; drift of the recorded size removes it while the full population still decodes it. The pre-set
-  reading is "intermediate", so drift is a sufficient explanation in the model, not an established cause. A strong
+  reading is "intermediate": the horizon change did not fall to zero as the "drift sufficient" reading required, so
+  drift is neither a sufficient explanation under the pre-set rule nor an established cause. A strong
   memory of the last stimulus, as strong as the recorded previous-stimulus decodability requires if there is no prior,
-  produces a corrected prior score of 72% of the recorded one, so that score alone cannot separate a block prior from
+  produces a corrected prior score of 55 to 69% of the recorded session median (medians compared with medians), so that score alone cannot separate a block prior from
   stimulus memory. A latent
   state-space model with an explicit drift term failed its pre-set gate on simulated sessions and was not run on the
   recordings.
@@ -50,7 +51,7 @@ statement is left for the author).
 | `research_notes/` | Literature notes |
 
 Three labels are used throughout. **Pre-registered** means written in a timestamped commit before the relevant data
-were analysed; it applies to the primary tests, the deviations, and additions A1 to A12. **Prospectively documented
+were analysed; it applies to the primary tests, the deviations D1 to D9, and additions A1 to A12. **Prospectively documented
 exploratory** applies to A13 to A15: each design and reading rule was committed before its data were analysed, but
 after the 20 November analysis freeze. **Post hoc** applies to D10 (a bug fix), P1h, the two A14 post hoc checks, A16,
 A17, A18, A19 and A20, which were designed after the relevant results were seen.
