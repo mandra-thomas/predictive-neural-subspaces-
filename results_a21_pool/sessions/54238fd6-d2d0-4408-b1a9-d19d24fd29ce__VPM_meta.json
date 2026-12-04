@@ -1,0 +1,22 @@
+{
+  "key": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce__VPM",
+  "subject": "DY_018",
+  "region": "VPM",
+  "sequence_id": "9a5745959c",
+  "eid": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+  "T": 5439,
+  "p": 52,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.21212330262428503,
+  "n_trials_r2": 429,
+  "n_trials_block": 370,
+  "n_trials_side": 379,
+  "prior_share_raw": 0.008271980681015744,
+  "prior_share_nr": 0.007622036924347453,
+  "seconds": 59.08033514022827
+}

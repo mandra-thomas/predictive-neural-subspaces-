@@ -1,0 +1,22 @@
+{
+  "key": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1__IRN",
+  "subject": "ibl_witten_20",
+  "region": "IRN",
+  "sequence_id": "1a99842a10",
+  "eid": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+  "T": 11034,
+  "p": 69,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.43642889774653204,
+  "n_trials_r2": 699,
+  "n_trials_block": 640,
+  "n_trials_side": 633,
+  "prior_share_raw": 0.0034947327025259874,
+  "prior_share_nr": 0.0015900165007289749,
+  "seconds": 245.93619465827942
+}

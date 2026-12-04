@@ -1,0 +1,22 @@
+{
+  "key": "6b0b5d24-bcda-4053-a59c-beaa1fe03b8f__AUDp",
+  "subject": "KS094",
+  "region": "AUDp",
+  "sequence_id": "9a5745959c",
+  "eid": "6b0b5d24-bcda-4053-a59c-beaa1fe03b8f",
+  "T": 6793,
+  "p": 40,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 0.001,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.2343618946845516,
+  "n_trials_r2": 431,
+  "n_trials_block": 374,
+  "n_trials_side": 380,
+  "prior_share_raw": 0.006124680044151971,
+  "prior_share_nr": 0.0065163444884362865,
+  "seconds": 231.0102550983429
+}

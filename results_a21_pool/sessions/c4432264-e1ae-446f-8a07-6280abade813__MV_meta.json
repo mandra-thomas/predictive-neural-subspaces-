@@ -1,0 +1,22 @@
+{
+  "key": "c4432264-e1ae-446f-8a07-6280abade813__MV",
+  "subject": "ZFM-01576",
+  "region": "MV",
+  "sequence_id": "21a72942d0",
+  "eid": "c4432264-e1ae-446f-8a07-6280abade813",
+  "T": 8034,
+  "p": 32,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.7493374716352306,
+  "n_trials_r2": 592,
+  "n_trials_block": 534,
+  "n_trials_side": 535,
+  "prior_share_raw": -0.003045091582154039,
+  "prior_share_nr": 0.0003362500183788702,
+  "seconds": 17.7063148021698
+}

@@ -1,0 +1,22 @@
+{
+  "key": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c__MOp",
+  "subject": "CSH_ZAD_019",
+  "region": "MOp",
+  "sequence_id": "9a5745959c",
+  "eid": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+  "T": 6876,
+  "p": 93,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.2752412790193348,
+  "n_trials_r2": 434,
+  "n_trials_block": 380,
+  "n_trials_side": 392,
+  "prior_share_raw": -0.00038640911789429404,
+  "prior_share_nr": 0.000552955745116478,
+  "seconds": 100.07594585418701
+}

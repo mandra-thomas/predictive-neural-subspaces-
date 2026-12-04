@@ -1,0 +1,22 @@
+{
+  "key": "dd87e278-999d-478b-8cbd-b5bf92b84763__PRNr",
+  "subject": "KS016",
+  "region": "PRNr",
+  "sequence_id": "b690e93720",
+  "eid": "dd87e278-999d-478b-8cbd-b5bf92b84763",
+  "T": 6925,
+  "p": 26,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.5377410983765397,
+  "n_trials_r2": 549,
+  "n_trials_block": 479,
+  "n_trials_side": 521,
+  "prior_share_raw": 0.005917421751294278,
+  "prior_share_nr": 0.004636774466130113,
+  "seconds": 33.60453414916992
+}

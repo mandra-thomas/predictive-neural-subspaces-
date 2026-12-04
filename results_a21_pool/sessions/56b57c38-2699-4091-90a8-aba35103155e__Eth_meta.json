@@ -1,0 +1,22 @@
+{
+  "key": "56b57c38-2699-4091-90a8-aba35103155e__Eth",
+  "subject": "SWC_054",
+  "region": "Eth",
+  "sequence_id": "1a99842a10",
+  "eid": "56b57c38-2699-4091-90a8-aba35103155e",
+  "T": 5396,
+  "p": 32,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.11413886124157835,
+  "n_trials_r2": 410,
+  "n_trials_block": 355,
+  "n_trials_side": 377,
+  "prior_share_raw": -7.393109357795545e-05,
+  "prior_share_nr": 0.00011698232458488226,
+  "seconds": 164.9773850440979
+}

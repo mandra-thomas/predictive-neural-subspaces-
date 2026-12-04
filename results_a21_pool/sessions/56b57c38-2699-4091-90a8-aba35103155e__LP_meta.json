@@ -1,0 +1,22 @@
+{
+  "key": "56b57c38-2699-4091-90a8-aba35103155e__LP",
+  "subject": "SWC_054",
+  "region": "LP",
+  "sequence_id": "1a99842a10",
+  "eid": "56b57c38-2699-4091-90a8-aba35103155e",
+  "T": 5396,
+  "p": 69,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.12148994070327845,
+  "n_trials_r2": 410,
+  "n_trials_block": 355,
+  "n_trials_side": 377,
+  "prior_share_raw": -0.0002931595313197849,
+  "prior_share_nr": -0.00020420277428205048,
+  "seconds": 48.89027690887451
+}

@@ -1,0 +1,22 @@
+{
+  "key": "e5fae088-ed96-4d9b-82f9-dfd13c259d52__LP",
+  "subject": "ZM_1897",
+  "region": "LP",
+  "sequence_id": "3641bea11d",
+  "eid": "e5fae088-ed96-4d9b-82f9-dfd13c259d52",
+  "T": 4794,
+  "p": 35,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 1.0,
+    "cca_nr": 3.1622776601683795
+  },
+  "nuisance_r2": 0.23960927032396173,
+  "n_trials_r2": 432,
+  "n_trials_block": 357,
+  "n_trials_side": 393,
+  "prior_share_raw": -0.000935338497652094,
+  "prior_share_nr": 0.002022238410522442,
+  "seconds": 173.34201192855835
+}

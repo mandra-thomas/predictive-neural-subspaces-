@@ -1,0 +1,22 @@
+{
+  "key": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b__MRN",
+  "subject": "NYU-48",
+  "region": "MRN",
+  "sequence_id": "c58488c495",
+  "eid": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+  "T": 6948,
+  "p": 33,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.8097736758440863,
+  "n_trials_r2": 441,
+  "n_trials_block": 387,
+  "n_trials_side": 388,
+  "prior_share_raw": 0.016166636569319215,
+  "prior_share_nr": -4.9657864175009156e-05,
+  "seconds": 43.98921608924866
+}

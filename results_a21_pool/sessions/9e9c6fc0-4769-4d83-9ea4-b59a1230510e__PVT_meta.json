@@ -1,0 +1,22 @@
+{
+  "key": "9e9c6fc0-4769-4d83-9ea4-b59a1230510e__PVT",
+  "subject": "ZFM-01576",
+  "region": "PVT",
+  "sequence_id": "9a5745959c",
+  "eid": "9e9c6fc0-4769-4d83-9ea4-b59a1230510e",
+  "T": 9723,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.34174457437682904,
+  "n_trials_r2": 604,
+  "n_trials_block": 550,
+  "n_trials_side": 551,
+  "prior_share_raw": -2.8230854694404842e-05,
+  "prior_share_nr": 0.0028923500861106266,
+  "seconds": 88.22868418693542
+}

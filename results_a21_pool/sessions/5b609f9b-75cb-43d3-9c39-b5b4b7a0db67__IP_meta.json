@@ -1,0 +1,22 @@
+{
+  "key": "5b609f9b-75cb-43d3-9c39-b5b4b7a0db67__IP",
+  "subject": "ZFM-01592",
+  "region": "IP",
+  "sequence_id": "8fba0832cc",
+  "eid": "5b609f9b-75cb-43d3-9c39-b5b4b7a0db67",
+  "T": 9348,
+  "p": 24,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.26685066505372557,
+  "n_trials_r2": 750,
+  "n_trials_block": 693,
+  "n_trials_side": 665,
+  "prior_share_raw": 0.004213731983144043,
+  "prior_share_nr": 0.002012810420006081,
+  "seconds": 37.23915386199951
+}

@@ -1,0 +1,22 @@
+{
+  "key": "f56194bc-8215-4ae8-bc6a-89781ad8e050__PAG",
+  "subject": "NR_0028",
+  "region": "PAG",
+  "sequence_id": "1a99842a10",
+  "eid": "f56194bc-8215-4ae8-bc6a-89781ad8e050",
+  "T": 7257,
+  "p": 30,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.28508074279506723,
+  "n_trials_r2": 485,
+  "n_trials_block": 428,
+  "n_trials_side": 440,
+  "prior_share_raw": 0.00029343649768523005,
+  "prior_share_nr": 0.0028974564477413645,
+  "seconds": 47.927120208740234
+}

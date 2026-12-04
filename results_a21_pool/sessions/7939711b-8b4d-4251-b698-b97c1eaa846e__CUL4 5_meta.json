@@ -1,0 +1,22 @@
+{
+  "key": "7939711b-8b4d-4251-b698-b97c1eaa846e__CUL4 5",
+  "subject": "CSHL045",
+  "region": "CUL4 5",
+  "sequence_id": "40ee82e92f",
+  "eid": "7939711b-8b4d-4251-b698-b97c1eaa846e",
+  "T": 10830,
+  "p": 49,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.6246320370116931,
+  "n_trials_r2": 575,
+  "n_trials_block": 514,
+  "n_trials_side": 511,
+  "prior_share_raw": 0.004472258899498924,
+  "prior_share_nr": 0.00193885170052761,
+  "seconds": 311.91747212409973
+}

@@ -1,0 +1,22 @@
+{
+  "key": "56bc129c-6265-407a-a208-cc16d20a6c01__SPIV",
+  "subject": "ZFM-01592",
+  "region": "SPIV",
+  "sequence_id": "9a5745959c",
+  "eid": "56bc129c-6265-407a-a208-cc16d20a6c01",
+  "T": 10442,
+  "p": 32,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.5243244044860516,
+  "n_trials_r2": 701,
+  "n_trials_block": 662,
+  "n_trials_side": 620,
+  "prior_share_raw": -0.0004248266191632802,
+  "prior_share_nr": 0.00014219388179024465,
+  "seconds": 66.67347598075867
+}

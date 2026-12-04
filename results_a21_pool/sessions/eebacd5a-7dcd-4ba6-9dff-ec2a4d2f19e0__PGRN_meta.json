@@ -1,0 +1,22 @@
+{
+  "key": "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0__PGRN",
+  "subject": "SWC_054",
+  "region": "PGRN",
+  "sequence_id": "1a99842a10",
+  "eid": "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0",
+  "T": 5347,
+  "p": 23,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.4784832500415548,
+  "n_trials_r2": 471,
+  "n_trials_block": 405,
+  "n_trials_side": 432,
+  "prior_share_raw": 0.006151718306326859,
+  "prior_share_nr": 0.01271911488043122,
+  "seconds": 57.9304838180542
+}

@@ -1,0 +1,22 @@
+{
+  "key": "b52182e7-39f6-4914-9717-136db589706e__CA1",
+  "subject": "CSHL047",
+  "region": "CA1",
+  "sequence_id": "8fba0832cc",
+  "eid": "b52182e7-39f6-4914-9717-136db589706e",
+  "T": 6150,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.01
+  },
+  "nuisance_r2": 0.20678462283015853,
+  "n_trials_r2": 457,
+  "n_trials_block": 397,
+  "n_trials_side": 412,
+  "prior_share_raw": 0.006092497533860026,
+  "prior_share_nr": 0.00048650290675887825,
+  "seconds": 222.63153886795044
+}

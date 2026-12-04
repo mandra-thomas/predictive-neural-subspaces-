@@ -1,0 +1,22 @@
+{
+  "key": "a6fe44a8-07ab-49b8-81f9-e18575aa85cc__IC",
+  "subject": "KS044",
+  "region": "IC",
+  "sequence_id": "1a99842a10",
+  "eid": "a6fe44a8-07ab-49b8-81f9-e18575aa85cc",
+  "T": 7935,
+  "p": 31,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.41318759449647224,
+  "n_trials_r2": 480,
+  "n_trials_block": 425,
+  "n_trials_side": 423,
+  "prior_share_raw": 0.011379926357831582,
+  "prior_share_nr": 0.012868090147204702,
+  "seconds": 69.56514692306519
+}

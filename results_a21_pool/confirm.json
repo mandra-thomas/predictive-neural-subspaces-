@@ -1,0 +1,367 @@
+{
+ "set": "pool",
+ "selected_metric": "D1",
+ "gate": {
+  "n_mice": 74,
+  "G0_rrr_nodrift_rate_by_metric": {
+   "D0": 1.0,
+   "D1": 0.929,
+   "D2": 0.999,
+   "CAP": 0.979
+  },
+  "G0_passed": true,
+  "max_fpr_cca_by_metric": {
+   "D0": 0.994,
+   "D1": 0.688,
+   "D2": 0.985,
+   "CAP": 0.885
+  },
+  "eligible": [],
+  "power_lowrank_x1_cca": {
+   "D0": 0.935,
+   "D1": 0.64,
+   "D2": 0.891,
+   "CAP": 0.373
+  },
+  "power_perunit_x1_cca": {
+   "D0": 0.011,
+   "D1": 0.022,
+   "D2": 0.148,
+   "CAP": 0.001
+  },
+  "null_iqr_cca_prior": {
+   "CAP": 0.15562830660348945,
+   "D0": 0.09920898163199046,
+   "D1": 0.13500121118063627,
+   "D2": 0.2232172499384213
+  },
+  "selected_metric": "D1",
+  "readings_capped_inconclusive": true,
+  "H1_H3_stopped": false,
+  "power_selected_lowrank_x1": 0.64,
+  "power_selected_perunit_x1": 0.022
+ },
+ "H1": {
+  "n_pairs": 456,
+  "n_mice": 74,
+  "mouse_mean": 0.00807565587825207,
+  "mouse_median": 0.00015576700322026728,
+  "mouse_ci": [
+   -0.0018306801799545679,
+   0.020847623402879274
+  ],
+  "n_predicted_sign": 38,
+  "p": 0.45389539154760655,
+  "n_sequences": 12,
+  "sequence_mean": 0.0026853732719522975,
+  "sequence_ci": [
+   -0.0006580922890658279,
+   0.008294758045884448
+  ],
+  "sequence_p": 0.218505859375,
+  "mixed": {
+   "estimate": 0.0056879199262370676,
+   "se": 0.004297374902571427,
+   "p_two_sided": 0.18564253604618752
+  },
+  "p_holm": 0.9077907830952131,
+  "gate_power": 0.64,
+  "reading": "inconclusive (no metric passed the false-positive gate)"
+ },
+ "H2": {
+  "n_pairs": 456,
+  "n_mice": 74,
+  "mouse_mean": -0.00044261929357522543,
+  "mouse_median": -0.0005279451342046332,
+  "mouse_ci": [
+   -0.0008612013474164471,
+   -1.1592127109972201e-05
+  ],
+  "n_predicted_sign": 52,
+  "p": 0.0006935438916342677,
+  "n_sequences": 12,
+  "sequence_mean": -0.0004952399193621969,
+  "sequence_ci": [
+   -0.0008603104228579435,
+   -0.00010526343676143218
+  ],
+  "sequence_p": 0.01708984375,
+  "mixed": {
+   "estimate": -0.0006411410075021761,
+   "se": 0.0001227397536496178,
+   "p_two_sided": 1.7549593432427068e-07
+  },
+  "p_holm": 0.0020806316749028032,
+  "gate_power": 1.0,
+  "reading": "supported"
+ },
+ "H3": {
+  "n_pairs": 456,
+  "n_mice": 74,
+  "mouse_mean": 0.008261830343212482,
+  "mouse_median": -0.00013522371399376858,
+  "mouse_ci": [
+   -0.00795729368451378,
+   0.03280375575880059
+  ],
+  "n_predicted_sign": 36,
+  "p": 0.7453526781862984,
+  "n_sequences": 12,
+  "sequence_mean": 0.0009169602101114087,
+  "sequence_ci": [
+   -0.007517746171749222,
+   0.011582545174339423
+  ],
+  "sequence_p": 0.455810546875,
+  "mixed": {
+   "estimate": 0.006424744528483454,
+   "se": 0.006572789101119314,
+   "p_two_sided": 0.32833348383528926
+  },
+  "p_holm": 0.9077907830952131,
+  "gate_power": 0.072,
+  "reading": "inconclusive (no metric passed the false-positive gate)"
+ },
+ "context": {
+  "rrr": {
+   "n_pairs": 456,
+   "n_mice": 74,
+   "mouse_mean": -0.0013210913084398719,
+   "mouse_median": -7.604939704168703e-05,
+   "mouse_ci": [
+    -0.020664805725260277,
+    0.01659008996403431
+   ],
+   "n_predicted_sign": 36,
+   "p": 0.5779430625928975,
+   "n_sequences": 12,
+   "sequence_mean": 0.001844182553865057,
+   "sequence_ci": [
+    -0.004128802692262003,
+    0.008487420510769757
+   ],
+   "sequence_p": 0.29833984375,
+   "mixed": {
+    "estimate": -0.0014127396557096312,
+    "se": 0.0044946618981850355,
+    "p_two_sided": 0.7532818065602664
+   }
+  },
+  "rrr_nr": {
+   "n_pairs": 456,
+   "n_mice": 74,
+   "mouse_mean": -0.0053089129806630055,
+   "mouse_median": -0.00015486139529772514,
+   "mouse_ci": [
+    -0.016081148547251654,
+    0.0024536984920274394
+   ],
+   "n_predicted_sign": 36,
+   "p": 0.7850112229194472,
+   "n_sequences": 12,
+   "sequence_mean": 0.0005045045249434621,
+   "sequence_ci": [
+    -0.0032690580023115793,
+    0.005334565056684255
+   ],
+   "sequence_p": 0.429931640625,
+   "mixed": {
+    "estimate": -0.002948594181258456,
+    "se": 0.0036822870611203902,
+    "p_two_sided": 0.4232759472331915
+   }
+  }
+ },
+ "secondary": {
+  "S1_inverted_u": {
+   "mouse_mean": -0.28085441104837616,
+   "n_mice": 74,
+   "p_less": 6.096625260684838e-09
+  },
+  "S2_block_resid": {
+   "n_pairs": 456,
+   "n_mice": 74,
+   "mouse_mean": 0.0019730337797586126,
+   "mouse_median": 0.00046153842194383225,
+   "mouse_ci": [
+    -2.7370036995639524e-05,
+    0.0045907214002200054
+   ],
+   "n_predicted_sign": 40,
+   "p": 0.1185040227398188,
+   "n_sequences": 12,
+   "sequence_mean": 0.000993138130480663,
+   "sequence_ci": [
+    -0.00033119312701565523,
+    0.0027281229888090636
+   ],
+   "sequence_p": 0.148681640625,
+   "mixed": {
+    "estimate": 0.0011403386339359496,
+    "se": 0.0006537411444112307,
+    "p_two_sided": 0.08110200493263559
+   }
+  },
+  "S2_hist6": {
+   "n_pairs": 456,
+   "n_mice": 74,
+   "mouse_mean": 0.010857101931582574,
+   "mouse_median": -0.000596092759824939,
+   "mouse_ci": [
+    -0.002826981238937628,
+    0.028738414803629302
+   ],
+   "n_predicted_sign": 36,
+   "p": 0.5926413311824743,
+   "n_sequences": 12,
+   "sequence_mean": 0.0038217008832607245,
+   "sequence_ci": [
+    1.1079398609166731e-05,
+    0.010296289380952534
+   ],
+   "sequence_p": 0.04638671875,
+   "mixed": {
+    "estimate": 0.007317167501999597,
+    "se": 0.005305872862786692,
+    "p_two_sided": 0.16787332273559885
+   }
+  },
+  "S3_regions": [
+   {
+    "region": "APN",
+    "n_mice": 12,
+    "mouse_mean": -0.004755652232447707,
+    "ci": [
+     -0.013808373092161185,
+     0.001952718793549099
+    ]
+   },
+   {
+    "region": "CA1",
+    "n_mice": 14,
+    "mouse_mean": -0.00016815244402374328,
+    "ci": [
+     -0.002451909697799111,
+     0.0024229664579843288
+    ]
+   },
+   {
+    "region": "CP",
+    "n_mice": 10,
+    "mouse_mean": 0.0023308944449589404,
+    "ci": [
+     -0.009585062077223126,
+     0.015590754704120132
+    ]
+   },
+   {
+    "region": "IRN",
+    "n_mice": 10,
+    "mouse_mean": -0.00043754603555681577,
+    "ci": [
+     -0.00937967151006938,
+     0.008314688838704789
+    ]
+   },
+   {
+    "region": "LP",
+    "n_mice": 12,
+    "mouse_mean": 0.001041505207141432,
+    "ci": [
+     -0.0025782188553333846,
+     0.0056198586234784105
+    ]
+   },
+   {
+    "region": "MRN",
+    "n_mice": 23,
+    "mouse_mean": 0.00025162876480443576,
+    "ci": [
+     -0.006215693113948231,
+     0.007214334858197696
+    ]
+   },
+   {
+    "region": "PO",
+    "n_mice": 13,
+    "mouse_mean": 0.032249643517335246,
+    "ci": [
+     -0.009447448089217849,
+     0.10971969148698692
+    ]
+   },
+   {
+    "region": "SCm",
+    "n_mice": 16,
+    "mouse_mean": -0.025656379846071435,
+    "ci": [
+     -0.07801455234863261,
+     0.0024450005358265018
+    ]
+   },
+   {
+    "region": "VISa",
+    "n_mice": 10,
+    "mouse_mean": 0.006941420312517155,
+    "ci": [
+     -0.00553218286712989,
+     0.024521102858691475
+    ]
+   }
+  ],
+  "S4_budget_vs_slope_rrr": {
+   "rho": -0.030175168606586325,
+   "p": 0.5203908321521247,
+   "n": 456
+  },
+  "S4_budget_vs_slope_cca_nr": {
+   "rho": 0.03661366849205154,
+   "p": 0.4354087645296201,
+   "n": 456
+  }
+ },
+ "completeness": {
+  "n_pairs": 465,
+  "missing_status": [],
+  "failed_or_excluded": [
+   {
+    "key": "46794e05-3f6a-4d35-afb3-9165091a5a74__NOD",
+    "reason": "units after rate filter 19 < 20"
+   },
+   {
+    "key": "91796ceb-e314-4859-9a1f-092f85cc846a__FOTU",
+    "reason": "units after rate filter 19 < 20"
+   },
+   {
+    "key": "4ddb8a95-788b-48d0-8a0a-66c7c796da96__MRN",
+    "reason": "units after rate filter 19 < 20"
+   },
+   {
+    "key": "0cc486c3-8c7b-494d-aa04-b70e2690bcba__GPe",
+    "reason": "units after rate filter 17 < 20"
+   },
+   {
+    "key": "5b44c40f-80f4-44fb-abfb-c7f19e27a6ca__PAR",
+    "reason": "units after rate filter 19 < 20"
+   },
+   {
+    "key": "90c61c38-b9fd-4cc3-9795-29160d2f8e55__SCm",
+    "reason": "units after rate filter 18 < 20"
+   },
+   {
+    "key": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b__RSPd",
+    "reason": "units after rate filter 17 < 20"
+   },
+   {
+    "key": "193fe7a8-4eb5-4f3e-815a-0c45864ddd77__SPA",
+    "reason": "units after rate filter 17 < 20"
+   },
+   {
+    "key": "edd22318-216c-44ff-bc24-49ce8be78374__MRN",
+    "reason": "units after rate filter 18 < 20"
+   }
+  ],
+  "included": 456,
+  "analysed": 456
+ }
+}

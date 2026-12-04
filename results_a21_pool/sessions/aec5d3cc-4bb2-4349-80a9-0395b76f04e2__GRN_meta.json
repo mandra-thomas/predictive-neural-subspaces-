@@ -1,0 +1,22 @@
+{
+  "key": "aec5d3cc-4bb2-4349-80a9-0395b76f04e2__GRN",
+  "subject": "NYU-37",
+  "region": "GRN",
+  "sequence_id": "3641bea11d",
+  "eid": "aec5d3cc-4bb2-4349-80a9-0395b76f04e2",
+  "T": 5550,
+  "p": 45,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.4557280349893289,
+  "n_trials_r2": 500,
+  "n_trials_block": 441,
+  "n_trials_side": 456,
+  "prior_share_raw": 0.005355594193606424,
+  "prior_share_nr": 0.011488752945007771,
+  "seconds": 55.258331298828125
+}

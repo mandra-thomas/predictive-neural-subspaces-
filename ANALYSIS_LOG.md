@@ -149,3 +149,13 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-12-04 00:58 | 4043dba-dirty | 3d83323a46 | 34_run_A21 dev | A21 dev: 16 pairs available; {'done': 16, 'skipped': 0, 'error': 0} |
 | 2026-12-04 00:58 | 4043dba-dirty | 3d83323a46 | 35_confirm_A21 dev | A21 H1: (development set, descriptive) inconclusive (no metric passed the false-positive gate); H2: (development set, descriptive) supported; H3: (development set, descriptive) inconclusive (no metric passed the false-positive gate) |
 | 2026-12-04 00:58 | 4043dba-dirty | 3d83323a46 | 36_dev_posthoc_A21 | A21 dev post hoc: reproduction ok True; metric D1 |
+| 2026-12-04 01:13 | 3a057b2 | 3d83323a46 | 34_run_A21 pool | A21 pool: 128 pairs available; {'done': 128, 'skipped': 0, 'error': 0} |
+| 2026-12-04 01:28 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 183 pairs available; {'done': 55, 'skipped': 128, 'error': 0} |
+| 2026-12-04 01:55 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 219 pairs available; {'done': 36, 'skipped': 183, 'error': 0} |
+| 2026-12-04 02:40 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 287 pairs available; {'done': 68, 'skipped': 219, 'error': 0} |
+| 2026-12-04 03:23 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 366 pairs available; {'done': 79, 'skipped': 287, 'error': 0} |
+| 2026-12-04 03:42 | 3a057b2-dirty | 3d83323a46 | 32_fetch_pool | A21 pool fetch: 162 sessions, 461 pairs: 305 newly included, 151 already done, 5 excluded or failed; 15028 s |
+| 2026-12-04 03:43 | 3a057b2-dirty | 3d83323a46 | 32_fetch_pool | A21 pool fetch: 162 sessions, 455 pairs: 184 newly included, 267 already done, 4 excluded or failed; 14578 s |
+| 2026-12-04 03:44 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 451 pairs available; {'done': 85, 'skipped': 366, 'error': 0} |
+| 2026-12-04 03:55 | 3a057b2-dirty | 3d83323a46 | 34_run_A21 pool | A21 pool: 456 pairs available; {'done': 5, 'skipped': 451, 'error': 0} |
+| 2026-12-04 03:55 | 3a057b2-dirty | 3d83323a46 | 35_confirm_A21 pool | A21 H1: inconclusive (no metric passed the false-positive gate); H2: supported; H3: inconclusive (no metric passed the false-positive gate) |

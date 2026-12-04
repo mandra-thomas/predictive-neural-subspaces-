@@ -1,0 +1,22 @@
+{
+  "key": "bb099402-fb31-4cfd-824e-1c97530a0875__SCm",
+  "subject": "UCLA017",
+  "region": "SCm",
+  "sequence_id": "9a5745959c",
+  "eid": "bb099402-fb31-4cfd-824e-1c97530a0875",
+  "T": 10386,
+  "p": 71,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.457452665963312,
+  "n_trials_r2": 451,
+  "n_trials_block": 406,
+  "n_trials_side": 408,
+  "prior_share_raw": -1.3858677197000138e-05,
+  "prior_share_nr": -0.0004360764457399706,
+  "seconds": 72.4036500453949
+}

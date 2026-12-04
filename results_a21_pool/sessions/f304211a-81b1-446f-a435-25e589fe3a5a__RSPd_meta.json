@@ -1,0 +1,22 @@
+{
+  "key": "f304211a-81b1-446f-a435-25e589fe3a5a__RSPd",
+  "subject": "ibl_witten_27",
+  "region": "RSPd",
+  "sequence_id": "9583cb62e2",
+  "eid": "f304211a-81b1-446f-a435-25e589fe3a5a",
+  "T": 8280,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.34801346176206094,
+  "n_trials_r2": 586,
+  "n_trials_block": 525,
+  "n_trials_side": 520,
+  "prior_share_raw": 0.0004384946898714189,
+  "prior_share_nr": 0.0022274200788163765,
+  "seconds": 197.0101671218872
+}

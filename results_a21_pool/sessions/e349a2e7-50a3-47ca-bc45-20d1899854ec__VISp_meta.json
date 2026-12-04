@@ -1,0 +1,22 @@
+{
+  "key": "e349a2e7-50a3-47ca-bc45-20d1899854ec__VISp",
+  "subject": "CSH_ZAD_029",
+  "region": "VISp",
+  "sequence_id": "21a72942d0",
+  "eid": "e349a2e7-50a3-47ca-bc45-20d1899854ec",
+  "T": 8470,
+  "p": 40,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.3832730650346299,
+  "n_trials_r2": 877,
+  "n_trials_block": 806,
+  "n_trials_side": 787,
+  "prior_share_raw": -0.00034299144774223365,
+  "prior_share_nr": -0.0001658140588742538,
+  "seconds": 41.89352512359619
+}

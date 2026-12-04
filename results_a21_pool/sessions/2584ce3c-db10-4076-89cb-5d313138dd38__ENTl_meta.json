@@ -1,0 +1,22 @@
+{
+  "key": "2584ce3c-db10-4076-89cb-5d313138dd38__ENTl",
+  "subject": "PL050",
+  "region": "ENTl",
+  "sequence_id": "b690e93720",
+  "eid": "2584ce3c-db10-4076-89cb-5d313138dd38",
+  "T": 5475,
+  "p": 26,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.1306170214843243,
+  "n_trials_r2": 421,
+  "n_trials_block": 372,
+  "n_trials_side": 380,
+  "prior_share_raw": 0.004280652243638812,
+  "prior_share_nr": 0.002158846655209209,
+  "seconds": 40.174144983291626
+}

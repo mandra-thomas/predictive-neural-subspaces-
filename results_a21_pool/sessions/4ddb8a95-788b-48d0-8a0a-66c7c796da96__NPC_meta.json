@@ -1,0 +1,22 @@
+{
+  "key": "4ddb8a95-788b-48d0-8a0a-66c7c796da96__NPC",
+  "subject": "ibl_witten_19",
+  "region": "NPC",
+  "sequence_id": "21a72942d0",
+  "eid": "4ddb8a95-788b-48d0-8a0a-66c7c796da96",
+  "T": 7692,
+  "p": 25,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.6497587513129771,
+  "n_trials_r2": 567,
+  "n_trials_block": 497,
+  "n_trials_side": 496,
+  "prior_share_raw": 0.0023061317622500316,
+  "prior_share_nr": 0.002446961525257357,
+  "seconds": 45.455904960632324
+}

@@ -1,0 +1,22 @@
+{
+  "key": "b10ed1ba-2099-42c4-bee3-d053eb594f09__CUL4 5",
+  "subject": "ibl_witten_17",
+  "region": "CUL4 5",
+  "sequence_id": "1a99842a10",
+  "eid": "b10ed1ba-2099-42c4-bee3-d053eb594f09",
+  "T": 10661,
+  "p": 55,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.6034887475788158,
+  "n_trials_r2": 631,
+  "n_trials_block": 579,
+  "n_trials_side": 567,
+  "prior_share_raw": 0.0002724309575269316,
+  "prior_share_nr": 1.594126750346014e-05,
+  "seconds": 94.57120084762573
+}

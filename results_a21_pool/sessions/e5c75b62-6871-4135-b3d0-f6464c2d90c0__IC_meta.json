@@ -1,0 +1,22 @@
+{
+  "key": "e5c75b62-6871-4135-b3d0-f6464c2d90c0__IC",
+  "subject": "KS043",
+  "region": "IC",
+  "sequence_id": "9a5745959c",
+  "eid": "e5c75b62-6871-4135-b3d0-f6464c2d90c0",
+  "T": 6238,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.21436658176112267,
+  "n_trials_r2": 433,
+  "n_trials_block": 361,
+  "n_trials_side": 402,
+  "prior_share_raw": -0.0028014934610951117,
+  "prior_share_nr": -0.0002356804806294575,
+  "seconds": 44.39241695404053
+}

@@ -1,0 +1,22 @@
+{
+  "key": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c__VPM",
+  "subject": "CSH_ZAD_019",
+  "region": "VPM",
+  "sequence_id": "9a5745959c",
+  "eid": "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+  "T": 6876,
+  "p": 48,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.4780302652637842,
+  "n_trials_r2": 434,
+  "n_trials_block": 380,
+  "n_trials_side": 392,
+  "prior_share_raw": 0.0032240312115456105,
+  "prior_share_nr": 0.002996322933125209,
+  "seconds": 79.43502378463745
+}

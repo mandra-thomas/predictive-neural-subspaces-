@@ -1,0 +1,22 @@
+{
+  "key": "73918ae1-e4fd-4c18-b132-00cb555b1ad2__LGd",
+  "subject": "ibl_witten_27",
+  "region": "LGd",
+  "sequence_id": "9c7cddc6e0",
+  "eid": "73918ae1-e4fd-4c18-b132-00cb555b1ad2",
+  "T": 5503,
+  "p": 39,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.1674334032661584,
+  "n_trials_r2": 461,
+  "n_trials_block": 392,
+  "n_trials_side": 419,
+  "prior_share_raw": 0.00482803621828057,
+  "prior_share_nr": 0.00030047244840020627,
+  "seconds": 44.908019065856934
+}

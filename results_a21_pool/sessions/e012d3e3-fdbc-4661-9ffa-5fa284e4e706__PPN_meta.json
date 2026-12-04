@@ -1,0 +1,22 @@
+{
+  "key": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706__PPN",
+  "subject": "DY_020",
+  "region": "PPN",
+  "sequence_id": "b690e93720",
+  "eid": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706",
+  "T": 6633,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.43215416211536795,
+  "n_trials_r2": 464,
+  "n_trials_block": 411,
+  "n_trials_side": 416,
+  "prior_share_raw": 0.007941079629600004,
+  "prior_share_nr": 0.0050562560688927815,
+  "seconds": 197.44991207122803
+}

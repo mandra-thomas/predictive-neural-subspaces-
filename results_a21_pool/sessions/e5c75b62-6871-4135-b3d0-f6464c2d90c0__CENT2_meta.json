@@ -1,0 +1,22 @@
+{
+  "key": "e5c75b62-6871-4135-b3d0-f6464c2d90c0__CENT2",
+  "subject": "KS043",
+  "region": "CENT2",
+  "sequence_id": "9a5745959c",
+  "eid": "e5c75b62-6871-4135-b3d0-f6464c2d90c0",
+  "T": 6238,
+  "p": 30,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.5790278875408617,
+  "n_trials_r2": 433,
+  "n_trials_block": 361,
+  "n_trials_side": 402,
+  "prior_share_raw": 0.005772807894189758,
+  "prior_share_nr": 0.0015966650497857005,
+  "seconds": 29.068348169326782
+}

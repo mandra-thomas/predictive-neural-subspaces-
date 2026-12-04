@@ -1,0 +1,22 @@
+{
+  "key": "af55d16f-0e31-4073-bdb5-26da54914aa2__CP",
+  "subject": "ibl_witten_29",
+  "region": "CP",
+  "sequence_id": "c58488c495",
+  "eid": "af55d16f-0e31-4073-bdb5-26da54914aa2",
+  "T": 10731,
+  "p": 48,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.2983887039665052,
+  "n_trials_r2": 814,
+  "n_trials_block": 745,
+  "n_trials_side": 725,
+  "prior_share_raw": 0.0003754643891957731,
+  "prior_share_nr": 0.0003336992981849197,
+  "seconds": 66.34991192817688
+}

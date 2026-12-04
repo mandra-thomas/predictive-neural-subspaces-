@@ -1,0 +1,22 @@
+{
+  "key": "63c70ae8-4dfb-418b-b21b-f0b1e5fba6c9__VPL",
+  "subject": "NR_0019",
+  "region": "VPL",
+  "sequence_id": "c58488c495",
+  "eid": "63c70ae8-4dfb-418b-b21b-f0b1e5fba6c9",
+  "T": 7801,
+  "p": 64,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.512171140423564,
+  "n_trials_r2": 723,
+  "n_trials_block": 664,
+  "n_trials_side": 643,
+  "prior_share_raw": 0.00157372842319016,
+  "prior_share_nr": 0.01094618435122744,
+  "seconds": 99.21413111686707
+}

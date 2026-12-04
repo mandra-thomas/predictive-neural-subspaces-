@@ -1,0 +1,22 @@
+{
+  "key": "c46b8def-620d-4d70-9397-be5694255f73__LING",
+  "subject": "MFD_07",
+  "region": "LING",
+  "sequence_id": "8fba0832cc",
+  "eid": "c46b8def-620d-4d70-9397-be5694255f73",
+  "T": 7276,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.4166909278748464,
+  "n_trials_r2": 493,
+  "n_trials_block": 436,
+  "n_trials_side": 439,
+  "prior_share_raw": 0.003818746710549565,
+  "prior_share_nr": 0.0050127149629737525,
+  "seconds": 206.50278401374817
+}

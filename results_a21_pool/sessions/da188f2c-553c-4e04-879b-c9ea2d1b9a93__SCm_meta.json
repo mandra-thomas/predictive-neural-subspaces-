@@ -1,0 +1,22 @@
+{
+  "key": "da188f2c-553c-4e04-879b-c9ea2d1b9a93__SCm",
+  "subject": "CSH_ZAD_011",
+  "region": "SCm",
+  "sequence_id": "8fba0832cc",
+  "eid": "da188f2c-553c-4e04-879b-c9ea2d1b9a93",
+  "T": 9004,
+  "p": 30,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.01
+  },
+  "nuisance_r2": 0.26463874513220076,
+  "n_trials_r2": 671,
+  "n_trials_block": 601,
+  "n_trials_side": 609,
+  "prior_share_raw": 0.0033681463749547233,
+  "prior_share_nr": 0.0018735469666595153,
+  "seconds": 34.18078589439392
+}

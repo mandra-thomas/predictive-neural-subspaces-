@@ -1,0 +1,22 @@
+{
+  "key": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1__PGRN",
+  "subject": "ibl_witten_20",
+  "region": "PGRN",
+  "sequence_id": "1a99842a10",
+  "eid": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+  "T": 11034,
+  "p": 23,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.3490228073926095,
+  "n_trials_r2": 699,
+  "n_trials_block": 640,
+  "n_trials_side": 633,
+  "prior_share_raw": 0.002345414037048771,
+  "prior_share_nr": 0.0016157643901079212,
+  "seconds": 226.72981691360474
+}

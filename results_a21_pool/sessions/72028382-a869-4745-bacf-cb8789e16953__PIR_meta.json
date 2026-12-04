@@ -1,0 +1,22 @@
+{
+  "key": "72028382-a869-4745-bacf-cb8789e16953__PIR",
+  "subject": "ibl_witten_29",
+  "region": "PIR",
+  "sequence_id": "8fba0832cc",
+  "eid": "72028382-a869-4745-bacf-cb8789e16953",
+  "T": 8532,
+  "p": 31,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.3406874137247563,
+  "n_trials_r2": 760,
+  "n_trials_block": 693,
+  "n_trials_side": 689,
+  "prior_share_raw": 0.0036518488147981535,
+  "prior_share_nr": -0.0012416019278588596,
+  "seconds": 71.37538409233093
+}

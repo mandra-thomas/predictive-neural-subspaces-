@@ -1,0 +1,22 @@
+{
+  "key": "1dbba733-24a4-4400-9436-53f1bd8428e8__PRE",
+  "subject": "PL050",
+  "region": "PRE",
+  "sequence_id": "3641bea11d",
+  "eid": "1dbba733-24a4-4400-9436-53f1bd8428e8",
+  "T": 5259,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.1650256437090203,
+  "n_trials_r2": 401,
+  "n_trials_block": 356,
+  "n_trials_side": 368,
+  "prior_share_raw": 0.002625027904552807,
+  "prior_share_nr": 0.0014173584630161997,
+  "seconds": 226.086688041687
+}

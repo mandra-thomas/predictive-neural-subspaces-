@@ -1,0 +1,22 @@
+{
+  "key": "a1782f4f-86b0-480c-a7f2-3d8f1ab482ab__P5",
+  "subject": "MFD_06",
+  "region": "P5",
+  "sequence_id": "8fba0832cc",
+  "eid": "a1782f4f-86b0-480c-a7f2-3d8f1ab482ab",
+  "T": 7130,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.37075842887505106,
+  "n_trials_r2": 509,
+  "n_trials_block": 456,
+  "n_trials_side": 455,
+  "prior_share_raw": 0.012909438806574212,
+  "prior_share_nr": 0.0020035669374778896,
+  "seconds": 53.70703315734863
+}

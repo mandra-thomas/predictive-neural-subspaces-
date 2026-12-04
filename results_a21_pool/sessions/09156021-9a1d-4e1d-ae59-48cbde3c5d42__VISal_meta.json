@@ -1,0 +1,22 @@
+{
+  "key": "09156021-9a1d-4e1d-ae59-48cbde3c5d42__VISal",
+  "subject": "PL015",
+  "region": "VISal",
+  "sequence_id": "b690e93720",
+  "eid": "09156021-9a1d-4e1d-ae59-48cbde3c5d42",
+  "T": 5432,
+  "p": 28,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.001,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.2650220717386058,
+  "n_trials_r2": 426,
+  "n_trials_block": 362,
+  "n_trials_side": 383,
+  "prior_share_raw": 0.004438435514451585,
+  "prior_share_nr": -0.0017699970508400025,
+  "seconds": 61.20210099220276
+}

@@ -1,0 +1,22 @@
+{
+  "key": "09b2c4d1-058d-4c84-9fd4-97530f85baf6__ProS",
+  "subject": "ZFM-01577",
+  "region": "ProS",
+  "sequence_id": "9a5745959c",
+  "eid": "09b2c4d1-058d-4c84-9fd4-97530f85baf6",
+  "T": 7827,
+  "p": 45,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.2990293075107694,
+  "n_trials_r2": 418,
+  "n_trials_block": 355,
+  "n_trials_side": 387,
+  "prior_share_raw": 0.00019590563482172266,
+  "prior_share_nr": 0.0007975989006213813,
+  "seconds": 72.72111535072327
+}

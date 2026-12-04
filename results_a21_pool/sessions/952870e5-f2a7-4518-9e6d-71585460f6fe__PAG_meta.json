@@ -1,0 +1,22 @@
+{
+  "key": "952870e5-f2a7-4518-9e6d-71585460f6fe__PAG",
+  "subject": "ibl_witten_27",
+  "region": "PAG",
+  "sequence_id": "dae5b0d9f6",
+  "eid": "952870e5-f2a7-4518-9e6d-71585460f6fe",
+  "T": 7484,
+  "p": 22,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.6102706618788787,
+  "n_trials_r2": 711,
+  "n_trials_block": 654,
+  "n_trials_side": 632,
+  "prior_share_raw": 0.016337410987788993,
+  "prior_share_nr": -0.0010668671985759265,
+  "seconds": 53.76394319534302
+}

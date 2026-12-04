@@ -1,0 +1,22 @@
+{
+  "key": "5139ce2c-7d52-44bf-8129-692d61dd6403__PAG",
+  "subject": "ibl_witten_13",
+  "region": "PAG",
+  "sequence_id": "9a5745959c",
+  "eid": "5139ce2c-7d52-44bf-8129-692d61dd6403",
+  "T": 9888,
+  "p": 23,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 3.1622776601683795
+  },
+  "nuisance_r2": 0.8180972843192027,
+  "n_trials_r2": 649,
+  "n_trials_block": 614,
+  "n_trials_side": 584,
+  "prior_share_raw": -0.0038534720041852044,
+  "prior_share_nr": -0.0038590191044604533,
+  "seconds": 65.66527199745178
+}

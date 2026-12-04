@@ -1,0 +1,22 @@
+{
+  "key": "3e6a97d3-3991-49e2-b346-6948cb4580fb__BLA",
+  "subject": "NR_0020",
+  "region": "BLA",
+  "sequence_id": "21a72942d0",
+  "eid": "3e6a97d3-3991-49e2-b346-6948cb4580fb",
+  "T": 4803,
+  "p": 25,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.3587315704103552,
+  "n_trials_r2": 417,
+  "n_trials_block": 350,
+  "n_trials_side": 381,
+  "prior_share_raw": -0.0021586696880534113,
+  "prior_share_nr": -0.00013308993597119147,
+  "seconds": 173.30883693695068
+}

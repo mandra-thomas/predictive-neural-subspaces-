@@ -1,0 +1,22 @@
+{
+  "key": "fa1f26a1-eb49-4b24-917e-19f02a18ac61__PRNr",
+  "subject": "NYU-39",
+  "region": "PRNr",
+  "sequence_id": "21a72942d0",
+  "eid": "fa1f26a1-eb49-4b24-917e-19f02a18ac61",
+  "T": 4865,
+  "p": 43,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.5738622472932089,
+  "n_trials_r2": 498,
+  "n_trials_block": 428,
+  "n_trials_side": 452,
+  "prior_share_raw": 0.002842286392972385,
+  "prior_share_nr": 0.004061660638967832,
+  "seconds": 49.008955001831055
+}

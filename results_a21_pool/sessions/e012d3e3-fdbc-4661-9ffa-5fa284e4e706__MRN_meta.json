@@ -1,0 +1,22 @@
+{
+  "key": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706__MRN",
+  "subject": "DY_020",
+  "region": "MRN",
+  "sequence_id": "b690e93720",
+  "eid": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706",
+  "T": 6633,
+  "p": 28,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.3393456160878233,
+  "n_trials_r2": 464,
+  "n_trials_block": 411,
+  "n_trials_side": 416,
+  "prior_share_raw": 0.008384950234718443,
+  "prior_share_nr": 0.002681185645792926,
+  "seconds": 189.43864798545837
+}

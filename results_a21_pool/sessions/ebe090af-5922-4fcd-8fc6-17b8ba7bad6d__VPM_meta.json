@@ -1,0 +1,22 @@
+{
+  "key": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d__VPM",
+  "subject": "ibl_witten_13",
+  "region": "VPM",
+  "sequence_id": "1a99842a10",
+  "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+  "T": 7321,
+  "p": 82,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.43871479392207047,
+  "n_trials_r2": 726,
+  "n_trials_block": 649,
+  "n_trials_side": 663,
+  "prior_share_raw": 0.00024385812298005193,
+  "prior_share_nr": 0.0007417481367670764,
+  "seconds": 324.13409781455994
+}

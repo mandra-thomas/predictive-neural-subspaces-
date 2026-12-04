@@ -1,0 +1,22 @@
+{
+  "key": "97c1d08d-57b4-4595-8052-91eb84ebfd74__PPN",
+  "subject": "MFD_06",
+  "region": "PPN",
+  "sequence_id": "1a99842a10",
+  "eid": "97c1d08d-57b4-4595-8052-91eb84ebfd74",
+  "T": 7133,
+  "p": 37,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.01,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.3944048108668434,
+  "n_trials_r2": 563,
+  "n_trials_block": 498,
+  "n_trials_side": 495,
+  "prior_share_raw": 0.00881852946888726,
+  "prior_share_nr": 0.007216516965191918,
+  "seconds": 65.24149107933044
+}

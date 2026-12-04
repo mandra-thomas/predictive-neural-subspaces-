@@ -1,0 +1,22 @@
+{
+  "key": "36280321-555b-446d-9b7d-c2e17991e090__MOp",
+  "subject": "DY_011",
+  "region": "MOp",
+  "sequence_id": "b690e93720",
+  "eid": "36280321-555b-446d-9b7d-c2e17991e090",
+  "T": 6471,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.1,
+    "cca_nr": 0.001
+  },
+  "nuisance_r2": 0.19732461545190805,
+  "n_trials_r2": 425,
+  "n_trials_block": 351,
+  "n_trials_side": 384,
+  "prior_share_raw": 0.005331369828110487,
+  "prior_share_nr": 0.008458785187274553,
+  "seconds": 176.64651083946228
+}

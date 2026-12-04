@@ -1,0 +1,22 @@
+{
+  "key": "37bbc17f-8dec-4fa8-97fd-e23a5c6bad1f__NLL",
+  "subject": "PL050",
+  "region": "NLL",
+  "sequence_id": "9a5745959c",
+  "eid": "37bbc17f-8dec-4fa8-97fd-e23a5c6bad1f",
+  "T": 6529,
+  "p": 35,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.03162277660168379,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.31622776601683794
+  },
+  "nuisance_r2": 0.37010699220490284,
+  "n_trials_r2": 482,
+  "n_trials_block": 421,
+  "n_trials_side": 425,
+  "prior_share_raw": 0.007030687842479368,
+  "prior_share_nr": 0.0050892022837912354,
+  "seconds": 194.13447189331055
+}

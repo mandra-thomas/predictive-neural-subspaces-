@@ -1,0 +1,22 @@
+{
+  "key": "45ef6691-7b80-4a43-bd1a-85fc00851ae8__MDRN",
+  "subject": "SWC_052",
+  "region": "MDRN",
+  "sequence_id": "8fba0832cc",
+  "eid": "45ef6691-7b80-4a43-bd1a-85fc00851ae8",
+  "T": 6681,
+  "p": 56,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.5493889166814303,
+  "n_trials_r2": 427,
+  "n_trials_block": 364,
+  "n_trials_side": 377,
+  "prior_share_raw": -0.0025173394248409,
+  "prior_share_nr": -0.003520565830754064,
+  "seconds": 49.10025596618652
+}

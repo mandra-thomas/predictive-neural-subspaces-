@@ -1,0 +1,22 @@
+{
+  "key": "446f4724-1690-49f9-819a-2bd8e2ea88ce__DG",
+  "subject": "KS096",
+  "region": "DG",
+  "sequence_id": "8fba0832cc",
+  "eid": "446f4724-1690-49f9-819a-2bd8e2ea88ce",
+  "T": 5826,
+  "p": 20,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.03162277660168379
+  },
+  "nuisance_r2": 0.41498537994500284,
+  "n_trials_r2": 529,
+  "n_trials_block": 472,
+  "n_trials_side": 469,
+  "prior_share_raw": 0.0028514819451341137,
+  "prior_share_nr": -0.0010180203137709386,
+  "seconds": 52.862396001815796
+}

@@ -1,0 +1,22 @@
+{
+  "key": "09394481-8dd2-4d5c-9327-f2753ede92d7__SUV",
+  "subject": "ibl_witten_26",
+  "region": "SUV",
+  "sequence_id": "40ee82e92f",
+  "eid": "09394481-8dd2-4d5c-9327-f2753ede92d7",
+  "T": 8081,
+  "p": 27,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.1,
+    "rrr_nr": 0.31622776601683794,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.8205357375958219,
+  "n_trials_r2": 432,
+  "n_trials_block": 389,
+  "n_trials_side": 380,
+  "prior_share_raw": 0.0006658827940605721,
+  "prior_share_nr": 0.0006750699784938211,
+  "seconds": 31.427009105682373
+}

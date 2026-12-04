@@ -1,0 +1,22 @@
+{
+  "key": "746d1902-fa59-4cab-b0aa-013be36060d5__PO",
+  "subject": "ZFM-01592",
+  "region": "PO",
+  "sequence_id": "21a72942d0",
+  "eid": "746d1902-fa59-4cab-b0aa-013be36060d5",
+  "T": 8088,
+  "p": 111,
+  "d": 5,
+  "alpha": {
+    "rrr": 0.31622776601683794,
+    "rrr_nr": 1.0,
+    "cca_nr": 0.1
+  },
+  "nuisance_r2": 0.2681821696171546,
+  "n_trials_r2": 477,
+  "n_trials_block": 412,
+  "n_trials_side": 427,
+  "prior_share_raw": 0.000580398978790796,
+  "prior_share_nr": 0.000620504845817868,
+  "seconds": 42.505249977111816
+}
