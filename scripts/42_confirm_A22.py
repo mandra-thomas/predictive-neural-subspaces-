@@ -1,5 +1,6 @@
-"""A22 confirmatory analysis (AMENDMENTS.md A22): K1 to K5 on the pool, readings capped by the gate, and the
-secondary summaries S1 to S5. Refuses to run on the pool unless results_a22_gate/gate.json exists and every
+"""A22 confirmatory analysis (AMENDMENTS.md A22 and its gate note): K1 to K5 on the pool in two versions, each with
+readings capped by its own gate (registered: corrected R^2, mouse-level Wilcoxon; revised: rank score, exact
+sign-flip over the 12 stimulus sequences), and the secondary summaries S1 to S5. Refuses to run on the pool unless results_a22_gate/gate.json exists and every
 included pair has been analysed. --set dev summarises the development set the same way (exploratory).
 
 Writes results_a22_{set}/confirm.json and, for the figures, profiles.csv, switch.csv and behaviour.csv.
@@ -60,7 +61,6 @@ def main():
         n_done = len(list((out_dir / "sessions").glob("*_meta.json")))
         if n_done != n_jobs:
             raise SystemExit(f"{n_done} of {n_jobs} pairs analysed; refusing to run")
-    gate = json.loads(gate_f.read_text())["eligibility"] if gate_f.exists() else {}
 
     sc, sw, beh, meta = load(args.set)
     info = meta.set_index("key")[["subject", "sequence_id", "region"]]
@@ -69,19 +69,35 @@ def main():
     df = wide.join(info).reset_index()
     rng = np.random.default_rng(2222)
 
-    res = {}
+    # rank score per pair (0.5 - pseudo p), for the revised sequence-level tests
+    sc = sc.assign(rank=0.5 - sc["p"])
+    wr = sc.pivot_table(index="key", columns="target", values="rank")
+    wr["beh_minus_prior"] = wr["beh_prior"] - wr["prior"]
+    dfr = wr.join(info).reset_index()
+    gate_all = json.loads(gate_f.read_text()) if gate_f.exists() else {}
+
+    res = {"registered": {}, "revised": {}}
     for name, t in G41.TESTS.items():
         r = C35.test(df, t["target"], t["sign"] if t["sign"] != 0 else +1, rng)
         if t["sign"] == 0:                       # two-sided
             mouse = df.groupby("subject")[t["target"]].mean()
             r["p"] = float(wilcoxon(mouse.to_numpy()).pvalue)
-        res[name] = r
-    adj = C35.holm({k: v["p"] for k, v in res.items()})
-    for k in res:
-        g = gate.get(k, {})
-        res[k]["p_holm"] = adj[k]
-        res[k]["gate"] = g
-        res[k]["reading"] = reading(adj[k], g.get("eligible", False), g.get("powered", False))
+        res["registered"][name] = r
+        mm = dfr.groupby(["subject", "sequence_id"])[t["target"]].mean().reset_index()
+        seq = mm.groupby("sequence_id")[t["target"]].mean()
+        res["revised"][name] = {"n_sequences": int(len(seq)), "sequence_mean": float(seq.mean()),
+                                "n_sequences_predicted_sign": int(((seq > 0) if t["sign"] >= 0 else (seq < 0)).sum()),
+                                "sequence_ci": C35.boot_ci(seq.to_numpy(), rng),
+                                "p": G41.signflip_p(seq.to_numpy(), t["sign"]),
+                                "mouse_mean_rank": float(dfr.groupby("subject")[t["target"]].mean().mean()),
+                                "sequence_means": {k: float(v) for k, v in seq.items()}}
+    for variant in ("registered", "revised"):
+        adj = C35.holm({k: v["p"] for k, v in res[variant].items()})
+        for k in res[variant]:
+            g = gate_all.get(variant, {}).get("eligibility", {}).get(k, {})
+            res[variant][k]["p_holm"] = adj[k]
+            res[variant][k]["gate"] = g
+            res[variant][k]["reading"] = reading(adj[k], g.get("eligible", False), g.get("powered", False))
 
     # S1 timescale profiles
     prof = []
@@ -151,10 +167,15 @@ def main():
            "tests": res, "S1_profiles": prof.to_dict("records"), "S2_behaviour": s2, "S3_timescale": s3,
            "S4_switch": s4, "S5": s5}
     (out_dir / "confirm.json").write_text(json.dumps(out, indent=1, default=float))
-    brief = {k: {"median": v["mouse_median"], "n_pred": f"{v['n_predicted_sign']}/{v['n_mice']}", "p": v["p"],
-                 "p_holm": v["p_holm"], "seq_ci": v["sequence_ci"], "reading": v["reading"]} for k, v in res.items()}
+    brief = {"registered": {k: {"mouse_median": v["mouse_median"], "n_pred": f"{v['n_predicted_sign']}/{v['n_mice']}",
+                                "p": v["p"], "p_holm": v["p_holm"], "reading": v["reading"]}
+                            for k, v in res["registered"].items()},
+             "revised": {k: {"sequence_mean_rank": v["sequence_mean"], "n_seq_pred": f"{v['n_sequences_predicted_sign']}/{v['n_sequences']}",
+                             "p": v["p"], "p_holm": v["p_holm"], "reading": v["reading"]}
+                         for k, v in res["revised"].items()}}
     print(json.dumps(brief, indent=1, default=float))
-    log_run(cfg, f"42_confirm_A22 {args.set}", json.dumps({k: v["reading"] for k, v in res.items()}))
+    log_run(cfg, f"42_confirm_A22 {args.set}",
+            json.dumps({v: {k: x["reading"] for k, x in res[v].items()} for v in res}))
 
 
 if __name__ == "__main__":

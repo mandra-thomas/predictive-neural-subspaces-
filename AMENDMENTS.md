@@ -55,6 +55,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A21 result note | 2026-12-04 (after all A21 stages) | records the A21 readings, deviations and what did not run | Redesigned horizon test (A21) | `results_a21_sim/`, `results_a21_dev/`, `results_a21_pool/` |
 | Note 13 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of the D1 in-fold detrend and its measured effect; S1 recomputed | Redesigned horizon test (A21) | `pns.a21._detrend_fold`, `39_fix_check_A21.py`, `results_a21_fix/` |
 | A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
+| Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1603,3 +1604,68 @@ cannot tell a Bayesian block belief from a short memory at these signal sizes, a
 **Rules.** The pool run (`40_run_A22.py --set pool`) starts only after this entry and the gate are committed; the
 gate's eligibility is read from `results_a22_gate/gate.json` by `42_confirm_A22.py`; the confirmatory analysis runs
 once, on every included pair.
+
+**Addendum (2026-12-04, after the entry above was committed and before any gate or pool outcome was seen).** A check on
+task data only: pseudo-session choices are simulated from a stationary behaviour model, so real choice-based targets
+could carry slow structure (error streaks, same-side runs during disengagement) that the pseudo targets lack, which
+would let slow neural drift inflate their corrected scores. Over 30 pool sessions the autocorrelation of every target
+at lags of 5, 20 and 60 trials sits inside its pseudo distribution (median percentile of the real value 0.24 to 0.64;
+act_resid 0.39, 0.39 and 0.55), so the pseudo-session null is matched for these targets. No design change.
+
+## Note 14 (2026-12-04): a second decoder bug in A21 (per-fold feature scaling) and the cause of the outlier session (post hoc; after the A21 confirmatory run)
+
+**What was found.** Note 13 left one unexplained outlier: session a7763417 (mouse ibl_witten_20, 5 pairs), whose
+values stayed extreme after the detrend fix (GRN under D0, slope +0.76; MV under D1, +1.70 committed and +1.08
+after the Note 13 fix). Two separate causes:
+
+1. *Per-fold scaling (a bug in D1, D2 and the side AUC gain).* `r2_family` and `auc_gain_cv` standardised the
+   features of each fold by their training-fold standard deviation. A canonical-correlation readout can load on
+   units that are nearly silent; a subspace feature then has a tiny training-fold SD and, on held-out trials where
+   the unit fires, values inflated by the ratio. In MV the held-out/training SD ratio exceeded 5 in 184 of 1,130
+   fold fits (maximum 50), and D1's out-of-fold R^2 at 0.5 s was -14. Fix: centre on the training trials and scale
+   by the SD over every analysed trial (unsupervised; no label information), `pns.a21.FOLD_SCALE = "all"`
+   (`"train"` reproduces the committed results). With the fix the MV D1 slope is -0.055. Test:
+   `test_fold_scaling_does_not_inflate_a_feature_nearly_constant_in_training`.
+2. *Burst trials under the registered decoder D0 (not changed).* GRN has isolated trials with z-scored pre-stimulus
+   activity up to 16 SD (typical maximum 4 to 6). D0 (the registered `pns.decode.r2_cv`: 5 contiguous folds, no
+   detrend, training-fold standardisation) gives out-of-fold R^2 of -5.5 at 0.5 s rising to -0.4 at 60 s, hence the
+   +0.76 "slope". Clipping z-scored features at 4 SD removes it (slope -0.04). D0 is the registered decoder, shared
+   with the registered analyses, and was not the A21 decoder (D1 was selected), so it is left as registered.
+
+**How much it matters.** Not yet measured on the pool: the full A21 rerun with both fixes
+(`scripts/run_A21_fixed_overnight.sh`, results into `results_a21_*_fixed/`) was restarted on 4 December with both
+fixes and its outcome is recorded below when it finishes. The A22 decoder (`pns.a22`) was written after this was
+found: it centres only (features are z-scored once and clipped at 4 SD) and is not affected.
+
+## A22 gate note (2026-12-04; after the A22 gate ran on rotated pool activity, before any A22 pool outcome)
+
+**Gate as registered** (`results_a22_gate/gate.json`, "registered"; 456 pairs, 1,000 resamples of 74 mice; per-pair
+corrected R^2, mouse means, mouse-level Wilcoxon). K1 to K4 are eligible (largest false-positive rate 0.002) but
+unpowered: power at the realistic amplitude 0.000 (K1), 0.001 (K2), 0.129 (K3), 0.001 (K4); at the strong amplitude
+only K3 reaches 1.0. K5 is ineligible: it rejects in 0.736 of resamples in the null condition.
+
+**Why, and the revision.** Two problems, found in the gate library (no real outcome involved). (1) The corrected
+R^2 has a long negative tail (a held-out R^2 can fall far below the pseudo median, not far above it), so mouse means
+of it sit below zero under the null and the one-sided tests almost never reject, with or without a signal. (2)
+Under the null, per-pair pseudo p-values are uniform (fraction below 0.05: 0.026 to 0.059 across targets), but
+their means differ between the 12 stimulus sequences more than chance (Kruskal-Wallis p 0.03 to 0.24 across
+targets; SD of sequence means 0.05 to 0.09 against 0.047 expected): every mouse that ran a sequence shares that
+sequence's targets, so the 74 mice are not independent replicates and a mouse-level test overstates the evidence.
+The revised version, fixed now and applied to the pool alongside the registered one: per pair the rank score 0.5
+minus the pseudo-session p-value (symmetric about zero under the null); mean over pairs within mouse, then over mice
+within each stimulus sequence; exact sign-flip test over the 12 sequence means (one-sided for K1 to K4, two-sided for
+K5); Holm over K1 to K5; the same eligibility and power rules, from the same gate library.
+
+**Gate, revised version.** Largest false-positive rate: K1 0.044, K2 0.024, K3 0.052, K4 0.000, K5 0.094: all
+eligible. Power at the realistic amplitude: K1 0.009, K2 0.058, K3 0.363, K4 0.000, K5 0.988 (0.926 in the opposite
+direction under the ideal plant). Only K5 is powered.
+
+**What this means before any outcome.** At signal sizes like those in the development set, none of the residual
+dissociations (Bayesian beyond linear memories, choices beyond stimuli, stimuli beyond choices, long beyond short
+memory) can be detected even when planted; a null result on K1 to K4 is "inconclusive (underpowered)" under both
+versions, never evidence of absence. The question the data can answer is K5: does activity follow the mouse's own
+fitted prior better than the ideal observer's? Also checked and dropped before the pool run: a direct contrast of
+choice memory against stimulus memory at matched time constants (suggested by the development set) rejects in 0.24
+to 0.34 of null resamples under the revised version, because short choice memories have a small consistent excess
+under the null (mean rank score +0.03 to +0.05 at 1 to 8 trials against about +0.01 for stimulus memories), so it is
+reported only descriptively. Both versions are reported for every test; the revised one is the calibrated one.

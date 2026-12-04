@@ -119,3 +119,21 @@ def test_detrend_fold_does_not_extrapolate_when_trials_end_early():
     assert np.abs(fitted[n - 40:]).max() < 3.0
     fitted0 = F - _detrend_fold(F, C, tr, ridge=0.0)
     assert np.abs(fitted0[:n - 40]).max() < 3.0               # the old fit is fine inside the training range
+
+
+def test_fold_scaling_does_not_inflate_a_feature_nearly_constant_in_training():
+    """A feature almost constant on the training rows but variable on the test rows: scaling by the training SD
+    (the A21 confirmatory run) inflates its held-out values; scaling by the SD over all rows does not."""
+    import pns.a21 as A
+    rng = np.random.default_rng(0)
+    F = rng.standard_normal((200, 3))
+    F[:150, 2] = 0.01 * rng.standard_normal(150)
+    tr, te = np.arange(150), np.arange(150, 200)
+    old = A.FOLD_SCALE
+    try:
+        A.FOLD_SCALE = "train"
+        assert np.abs(A._scale_fold(F, tr, te)[1][:, 2]).max() > 50
+        A.FOLD_SCALE = "all"
+        assert np.abs(A._scale_fold(F, tr, te)[1][:, 2]).max() < 6
+    finally:
+        A.FOLD_SCALE = old

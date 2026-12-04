@@ -200,7 +200,22 @@ followed is `reports/overnight_plan_2026-12-03.md`.
 | `36_dev_posthoc_A21.py` | A21 Stage 4, post hoc | Registered P2 recomputed with the gate-selected decoder (with a reproduction check of the registered decoder) and at the level of the 5 stimulus sequences. Writes `results_a21_dev/posthoc.json` |
 | `38_figures_A21.py` | A21 figure; reads committed results only | `report/figures/rfig_a21_profiles.pdf` (pool horizon profiles per target and objective) |
 | `39_fix_check_A21.py` | post hoc (note 13) | Size of the D1 in-fold detrend bug: `screen` (task timing only), `rerun` (affected pairs with the fix, into `results_a21_fix/`), `summary` (tests with fixed pairs swapped in or susceptible pairs dropped; S1 with the mean). Writes `results_a21_fix/` |
-| `run_A21_fixed_overnight.sh` | post hoc (note 13) | Full rerun of the gate, development set and pool with the fix into `results_a21_*_fixed/` (`PNS_A21_SUFFIX=_fixed`); about 1.5 to 2 h on 14 cores |
+| `run_A21_fixed_overnight.sh` | post hoc (notes 13 and 14) | Full rerun of the gate, development set and pool with both decoder fixes (detrend ridge, fold scaling) into `results_a21_*_fixed/` (`PNS_A21_SUFFIX=_fixed`; job count `NJ`, default 14); about 1.5 to 2 h on 14 cores |
+
+### History kernel of pre-stimulus activity (A22, scripts 40 to 43); post hoc, prospectively documented
+
+A22 (`AMENDMENTS.md`, written 4 December before any A22 pool outcome) asks which function of the trial history the
+full pre-stimulus population follows: the ideal prior, the mouse's behaviour-fitted prior, or exponential memories of
+past stimuli or past choices, with residual targets that separate them (`pns.a22`).
+
+| Script | Role | What it does |
+|---|---|---|
+| `40_run_A22.py` | A22 | Session analysis (`pns.a22.analyse_session`): behaviour model, targets on the real sequence and 100 pseudo-sessions, cross-validated ridge decoder with inner-CV penalty. `--set dev` or `--set pool`; writes `results_a22_{set}/sessions/` |
+| `41_gate_A22.py` | A22 gate | `library`: per pool pair, real activity rotated in trial order plus planted signals (6 conditions, 2 amplitudes; resumable, `--reverse` for a second process). `gate`: rejection rates from 1,000 resampled sets of 74 mice, eligibility and power per test. Writes `results_a22_gate/` |
+| `42_confirm_A22.py` | A22 | K1 to K5 with Holm, readings capped by the gate, sequence-level and mixed-model robustness, secondaries S1 to S5. Refuses to run on the pool without the gate or with pairs missing. Writes `results_a22_{set}/confirm.json` and tables |
+| `43_figures_A22.py` | A22 figure; reads results only | `report/figures/rfig_a22_kernel.pdf` (timescale profiles, residual targets, block-switch trajectories) |
+
+Run: `python scripts/41_gate_A22.py --stage library --n-jobs 14 && python scripts/41_gate_A22.py --stage gate && python scripts/40_run_A22.py --set pool --n-jobs 14 && python scripts/42_confirm_A22.py --set pool && python scripts/43_figures_A22.py` (about 30 min for the gate library and 10 min for the pool on 14 cores).
 | `37_isolated_per_unit_A14.py` | post hoc (audit of 3 December) | Per-unit isolated-spike fraction for A14 (the stored column is per session). Writes `results/a14/isolated_per_unit.csv` |
 
 ```bash

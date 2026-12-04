@@ -46,6 +46,12 @@ RIDGE_DEC = 1.0                                         # registered decoder rid
 # results_a21_* outputs; 1.0 matches the nuisance-removal ridge.
 DETREND_RIDGE = 1.0
 C_LOGIT = 1.0                                           # registered logistic C
+# Per-fold feature scaling (fix of 4 December 2026, post hoc). "all": centre on the training trials, scale by the SD
+# over every analysed trial (unsupervised, no label information). "train": scale by the training-fold SD, as in the
+# A21 confirmatory run; a subspace feature that is nearly constant in a training fold then has inflated held-out
+# values (test/train SD ratios up to 50 in pool pair a7763417 MV, R^2 -14 at 0.5 s). Set to "train" (and
+# DETREND_RIDGE to 0.0) to reproduce the committed results_a21_* outputs.
+FOLD_SCALE = "all"
 OBJECTIVES = ("rrr", "rrr_nr", "cca_nr")
 R2_TARGETS = ("prior", "block_resid", "hist6")
 R2_METRICS = ("D0", "D1", "D2", "CAP")
@@ -192,6 +198,14 @@ def _detrend_fold(F: np.ndarray, C: np.ndarray, tr: np.ndarray, ridge: float | N
     return F - H @ beta
 
 
+def _scale_fold(F: np.ndarray, tr: np.ndarray, te: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Training-centred features of the training and test rows, scaled per FOLD_SCALE."""
+    m = F[tr].mean(0)
+    s = (F if FOLD_SCALE == "all" else F[tr]).std(0)
+    s = np.where(s < 1e-12, 1.0, s)
+    return (F[tr] - m) / s, (F[te] - m) / s
+
+
 def r2_family(F: np.ndarray, Y: np.ndarray, folds, C: np.ndarray, alpha: float = RIDGE_DEC) -> dict:
     """D1 (pooled out-of-fold R^2) and D2 (fold-centred correlation) for features F (n, k) and targets Y (n, m),
     with features detrended inside each training fold on the cosine basis C (n, c)."""
@@ -200,7 +214,7 @@ def r2_family(F: np.ndarray, Y: np.ndarray, folds, C: np.ndarray, alpha: float =
     sse, sst = np.zeros(m), np.zeros(m)
     for tr, te in folds:
         Fd = _detrend_fold(F, C, tr)
-        Xtr, Xte = _standardize(Fd[tr], Fd[te])
+        Xtr, Xte = _scale_fold(Fd, tr, te)
         ym = Y[tr].mean(0)
         k = Xtr.shape[1]
         W = np.linalg.solve(Xtr.T @ Xtr + alpha * np.eye(k), Xtr.T @ (Y[tr] - ym))
@@ -246,7 +260,7 @@ def auc_gain_cv(F: np.ndarray, y01: np.ndarray, cov: np.ndarray, folds, C: np.nd
         if ytr.min() == ytr.max() or yte.min() == yte.max():
             continue
         Fd = _detrend_fold(F, C, tr)
-        Xtr, Xte = _standardize(np.column_stack([cov, Fd])[tr], np.column_stack([cov, Fd])[te])
+        Xtr, Xte = _scale_fold(np.column_stack([cov, Fd]), tr, te)
         w, b = logistic_fit(Xtr, ytr, c_logit)
         full.append(auc_score(yte, Xte @ w + b))
         if base is None:

@@ -219,7 +219,11 @@ def features(pre: dict, tr: np.ndarray) -> np.ndarray:
 # ============================================================================ decoder
 def _ridge_path(Xa: np.ndarray, Ya: np.ndarray, Xb: np.ndarray, alphas: np.ndarray) -> np.ndarray:
     """Predictions (n_alpha, nb, m) on Xb of ridge fits on (Xa, Ya), Ya centred, one per alpha (via the SVD)."""
-    U, s, Vt = np.linalg.svd(Xa, full_matrices=False)
+    try:
+        U, s, Vt = np.linalg.svd(Xa, full_matrices=False)
+    except np.linalg.LinAlgError:                                      # rare gesdd failure: slower, robust driver
+        import scipy.linalg
+        U, s, Vt = scipy.linalg.svd(Xa, full_matrices=False, lapack_driver="gesvd")
     UtY = U.T @ Ya                                                     # (k, m)
     XbV = Xb @ Vt.T                                                    # (nb, k)
     return np.stack([XbV @ ((s / (s ** 2 + a))[:, None] * UtY) for a in alphas])
@@ -328,7 +332,11 @@ def gate_session(pre: dict, rng: np.random.Generator, amps=GATE_AMPS, n_pseudo: 
     S = sqrt_counts(np.asarray(pre["win_pre_stim"], float))
     n_all, p = S.shape
     shift = int(rng.integers(100, max(n_all - 100, 101)))
-    Fr = _zclip(np.roll(S, shift, axis=0), tr)
+    Sr = np.roll(S, shift, axis=0)
+    bad = ~np.isfinite(Sr)                       # windows the real analysis excludes can rotate into the analysed set:
+    if bad.any():                                # give them the unit's mean (a trial with no information)
+        Sr = np.where(bad, np.nanmean(np.where(np.isfinite(S), S, np.nan), axis=0)[None], Sr)
+    Fr = _zclip(Sr, tr)
     u = rng.standard_normal(p)
     u *= np.sqrt(p) / np.linalg.norm(u)
     out = []

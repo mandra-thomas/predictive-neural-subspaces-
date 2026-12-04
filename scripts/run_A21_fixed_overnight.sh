@@ -1,5 +1,6 @@
 #!/bin/bash
-# A21 post hoc rerun with the fixed in-fold detrend (pns.a21.DETREND_RIDGE = 1.0): simulation gate, development set
+# A21 post hoc rerun with the fixed in-fold detrend (pns.a21.DETREND_RIDGE = 1.0) and fold scaling (pns.a21.FOLD_SCALE =
+# "all", Note 14): simulation gate, development set
 # and pool, into results_a21_{sim,dev,pool}_fixed/. The committed results_a21_* outputs are not touched. About 1.5 to
 # 2 hours on 14 cores (the gate sweep about 50 min, the pool about 45 min). The per-unit calibration is reused from
 # the committed run (it uses the full-population decoder, which has no in-fold detrend).
