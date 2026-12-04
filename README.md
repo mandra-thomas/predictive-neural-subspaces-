@@ -182,6 +182,36 @@ mkdir -p logs/a20 && nohup bash scripts/run_A20_overnight.sh > logs/a20/driver.l
 Each long-lag refit takes about 15 to 20 minutes on a laptop. Do not run script 21 in a scratch setting: it writes
 `data_detrend_*` relative to the working directory.
 
+### Redesigned horizon test (A21, scripts 31 to 36) and audit clean-up (script 37); post hoc, prospectively documented
+
+A21 (`AMENDMENTS.md`, pre-registered on 3 December before any A21 outcome) re-asks the horizon question with an
+objective that ranks directions by persistence (lagged ridge CCA after nuisance removal), decoders built for slow
+targets, a simulation gate and a new sample of 465 (session, region) pairs from 74 mice that excludes the 13
+development mice. The method code is `src/pns/a21.py` (tests in `tests/test_a21.py`). The plan the overnight run
+followed is `reports/overnight_plan_2026-12-03.md`.
+
+| Script | Status | What it does |
+|---|---|---|
+| `31_census_pool.py` | A21; offline, no outcome | Builds the frozen confirmatory pool from the cached Brain-Wide Map tables (inclusion rules, development mice excluded, seeded session order, stimulus-sequence ids from the first 400 trials). Writes `data_pool/meta/pool.{json,csv}` (copy in `results_a21_pool/`) |
+| `32_fetch_pool.py` | A21; no outcome | Downloads and preprocesses each pool pair exactly as `02_preprocess.py`, applies the inclusion checks, writes `data_pool/interim/{eid}__{region}.npz` and a `.status.json`. Resumable; `--reverse` walks the order from the end for a second downloader |
+| `33_sim_gate_A21.py` | A21 gate | Stages `perunit_cal`, `sweep` (384 simulated sessions: 6 conditions x 16 recorded tasks x 4 seeds) and `gate` (rejection rates from 1,000 resampled sets of 74 simulated mice; the G0/G1 rules and metric selection). Writes `results_a21_sim/` |
+| `34_run_A21.py` | A21 | The session analysis (`pns.a21.analyse_session`) on the development set (`--set dev`) or the pool (`--set pool`). Writes `results_a21_{set}/sessions/` |
+| `35_confirm_A21.py` | A21 | H1 to H3 with Holm, sequence-level and mixed-model robustness, the readings, and secondaries S1 to S4. Refuses to run on the pool until every pair has a status and every included pair is analysed. Writes `results_a21_{set}/confirm.json` |
+| `36_dev_posthoc_A21.py` | A21 Stage 4, post hoc | Registered P2 recomputed with the gate-selected decoder (with a reproduction check of the registered decoder) and at the level of the 5 stimulus sequences. Writes `results_a21_dev/posthoc.json` |
+| `37_isolated_per_unit_A14.py` | post hoc (audit of 3 December) | Per-unit isolated-spike fraction for A14 (the stored column is per session). Writes `results/a14/isolated_per_unit.csv` |
+
+```bash
+python scripts/31_census_pool.py                                             # minutes, offline
+python scripts/32_fetch_pool.py --n-jobs 10                                  # hours; network-bound (about 3 MB/s here)
+for s in perunit_cal sweep gate; do OMP_NUM_THREADS=1 python scripts/33_sim_gate_A21.py --stage $s --n-jobs 12; done  # about 1 h
+OMP_NUM_THREADS=1 python scripts/34_run_A21.py --set dev --n-jobs 12 && python scripts/35_confirm_A21.py --set dev
+python scripts/36_dev_posthoc_A21.py
+OMP_NUM_THREADS=1 python scripts/34_run_A21.py --set pool --n-jobs 14 && python scripts/35_confirm_A21.py --set pool
+```
+
+`data_pool/` (raw pool sessions, preprocessed) is gitignored. `results_a21_sim/`, `results_a21_dev/` and
+`results_a21_pool/` are committed.
+
 ### Figures (scripts 19 and 20)
 
 | Script | What it does |
