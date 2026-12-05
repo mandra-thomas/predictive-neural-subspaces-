@@ -1,0 +1,37 @@
+{
+  "key": "8c33abef-3d3e-4d42-9f27-445e9def08f9__VPL",
+  "subject": "NYU-21",
+  "region": "VPL",
+  "sequence_id": "8fba0832cc",
+  "eid": "8c33abef-3d3e-4d42-9f27-445e9def08f9",
+  "n_trials": 476,
+  "n_test": 476,
+  "p": 48,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.1956886393747879,
+  "choice_best_gain": 0.08974772785025759,
+  "seconds": 68.06794095039368
+}

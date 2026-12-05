@@ -1,0 +1,37 @@
+{
+  "key": "fc43390d-457e-463a-9fd4-b94a0a8b48f5__VPL",
+  "subject": "NYU-47",
+  "region": "VPL",
+  "sequence_id": "3641bea11d",
+  "eid": "fc43390d-457e-463a-9fd4-b94a0a8b48f5",
+  "n_trials": 397,
+  "n_test": 397,
+  "p": 39,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.2,
+    "gamma": 0.95
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 16.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.09467709903190333,
+  "choice_best_gain": 0.012371502476998808,
+  "seconds": 71.85435485839844
+}

@@ -1,0 +1,37 @@
+{
+  "key": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3__VPM",
+  "subject": "CSHL055",
+  "region": "VPM",
+  "sequence_id": "1a99842a10",
+  "eid": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+  "n_trials": 514,
+  "n_test": 514,
+  "p": 21,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.03127054333078204,
+  "choice_best_gain": 0.14650259404703153,
+  "seconds": 63.21392893791199
+}

@@ -1,0 +1,37 @@
+{
+  "key": "97c1d08d-57b4-4595-8052-91eb84ebfd74__PPN",
+  "subject": "MFD_06",
+  "region": "PPN",
+  "sequence_id": "1a99842a10",
+  "eid": "97c1d08d-57b4-4595-8052-91eb84ebfd74",
+  "n_trials": 545,
+  "n_test": 545,
+  "p": 37,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.3150083383893023,
+  "choice_best_gain": 0.014711203097714953,
+  "seconds": 89.28608465194702
+}

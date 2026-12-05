@@ -1,0 +1,37 @@
+{
+  "key": "4ef13091-1bc8-4f32-9619-107bdf48540c__SSp-bfd",
+  "subject": "ibl_witten_18",
+  "region": "SSp-bfd",
+  "sequence_id": "1a99842a10",
+  "eid": "4ef13091-1bc8-4f32-9619-107bdf48540c",
+  "n_trials": 603,
+  "n_test": 603,
+  "p": 24,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.1488887835700958,
+  "choice_best_gain": 0.0175431401453483,
+  "seconds": 83.7719841003418
+}

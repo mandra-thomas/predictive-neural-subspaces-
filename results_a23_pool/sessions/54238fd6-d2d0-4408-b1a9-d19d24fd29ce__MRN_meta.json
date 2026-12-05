@@ -1,0 +1,37 @@
+{
+  "key": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce__MRN",
+  "subject": "DY_018",
+  "region": "MRN",
+  "sequence_id": "9a5745959c",
+  "eid": "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+  "n_trials": 410,
+  "n_test": 410,
+  "p": 25,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.20067394763415305,
+  "choice_best_gain": 0.02389679004509962,
+  "seconds": 71.45915079116821
+}

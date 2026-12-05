@@ -1,0 +1,37 @@
+{
+  "key": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9__SSp-bfd",
+  "subject": "CSH_ZAD_025",
+  "region": "SSp-bfd",
+  "sequence_id": "c58488c495",
+  "eid": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9",
+  "n_trials": 711,
+  "n_test": 711,
+  "p": 22,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 32.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.09616934311888695,
+  "choice_best_gain": 0.0427374362714561,
+  "seconds": 136.80379915237427
+}

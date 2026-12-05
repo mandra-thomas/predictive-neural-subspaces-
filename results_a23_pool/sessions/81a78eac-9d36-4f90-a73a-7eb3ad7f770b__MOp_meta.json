@@ -1,0 +1,37 @@
+{
+  "key": "81a78eac-9d36-4f90-a73a-7eb3ad7f770b__MOp",
+  "subject": "CSH_ZAD_026",
+  "region": "MOp",
+  "sequence_id": "9a5745959c",
+  "eid": "81a78eac-9d36-4f90-a73a-7eb3ad7f770b",
+  "n_trials": 888,
+  "n_test": 888,
+  "p": 135,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 8.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.9873871388083792,
+  "choice_best_gain": 0.04446412336445599,
+  "seconds": 141.5950047969818
+}

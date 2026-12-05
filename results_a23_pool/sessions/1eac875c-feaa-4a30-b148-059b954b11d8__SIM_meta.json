@@ -1,0 +1,37 @@
+{
+  "key": "1eac875c-feaa-4a30-b148-059b954b11d8__SIM",
+  "subject": "CSH_ZAD_022",
+  "region": "SIM",
+  "sequence_id": "1a99842a10",
+  "eid": "1eac875c-feaa-4a30-b148-059b954b11d8",
+  "n_trials": 589,
+  "n_test": 589,
+  "p": 102,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5440348729473927,
+  "choice_best_gain": 0.03962066133830078,
+  "seconds": 90.67959094047546
+}

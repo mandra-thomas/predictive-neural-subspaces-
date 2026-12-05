@@ -1,0 +1,37 @@
+{
+  "key": "87ad026d-5b95-4022-8d59-c260870d830f__CA3",
+  "subject": "PL034",
+  "region": "CA3",
+  "sequence_id": "9a5745959c",
+  "eid": "87ad026d-5b95-4022-8d59-c260870d830f",
+  "n_trials": 575,
+  "n_test": 575,
+  "p": 25,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 6.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.2104031249288686,
+  "choice_best_gain": 0.04085371165316076,
+  "seconds": 82.67605996131897
+}

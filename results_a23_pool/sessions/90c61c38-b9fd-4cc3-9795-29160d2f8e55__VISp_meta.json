@@ -1,0 +1,37 @@
+{
+  "key": "90c61c38-b9fd-4cc3-9795-29160d2f8e55__VISp",
+  "subject": "CSH_ZAD_025",
+  "region": "VISp",
+  "sequence_id": "40ee82e92f",
+  "eid": "90c61c38-b9fd-4cc3-9795-29160d2f8e55",
+  "n_trials": 636,
+  "n_test": 636,
+  "p": 20,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.449092003921322,
+  "choice_best_gain": 0.04303020463320345,
+  "seconds": 99.68818616867065
+}

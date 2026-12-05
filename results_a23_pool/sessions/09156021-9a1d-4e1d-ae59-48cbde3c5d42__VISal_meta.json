@@ -1,0 +1,37 @@
+{
+  "key": "09156021-9a1d-4e1d-ae59-48cbde3c5d42__VISal",
+  "subject": "PL015",
+  "region": "VISal",
+  "sequence_id": "b690e93720",
+  "eid": "09156021-9a1d-4e1d-ae59-48cbde3c5d42",
+  "n_trials": 407,
+  "n_test": 407,
+  "p": 28,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.1423887968247573,
+  "choice_best_gain": 0.03336518130480878,
+  "seconds": 62.9917197227478
+}

@@ -1,0 +1,37 @@
+{
+  "key": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9__TEa",
+  "subject": "CSH_ZAD_025",
+  "region": "TEa",
+  "sequence_id": "c58488c495",
+  "eid": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9",
+  "n_trials": 711,
+  "n_test": 711,
+  "p": 83,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.7
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.10419685842845353,
+  "choice_best_gain": 0.0427374362714561,
+  "seconds": 122.08680295944214
+}

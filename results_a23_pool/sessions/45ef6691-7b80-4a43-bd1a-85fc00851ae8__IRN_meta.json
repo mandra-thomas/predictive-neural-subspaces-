@@ -1,0 +1,37 @@
+{
+  "key": "45ef6691-7b80-4a43-bd1a-85fc00851ae8__IRN",
+  "subject": "SWC_052",
+  "region": "IRN",
+  "sequence_id": "8fba0832cc",
+  "eid": "45ef6691-7b80-4a43-bd1a-85fc00851ae8",
+  "n_trials": 410,
+  "n_test": 410,
+  "p": 25,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.08282570067441578,
+  "choice_best_gain": 0.03787991694635656,
+  "seconds": 76.22961378097534
+}

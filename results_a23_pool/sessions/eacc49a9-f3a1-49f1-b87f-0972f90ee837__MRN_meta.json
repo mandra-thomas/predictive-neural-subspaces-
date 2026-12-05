@@ -1,0 +1,37 @@
+{
+  "key": "eacc49a9-f3a1-49f1-b87f-0972f90ee837__MRN",
+  "subject": "NR_0020",
+  "region": "MRN",
+  "sequence_id": "9a5745959c",
+  "eid": "eacc49a9-f3a1-49f1-b87f-0972f90ee837",
+  "n_trials": 635,
+  "n_test": 635,
+  "p": 43,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 64.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06043629798224982,
+  "choice_best_gain": 0.024207419485990034,
+  "seconds": 116.97971987724304
+}

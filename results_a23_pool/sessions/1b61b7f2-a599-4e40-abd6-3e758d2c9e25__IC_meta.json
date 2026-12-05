@@ -1,0 +1,37 @@
+{
+  "key": "1b61b7f2-a599-4e40-abd6-3e758d2c9e25__IC",
+  "subject": "PL017",
+  "region": "IC",
+  "sequence_id": "b690e93720",
+  "eid": "1b61b7f2-a599-4e40-abd6-3e758d2c9e25",
+  "n_trials": 514,
+  "n_test": 514,
+  "p": 22,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 1.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.066687901534068,
+  "choice_best_gain": 0.017605554004793827,
+  "seconds": 84.42206382751465
+}

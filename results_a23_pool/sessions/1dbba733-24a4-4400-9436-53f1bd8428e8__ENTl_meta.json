@@ -1,0 +1,37 @@
+{
+  "key": "1dbba733-24a4-4400-9436-53f1bd8428e8__ENTl",
+  "subject": "PL050",
+  "region": "ENTl",
+  "sequence_id": "3641bea11d",
+  "eid": "1dbba733-24a4-4400-9436-53f1bd8428e8",
+  "n_trials": 387,
+  "n_test": 387,
+  "p": 38,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 32.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.04767884607150637,
+  "choice_best_gain": 0.0641612675002396,
+  "seconds": 73.15740084648132
+}

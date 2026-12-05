@@ -1,0 +1,37 @@
+{
+  "key": "09394481-8dd2-4d5c-9327-f2753ede92d7__SUV",
+  "subject": "ibl_witten_26",
+  "region": "SUV",
+  "sequence_id": "40ee82e92f",
+  "eid": "09394481-8dd2-4d5c-9327-f2753ede92d7",
+  "n_trials": 419,
+  "n_test": 419,
+  "p": 27,
+  "neural_best": {
+    "family": "ideal",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "stim",
+    "tau_s": 3.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "stim",
+    "tau_s": 3.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06601367079536666,
+  "choice_best_gain": 0.10821235440928251,
+  "seconds": 62.04809308052063
+}

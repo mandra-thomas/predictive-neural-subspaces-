@@ -21,7 +21,10 @@ commit `4043dba`) ran on the `redesign-a21` branch: simulation gate, development
 (`AMENDMENTS.md` notes 13 and 14), and the history-kernel test (A22; pre-registered before any pool outcome,
 commit `d013db5`, gate `c22b23d`) ran on the same pool. Later the same day a task-only calculation and a
 supplementary power check for A22 were added (`AMENDMENTS.md`, note 15), and the report (appendices on A21 and A22,
-a summary paragraph in the discussion) and the slides (a post-talk section) were updated.
+a summary paragraph in the discussion) and the slides (a post-talk section) were updated. On 5 December a joint
+latent model of choices and activity (A23; pre-registered before any outcome on unrotated activity, commit
+`6c6ffcc`, gate `b6a7767`) ran on the same pool (section "Joint latent model" below); the report and slides do not
+yet include it.
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -124,6 +127,15 @@ the same at every horizon from 0.5 s to 4 min and carried at least as well by th
 the block belief beyond recent stimuli is at zero. The gate had already shown that a horizon slope cannot tell a block
 prior from a six-trial stimulus memory, so the prior readings are "inconclusive" by the pre-set rule; horizon
 selection does not isolate the prior because the signal has no horizon dependence to exploit.
+
+Two further post hoc, pre-registered analyses on the same pool asked what the history signal is. A22 found that
+memories of the last 2 to 4 stimuli and choices are decodable across the brain, but its tests separating a block
+belief from a memory had no power, because in this task the two differ in about a tenth of the prior's variance
+(note 15). A23 fitted one latent history variable that drives both the choices and every unit's activity. The latent
+the mouse's own choices select also explains pre-stimulus activity (supported: 11 of 12 stimulus sequences, Holm
+p = 0.002, power 0.91 at the pool's signal size), but block filters, the ideal prior and short linear memories explain
+activity about equally, and the class comparison is inconclusive with no power at this signal size. Behaviour prefers
+linear memories (120 of 161 sessions).
 
 ## Data and design
 
@@ -1555,6 +1567,72 @@ ideal prior. Power at the pool's own signal size lies between about 0.54 and 0.9
 could have been missed. The 24-pair calibration of the "realistic" amplitude did not represent the full pool: near the
 decoder's detection threshold, a small change in amplitude moves the decoded size several-fold.
 
+## Joint latent model of choices and activity (A23, post hoc, prospectively documented)
+
+**Question and design.** A22 decoded each candidate history variable with its own decoder, so each candidate spent
+the data separately, and the tests that would separate a block belief from a linear memory were unpowered. After
+A22 the question was whether a different *kind* of model could do better. A23 (`AMENDMENTS.md`, written before any
+outcome on unrotated activity) builds the model that was proposed: on each trial one scalar latent variable,
+computed from the trials before it, enters both
+- the choice model, as an extra term in a logistic psychometric model of the mouse's choice, and
+- the activity model, in which every unit's pre-stimulus activity (square-root spike counts 0.6 to 0.1 s before the
+  stimulus) is its own mean plus its own weight on the latent plus slow drift plus independent Gaussian noise.
+
+The weights are shrunk towards zero across units by empirical Bayes, which stops weak latents from costing held-out
+likelihood. The latent's update rule is chosen from 352 candidates:
+- exponential memories of past stimulus sides;
+- exponential memories of past choices;
+- mixes of the two;
+- two-state Bayesian block filters with 30 combinations of switch probability and evidence strength;
+- the task's ideal prior.
+
+Every comparison uses held-out log-likelihood (5 folds of contiguous trial chunks), and each pair is scored against
+100 pseudo-sessions with regenerated stimulus sequences and simulated choices. Three tests were fixed in advance:
+- **J0:** does the latent selected by the mouse's choices explain activity better than no latent?
+- **J1:** in activity, does the best Bayesian latent beat the best linear one (or the reverse)?
+- **J2:** does activity prefer a different latent from the one the choices select?
+
+A simulation gate was run on rotated pool activity (alignment with the task destroyed) with known latents planted
+at five amplitudes, before the pool run.
+
+**Gate.** J0 is calibrated (false-positive rate 0.002) and has power 0.70 at the reference amplitude, 0.85 at the
+next. J1 has essentially no power in its positive direction: a planted ideal prior is not told apart from the best
+linear latent below amplitude 0.1 (power 0.03 at 0.06), because mixes of stimulus and choice memories approximate it
+closely. J1's negative direction (0.15 false positives with nothing planted) and J2 (0.78 with a strong choice latent
+planted) failed their false-positive gate.
+
+**Pool** (456 pairs, 74 mice; `results_a23_pool/confirm.json`, figure `report/figures/rfig_a23.pdf`).
+
+| Test | Sequence mean rank (95% interval) | Sequences > 0 | Holm p | Reading |
+|---|---|---|---|---|
+| J0, choice latent explains activity | +0.097 (+0.061 to +0.132) | 11 / 12 | 0.002 | supported |
+| J1, Bayesian against linear | -0.033 (-0.094 to +0.019) | 6 / 12 | 0.32 | inconclusive |
+| J2, activity's latent differs from the choices' | +0.042 (-0.006 to +0.104) | 8 / 12 | 0.18 | inconclusive |
+
+The pool's J0 signal matches a planted amplitude of about 0.051, where J0's power is 0.91 and J1's is 0.01 (positive)
+and 0.10 (negative). J1's pool value lies where the gate's null condition sits (median rank -0.04).
+
+Descriptively, the held-out gain in activity is flat across the plausible latents. Medians over mice, in nats per
+trial:
+- the best stimulus memory (2 to 3 trials): +0.036;
+- the best choice memory (1.5 to 2 trials): +0.033;
+- the best Bayesian filter: +0.037;
+- the ideal prior: +0.032;
+- the best mix: +0.047.
+
+All memories of 32 trials or more give about zero. The choices alone prefer a linear latent to a Bayesian one in 120
+of 161 sessions; their best single memory is of the mouse's own last 2 to 3 choices. Per mouse, the activity's best
+choice-memory time constant (median 6 trials) is unrelated to the choices' (median 3; Spearman 0.07), as in A22, but
+with a profile this flat each mouse's activity optimum is poorly determined.
+
+**What A23 shows.** The latent that biases the mouse's choices is also carried by pre-stimulus activity, now shown
+in one model with a confirmatory test rather than by correlating separate fits. A joint model, the model change
+proposed after A22, does not separate a block belief from a linear memory in this task. The gate shows that it could
+not have done so at the pool's signal size, and the descriptive profile shows why: every short memory and every
+block filter explains activity about equally well. This confirms, now by measurement, the answer given after A22:
+more statistical machinery cannot resolve what the task design does not contrast. The remaining route is data in
+which the candidates come apart, such as the same animals under different block statistics (note 15).
+
 ## Where the session-time mode stands
 
 Taking A12 to A16 together:
@@ -1607,7 +1685,10 @@ cognitive, and it is not explained by any single recording artifact tested.
    The decisive design is therefore the same animals under two or more block statistics: a block belief must change
    its effective memory with them, and a fixed memory need not. The IBL release has one block structure, so this
    needs other data. The A21 decoder fixes (notes 13 and 14) are in `pns.a21`.
-6. **Is a different kind of model needed?** Mostly no, for the belief-versus-memory question. The models used so far
+6. **Is a different kind of model needed?** Mostly no, for the belief-versus-memory question, and A23 has now
+   tested this (section above): the first two model changes listed below, combined into one joint latent model,
+   show that the choice latent is carried by activity (J0 supported), but do not separate the model classes (J1
+   inconclusive; no power at the pool's signal size). The text below is the reasoning written after A22. The models used so far
    are lagged reduced-rank regression, PCA, ridge canonical correlation, one linear-Gaussian state-space model,
    linear ridge decoders, and a logistic choice model with exponential history terms. A different model cannot
    create information the task does not contain. Here the accounts differ in about a tenth of the prior's variance,
@@ -1636,7 +1717,8 @@ timescale measurements and long-lag sweep (A17 parts 0 to 2), the calibrated sim
 the one-session sensitivity analysis (A19), and the long-horizon, power, memory, latent-model and in-fold checks
 (A20),
 the redesigned horizon test with a simulation gate on 74 new mice (A21) and its rerun with both decoder fixes (notes 13
-and 14), the history-kernel test (A22), and the task-statistics calculation and supplementary power check (note 15).
+and 14), the history-kernel test (A22), the task-statistics calculation and supplementary power check (note 15), and the
+joint latent model of choices and activity (A23).
 
 The presented talk is `slides/presentation_andra-thomas.pdf` (frozen; `slides/slides.tex` at tag
 `freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 and A22, after

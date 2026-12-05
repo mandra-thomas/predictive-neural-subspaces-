@@ -1,0 +1,37 @@
+{
+  "key": "29a6def1-fc5c-4eea-ac48-47e9b053dcb5__RSPagl",
+  "subject": "NR_0028",
+  "region": "RSPagl",
+  "sequence_id": "8fba0832cc",
+  "eid": "29a6def1-fc5c-4eea-ac48-47e9b053dcb5",
+  "n_trials": 615,
+  "n_test": 615,
+  "p": 20,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.021931915723961706,
+  "choice_best_gain": 0.05893108431258365,
+  "seconds": 103.6505959033966
+}

@@ -172,16 +172,16 @@ def main():
            "matched_amplitude": matched, "D1_family_best": fam_best, "D2_selected": d2, "D3_choices": d3,
            "D4_timescale": d4, "D5": d5}
     (OUT / "confirm.json").write_text(json.dumps(out, indent=1, default=float))
-    figure(gate, res, pr)
+    figure(gate, res, pr, a_star)
     brief = {k: {"seq_mean_rank": round(v["sequence_mean_rank"], 4), "n_seq_pos": f"{v['n_sequences_positive']}/12",
                  "p": v["p"], "p_holm": v["p_holm"], "reading": v["reading"]} for k, v in res.items()}
     print(json.dumps({"tests": brief, "matched": matched, "D3": d3, "D4": d4, "D5": d5}, indent=1, default=float))
     log_run(cfg, "48_confirm_A23 pool", json.dumps({k: v["reading"] for k, v in res.items()}))
 
 
-def figure(gate, res, pr):
+def figure(gate, res, pr, a_star):
     plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.5), constrained_layout=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.7), constrained_layout=True)
     ax = axes[0]
     amps = np.array(GATE_AMPS)
     curves = [("J0", "pos", "choice latent in activity (J0)", "#257de0", "-"),
@@ -192,12 +192,14 @@ def figure(gate, res, pr):
         e = gate["eligibility"][k][s]
         ax.plot(amps, [e["power"][f"{a:g}"] for a in amps], color=c, ls=ls, lw=1.6, marker="o", ms=3, label=lab)
     ax.axhline(0.8, color="0.6", lw=0.8, ls=":")
-    ax.axvspan(0.035, 0.045, color="0.92", lw=0)
-    ax.set_xlabel("planted amplitude (grey: pool's size)")
+    ax.vlines(a_star, -0.02, 1.02, color="0.5", lw=1.0, ls="--")
+    ax.text(a_star + 0.002, 0.55, "pool's J0 size", fontsize=6, color="0.4")
+    ax.set_xlabel("planted amplitude")
     ax.set_ylabel("power (gate)")
-    ax.set_ylim(-0.02, 1.02)
+    ax.set_ylim(-0.02, 1.5)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_title("a  Gate: power", loc="left")
-    ax.legend(frameon=False, fontsize=5.5, loc="upper left")
+    ax.legend(frameon=False, fontsize=5.5, loc="upper left", ncol=1)
     ax = axes[1]
     names = ["J0", "J1", "J2"]
     for i, k in enumerate(names):
@@ -208,7 +210,7 @@ def figure(gate, res, pr):
                                                            [hi - res[k]["sequence_mean_rank"]]],
                     fmt="o", color="#257de0", ms=5, lw=1.6, capsize=0, zorder=3)
     ax.axhline(0, color="0.3", lw=0.8)
-    ax.set_xticks(range(3), ["J0\nchoice latent", "J1\nBayes - linear", "J2\nown - choice"])
+    ax.set_xticks(range(3), ["J0\nchoice\nlatent", "J1\nBayes −\nlinear", "J2\nactivity −\nchoice"])
     ax.set_ylabel("rank score (sequence means)")
     ax.set_title("b  Pool: 12 stimulus sequences", loc="left")
     ax = axes[2]

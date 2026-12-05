@@ -1,0 +1,37 @@
+{
+  "key": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84__ProS",
+  "subject": "NR_0028",
+  "region": "ProS",
+  "sequence_id": "9a5745959c",
+  "eid": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84",
+  "n_trials": 819,
+  "n_test": 819,
+  "p": 23,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.21876347441468524,
+  "choice_best_gain": 0.09171551251309351,
+  "seconds": 130.42275404930115
+}

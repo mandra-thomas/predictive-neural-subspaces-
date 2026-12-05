@@ -1,0 +1,37 @@
+{
+  "key": "3f71aa98-08c6-4e79-b4c8-00eae4f03eff__ENTm",
+  "subject": "MFD_06",
+  "region": "ENTm",
+  "sequence_id": "9a5745959c",
+  "eid": "3f71aa98-08c6-4e79-b4c8-00eae4f03eff",
+  "n_trials": 442,
+  "n_test": 442,
+  "p": 132,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.07329625147589082,
+  "choice_best_gain": 0.09525097340798241,
+  "seconds": 76.91906499862671
+}

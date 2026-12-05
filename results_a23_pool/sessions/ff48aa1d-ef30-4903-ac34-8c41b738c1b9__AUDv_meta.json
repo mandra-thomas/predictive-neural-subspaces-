@@ -1,0 +1,37 @@
+{
+  "key": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9__AUDv",
+  "subject": "CSH_ZAD_025",
+  "region": "AUDv",
+  "sequence_id": "c58488c495",
+  "eid": "ff48aa1d-ef30-4903-ac34-8c41b738c1b9",
+  "n_trials": 711,
+  "n_test": 711,
+  "p": 54,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 64.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.039556014824586344,
+  "choice_best_gain": 0.0427374362714561,
+  "seconds": 109.84839105606079
+}

@@ -1,0 +1,37 @@
+{
+  "key": "aec5d3cc-4bb2-4349-80a9-0395b76f04e2__ANcr1",
+  "subject": "NYU-37",
+  "region": "ANcr1",
+  "sequence_id": "3641bea11d",
+  "eid": "aec5d3cc-4bb2-4349-80a9-0395b76f04e2",
+  "n_trials": 486,
+  "n_test": 486,
+  "p": 91,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 32.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5838405249417485,
+  "choice_best_gain": 0.02574357530226626,
+  "seconds": 68.96551012992859
+}

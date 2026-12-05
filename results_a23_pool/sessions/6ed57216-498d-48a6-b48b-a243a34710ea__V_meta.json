@@ -1,0 +1,37 @@
+{
+  "key": "6ed57216-498d-48a6-b48b-a243a34710ea__V",
+  "subject": "NYU-39",
+  "region": "V",
+  "sequence_id": "9a5745959c",
+  "eid": "6ed57216-498d-48a6-b48b-a243a34710ea",
+  "n_trials": 415,
+  "n_test": 415,
+  "p": 27,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.6109007643542418,
+  "choice_best_gain": 0.02249194950118577,
+  "seconds": 65.44746899604797
+}

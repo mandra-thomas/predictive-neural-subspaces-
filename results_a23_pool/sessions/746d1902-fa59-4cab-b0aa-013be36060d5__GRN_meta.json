@@ -1,0 +1,37 @@
+{
+  "key": "746d1902-fa59-4cab-b0aa-013be36060d5__GRN",
+  "subject": "ZFM-01592",
+  "region": "GRN",
+  "sequence_id": "21a72942d0",
+  "eid": "746d1902-fa59-4cab-b0aa-013be36060d5",
+  "n_trials": 457,
+  "n_test": 457,
+  "p": 33,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 32.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.3239378372440895,
+  "choice_best_gain": 0.03756319208652603,
+  "seconds": 82.54553008079529
+}

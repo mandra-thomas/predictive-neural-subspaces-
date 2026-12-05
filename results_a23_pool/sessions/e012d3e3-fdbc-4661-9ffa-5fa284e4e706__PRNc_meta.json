@@ -1,0 +1,37 @@
+{
+  "key": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706__PRNc",
+  "subject": "DY_020",
+  "region": "PRNc",
+  "sequence_id": "b690e93720",
+  "eid": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706",
+  "n_trials": 451,
+  "n_test": 451,
+  "p": 32,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.07229276756806696,
+  "choice_best_gain": 0.05882957751096268,
+  "seconds": 79.58615207672119
+}

@@ -1,0 +1,37 @@
+{
+  "key": "98e0074c-706a-40e5-bbb5-223f97585a99__RN",
+  "subject": "PL050",
+  "region": "RN",
+  "sequence_id": "40ee82e92f",
+  "eid": "98e0074c-706a-40e5-bbb5-223f97585a99",
+  "n_trials": 511,
+  "n_test": 511,
+  "p": 23,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "stim",
+    "tau_s": 4.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.05,
+    "gamma": 0.7
+  },
+  "neural_best_gain": 0.2945670207691792,
+  "choice_best_gain": 0.04387555069252014,
+  "seconds": 79.30122995376587
+}

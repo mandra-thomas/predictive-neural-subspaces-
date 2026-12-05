@@ -1,0 +1,37 @@
+{
+  "key": "0cf6d255-8f2f-463e-84fb-c54bacb79f51__VISp",
+  "subject": "PL050",
+  "region": "VISp",
+  "sequence_id": "1a99842a10",
+  "eid": "0cf6d255-8f2f-463e-84fb-c54bacb79f51",
+  "n_trials": 487,
+  "n_test": 487,
+  "p": 23,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.8
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.05598861514287951,
+  "choice_best_gain": 0.0791972956879729,
+  "seconds": 88.05653381347656
+}

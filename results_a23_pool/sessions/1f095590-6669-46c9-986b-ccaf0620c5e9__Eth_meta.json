@@ -1,0 +1,37 @@
+{
+  "key": "1f095590-6669-46c9-986b-ccaf0620c5e9__Eth",
+  "subject": "UCLA012",
+  "region": "Eth",
+  "sequence_id": "1a99842a10",
+  "eid": "1f095590-6669-46c9-986b-ccaf0620c5e9",
+  "n_trials": 555,
+  "n_test": 555,
+  "p": 21,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.052107934682648155,
+  "choice_best_gain": 0.08999126856133333,
+  "seconds": 86.62383103370667
+}

@@ -1,0 +1,37 @@
+{
+  "key": "4b00df29-3769-43be-bb40-128b1cba6d35__MG",
+  "subject": "CSHL052",
+  "region": "MG",
+  "sequence_id": "c58488c495",
+  "eid": "4b00df29-3769-43be-bb40-128b1cba6d35",
+  "n_trials": 527,
+  "n_test": 527,
+  "p": 22,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 8.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.030897339582682294,
+  "choice_best_gain": 0.05300195298372243,
+  "seconds": 94.75561904907227
+}

@@ -1,0 +1,37 @@
+{
+  "key": "cde63527-7f5a-4cc3-8ac2-215d82e7da26__SSp-m",
+  "subject": "DY_018",
+  "region": "SSp-m",
+  "sequence_id": "8fba0832cc",
+  "eid": "cde63527-7f5a-4cc3-8ac2-215d82e7da26",
+  "n_trials": 381,
+  "n_test": 381,
+  "p": 30,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.05609446193424747,
+  "choice_best_gain": 0.024705575000379176,
+  "seconds": 63.68402290344238
+}

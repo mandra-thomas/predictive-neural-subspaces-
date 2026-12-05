@@ -1,0 +1,37 @@
+{
+  "key": "3e6a97d3-3991-49e2-b346-6948cb4580fb__BLA",
+  "subject": "NR_0020",
+  "region": "BLA",
+  "sequence_id": "21a72942d0",
+  "eid": "3e6a97d3-3991-49e2-b346-6948cb4580fb",
+  "n_trials": 400,
+  "n_test": 400,
+  "p": 25,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.05042849040484043,
+  "choice_best_gain": 0.02895086837790678,
+  "seconds": 71.68120908737183
+}

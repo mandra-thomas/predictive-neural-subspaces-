@@ -1,0 +1,37 @@
+{
+  "key": "0b7ee1b6-42db-46cd-a465-08f531366187__GPe",
+  "subject": "ZFM-01937",
+  "region": "GPe",
+  "sequence_id": "9a5745959c",
+  "eid": "0b7ee1b6-42db-46cd-a465-08f531366187",
+  "n_trials": 610,
+  "n_test": 610,
+  "p": 32,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.1261462521808366,
+  "choice_best_gain": 0.0285819290373171,
+  "seconds": 93.76718497276306
+}

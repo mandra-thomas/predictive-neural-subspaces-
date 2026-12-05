@@ -1,0 +1,37 @@
+{
+  "key": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1__MV",
+  "subject": "ibl_witten_20",
+  "region": "MV",
+  "sequence_id": "1a99842a10",
+  "eid": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+  "n_trials": 680,
+  "n_test": 680,
+  "p": 43,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.0125,
+    "gamma": 0.6
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.21893896590674344,
+  "choice_best_gain": 0.064375076297846,
+  "seconds": 111.92906498908997
+}

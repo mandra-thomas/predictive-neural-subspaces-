@@ -1,0 +1,37 @@
+{
+  "key": "5b609f9b-75cb-43d3-9c39-b5b4b7a0db67__IP",
+  "subject": "ZFM-01592",
+  "region": "IP",
+  "sequence_id": "8fba0832cc",
+  "eid": "5b609f9b-75cb-43d3-9c39-b5b4b7a0db67",
+  "n_trials": 730,
+  "n_test": 730,
+  "p": 24,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 32.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.26820916597838457,
+  "choice_best_gain": 0.034569988186553546,
+  "seconds": 114.07286882400513
+}

@@ -1,0 +1,37 @@
+{
+  "key": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706__IRN",
+  "subject": "DY_020",
+  "region": "IRN",
+  "sequence_id": "b690e93720",
+  "eid": "e012d3e3-fdbc-4661-9ffa-5fa284e4e706",
+  "n_trials": 451,
+  "n_test": 451,
+  "p": 39,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5787486154794272,
+  "choice_best_gain": 0.05882957751096268,
+  "seconds": 93.97909617424011
+}

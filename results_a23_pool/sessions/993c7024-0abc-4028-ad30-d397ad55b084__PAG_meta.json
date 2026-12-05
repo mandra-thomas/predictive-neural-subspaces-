@@ -1,0 +1,37 @@
+{
+  "key": "993c7024-0abc-4028-ad30-d397ad55b084__PAG",
+  "subject": "CSH_ZAD_029",
+  "region": "PAG",
+  "sequence_id": "40ee82e92f",
+  "eid": "993c7024-0abc-4028-ad30-d397ad55b084",
+  "n_trials": 1009,
+  "n_test": 1009,
+  "p": 24,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.07807455164812509,
+  "choice_best_gain": 0.05113148750993657,
+  "seconds": 157.85731720924377
+}

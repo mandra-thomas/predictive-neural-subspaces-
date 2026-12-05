@@ -1,0 +1,37 @@
+{
+  "key": "09b2c4d1-058d-4c84-9fd4-97530f85baf6__VISp",
+  "subject": "ZFM-01577",
+  "region": "VISp",
+  "sequence_id": "9a5745959c",
+  "eid": "09b2c4d1-058d-4c84-9fd4-97530f85baf6",
+  "n_trials": 400,
+  "n_test": 400,
+  "p": 51,
+  "neural_best": {
+    "family": "ideal",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.17019309287252327,
+  "choice_best_gain": 0.09890526009194761,
+  "seconds": 67.95336198806763
+}

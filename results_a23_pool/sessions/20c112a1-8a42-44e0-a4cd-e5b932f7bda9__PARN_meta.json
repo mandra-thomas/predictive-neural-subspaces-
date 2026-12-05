@@ -1,0 +1,37 @@
+{
+  "key": "20c112a1-8a42-44e0-a4cd-e5b932f7bda9__PARN",
+  "subject": "CSH_ZAD_025",
+  "region": "PARN",
+  "sequence_id": "1a99842a10",
+  "eid": "20c112a1-8a42-44e0-a4cd-e5b932f7bda9",
+  "n_trials": 420,
+  "n_test": 420,
+  "p": 29,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 32.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 8.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 8.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.14322897659650327,
+  "choice_best_gain": 0.02473859791086347,
+  "seconds": 58.94402289390564
+}

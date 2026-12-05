@@ -1,0 +1,37 @@
+{
+  "key": "56bc129c-6265-407a-a208-cc16d20a6c01__NOD",
+  "subject": "ZFM-01592",
+  "region": "NOD",
+  "sequence_id": "9a5745959c",
+  "eid": "56bc129c-6265-407a-a208-cc16d20a6c01",
+  "n_trials": 690,
+  "n_test": 690,
+  "p": 29,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.14190046332548092,
+  "choice_best_gain": 0.03001444857121588,
+  "seconds": 103.8603048324585
+}

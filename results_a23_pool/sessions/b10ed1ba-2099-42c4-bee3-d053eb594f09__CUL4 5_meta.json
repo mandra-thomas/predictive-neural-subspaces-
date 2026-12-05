@@ -1,0 +1,37 @@
+{
+  "key": "b10ed1ba-2099-42c4-bee3-d053eb594f09__CUL4 5",
+  "subject": "ibl_witten_17",
+  "region": "CUL4 5",
+  "sequence_id": "1a99842a10",
+  "eid": "b10ed1ba-2099-42c4-bee3-d053eb594f09",
+  "n_trials": 616,
+  "n_test": 616,
+  "p": 55,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.18410859647068623,
+  "choice_best_gain": 0.019980609133130656,
+  "seconds": 93.11112713813782
+}

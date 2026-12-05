@@ -1,0 +1,37 @@
+{
+  "key": "35eeb752-8f4f-4040-9714-ba0f5b7ccdfe__MRN",
+  "subject": "MFD_06",
+  "region": "MRN",
+  "sequence_id": "21a72942d0",
+  "eid": "35eeb752-8f4f-4040-9714-ba0f5b7ccdfe",
+  "n_trials": 522,
+  "n_test": 522,
+  "p": 48,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 2.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.22536564122129116,
+  "choice_best_gain": 0.08167897161735166,
+  "seconds": 85.99728679656982
+}

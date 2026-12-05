@@ -1,0 +1,37 @@
+{
+  "key": "7939711b-8b4d-4251-b698-b97c1eaa846e__ICB",
+  "subject": "CSHL045",
+  "region": "ICB",
+  "sequence_id": "40ee82e92f",
+  "eid": "7939711b-8b4d-4251-b698-b97c1eaa846e",
+  "n_trials": 556,
+  "n_test": 556,
+  "p": 23,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.13799278584616925,
+  "choice_best_gain": 0.01616455669879069,
+  "seconds": 78.4607481956482
+}

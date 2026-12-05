@@ -1,0 +1,37 @@
+{
+  "key": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1__IRN",
+  "subject": "ibl_witten_20",
+  "region": "IRN",
+  "sequence_id": "1a99842a10",
+  "eid": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+  "n_trials": 680,
+  "n_test": 680,
+  "p": 69,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 32.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.22038314948718726,
+  "choice_best_gain": 0.064375076297846,
+  "seconds": 92.0929741859436
+}

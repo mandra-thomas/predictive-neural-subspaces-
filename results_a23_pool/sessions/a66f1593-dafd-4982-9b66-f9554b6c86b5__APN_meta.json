@@ -1,0 +1,37 @@
+{
+  "key": "a66f1593-dafd-4982-9b66-f9554b6c86b5__APN",
+  "subject": "CSH_ZAD_022",
+  "region": "APN",
+  "sequence_id": "c58488c495",
+  "eid": "a66f1593-dafd-4982-9b66-f9554b6c86b5",
+  "n_trials": 395,
+  "n_test": 395,
+  "p": 31,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 1.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.18712081174249023,
+  "choice_best_gain": 0.014262228082019324,
+  "seconds": 63.506662130355835
+}

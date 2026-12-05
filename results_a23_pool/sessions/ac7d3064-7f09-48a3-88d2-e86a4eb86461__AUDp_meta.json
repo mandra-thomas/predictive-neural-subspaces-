@@ -1,0 +1,37 @@
+{
+  "key": "ac7d3064-7f09-48a3-88d2-e86a4eb86461__AUDp",
+  "subject": "KS052",
+  "region": "AUDp",
+  "sequence_id": "1a99842a10",
+  "eid": "ac7d3064-7f09-48a3-88d2-e86a4eb86461",
+  "n_trials": 500,
+  "n_test": 500,
+  "p": 26,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.11715696321180802,
+  "choice_best_gain": 0.10028218148762619,
+  "seconds": 84.43545508384705
+}

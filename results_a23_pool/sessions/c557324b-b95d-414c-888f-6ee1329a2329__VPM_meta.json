@@ -1,0 +1,37 @@
+{
+  "key": "c557324b-b95d-414c-888f-6ee1329a2329__VPM",
+  "subject": "CSH_ZAD_025",
+  "region": "VPM",
+  "sequence_id": "dae5b0d9f6",
+  "eid": "c557324b-b95d-414c-888f-6ee1329a2329",
+  "n_trials": 835,
+  "n_test": 835,
+  "p": 68,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.10689978025528438,
+  "choice_best_gain": 0.03513366614503299,
+  "seconds": 134.28017020225525
+}

@@ -1,0 +1,37 @@
+{
+  "key": "fece187f-b47f-4870-a1d6-619afe942a7d__IRN",
+  "subject": "CSH_ZAD_029",
+  "region": "IRN",
+  "sequence_id": "9583cb62e2",
+  "eid": "fece187f-b47f-4870-a1d6-619afe942a7d",
+  "n_trials": 1389,
+  "n_test": 1389,
+  "p": 41,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5233949795000803,
+  "choice_best_gain": 0.0497931143953928,
+  "seconds": 221.3208839893341
+}

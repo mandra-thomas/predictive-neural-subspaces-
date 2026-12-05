@@ -1,0 +1,37 @@
+{
+  "key": "93ad879a-aa42-4150-83e1-38773c9785e4__CENT2",
+  "subject": "NYU-48",
+  "region": "CENT2",
+  "sequence_id": "40ee82e92f",
+  "eid": "93ad879a-aa42-4150-83e1-38773c9785e4",
+  "n_trials": 396,
+  "n_test": 396,
+  "p": 26,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 2.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.18596744873441207,
+  "choice_best_gain": 0.033253445094741096,
+  "seconds": 54.41595697402954
+}

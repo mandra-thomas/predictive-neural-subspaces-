@@ -1,0 +1,37 @@
+{
+  "key": "952870e5-f2a7-4518-9e6d-71585460f6fe__SUB",
+  "subject": "ibl_witten_27",
+  "region": "SUB",
+  "sequence_id": "dae5b0d9f6",
+  "eid": "952870e5-f2a7-4518-9e6d-71585460f6fe",
+  "n_trials": 701,
+  "n_test": 701,
+  "p": 25,
+  "neural_best": {
+    "family": "ideal",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.037345599732195665,
+  "choice_best_gain": 0.09498835933435751,
+  "seconds": 90.34779596328735
+}

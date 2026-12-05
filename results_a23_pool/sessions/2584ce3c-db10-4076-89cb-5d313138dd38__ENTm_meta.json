@@ -1,0 +1,37 @@
+{
+  "key": "2584ce3c-db10-4076-89cb-5d313138dd38__ENTm",
+  "subject": "PL050",
+  "region": "ENTm",
+  "sequence_id": "b690e93720",
+  "eid": "2584ce3c-db10-4076-89cb-5d313138dd38",
+  "n_trials": 409,
+  "n_test": 409,
+  "p": 137,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.2,
+    "gamma": 0.7
+  },
+  "choice_fullfit": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.2,
+    "gamma": 0.6
+  },
+  "neural_best_gain": 0.5910430054870313,
+  "choice_best_gain": 0.06605477290282852,
+  "seconds": 58.27107882499695
+}

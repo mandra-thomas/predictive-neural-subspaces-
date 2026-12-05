@@ -1,0 +1,37 @@
+{
+  "key": "72028382-a869-4745-bacf-cb8789e16953__PIR",
+  "subject": "ibl_witten_29",
+  "region": "PIR",
+  "sequence_id": "8fba0832cc",
+  "eid": "72028382-a869-4745-bacf-cb8789e16953",
+  "n_trials": 739,
+  "n_test": 739,
+  "p": 31,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.7
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.006261568718026536,
+  "choice_best_gain": 0.0262825113918215,
+  "seconds": 118.30821895599365
+}

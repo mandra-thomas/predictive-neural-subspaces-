@@ -57,7 +57,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
 | Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
 | Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
-| A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note after the gate, before the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
+| A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note `b6a7767` after the gate, before the pool run; result note after the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1950,3 +1950,65 @@ Bayesian in 29, choice memory in 12 and stimulus memory in 11.
 **Unchanged.** The pool run, confirmatory tests, readings and descriptive analyses follow the A23 entry unchanged.
 The gate profiles (`results_a23_gate/profiles/`, 34 MB, every candidate in every condition) are not committed:
 no script reads them and `46_gate_A23.py --stage library` rebuilds them.
+
+## A23 result note (2026-12-05; after the A23 pool run)
+
+**What ran.** `47_run_A23.py --set pool` on all 456 included pairs (74 mice, 161 sessions, 12 stimulus sequences;
+0 errors; 84 min on 8 workers), after the gate note was committed (`b6a7767`). `48_confirm_A23.py` once on all pairs
+(`results_a23_pool/confirm.json`, `profiles.csv`, `pairs.csv`; figure `report/figures/rfig_a23.pdf`). The script
+was checked beforehand on a stand-in pool built from the gate library's null condition (rotated activity, fake
+choice columns), in the scratch area; that check found no bug. Median 33 units and 494 analysed trials per pair.
+
+**Confirmatory tests** (rank score, sequence means, exact sign-flip; Holm over J0 to J2).
+
+| Test | Sequence mean rank (95% interval) | Sequences > 0 | p | Holm p | Mice > 0; mouse Wilcoxon p | Corrected, nats per trial (mouse median) | Reading |
+|---|---|---|---|---|---|---|---|
+| J0 | +0.097 (+0.061 to +0.132) | 11 / 12 | 0.0007 | 0.0022 | 50 / 74; 0.0004 | +0.023 | supported |
+| J1 | -0.033 (-0.094 to +0.019) | 6 / 12 | 0.320 | 0.320 | 28 / 74; 0.108 | -0.020 | inconclusive (underpowered in both directions) |
+| J2 | +0.042 (-0.006 to +0.104) | 8 / 12 | 0.092 | 0.184 | 43 / 74; 0.141 | +0.038 | inconclusive (ineligible; underpowered) |
+
+Per pair, J0's pseudo-session p is below 0.05 in 21% of pairs (5% expected under no effect).
+
+**Power at the pool's own signal size** (pre-specified). The pool's J0 corrected median (+0.023) lies between the
+planted values at amplitudes 0.045 (+0.013) and 0.06 (+0.040); the interpolated amplitude is 0.051. Power there:
+J0 0.91, J1 positive 0.01, J1 negative 0.10, J2 0.01. The pool's signal is somewhat larger than A22's reference
+amplitude assumed; J0 is powered at it, and J1 and J2 are not, so the J1 and J2 readings stand as inconclusive with
+no qualification needed. J1's pool value (-0.033) is where the gate's null condition sits (median rank -0.042), so
+it carries no evidence in either direction.
+
+**Descriptive.**
+- *D1, activity by latent* (median over mice of the corrected held-out gain, nats per trial). Stimulus memories peak
+  at 2 to 3 trials (+0.036), choice memories at 1.5 to 2 trials (+0.033); both stay near +0.03 out to 8 to 12 trials
+  and fall to zero by 32 to 64. The best Bayesian filter (switch probability 0.05, evidence 0.8) gives +0.037, the
+  ideal prior +0.032, the best mix (stimulus memory 1 trial plus 0.5 times a 32-trial choice memory) +0.047. Every
+  family's best candidate lies within about 0.015 nats per trial of every other's: the profile is flat over the
+  short memories and the block filters, as the gate predicted for latents this correlated.
+- *D2, selected latents.* Activity selects a mix in 385 pairs, a stimulus memory in 32, a Bayesian filter in 22, a
+  choice memory in 10 and the ideal prior in 7 (largely the candidates' share: 294 of 352 are mixes). The choices
+  select a mix in 152 of 161 sessions in held-out terms, and in 147 when fitted to all trials (median choice memory
+  4 trials, stimulus memory 8, weight 0.25). The planned count of pairs whose selected latent has positive gain is
+  uninformative (it is the maximum over candidates, so positive in every pair).
+- *D3, choices alone.* The best linear latent beats the best Bayesian one, held out, in 120 of 161 sessions (median
+  difference 0.009 nats per trial). Median gain over the psychometric-only choice model: mix 0.047, choice memory
+  0.045 (best at 2 to 3 trials), stimulus memory 0.027, Bayesian 0.027, ideal prior 0.023. Relative to choices
+  simulated from the A22 behaviour model, the real choices favour the Bayesian class somewhat more (median B1 rank
+  +0.13 in the gate, where choices are real); the A22 behaviour model is itself linear, so this says the simulated
+  mice are more linear than the real ones, not that the real ones are Bayesian.
+- *D4, time constants.* Per mouse, the best choice-memory time constant for activity (median 6 trials) and for
+  choices (median 3) are unrelated (Spearman 0.07, p 0.53, 74 mice), as in A22 S3. With the activity profile this
+  flat between 1.5 and 12 trials, each mouse's activity optimum is poorly determined, so this is weak evidence.
+- *D5.* Joint (choices plus activity) Bayesian minus linear: mean rank 0.000. Size (activity-selected latent against
+  no latent): corrected +0.053 nats per trial, mean rank +0.067.
+
+**Deviations.** None in the analysis. The figure's layout was changed after the first run (the grey band marking
+A22's assumed signal size in panel a was replaced by a line at the matched amplitude computed by the script;
+legend and tick labels moved), and the script rerun; the numbers are unchanged.
+
+**What A23 shows.** One latent history variable, chosen by the mouse's own choices, also explains pre-stimulus
+activity across the brain (J0 supported; 11 of 12 stimulus sequences; power 0.91 at the pool's signal size). This
+is the first confirmatory link in this project between the variable that biases behaviour and the variable in
+activity, tested as one model rather than correlated afterwards. What that variable is cannot be resolved: as
+expected in the A23 entry, the joint model does not overcome the task's limit. Block filters, the ideal prior and
+short linear memories explain activity about equally (D1), the class comparison sits at its null value (J1), and
+the gate shows it would not have detected a Bayesian latent even at the pool's signal size. Behaviour, which has far
+more signal per trial, prefers linear memories (D3, 120 of 161 sessions), consistent with A22.

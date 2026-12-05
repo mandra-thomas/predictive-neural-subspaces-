@@ -1,0 +1,37 @@
+{
+  "key": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1__PGRN",
+  "subject": "ibl_witten_20",
+  "region": "PGRN",
+  "sequence_id": "1a99842a10",
+  "eid": "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+  "n_trials": 680,
+  "n_test": 680,
+  "p": 23,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.13944962582915438,
+  "choice_best_gain": 0.064375076297846,
+  "seconds": 100.67756795883179
+}

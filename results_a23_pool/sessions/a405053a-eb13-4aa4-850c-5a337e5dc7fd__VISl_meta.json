@@ -1,0 +1,37 @@
+{
+  "key": "a405053a-eb13-4aa4-850c-5a337e5dc7fd__VISl",
+  "subject": "NYU-48",
+  "region": "VISl",
+  "sequence_id": "8fba0832cc",
+  "eid": "a405053a-eb13-4aa4-850c-5a337e5dc7fd",
+  "n_trials": 454,
+  "n_test": 454,
+  "p": 21,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.025,
+    "gamma": 0.95
+  },
+  "choice_fullfit": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.0125,
+    "gamma": 0.95
+  },
+  "neural_best_gain": 0.4285175282028759,
+  "choice_best_gain": 0.015649635843885484,
+  "seconds": 72.59270000457764
+}

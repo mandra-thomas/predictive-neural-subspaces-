@@ -1,0 +1,37 @@
+{
+  "key": "c728f6fd-58e2-448d-aefb-a72c637b604c__PARN",
+  "subject": "ibl_witten_27",
+  "region": "PARN",
+  "sequence_id": "02b913207d",
+  "eid": "c728f6fd-58e2-448d-aefb-a72c637b604c",
+  "n_trials": 394,
+  "n_test": 394,
+  "p": 32,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.6079881407434643,
+  "choice_best_gain": 0.08608169502518287,
+  "seconds": 48.16755795478821
+}

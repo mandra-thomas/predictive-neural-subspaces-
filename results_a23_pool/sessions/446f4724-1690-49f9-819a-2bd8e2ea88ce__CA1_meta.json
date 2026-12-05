@@ -1,0 +1,37 @@
+{
+  "key": "446f4724-1690-49f9-819a-2bd8e2ea88ce__CA1",
+  "subject": "KS096",
+  "region": "CA1",
+  "sequence_id": "8fba0832cc",
+  "eid": "446f4724-1690-49f9-819a-2bd8e2ea88ce",
+  "n_trials": 516,
+  "n_test": 516,
+  "p": 39,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.02448786482567135,
+  "choice_best_gain": 0.09653761079301604,
+  "seconds": 82.09001326560974
+}

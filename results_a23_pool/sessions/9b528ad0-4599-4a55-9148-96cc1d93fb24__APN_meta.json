@@ -1,0 +1,37 @@
+{
+  "key": "9b528ad0-4599-4a55-9148-96cc1d93fb24__APN",
+  "subject": "NR_0019",
+  "region": "APN",
+  "sequence_id": "9a5745959c",
+  "eid": "9b528ad0-4599-4a55-9148-96cc1d93fb24",
+  "n_trials": 426,
+  "n_test": 426,
+  "p": 28,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.2,
+    "gamma": 0.95
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.054397158836358345,
+  "choice_best_gain": 0.00897432077846777,
+  "seconds": 57.20931077003479
+}

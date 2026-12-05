@@ -1,0 +1,37 @@
+{
+  "key": "0c828385-6dd6-4842-a702-c5075f5f5e81__VISp",
+  "subject": "UCLA015",
+  "region": "VISp",
+  "sequence_id": "9a5745959c",
+  "eid": "0c828385-6dd6-4842-a702-c5075f5f5e81",
+  "n_trials": 448,
+  "n_test": 448,
+  "p": 23,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 64.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.017438009663257908,
+  "choice_best_gain": 0.046998762986322606,
+  "seconds": 57.8738009929657
+}

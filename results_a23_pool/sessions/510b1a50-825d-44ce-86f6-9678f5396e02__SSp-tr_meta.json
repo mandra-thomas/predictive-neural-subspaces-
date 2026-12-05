@@ -1,0 +1,37 @@
+{
+  "key": "510b1a50-825d-44ce-86f6-9678f5396e02__SSp-tr",
+  "subject": "ZM_2240",
+  "region": "SSp-tr",
+  "sequence_id": "1a99842a10",
+  "eid": "510b1a50-825d-44ce-86f6-9678f5396e02",
+  "n_trials": 604,
+  "n_test": 604,
+  "p": 37,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 4.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.19023852604839295,
+  "choice_best_gain": 0.07988900685763389,
+  "seconds": 93.71745204925537
+}

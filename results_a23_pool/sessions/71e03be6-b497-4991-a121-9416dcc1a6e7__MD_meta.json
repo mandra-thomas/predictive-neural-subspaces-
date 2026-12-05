@@ -1,0 +1,37 @@
+{
+  "key": "71e03be6-b497-4991-a121-9416dcc1a6e7__MD",
+  "subject": "ZFM-01935",
+  "region": "MD",
+  "sequence_id": "8fba0832cc",
+  "eid": "71e03be6-b497-4991-a121-9416dcc1a6e7",
+  "n_trials": 468,
+  "n_test": 468,
+  "p": 39,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06007869514792414,
+  "choice_best_gain": 0.05956160484864856,
+  "seconds": 63.06218194961548
+}

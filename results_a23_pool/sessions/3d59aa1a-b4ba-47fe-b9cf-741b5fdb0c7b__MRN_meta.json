@@ -1,0 +1,37 @@
+{
+  "key": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b__MRN",
+  "subject": "NYU-48",
+  "region": "MRN",
+  "sequence_id": "c58488c495",
+  "eid": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+  "n_trials": 422,
+  "n_test": 422,
+  "p": 33,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.4663287326765131,
+  "choice_best_gain": 0.00951268483906978,
+  "seconds": 70.48665618896484
+}

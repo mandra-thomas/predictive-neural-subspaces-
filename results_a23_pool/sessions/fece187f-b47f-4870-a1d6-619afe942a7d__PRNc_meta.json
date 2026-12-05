@@ -1,0 +1,37 @@
+{
+  "key": "fece187f-b47f-4870-a1d6-619afe942a7d__PRNc",
+  "subject": "CSH_ZAD_029",
+  "region": "PRNc",
+  "sequence_id": "9583cb62e2",
+  "eid": "fece187f-b47f-4870-a1d6-619afe942a7d",
+  "n_trials": 1389,
+  "n_test": 1389,
+  "p": 73,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 32.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5200296005969283,
+  "choice_best_gain": 0.0497931143953928,
+  "seconds": 222.1628758907318
+}

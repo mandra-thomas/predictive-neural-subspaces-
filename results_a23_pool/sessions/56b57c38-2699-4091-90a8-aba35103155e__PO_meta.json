@@ -1,0 +1,37 @@
+{
+  "key": "56b57c38-2699-4091-90a8-aba35103155e__PO",
+  "subject": "SWC_054",
+  "region": "PO",
+  "sequence_id": "1a99842a10",
+  "eid": "56b57c38-2699-4091-90a8-aba35103155e",
+  "n_trials": 393,
+  "n_test": 393,
+  "p": 41,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 4.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06683015745854944,
+  "choice_best_gain": 0.11644472493652747,
+  "seconds": 67.07124495506287
+}

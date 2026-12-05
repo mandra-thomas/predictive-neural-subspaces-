@@ -1,0 +1,37 @@
+{
+  "key": "8d316998-28c3-4265-b029-e2ca82375b2f__MOp",
+  "subject": "UCLA037",
+  "region": "MOp",
+  "sequence_id": "9a5745959c",
+  "eid": "8d316998-28c3-4265-b029-e2ca82375b2f",
+  "n_trials": 392,
+  "n_test": 392,
+  "p": 208,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 8.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.9067115051493044,
+  "choice_best_gain": 0.034307769556507994,
+  "seconds": 76.8344259262085
+}

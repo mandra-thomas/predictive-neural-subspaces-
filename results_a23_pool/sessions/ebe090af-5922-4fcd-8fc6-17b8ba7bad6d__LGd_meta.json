@@ -1,0 +1,37 @@
+{
+  "key": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d__LGd",
+  "subject": "ibl_witten_13",
+  "region": "LGd",
+  "sequence_id": "1a99842a10",
+  "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+  "n_trials": 703,
+  "n_test": 703,
+  "p": 30,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 32.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 4.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.7037931306301028,
+  "choice_best_gain": 0.04394502644857087,
+  "seconds": 117.36591100692749
+}

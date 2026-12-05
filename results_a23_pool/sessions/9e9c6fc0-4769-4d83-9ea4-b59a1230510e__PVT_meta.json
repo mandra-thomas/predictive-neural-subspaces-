@@ -1,0 +1,37 @@
+{
+  "key": "9e9c6fc0-4769-4d83-9ea4-b59a1230510e__PVT",
+  "subject": "ZFM-01576",
+  "region": "PVT",
+  "sequence_id": "9a5745959c",
+  "eid": "9e9c6fc0-4769-4d83-9ea4-b59a1230510e",
+  "n_trials": 586,
+  "n_test": 586,
+  "p": 20,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 32.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.9
+  },
+  "neural_best_gain": 0.149662788203259,
+  "choice_best_gain": 0.051817791909675365,
+  "seconds": 85.66066694259644
+}

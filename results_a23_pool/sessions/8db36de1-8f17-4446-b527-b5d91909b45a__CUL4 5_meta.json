@@ -1,0 +1,37 @@
+{
+  "key": "8db36de1-8f17-4446-b527-b5d91909b45a__CUL4 5",
+  "subject": "CSH_ZAD_022",
+  "region": "CUL4 5",
+  "sequence_id": "8fba0832cc",
+  "eid": "8db36de1-8f17-4446-b527-b5d91909b45a",
+  "n_trials": 819,
+  "n_test": 819,
+  "p": 21,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.017140694232588433,
+  "choice_best_gain": 0.06653525483738443,
+  "seconds": 158.27699184417725
+}

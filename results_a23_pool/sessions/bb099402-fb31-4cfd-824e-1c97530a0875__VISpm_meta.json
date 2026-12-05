@@ -1,0 +1,37 @@
+{
+  "key": "bb099402-fb31-4cfd-824e-1c97530a0875__VISpm",
+  "subject": "UCLA017",
+  "region": "VISpm",
+  "sequence_id": "9a5745959c",
+  "eid": "bb099402-fb31-4cfd-824e-1c97530a0875",
+  "n_trials": 436,
+  "n_test": 436,
+  "p": 46,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 16.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 2.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.4989924976368139,
+  "choice_best_gain": 0.02227431481642833,
+  "seconds": 67.9287919998169
+}

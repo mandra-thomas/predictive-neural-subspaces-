@@ -1,0 +1,37 @@
+{
+  "key": "0cf6d255-8f2f-463e-84fb-c54bacb79f51__DG",
+  "subject": "PL050",
+  "region": "DG",
+  "sequence_id": "1a99842a10",
+  "eid": "0cf6d255-8f2f-463e-84fb-c54bacb79f51",
+  "n_trials": 487,
+  "n_test": 487,
+  "p": 49,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06751888799213362,
+  "choice_best_gain": 0.0791972956879729,
+  "seconds": 64.00325608253479
+}

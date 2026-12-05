@@ -1,0 +1,37 @@
+{
+  "key": "f1db6257-85ef-4385-b415-2d078ec75df2__COPY",
+  "subject": "SWC_058",
+  "region": "COPY",
+  "sequence_id": "8fba0832cc",
+  "eid": "f1db6257-85ef-4385-b415-2d078ec75df2",
+  "n_trials": 417,
+  "n_test": 417,
+  "p": 46,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 64.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.1,
+    "gamma": 0.7
+  },
+  "neural_best_gain": 0.26398830853431543,
+  "choice_best_gain": 0.05397492714998073,
+  "seconds": 60.162001848220825
+}

@@ -1,0 +1,37 @@
+{
+  "key": "02fbb6da-3034-47d6-a61b-7d06c796a830__VISa",
+  "subject": "DY_010",
+  "region": "VISa",
+  "sequence_id": "3641bea11d",
+  "eid": "02fbb6da-3034-47d6-a61b-7d06c796a830",
+  "n_trials": 435,
+  "n_test": 435,
+  "p": 27,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.2071284203904996,
+  "choice_best_gain": 0.15421292598119218,
+  "seconds": 69.32752990722656
+}

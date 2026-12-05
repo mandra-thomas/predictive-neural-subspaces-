@@ -1,0 +1,37 @@
+{
+  "key": "e5fae088-ed96-4d9b-82f9-dfd13c259d52__LP",
+  "subject": "ZM_1897",
+  "region": "LP",
+  "sequence_id": "3641bea11d",
+  "eid": "e5fae088-ed96-4d9b-82f9-dfd13c259d52",
+  "n_trials": 413,
+  "n_test": 413,
+  "p": 35,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 1.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "choice",
+    "tau_s": null,
+    "tau_a": 1.0,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.0478481443154346,
+  "choice_best_gain": 0.06408086995258344,
+  "seconds": 69.69374084472656
+}

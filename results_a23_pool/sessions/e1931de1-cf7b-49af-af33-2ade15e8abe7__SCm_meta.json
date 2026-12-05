@@ -1,0 +1,37 @@
+{
+  "key": "e1931de1-cf7b-49af-af33-2ade15e8abe7__SCm",
+  "subject": "KS014",
+  "region": "SCm",
+  "sequence_id": "9a5745959c",
+  "eid": "e1931de1-cf7b-49af-af33-2ade15e8abe7",
+  "n_trials": 514,
+  "n_test": 514,
+  "p": 26,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 64.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 64.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 64.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.0918739602991262,
+  "choice_best_gain": 0.04201932688789339,
+  "seconds": 88.6547839641571
+}

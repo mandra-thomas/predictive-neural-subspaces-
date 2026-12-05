@@ -1,0 +1,37 @@
+{
+  "key": "1425bd6f-c625-4f6a-b237-dc5bcfc42c87__CUL4 5",
+  "subject": "SWC_065",
+  "region": "CUL4 5",
+  "sequence_id": "21a72942d0",
+  "eid": "1425bd6f-c625-4f6a-b237-dc5bcfc42c87",
+  "n_trials": 610,
+  "n_test": 610,
+  "p": 30,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 48.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.5626153775596798,
+  "choice_best_gain": 0.11899729643415546,
+  "seconds": 75.40841102600098
+}

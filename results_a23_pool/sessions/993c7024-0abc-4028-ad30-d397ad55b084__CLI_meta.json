@@ -1,0 +1,37 @@
+{
+  "key": "993c7024-0abc-4028-ad30-d397ad55b084__CLI",
+  "subject": "CSH_ZAD_029",
+  "region": "CLI",
+  "sequence_id": "40ee82e92f",
+  "eid": "993c7024-0abc-4028-ad30-d397ad55b084",
+  "n_trials": 1009,
+  "n_test": 1009,
+  "p": 30,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.0869226202228456,
+  "choice_best_gain": 0.05113148750993657,
+  "seconds": 162.29099893569946
+}

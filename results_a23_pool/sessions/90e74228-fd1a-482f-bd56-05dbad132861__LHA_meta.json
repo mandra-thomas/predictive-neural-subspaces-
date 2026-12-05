@@ -1,0 +1,37 @@
+{
+  "key": "90e74228-fd1a-482f-bd56-05dbad132861__LHA",
+  "subject": "CSH_ZAD_022",
+  "region": "LHA",
+  "sequence_id": "40ee82e92f",
+  "eid": "90e74228-fd1a-482f-bd56-05dbad132861",
+  "n_trials": 648,
+  "n_test": 648,
+  "p": 29,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 64.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 2.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.26578716875698977,
+  "choice_best_gain": 0.06758198022334,
+  "seconds": 82.94047904014587
+}

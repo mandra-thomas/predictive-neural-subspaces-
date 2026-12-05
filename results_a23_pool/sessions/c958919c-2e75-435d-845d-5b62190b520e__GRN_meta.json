@@ -1,0 +1,37 @@
+{
+  "key": "c958919c-2e75-435d-845d-5b62190b520e__GRN",
+  "subject": "NR_0028",
+  "region": "GRN",
+  "sequence_id": "3641bea11d",
+  "eid": "c958919c-2e75-435d-845d-5b62190b520e",
+  "n_trials": 540,
+  "n_test": 540,
+  "p": 78,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 4.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.48122041157494766,
+  "choice_best_gain": 0.06666618026570575,
+  "seconds": 90.9375250339508
+}

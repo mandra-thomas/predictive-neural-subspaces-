@@ -1,0 +1,323 @@
+{
+ "n_pairs": 456,
+ "n_mice": 74,
+ "tests": {
+  "J0": {
+   "n_sequences": 12,
+   "sequence_mean_rank": 0.0967311453488958,
+   "n_sequences_positive": 11,
+   "sequence_ci": [
+    0.06056383371685895,
+    0.13164478372387997
+   ],
+   "p": 0.000732421875,
+   "sequence_means": {
+    "02b913207d": 0.07563256325632563,
+    "1a99842a10": 0.07542727487034416,
+    "21a72942d0": 0.14571945673830056,
+    "3641bea11d": 0.2037128712871287,
+    "40ee82e92f": 0.1611173974540311,
+    "8fba0832cc": 0.08403956467075278,
+    "9583cb62e2": 0.11386138613861385,
+    "9a5745959c": 0.06421702515079095,
+    "9c7cddc6e0": 0.02145214521452145,
+    "b690e93720": 0.16501650165016502,
+    "c58488c495": 0.0844059405940594,
+    "dae5b0d9f6": -0.03382838283828384
+   },
+   "mouse_mean_rank": 0.1004628548300524,
+   "n_mice_positive": 50,
+   "n_mice": 74,
+   "mouse_wilcoxon_p": 0.00042282348816533434,
+   "real_nats_mouse_median": -0.020391225265241387,
+   "corrected_nats_mouse_median": 0.023114772395097925,
+   "p_holm": 0.002197265625,
+   "gate": {
+    "pos": {
+     "false_positive": {
+      "null@0": 0.002
+     },
+     "max_false_positive": 0.002,
+     "eligible": true,
+     "power": {
+      "0.035": 0.342,
+      "0.04": 0.701,
+      "0.045": 0.851,
+      "0.06": 0.991,
+      "0.1": 1.0
+     },
+     "power_ref": 0.701,
+     "powered": false,
+     "power_condition": "behlat"
+    }
+   },
+   "reading": "supported"
+  },
+  "J1": {
+   "n_sequences": 12,
+   "sequence_mean_rank": -0.033299353254886914,
+   "n_sequences_positive": 6,
+   "sequence_ci": [
+    -0.09379676294320963,
+    0.018690692733753407
+   ],
+   "p": 0.31982421875,
+   "sequence_means": {
+    "02b913207d": 0.058305830583058306,
+    "1a99842a10": 0.021737977369165485,
+    "21a72942d0": 0.003377895393225959,
+    "3641bea11d": -0.021534653465346526,
+    "40ee82e92f": 0.08455445544554455,
+    "8fba0832cc": -0.00695328461417571,
+    "9583cb62e2": -0.28960396039603964,
+    "9a5745959c": -0.11787583930806873,
+    "9c7cddc6e0": 0.02145214521452145,
+    "b690e93720": -0.11023102310231025,
+    "c58488c495": -0.09562706270627061,
+    "dae5b0d9f6": 0.05280528052805279
+   },
+   "mouse_mean_rank": -0.017877751536274997,
+   "n_mice_positive": 28,
+   "n_mice": 74,
+   "mouse_wilcoxon_p": 0.1078129308110854,
+   "real_nats_mouse_median": 0.04070185887652586,
+   "corrected_nats_mouse_median": -0.020416849606161008,
+   "p_holm": 0.31982421875,
+   "gate": {
+    "pos": {
+     "false_positive": {
+      "null@0": 0.0,
+      "short@0.035": 0.001,
+      "short@0.04": 0.002,
+      "short@0.045": 0.005,
+      "short@0.06": 0.02,
+      "short@0.1": 0.004,
+      "long@0.035": 0.0,
+      "long@0.04": 0.001,
+      "long@0.045": 0.0,
+      "long@0.06": 0.0,
+      "long@0.1": 0.0,
+      "act@0.035": 0.001,
+      "act@0.04": 0.001,
+      "act@0.045": 0.0,
+      "act@0.06": 0.0,
+      "act@0.1": 0.0,
+      "beh@0.035": 0.0,
+      "beh@0.04": 0.001,
+      "beh@0.045": 0.001,
+      "beh@0.06": 0.0,
+      "beh@0.1": 0.0,
+      "behlat@0.035": 0.001,
+      "behlat@0.04": 0.001,
+      "behlat@0.045": 0.001,
+      "behlat@0.06": 0.0,
+      "behlat@0.1": 0.0
+     },
+     "max_false_positive": 0.02,
+     "eligible": true,
+     "power": {
+      "0.035": 0.0,
+      "0.04": 0.0,
+      "0.045": 0.001,
+      "0.06": 0.028,
+      "0.1": 0.201
+     },
+     "power_ref": 0.0,
+     "powered": false,
+     "power_condition": "ideal"
+    },
+    "neg": {
+     "false_positive": {
+      "null@0": 0.154,
+      "ideal@0.035": 0.114,
+      "ideal@0.04": 0.114,
+      "ideal@0.045": 0.059,
+      "ideal@0.06": 0.003,
+      "ideal@0.1": 0.0
+     },
+     "max_false_positive": 0.154,
+     "eligible": false,
+     "power": {
+      "0.035": 0.076,
+      "0.04": 0.072,
+      "0.045": 0.079,
+      "0.06": 0.138,
+      "0.1": 0.999
+     },
+     "power_ref": 0.072,
+     "powered": false,
+     "power_condition": "beh"
+    }
+   },
+   "reading": "inconclusive (no difference detected; underpowered)"
+  },
+  "J2": {
+   "n_sequences": 12,
+   "sequence_mean_rank": 0.04182576251626433,
+   "n_sequences_positive": 8,
+   "sequence_ci": [
+    -0.005641326477465394,
+    0.10436460168343226
+   ],
+   "p": 0.091796875,
+   "sequence_means": {
+    "02b913207d": 0.011551155115511552,
+    "1a99842a10": -0.05020037718057519,
+    "21a72942d0": 0.04021041505072167,
+    "3641bea11d": -0.021369636963696377,
+    "40ee82e92f": -0.018571428571428565,
+    "8fba0832cc": 0.034883309759547385,
+    "9583cb62e2": 0.3391089108910891,
+    "9a5745959c": 0.10664333674746786,
+    "9c7cddc6e0": 0.00990099009900991,
+    "b690e93720": 0.0952145214521452,
+    "c58488c495": 0.00033003300330032846,
+    "dae5b0d9f6": -0.04579207920792079
+   },
+   "mouse_mean_rank": 0.014815037593233894,
+   "n_mice_positive": 43,
+   "n_mice": 74,
+   "mouse_wilcoxon_p": 0.14124210055904074,
+   "real_nats_mouse_median": -0.08304082145712091,
+   "corrected_nats_mouse_median": 0.038432733210756576,
+   "p_holm": 0.18359375,
+   "gate": {
+    "pos": {
+     "false_positive": {
+      "null@0": 0.01,
+      "behlat@0.035": 0.001,
+      "behlat@0.04": 0.001,
+      "behlat@0.045": 0.001,
+      "behlat@0.06": 0.0,
+      "behlat@0.1": 0.777
+     },
+     "max_false_positive": 0.777,
+     "eligible": false,
+     "power": {
+      "0.035": 0.011,
+      "0.04": 0.016,
+      "0.045": 0.011,
+      "0.06": 0.018,
+      "0.1": 0.921
+     },
+     "power_ref": 0.016,
+     "powered": false,
+     "power_condition": "ideal"
+    }
+   },
+   "reading": "inconclusive (not detected; the test is underpowered)"
+  }
+ },
+ "matched_amplitude": {
+  "pool_J0_corrected_mouse_median": 0.023114772395097925,
+  "planted_J0_corrected_by_amp": {
+   "0.035": -0.0021605716975992,
+   "0.04": 0.0016298651320682,
+   "0.045": 0.0127377326011585,
+   "0.06": 0.0396295050484881,
+   "0.1": 0.2019268385052892
+  },
+  "matched_amp": 0.050788223785321676,
+  "where": "inside the planted range",
+  "power_at_matched": {
+   "J0_pos": 0.9050234219963357,
+   "J1_pos": 0.011418802813579019,
+   "J1_neg": 0.10176701355559861,
+   "J2_pos": 0.013701171099816781
+  }
+ },
+ "D1_family_best": {
+  "stim": {
+   "neural_median": 0.03642903747922239,
+   "n_pos": 57,
+   "tau_s": 2.0,
+   "tau_a": null,
+   "kappa": null,
+   "hazard": null,
+   "gamma": null
+  },
+  "choice": {
+   "neural_median": 0.03258229754531654,
+   "n_pos": 52,
+   "tau_s": null,
+   "tau_a": 2.0,
+   "kappa": null,
+   "hazard": null,
+   "gamma": null
+  },
+  "mix": {
+   "neural_median": 0.04720180400529006,
+   "n_pos": 49,
+   "tau_s": 1.0,
+   "tau_a": 32.0,
+   "kappa": 0.5,
+   "hazard": null,
+   "gamma": null
+  },
+  "bayes": {
+   "neural_median": 0.037018422754308174,
+   "n_pos": 53,
+   "tau_s": null,
+   "tau_a": null,
+   "kappa": null,
+   "hazard": 0.05,
+   "gamma": 0.8
+  },
+  "ideal": {
+   "neural_median": 0.03231084551845427,
+   "n_pos": 51,
+   "tau_s": null,
+   "tau_a": null,
+   "kappa": null,
+   "hazard": null,
+   "gamma": null
+  }
+ },
+ "D2_selected": {
+  "neural_best_family": {
+   "mix": 385,
+   "stim": 32,
+   "bayes": 22,
+   "choice": 10,
+   "ideal": 7
+  },
+  "neural_best_family_gain_pos": {
+   "mix": 385,
+   "stim": 32,
+   "bayes": 22,
+   "choice": 10,
+   "ideal": 7
+  },
+  "choice_best_family_sessions": {
+   "mix": 152,
+   "stim": 3,
+   "bayes": 3,
+   "choice": 3
+  }
+ },
+ "D3_choices": {
+  "n_sessions": 161,
+  "median_B1": -0.008587956055516866,
+  "share_linear_better": 0.7453416149068323,
+  "choice_family_best_median_gain": {
+   "stim": 0.027236414305666368,
+   "choice": 0.04526292075980139,
+   "mix": 0.04723397290641938,
+   "bayes": 0.026582446950513143,
+   "ideal": 0.023160434571456574
+  }
+ },
+ "D4_timescale": {
+  "n_mice": 74,
+  "spearman": 0.0741404906784653,
+  "p": 0.5301431565351039,
+  "median_neural_tau": 6.0,
+  "median_choice_tau": 3.0
+ },
+ "D5": {
+  "JB1_mouse_median_real": 0.035766760044569995,
+  "JB1_mouse_mean_rank": -1.017958938751157e-05,
+  "size_mouse_median_corrected": 0.05329087567444023,
+  "size_mouse_mean_rank": 0.06689077009513943
+ }
+}

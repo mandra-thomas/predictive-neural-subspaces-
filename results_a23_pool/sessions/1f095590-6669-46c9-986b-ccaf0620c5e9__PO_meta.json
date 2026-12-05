@@ -1,0 +1,37 @@
+{
+  "key": "1f095590-6669-46c9-986b-ccaf0620c5e9__PO",
+  "subject": "UCLA012",
+  "region": "PO",
+  "sequence_id": "1a99842a10",
+  "eid": "1f095590-6669-46c9-986b-ccaf0620c5e9",
+  "n_trials": 555,
+  "n_test": 555,
+  "p": 28,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.6
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.08197760672104254,
+  "choice_best_gain": 0.08999126856133333,
+  "seconds": 82.14900088310242
+}

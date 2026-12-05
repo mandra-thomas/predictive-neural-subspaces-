@@ -1,0 +1,37 @@
+{
+  "key": "cea755db-4eee-4138-bdd6-fc23a572f5a1__MRN",
+  "subject": "PL017",
+  "region": "MRN",
+  "sequence_id": "9c7cddc6e0",
+  "eid": "cea755db-4eee-4138-bdd6-fc23a572f5a1",
+  "n_trials": 584,
+  "n_test": 584,
+  "p": 48,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 32.0,
+    "tau_a": 1.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.17884201435325636,
+  "choice_best_gain": 0.016578790979939945,
+  "seconds": 94.16132807731628
+}

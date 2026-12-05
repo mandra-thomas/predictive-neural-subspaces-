@@ -52,6 +52,14 @@ share no data with the original 13. Each design and its simulation gate were com
     itself: the ideal prior is about 90% a linear memory of the last few stimuli, and in any block task of this kind
     the Bayesian-only part stays at about a tenth or less (note 15). What changes with block statistics is the
     memory's length.
+- **A23** fits one latent history variable that drives both the choices and every unit's pre-stimulus activity, with
+  352 candidate update rules compared by held-out likelihood.
+  - The latent selected by the mouse's choices also explains activity (supported: 11 of 12 stimulus sequences,
+    Holm p = 0.002; power 0.91 at the pool's signal size).
+  - Block filters, the ideal prior and short linear memories explain activity about equally. The Bayesian-versus-
+    linear test is inconclusive, and the gate shows it has no power at this signal size, so the model change does
+    not overcome the task's limit.
+  - The report and slides do not yet include A23.
 
 All reviews of this repository so far were AI-agent reviews (Claude subagents), not independent human review. The
 report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, updated on 1 December with A20, and on
@@ -255,6 +263,21 @@ past stimuli or past choices, with residual targets that separate them (`pns.a22
 | `45_gate_A22_matched.py` | post hoc (note 15, part 2) | K5's power when the planted signals match the pool's decoded size (amplitudes 0.025 to 0.035). `--stage library` then `--stage power`; writes `results_a22_gate/library_matched/` and `power_matched.json`; about 15 min on 12 cores |
 
 Run: `python scripts/41_gate_A22.py --stage library --n-jobs 14 && python scripts/41_gate_A22.py --stage gate && python scripts/40_run_A22.py --set pool --n-jobs 14 && python scripts/42_confirm_A22.py --set pool && python scripts/43_figures_A22.py` (about 30 min for the gate library and 10 min for the pool on 14 cores).
+
+### Joint latent model of choices and activity (A23, scripts 46 to 48); post hoc, prospectively documented
+
+A23 (`AMENDMENTS.md`, written 5 December before any A23 outcome on unrotated activity) fits one latent history
+variable that drives both the mouse's choices and every unit's pre-stimulus activity, and compares 352 candidate
+update rules (stimulus and choice memories, their mixes, two-state Bayesian block filters, the ideal prior) by
+held-out likelihood (`pns.a23`, tests in `tests/test_a23.py`).
+
+| Script | Role | What it does |
+|---|---|---|
+| `46_gate_A23.py` | A23 gate | `library`: per pool pair, activity rotated in trial order plus 7 planted conditions at 5 amplitudes (0.035 to 0.1), 100 pseudo-sessions each. `gate`: rejection rates of J0 to J2 from 1,000 resampled sets of 74 mice, eligibility and power. Writes `results_a23_gate/` (the per-candidate `profiles/` folder is not committed) |
+| `47_run_A23.py` | A23 | Session analysis (`pns.a23.analyse_session`) on every pool pair; refuses to run without the gate. Writes `results_a23_pool/sessions/` |
+| `48_confirm_A23.py` | A23 | J0 to J2 with Holm, readings capped by the gate, power at the pool's own signal size, descriptive D1 to D5. Writes `results_a23_pool/confirm.json`, `profiles.csv`, `pairs.csv` and `report/figures/rfig_a23.pdf` |
+
+Run: `python scripts/46_gate_A23.py --stage library --n-jobs 8 && python scripts/46_gate_A23.py --stage gate && python scripts/47_run_A23.py --set pool --n-jobs 8 && python scripts/48_confirm_A23.py` (about 4.7 h for the gate library and about 1.4 h for the pool on 8 workers).
 
 
 ### Figures (scripts 19 and 20)

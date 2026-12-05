@@ -1,0 +1,37 @@
+{
+  "key": "cea755db-4eee-4138-bdd6-fc23a572f5a1__PRNr",
+  "subject": "PL017",
+  "region": "PRNr",
+  "sequence_id": "9c7cddc6e0",
+  "eid": "cea755db-4eee-4138-bdd6-fc23a572f5a1",
+  "n_trials": 584,
+  "n_test": 584,
+  "p": 54,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 32.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 16.0,
+    "tau_a": 8.0,
+    "kappa": -0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.19748377073283457,
+  "choice_best_gain": 0.016578790979939945,
+  "seconds": 81.16586017608643
+}

@@ -1,0 +1,37 @@
+{
+  "key": "91796ceb-e314-4859-9a1f-092f85cc846a__SPVC",
+  "subject": "SWC_054",
+  "region": "SPVC",
+  "sequence_id": "1a99842a10",
+  "eid": "91796ceb-e314-4859-9a1f-092f85cc846a",
+  "n_trials": 409,
+  "n_test": 409,
+  "p": 23,
+  "neural_best": {
+    "family": "stim",
+    "tau_s": 64.0,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 4.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "choice",
+    "tau_s": null,
+    "tau_a": 3.0,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.049870436471765665,
+  "choice_best_gain": 0.08508968318790616,
+  "seconds": 58.98545026779175
+}

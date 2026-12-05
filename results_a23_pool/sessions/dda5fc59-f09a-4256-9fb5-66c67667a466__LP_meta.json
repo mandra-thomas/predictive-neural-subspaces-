@@ -1,0 +1,37 @@
+{
+  "key": "dda5fc59-f09a-4256-9fb5-66c67667a466__LP",
+  "subject": "CSHL059",
+  "region": "LP",
+  "sequence_id": "c58488c495",
+  "eid": "dda5fc59-f09a-4256-9fb5-66c67667a466",
+  "n_trials": 419,
+  "n_test": 419,
+  "p": 25,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 4.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.0125,
+    "gamma": 0.6
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 64.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.0072721581912778815,
+  "choice_best_gain": 0.003495380867378023,
+  "seconds": 68.41799283027649
+}

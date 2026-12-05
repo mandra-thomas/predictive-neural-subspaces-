@@ -1,0 +1,37 @@
+{
+  "key": "90c61c38-b9fd-4cc3-9795-29160d2f8e55__MRN",
+  "subject": "CSH_ZAD_025",
+  "region": "MRN",
+  "sequence_id": "40ee82e92f",
+  "eid": "90c61c38-b9fd-4cc3-9795-29160d2f8e55",
+  "n_trials": 636,
+  "n_test": 636,
+  "p": 33,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.00625,
+    "gamma": 0.7
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 16.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.3418727172765383,
+  "choice_best_gain": 0.04303020463320345,
+  "seconds": 90.27260208129883
+}

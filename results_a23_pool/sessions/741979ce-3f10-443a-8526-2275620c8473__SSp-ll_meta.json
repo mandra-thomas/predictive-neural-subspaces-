@@ -1,0 +1,37 @@
+{
+  "key": "741979ce-3f10-443a-8526-2275620c8473__SSp-ll",
+  "subject": "DY_011",
+  "region": "SSp-ll",
+  "sequence_id": "40ee82e92f",
+  "eid": "741979ce-3f10-443a-8526-2275620c8473",
+  "n_trials": 493,
+  "n_test": 493,
+  "p": 24,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 64.0,
+    "kappa": -1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 4.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 4.0,
+    "tau_a": 2.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.43048851937317917,
+  "choice_best_gain": 0.10887972833483733,
+  "seconds": 65.44732308387756
+}

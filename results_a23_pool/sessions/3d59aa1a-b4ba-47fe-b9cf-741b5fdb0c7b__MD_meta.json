@@ -1,0 +1,37 @@
+{
+  "key": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b__MD",
+  "subject": "NYU-48",
+  "region": "MD",
+  "sequence_id": "c58488c495",
+  "eid": "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+  "n_trials": 422,
+  "n_test": 422,
+  "p": 24,
+  "neural_best": {
+    "family": "bayes",
+    "tau_s": null,
+    "tau_a": null,
+    "kappa": null,
+    "hazard": 0.025,
+    "gamma": 0.6
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 2.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 64.0,
+    "tau_a": 4.0,
+    "kappa": 1.0,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.06763836144749741,
+  "choice_best_gain": 0.00951268483906978,
+  "seconds": 70.40239787101746
+}

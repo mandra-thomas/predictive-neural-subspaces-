@@ -1,0 +1,37 @@
+{
+  "key": "46794e05-3f6a-4d35-afb3-9165091a5a74__GRN",
+  "subject": "CSHL045",
+  "region": "GRN",
+  "sequence_id": "c58488c495",
+  "eid": "46794e05-3f6a-4d35-afb3-9165091a5a74",
+  "n_trials": 511,
+  "n_test": 511,
+  "p": 28,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 8.0,
+    "tau_a": 32.0,
+    "kappa": -0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "choice",
+    "tau_s": null,
+    "tau_a": 2.0,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "choice",
+    "tau_s": null,
+    "tau_a": 2.0,
+    "kappa": null,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.7041249097633218,
+  "choice_best_gain": 0.07297283253898318,
+  "seconds": 70.33209204673767
+}

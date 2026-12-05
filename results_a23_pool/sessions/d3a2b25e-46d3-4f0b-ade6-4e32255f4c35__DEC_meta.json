@@ -1,0 +1,37 @@
+{
+  "key": "d3a2b25e-46d3-4f0b-ade6-4e32255f4c35__DEC",
+  "subject": "SWC_058",
+  "region": "DEC",
+  "sequence_id": "1a99842a10",
+  "eid": "d3a2b25e-46d3-4f0b-ade6-4e32255f4c35",
+  "n_trials": 669,
+  "n_test": 669,
+  "p": 61,
+  "neural_best": {
+    "family": "mix",
+    "tau_s": 1.0,
+    "tau_a": 64.0,
+    "kappa": 0.25,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_best": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 64.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "choice_fullfit": {
+    "family": "mix",
+    "tau_s": 2.0,
+    "tau_a": 64.0,
+    "kappa": 0.5,
+    "hazard": null,
+    "gamma": null
+  },
+  "neural_best_gain": 0.3289844978511058,
+  "choice_best_gain": 0.07455162978544844,
+  "seconds": 107.3645408153534
+}
