@@ -3,7 +3,10 @@
 report/figures/rfig_a21_profiles.pdf: confirmatory pool, decoder D1, the pseudo-corrected score of each target against
 the prediction horizon, for O-CCA-nr and the registered O-RRR. Line = median over the 74 mice of each mouse's mean over
 its pairs; band = interquartile range over mice (O-CCA-nr only, to keep the panels readable).
+--suffix _fixed reads the rerun with both decoder fixes (AMENDMENTS.md notes 13 and 14), results_a21_pool_fixed/; the
+report uses that one.
 """
+import argparse
 import glob
 
 import matplotlib
@@ -23,7 +26,11 @@ PANELS = [("prior", "D1", "a  Prior", "corrected $R^2$ (D1)"),
 
 
 def main():
-    p = pd.concat([pd.read_parquet(f) for f in glob.glob(str(ROOT / "results_a21_pool" / "sessions" / "*_scores.parquet"))])
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--suffix", default="", help="'' (committed confirmatory run) or _fixed (rerun with both fixes)")
+    args = ap.parse_args()
+    src = ROOT / f"results_a21_pool{args.suffix}" / "sessions"
+    p = pd.concat([pd.read_parquet(f) for f in glob.glob(str(src / "*_scores.parquet"))])
     plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.3), constrained_layout=True)
     for ax, (tgt, met, title, ylab) in zip(axes, PANELS):

@@ -1,0 +1,165 @@
+{
+ "n_sessions": 200,
+ "n_trials": 600,
+ "memory_taus": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32,
+  64
+ ],
+ "rows": [
+  {
+   "blocks": "short (10-50, scale 30)",
+   "gamma": 0.55,
+   "best_corr": 0.8615331001655453,
+   "best_tau": 4.95,
+   "resid_share": 0.02244925607556001,
+   "resid_sd_rel": 0.1498307132317711,
+   "resid_share_q25": 0.01930522914852511,
+   "resid_share_q75": 0.02517108420504194
+  },
+  {
+   "blocks": "short (10-50, scale 30)",
+   "gamma": 0.6,
+   "best_corr": 0.8842671091594816,
+   "best_tau": 4.45,
+   "resid_share": 0.03322513160344546,
+   "resid_sd_rel": 0.18227748535250488,
+   "resid_share_q25": 0.03000427835938488,
+   "resid_share_q75": 0.03811682433310214
+  },
+  {
+   "blocks": "short (10-50, scale 30)",
+   "gamma": 0.7,
+   "best_corr": 0.9117757278038998,
+   "best_tau": 3.23,
+   "resid_share": 0.07883113505911796,
+   "resid_sd_rel": 0.28076881305242685,
+   "resid_share_q25": 0.07110625394536052,
+   "resid_share_q75": 0.08727262177942872
+  },
+  {
+   "blocks": "short (10-50, scale 30)",
+   "gamma": 0.8,
+   "best_corr": 0.9296344625445049,
+   "best_tau": 2.35,
+   "resid_share": 0.09045898225551452,
+   "resid_sd_rel": 0.30076398809558513,
+   "resid_share_q25": 0.08314521844842107,
+   "resid_share_q75": 0.10014086701624081
+  },
+  {
+   "blocks": "short (10-50, scale 30)",
+   "gamma": 0.9,
+   "best_corr": 0.9545167956202276,
+   "best_tau": 1.53,
+   "resid_share": 0.06543093484571158,
+   "resid_sd_rel": 0.25579471177207835,
+   "resid_share_q25": 0.05685201282775568,
+   "resid_share_q75": 0.07455895026089113
+  },
+  {
+   "blocks": "IBL (20-100, scale 60)",
+   "gamma": 0.55,
+   "best_corr": 0.8860779085660351,
+   "best_tau": 9.39,
+   "resid_share": 0.02794133005819517,
+   "resid_sd_rel": 0.1671565998914788,
+   "resid_share_q25": 0.021093683450334168,
+   "resid_share_q75": 0.03540318973372927
+  },
+  {
+   "blocks": "IBL (20-100, scale 60)",
+   "gamma": 0.6,
+   "best_corr": 0.9038034137707305,
+   "best_tau": 8.44,
+   "resid_share": 0.05452583655157052,
+   "resid_sd_rel": 0.23350767928622218,
+   "resid_share_q25": 0.04519434374030653,
+   "resid_share_q75": 0.06540709705284387
+  },
+  {
+   "blocks": "IBL (20-100, scale 60)",
+   "gamma": 0.7,
+   "best_corr": 0.9164823219576829,
+   "best_tau": 5.51,
+   "resid_share": 0.10556301441691203,
+   "resid_sd_rel": 0.32490457488195507,
+   "resid_share_q25": 0.09420955945789514,
+   "resid_share_q75": 0.11902708432632467
+  },
+  {
+   "blocks": "IBL (20-100, scale 60)",
+   "gamma": 0.8,
+   "best_corr": 0.9343644063201868,
+   "best_tau": 4.0,
+   "resid_share": 0.09992670191318387,
+   "resid_sd_rel": 0.3161118104223277,
+   "resid_share_q25": 0.08969817065744143,
+   "resid_share_q75": 0.10758275100618853
+  },
+  {
+   "blocks": "IBL (20-100, scale 60)",
+   "gamma": 0.9,
+   "best_corr": 0.9605450969156192,
+   "best_tau": 2.35,
+   "resid_share": 0.06477855189593607,
+   "resid_sd_rel": 0.2545161100913119,
+   "resid_share_q25": 0.05803890587635596,
+   "resid_share_q75": 0.07188387734128199
+  },
+  {
+   "blocks": "long (40-200, scale 120)",
+   "gamma": 0.55,
+   "best_corr": 0.912395182139941,
+   "best_tau": 19.8,
+   "resid_share": 0.053225139301829816,
+   "resid_sd_rel": 0.23070561407013995,
+   "resid_share_q25": 0.039595232094796234,
+   "resid_share_q75": 0.07482448967431206
+  },
+  {
+   "blocks": "long (40-200, scale 120)",
+   "gamma": 0.6,
+   "best_corr": 0.9222902002999972,
+   "best_tau": 16.0,
+   "resid_share": 0.07393147040299133,
+   "resid_sd_rel": 0.27190330471558577,
+   "resid_share_q25": 0.06189217873594775,
+   "resid_share_q75": 0.09854833561981058
+  },
+  {
+   "blocks": "long (40-200, scale 120)",
+   "gamma": 0.7,
+   "best_corr": 0.9245511642671566,
+   "best_tau": 9.39,
+   "resid_share": 0.1037899185219024,
+   "resid_sd_rel": 0.3221640364129371,
+   "resid_share_q25": 0.0906799622598532,
+   "resid_share_q75": 0.12444822254948024
+  },
+  {
+   "blocks": "long (40-200, scale 120)",
+   "gamma": 0.8,
+   "best_corr": 0.9416737706095217,
+   "best_tau": 6.13,
+   "resid_share": 0.09536989577416163,
+   "resid_sd_rel": 0.30882015285630565,
+   "resid_share_q25": 0.0840894053342256,
+   "resid_share_q75": 0.1062579619498446
+  },
+  {
+   "blocks": "long (40-200, scale 120)",
+   "gamma": 0.9,
+   "best_corr": 0.9647364228090441,
+   "best_tau": 3.6,
+   "resid_share": 0.06055595288009484,
+   "resid_sd_rel": 0.24608119141065607,
+   "resid_share_q25": 0.05535840514642058,
+   "resid_share_q75": 0.06847251641533944
+  }
+ ]
+}

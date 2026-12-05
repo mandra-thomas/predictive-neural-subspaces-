@@ -56,6 +56,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | Note 13 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of the D1 in-fold detrend and its measured effect; S1 recomputed | Redesigned horizon test (A21) | `pns.a21._detrend_fold`, `39_fix_check_A21.py`, `results_a21_fix/` |
 | A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
 | Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
+| Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1708,3 +1709,37 @@ run: H1 -0.0004 (34 of 74, p 0.84), H3 -0.0001 (36 of 74, p 0.84); D2 H1 -0.0021
 74, uncorrected p 0.036, from the decoder whose gate false-positive rate is 0.994). Development set: the same
 readings (H2 supported, Holm 0.032). No reading changes; H2 is slightly stronger. The registered max-based S1 is still
 biased by construction (Note 13).
+
+## Note 15 (2026-12-04; after the A22 pool outcome): how far the ideal prior is from a memory in other tasks, and K5's power at the pool's own signal size (post hoc)
+
+Written after the A22 pool results, while the report and slides were being updated. Neither part changes a reading.
+
+**Part 1, task only (no neural or behavioural data; `scripts/44_task_identifiability.py`, already run when this was
+written; output `results_task_kernel/`).** The A22 pre-registration showed that in the IBL task the ideal prior is
+about 90% a linear mix of exponential memories of past sides. Would a task with other block statistics separate a
+block belief from a memory better? For 15 block tasks generated like the IBL one (probability that the stimulus is on
+the favoured side 0.55, 0.6, 0.7, 0.8 or 0.9; block lengths 10 to 50, 20 to 100 or 40 to 200 trials), 200 simulated
+sessions each, the ideal prior was computed with the project's filter (`pns.prior`, generalised; identical output for
+the IBL settings) and regressed on the seven A22 memories (time constants 1 to 64). Result: the share of the prior's
+variance that no memory explains is 2% to 11% in every task (IBL: 10%); it peaks near 0.7 to 0.8 and is smaller for
+both weaker and stronger evidence. The single best memory correlates 0.86 to 0.96 with the prior. What changes a lot
+is that memory's time constant: from 1.5 trials (short blocks, strong evidence) to 20 (long blocks, weak evidence);
+IBL 4.0. So within any one block task of this family the Bayesian-only part stays a tenth of the prior or less, and
+the strong signature of a block belief is that the kernel *adapts* to the task's statistics: an observer that tracks
+blocks changes its effective memory when block lengths or evidence strength change, and a fixed memory does not.
+That needs data from the same animals under different block statistics, which the IBL release does not have.
+
+**Part 2, supplementary gate (`scripts/45_gate_A22_matched.py`; specified here before it runs).** The registered
+"realistic" gate amplitude, 0.045, was calibrated on 24 rotated pairs to give a median planted corrected R^2 of about
+0.01 to 0.02. Over the full gate library it gave medians over mice of 0.041 for a planted ideal prior and 0.038 for a
+planted behaviour prior, against 0.015 and 0.018 decoded from the real pool, so the planted signals were two to three
+times the real ones and K5's power (0.988 revised, 1.0 registered) was measured on larger signals than the pool has.
+Supplementary run: the behaviour prior and the ideal prior planted at amplitudes 0.025, 0.03 and 0.035 into pool
+activity rotated as before (new rotations, seed salt "a22gate_matched"), every pool pair, 1,000 resamples of 74 mice,
+both versions of K5. Reported: at each amplitude the median planted corrected R^2 and K5's rejection rate in the
+planted direction. Use: if, at the amplitude whose planted size matches the pool's (about 0.015 to 0.02), K5's power
+is below 0.80, the K5 reading stays "not supported" by the registered rule but is reported with that power, and the
+statement "activity does not follow the behaviour prior better than the ideal one" is weakened to "no difference
+detected; power at the pool's signal size is X". K1 to K4 are already unpowered at the larger amplitude and are not
+rerun.
+
