@@ -64,7 +64,11 @@ rise of 0.20, about twice the full population's own prior score. In a simulation
 to the recorded tasks, a prior of the recorded size is found at a 30\,s horizon without drift and lost at every
 horizon to 4\,min with drift of the recorded size, which is consistent with drift as the cause but does not
 establish it. The same simulation shows that a memory of recent
-stimuli, with no prior, can produce most of the recorded prior score.
+stimuli, with no prior, can produce most of the recorded prior score. Two post hoc, prospectively documented
+follow-ups on 456 region-sessions from 74 further mice confirmed that current-stimulus information falls with horizon.
+They found that pre-stimulus activity across many regions carries a memory of the last two to four trials, but at
+these signal sizes they could not tell a block belief from a memory of recent stimuli or choices. In this task the
+ideal prior is itself about 90\% a linear memory of the last few stimuli.
 \end{abstract}
 
 % =====================================================================================================
@@ -86,15 +90,18 @@ appears on the left changes between uncued blocks, and an ideal observer's runni
 subspaces fit to predict activity 30\,s ahead would differ from those fit for 0.5\,s, would carry more of the prior,
 and would carry less of the current stimulus. Sections~\ref{sec:task} and~\ref{sec:methods} give the task, its
 timescales and the full formulation; Section~\ref{sec:results} the registered tests; Sections~\ref{sec:timescales}
-and~\ref{sec:sim} the post hoc analyses of why the hypothesis failed.
+and~\ref{sec:sim} the post hoc analyses of why the hypothesis failed. Two later follow-ups on 74 new mice, a
+redesigned horizon test and a test of which trial-history signal the population carries, are summarised in
+Section~\ref{sec:discussion} and reported in Appendices~\ref{app:a21} and~\ref{app:a22}.
 
 \paragraph{Status of each analysis.} Three labels are used. \emph{Pre-specified} means written in a timestamped
 commit to the project repository (not a public registry) before the data it concerns were analysed: the three primary
 tests (P1 to P3) and the analysis choices around them. \emph{Exploratory} means the pilots on the slow signal
 described in Section~\ref{sec:results}, documented in advance but outside the primary tests
 (Appendix~\ref{app:pilots}). \emph{Post hoc} means designed after the primary results were seen: one bug fix, some
-robustness checks, and the follow-ups in Sections~\ref{sec:timescales} and~\ref{sec:sim}, each specified in a commit
-before its main computation, with the exceptions recorded in Appendix~\ref{app:prereg}. Only P1 to P3 are corrected
+robustness checks, and the follow-ups in Sections~\ref{sec:timescales} and~\ref{sec:sim} and
+Appendices~\ref{app:a21} and~\ref{app:a22}, each specified in a commit before its main computation, with the
+exceptions recorded in Appendix~\ref{app:prereg}. Only P1 to P3 are corrected
 for multiplicity.
 
 % =====================================================================================================
@@ -565,29 +572,48 @@ subspace's leading direction. \emph{Is RRR the only model?} PCA, random subspace
 latent state-space model, with or without trial-history inputs, lost the prior to simulated drift; slow feature analysis
 \citep{wiskott2002} and DCA \citep{clark2019} were not run.
 
+\paragraph{Two follow-ups on 74 new mice (post hoc, prospectively documented).} Both were committed before their
+outcomes and run on 456 region-sessions from 74 mice that share no data with the registered sample. The first (A21;
+Appendix~\ref{app:a21}) asked the horizon question again. It ranked directions by persistence rather than variance,
+used decoders built for slow targets, and fixed its simulation gate in advance. The current stimulus is carried less
+at longer horizons, now supported in a confirmatory sample (55 of 74 mice, $\holm = 0.0008$). The prior-related signal
+does not rise with horizon under either ranking, and it is carried at least as well by the mean of the last six
+stimuli. The second (A22; Appendix~\ref{app:a22}) asked which function of the trial history the whole pre-stimulus
+population follows. Memories of past stimuli and of past choices are decodable across the brain, peaking at two to
+four trials. The mice's choices follow their own choice history rather than the ideal prior, and after a block switch
+the neural readout updates more slowly than the ideal observer. Whether the signal is a block belief or a memory
+could not be decided. In this task the ideal prior is about 90\% a linear memory of the last few stimuli, and the
+residual 10\% is below what the recordings resolve, as the gate showed before the real data were analysed. That
+also answers the question of model class. A better decoder or latent model of the same data can use the information
+that separates the accounts more efficiently, but it cannot create it. The robust test is a design in which block
+statistics change, since a block belief must change its effective memory with them and a fixed memory need not.
+
 \paragraph{Limitations.} The prior score cannot separate a block belief from stimulus memory (a known limit of prior
-decoding, quantified here), and the only memory control removes most of a genuine prior. Every prior here is the ideal
-observer's: a mouse whose belief weighs fewer past trials would have a shorter memory and a weaker link to the block,
-which would change both the decoded target and the timescale argument. The corrected $R^2$ is
+decoding, quantified here), and the only memory control removes most of a genuine prior. The A22 follow-up shows the
+limit is in the task: the two differ in about a tenth of the prior's variance. Every prior in the registered analysis
+is the ideal observer's. The mice's own choices follow a shorter, choice-driven history (Appendix~\ref{app:a22}), but
+neural activity did not detectably follow it better than the ideal prior. The corrected $R^2$ is
 unbounded, so means can be driven by one session. P2 rests on 13 mice, with little power, and its interval depends on one session. The 16 sessions share 5 stimulus
 sequences, so for the prior target the mice are not independent replicates and the effective sample is smaller.
 The simulation varied only drift strength and memory length, and its calibration is exactly identified. The data are acute recordings from one region in 13 mice, with linear decoders.
 Post hoc analyses are uncorrected for multiplicity, and the reviews described in the repository were AI-agent
-reviews, not independent human review. A switch-aligned or behaviour-supervised analysis would address belief versus
-memory more directly than horizon selection can.
+reviews, not independent human review. The switch-aligned and behaviour-fitted analyses of A22 address belief versus
+memory more directly than horizon selection can, but at these signal sizes they did not resolve it either.
 
 \paragraph{Conclusion.} From 0.5\,s to 4\,min, in raw and detrended data, lagged reduced-rank regression in mouse MOs did not select the block
 prior, whose memory is about a minute and whose variance is small next to a session-long drift. In simulation such
 drift removes a realistic prior from a 30\,s subspace, which the recordings are consistent with but do not establish,
-and the decoded prior score alone cannot distinguish a block belief from a memory of recent stimuli.
+and the decoded prior score alone cannot distinguish a block belief from a memory of recent stimuli. In 74 further
+mice the current stimulus again fades with horizon, and a short memory of the last few trials is widespread. Whether
+that memory is a block belief cannot be decided in a task where the ideal belief is itself almost a short memory.
 
 \section*{Code and data availability}
 All recordings are from the public IBL Brain-Wide Map release \citep{ibl2025bwm} (aggregate tag
 \texttt{2024\_Q2\_IBL\_et\_al\_BWM}), accessed with the IBL ONE interface. Code, the dated pre-registration and
 amendment record (\texttt{AMENDMENTS.md}), the run log (\texttt{ANALYSIS\_LOG.md}) and all result files are in the
 repository \url{https://github.com/mandra-thomas/predictive-neural-subspaces-}: the registered analysis as frozen
-after the presentation is tag \texttt{freeze-2026-11-23-post-talk}, and the post hoc analyses are on branch
-\texttt{pilot-timescale-fix}. Every number in this report is traced to a result file in \texttt{RESULTS.md}.
+after the presentation is tag \texttt{freeze-2026-11-23-post-talk}, the post hoc analyses through A20 are on
+branch \texttt{pilot-timescale-fix}, and A21, A22 and the later notes on branch \texttt{redesign-a21}. Every number in this report is traced to a result file in \texttt{RESULTS.md}.
 
 % AI-USE STATEMENT: TO BE WRITTEN BY THE AUTHOR after checking the course's disclosure requirements.
 % A factual inventory of AI-tool use is in reports/ai_use_inventory_2026-11-25.md.
@@ -605,7 +631,7 @@ after the presentation is tag \texttt{freeze-2026-11-23-post-talk}, and the post
 \section{Pre-registration and amendments}
 \label{app:prereg}
 
-The amendment file was committed before any real-data fit. Table~\ref{tab:amend} summarizes every entry with
+The amendment file was committed before any real-data fit. Tables~\ref{tab:amend} and~\ref{tab:amend2} summarize every entry with
 three labels. \emph{Pre-specified}: written in a timestamped commit before the relevant data were analysed (called
 pre-registered in the repository). \emph{Exploratory}: the pilots on the slow signal, each documented in a commit
 before it ran (A12 before the 20 November analysis freeze, A13 to A15 after it) but outside the primary tests.
@@ -615,7 +641,7 @@ the primary analysis; the tag \texttt{freeze-2026-11-23-post-talk} marks the rep
 A17 to A20 come after it.
 
 \begin{table}[H]
-  \caption{Deviations from the proposal (D), additions (A), and later amendments.}
+  \caption{Deviations from the proposal (D) and additions (A), committed before any real-data fit.}
   \label{tab:amend}
   \centering\footnotesize
   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
@@ -641,6 +667,18 @@ A17 to A20 come after it.
     A9 & Choice and feedback probe windows & Unspecified in proposal & pre-specified \\
     A10 & Drift flag coded explicitly & Proposal's rule made explicit & pre-specified \\
     A11 & Trial-locked residual rerun & Sensitivity & pre-specified \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \caption{Later amendments, after the first real-data fit.}
+  \label{tab:amend2}
+  \centering\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    \# & Change & Reason & Status \\
+    \midrule
     D10 & z-score SD floor raised from $10^{-3}$ to 0.218 & Bug (Section~\ref{sec:preproc}) & post hoc (bug fix) \\
     P1h & Leave-one-mouse-out and flagged-session robustness & Robustness only & post hoc \\
     A12 & Pilot: stable units, probe motion, pupil (17 Nov) & What is the slow mode? & exploratory (pre-registered) \\
@@ -653,6 +691,10 @@ A17 to A20 come after it.
     A18 B & Latent state-space model with explicit drift, on simulated sessions only, with gate (24 Nov) & Is RRR the only model? & post hoc; failed its gate \\
     A19 & Sensitivity of reported comparisons to one session (25 Nov) & Implausible corrected score & post hoc \\
     A20 & Simulation and raw recordings to 4\,min; P2 power and intervals; longer memory; latent model without history inputs; in-fold subspaces (1 Dec) & Audit of untested claims and open checks & post hoc \\
+    A21 & Redesigned horizon test on 74 new mice: persistence-ranked objective, slow-target decoders, simulation gate (3--4 Dec) & Could the registered design have detected the effect? & post hoc; prospectively documented \\
+    Notes 13--14 & Two A21 decoder bugs fixed (in-fold detrend extrapolation; per-fold feature scaling); full rerun (4 Dec) & Outlier values in a few pairs & post hoc (bug fixes); no reading changed \\
+    A22 & History kernel of pre-stimulus activity: memories, behaviour prior, residual targets, switch alignment, gate (4 Dec) & Block belief or stimulus memory? & post hoc; prospectively documented; test revised after the gate, before the pool run \\
+    Note 15 & Ideal prior against memories across task statistics; K5 power at the pool's signal size (4 Dec) & What could separate the accounts? & post hoc \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -671,7 +713,7 @@ only) were carried out; Dynamical Components Analysis was not. The main analysis
 
 \paragraph{Record-keeping.} All reviews of this project's code and analysis were AI-agent reviews (Claude
 subagents), not independent human review. A17 part 6, a block-switch-aligned analysis, was specified but not done
-and was dropped on 25 November. Two timing details cannot be verified from the repository history and are recorded
+and was dropped on 25 November; a descriptive version was later run as part of A22. Two timing details cannot be verified from the repository history and are recorded
 as such in \texttt{AMENDMENTS.md}: one A17 descriptive addendum was committed after the run it governs, and A17 part 0
 (task data only) ran five minutes before its entry was committed.
 
@@ -1195,8 +1237,10 @@ example of the unbounded corrected score); the session median is $-0.070$.
 A21 was written after a review on 3 December argued that the registered design could not have detected the
 hypothesised effect even if it existed. Its design, gate and reading rules were committed before any A21 outcome on
 simulated or real data (\texttt{AMENDMENTS.md}, A21, commit \texttt{4043dba}); the A21 result note there lists every
-deviation. The registered results in Section~\ref{sec:results} are not re-tested and stand. Outputs are in
-\texttt{results\_a21\_sim/}, \texttt{results\_a21\_dev/} and \texttt{results\_a21\_pool/}.
+deviation. The registered results in Section~\ref{sec:results} are not re-tested and stand. Two decoder bugs were
+found after the confirmatory run and fixed (\texttt{AMENDMENTS.md}, notes 13 and 14), and the gate, development set
+and pool were all rerun with both fixes; this appendix reports the rerun, which changes no reading. Outputs are in
+\texttt{results\_a21\_\{sim,dev,pool\}\_fixed/}; the committed first run is in \texttt{results\_a21\_\{sim,dev,pool\}/}.
 
 \paragraph{Design.} Four changes address the review's four problems.
 
@@ -1226,14 +1270,17 @@ under O-RRR. Each test is a one-sided Wilcoxon over mouse means with Holm correc
 sessions (the A18 simulator, 16 recorded tasks, 4 seeds, 6 conditions), with rates estimated from 1{,}000 resampled
 datasets of 74 simulated mice (Table~\ref{tab:a21gate}). The positive control passed. No decoder passed the
 false-positive rule (at most 0.07 in each no-prior condition): with a six-trial stimulus memory and no prior, every
-decoder reported a rising ``prior'' in 69 to 99\% of datasets. By the pre-set rule, D1 was used and the H1 and H3
-readings were capped at ``inconclusive''. A post hoc observation from the same runs: with a genuine prior and no
+decoder reported a rising ``prior'' in 87 to 99\% of datasets (69 to 99\% before the fixes, which had damped both
+false positives and power). By the pre-set rule (no eligible decoder: use the one with the fewest false positives)
+the selected decoder is coding-direction capture (CAP; D1 in the first run), and the H1 and H3 readings are capped
+at ``inconclusive''. A post hoc observation from the same runs: with a genuine prior and no
 drift, the O-CCA-nr slope is never significantly positive and its median is negative, so a rising slope under the
 persistence-ranked objective is not what a prior produces.
 
 \begin{table}[t]
-  \caption{A21 simulation gate: H1 rejection rates over 1{,}000 resampled datasets of 74 simulated mice. Power is at
-  $\alpha = 0.0167$, false-positive rates at $\alpha = 0.05$.}
+  \caption{A21 simulation gate, rerun with both decoder fixes: H1 rejection rates over 1{,}000 resampled datasets of
+  74 simulated mice. Power is at $\alpha = 0.0167$, false-positive rates at $\alpha = 0.05$. The first run's values
+  are in \texttt{AMENDMENTS.md} (A21 result note).}
   \label{tab:a21gate}
   \centering\small
   \begin{tabular}{lccccc}
@@ -1242,9 +1289,9 @@ persistence-ranked objective is not what a prior produces.
     Decoder & no drift & 6-trial memory & no signal & low-rank drift & per-unit drift \\
     \midrule
     D0 (registered) & 1.00 & 0.99 & 0.04 & 0.94 & 0.01 \\
-    D1 (chunked, detrended; used) & 0.93 & 0.69 & 0.07 & 0.64 & 0.02 \\
-    D2 (fold-centred correlation) & 1.00 & 0.99 & 0.07 & 0.89 & 0.15 \\
-    CAP (coding-direction capture) & 0.98 & 0.89 & 0.00 & 0.37 & 0.00 \\
+    D1 (chunked, detrended) & 1.00 & 0.95 & 0.06 & 0.91 & 0.02 \\
+    D2 (fold-centred corr.) & 1.00 & 0.95 & 0.05 & 0.91 & 0.13 \\
+    CAP (capture; selected) & 0.98 & 0.87 & 0.00 & 0.36 & 0.00 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1252,15 +1299,19 @@ persistence-ranked objective is not what a prior produces.
 \paragraph{Confirmatory results.} All 465 pairs were accounted for. Nine had 17 to 19 units, below the minimum of
 20, and none failed to download, which leaves 456 pairs, 74 mice and 12 sequences.
 
-H2 is supported. The current side's gain over choice falls with horizon: median slope $-0.0005$ AUC per doubling,
-negative in 52 of 74 mice, Holm $p = 0.002$, with a sequence interval from $-0.0009$ to $-0.0001$.
+H2 is supported. The current side's gain over choice falls with horizon: median slope $-0.0006$ AUC per doubling,
+negative in 55 of 74 mice, Holm $p = 0.0008$, with a sequence interval from $-0.0009$ to $-0.0001$ (first run: 52 of
+74, Holm $p = 0.002$).
 
-H1 and H3 are inconclusive by the cap, and neither is close to significance. For H1 the median slope is $+0.0002$
-(38 of 74 mice positive, Holm $p = 0.91$); for H3 it is $-0.0001$ (36 of 74, Holm $p = 0.91$).
+H1 and H3 are inconclusive by the cap, and neither is in the predicted direction. With the selected decoder (CAP) the
+median H1 slope is $-0.0037$ (24 of 74 mice positive, Holm $p = 1.0$): the prior's coding direction is, if anything,
+captured slightly \emph{less} at longer horizons, with a mouse-level interval below zero. With the fixed D1 it is
+$-0.0004$ (34 of 74). H3 is $-0.0019$ with CAP (30 of 74, Holm $p = 1.0$) and $-0.0001$ with D1. In the first run,
+with D1 selected, H1 was $+0.0002$ (38 of 74, Holm $p = 0.91$).
 
-Figure~\ref{fig:a21} shows why. Under either objective, the prior's corrected score is small (about 0.02) and flat
-from 0.5\,s to 4\,min. The six-trial memory is carried at least as well, and the block belief beyond recent stimuli
-is at zero at every horizon.
+Figure~\ref{fig:a21} shows why. Under either objective, the prior's corrected score is small (about 0.01 to 0.02) and
+does not rise from 0.5\,s to 4\,min. The six-trial memory is carried at least as well, and the block belief beyond
+recent stimuli is at zero at every horizon.
 
 The secondary analyses add little. The inverted-U test (S1) was significant, but it compares one horizon with the
 maximum of four and is uninformative by construction. The block-beyond-memory slope was not significant
@@ -1270,26 +1321,196 @@ the slope ($|\rho| \le 0.04$).
 \begin{figure}[t]
   \centering
   \maybefig{rfig_a21_profiles.pdf}{width=\linewidth}{4cm}
-  \caption{A21 confirmatory pool (456 pairs, 74 mice), decoder D1: pseudo-corrected score against prediction horizon.
+  \caption{A21 confirmatory pool (456 pairs, 74 mice), decoder D1 with both fixes: pseudo-corrected score against
+  prediction horizon.
   Lines are medians over mice (each mouse is the mean over its pairs). The band is the interquartile range over mice
   for O-CCA-nr. (a) Bayes-optimal prior; (b) mean of the last six sides; (c) block probability beyond the last six
   sides; (d) current side, AUC gained over a choice-only model. Built by \texttt{scripts/38\_figures\_A21.py}.}
   \label{fig:a21}
 \end{figure}
 
-\paragraph{Limits.} The D1 decoder has a numerical fragility, found after the gate and left unchanged so as not to
-re-run a failed gate. Its in-fold detrend is unpenalised and extrapolates at session ends, which gives corrected
-scores of $-10$ to $-160$ in 3 of the 456 pool pairs, 1 development session and 36 of 384 simulated sessions. The
-rank-based tests that set the readings are robust to these values; means and mixed models are not.
-
-The per-unit-drift calibration did not converge: its prior was 1.66 times the target. The optional switch-aligned
-and behaviour-fitted-prior analyses were not run.
+\paragraph{Limits and the two decoder fixes.} Two bugs were found after the confirmatory run. First, D1's in-fold
+detrend was unpenalised and extrapolated at session ends, giving corrected scores of $-10$ to $-160$ in a few pairs
+and simulated sessions (note 13; fixed with a small ridge on the cosine coefficients). Second, D1, D2 and the side
+AUC gain scaled each fold's features by their training-fold standard deviation. A subspace feature that is nearly
+silent in a training fold then gets held-out values inflated up to 50-fold. This produced the one outlier session
+(\texttt{a7763417}, a held-out $R^2$ of $-14$; note 14). The fix scales by the standard deviation over all analysed
+trials, which uses no labels. The registered decoder D0 has a separate weakness with isolated burst trials and is left
+as registered. Everything was rerun with both fixes, and no reading changed. The per-unit-drift calibration did not
+converge (its prior was 1.66 times the target). The switch-aligned and behaviour-fitted-prior analyses that A21
+listed as optional were run as part of A22 (Appendix~\ref{app:a22}).
 
 \paragraph{Reading.} In a sample about six times larger, with no overlap with the registered data, the fast half of
 the hypothesis holds. The prior-related signal in predictive subspaces has no horizon dependence to exploit, and it is
 indistinguishable from memory of recent stimuli. Horizon selection, whether ranked by variance or by persistence,
 therefore does not isolate a block prior at these signal sizes.
 
+\clearpage
+\section{Which history kernel does pre-stimulus activity carry? (A22, post hoc, prospectively documented)}
+\label{app:a22}
+
+A21 could not separate a block belief from a memory of recent stimuli. A22 asks directly which function of the trial
+history the pre-stimulus population follows. Its design was committed before any A22 outcome on pool data
+(\texttt{AMENDMENTS.md}, A22, commit \texttt{d013db5}). Its simulation gate, and a revision of its test that the gate
+forced, were committed before the pool run (\texttt{c22b23d}). Its results are in the A22 result note, and one later
+power check is in note 15. Outputs are in \texttt{results\_a22\_\{gate,dev,pool\}/}.
+
+\paragraph{Why the question is hard in this task.} Write the side of trial $k$ as $s_k = +1$ (left) or $-1$ (right).
+An exponential memory of past sides with time constant $\tau$ trials is
+\begin{equation}
+  m^{(\tau)}_k = e^{-1/\tau}\, m^{(\tau)}_{k-1} + \bigl(1 - e^{-1/\tau}\bigr)\, s_{k-1}, \qquad m^{(\tau)}_1 = 0 .
+  \label{eq:expmem}
+\end{equation}
+In the IBL task the ideal observer's prior $\pi_k$ correlates 0.93 with $m^{(4)}_k$ (median over pool sessions). A
+linear combination of seven such memories, with $\tau = 1, 2, 4, \dots, 64$, leaves only about 10\% of its variance
+(Figure~\ref{fig:taskkernel}a). The reason is that each trial is strong evidence: the stimulus is on the favoured
+side with probability 0.8, so the ideal observer updates within two or three trials. A block belief and a short
+memory of past sides therefore make the same prediction for about nine tenths of the prior's variance. A task-only
+calculation (note 15; Figure~\ref{fig:taskkernel}b,c) shows this is not special to IBL's settings. Across 15 block
+tasks of the same kind, with the favoured side's probability from 0.55 to 0.9 and block lengths from 10--50 to
+40--200 trials, the share no memory explains stays between 2\% and 11\%. What changes is the best single memory's
+time constant, from 1.5 to 20 trials. The robust signature of a block belief is therefore that the effective memory
+\emph{adapts} to the task's statistics. That cannot be tested with one block structure.
+
+\begin{figure}[t]
+  \centering
+  \maybefig{rfig_task_kernel.pdf}{width=\linewidth}{4cm}
+  \caption{The ideal prior is close to a short memory of past sides (task only; no neural data). (a) One simulated
+  IBL session: the ideal prior and a 4-trial exponential memory of past sides, z-scored; grey marks left-favoured
+  blocks. (b) Share of the ideal prior's variance left after regressing it on seven memories ($\tau = 1$ to 64
+  trials), for 15 block tasks: the favoured side's probability on the horizontal axis and three block-length laws.
+  Median and interquartile range over 200 sessions of 600 trials; the dotted line marks IBL. (c) The time constant of
+  the single memory most correlated with the prior. Built by \texttt{scripts/44\_task\_identifiability.py}.}
+  \label{fig:taskkernel}
+\end{figure}
+
+\paragraph{Design.} Each of the 456 A21 pool pairs is decoded from the whole recorded population. There is no
+subspace. Features are the square-root spike counts from 0.6 to 0.1\,s before stimulus onset, z-scored and clipped at
+4 standard deviations. The decoder is ridge regression with 20 contiguous chunks in five folds, a three-trial embargo,
+slow-trend removal inside each training fold, and a penalty chosen for each target by inner cross-validation.
+
+The targets are the following.
+\begin{itemize}
+  \item \emph{The ideal prior.}
+  \item \emph{A behaviour prior.} This is the history term of a logistic choice model fitted to each session's choices
+  alone. The model has one weight per signed contrast plus memories of past sides and of past choices, with time
+  constants chosen by cross-validated likelihood.
+  \item \emph{Memories} \eqref{eq:expmem} of past sides and of past choices, at seven time constants from 1 to 64.
+  \item \emph{Four residual targets}, each built so that two accounts predict different things:
+  \begin{itemize}
+    \item K1: the ideal prior beyond all fourteen memories, the part only a Bayesian block belief carries;
+    \item K2: the 4-trial choice memory beyond all stimulus memories;
+    \item K3: the 4-trial stimulus memory beyond all choice memories;
+    \item K4: the 32-trial stimulus memory beyond memories of 8 trials or fewer.
+  \end{itemize}
+\end{itemize}
+K5 is the difference between the decoding scores of the behaviour prior and the ideal prior. Every target is scored
+against 100 pseudo-sessions, whose choices are simulated from the fitted behaviour model.
+
+\paragraph{Simulation gate.} Each pair's real activity was rotated in trial order by at least 100 trials. This keeps
+its drift and noise but destroys its alignment with the task. Known signals were then planted at two amplitudes: a
+two-trial or a 32-trial stimulus memory, an 8-trial choice memory, the ideal prior, or the behaviour prior.
+Table~\ref{tab:a22gate} gives rejection rates over 1{,}000 resampled datasets of 74 mice.
+
+The registered test (corrected $R^2$, mouse means, Wilcoxon over mice) turned out to be miscalibrated. The corrected
+$R^2$ has a long negative tail, so the one-sided tests almost never reject. The 74 mice also ran only 12 stimulus
+sequences, and mice that share a sequence share its quirks, so K5 rejected in 74\% of null datasets. A revised test
+was fixed before the pool run: a rank score per pair (0.5 minus the pseudo-session $p$-value), averaged within mice
+and then within sequences, with an exact sign-flip test over the 12 sequences. It is calibrated, but only K5 is
+powered. Even the strong plant of the ideal prior, whose decoded score was about seven times the real one, left K1 at
+zero.
+
+\begin{table}[t]
+  \caption{A22 gate: largest false-positive rate over the conditions where each effect is absent, and power at the
+  registered ``realistic'' amplitude (0.045), for the registered and the revised test. A test is eligible if the
+  former is at most 0.10 and powered if the latter is at least 0.80. Over the full gate, the realistic amplitude
+  produced planted signals about two to three times the size decoded from the pool (note 15).}
+  \label{tab:a22gate}
+  \centering\small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Registered (mouse-level)} & \multicolumn{2}{c}{Revised (sequence-level)} \\
+    Test & false positives & power & false positives & power \\
+    \midrule
+    K1 Bayesian beyond memories & 0.00 & 0.00 & 0.04 & 0.01 \\
+    K2 choices beyond stimuli & 0.00 & 0.00 & 0.02 & 0.06 \\
+    K3 stimuli beyond choices & 0.00 & 0.13 & 0.05 & 0.36 \\
+    K4 beyond 8 trials & 0.00 & 0.00 & 0.00 & 0.00 \\
+    K5 behaviour minus ideal prior & 0.74 & 1.00 & 0.09 & 0.99 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Confirmatory results.} All 456 pairs were analysed (Table~\ref{tab:a22res}). Under both versions, K1 to
+K4 are inconclusive, because the gate showed they cannot detect effects of realistic size. K5 is not supported.
+No difference was detected between how well activity follows the mouse's fitted prior and the ideal prior. A
+supplementary gate after the pool run (note 15) found that the registered ``realistic'' amplitude had planted signals
+about twice the pool's size. At smaller amplitudes the planted signals were smaller than the pool's. K5's power at
+the pool's own size therefore lies between 0.54 and 0.99 and was not pinned down. So the K5 result is ``not
+detected'' rather than evidence of no difference.
+
+\begin{table}[t]
+  \caption{A22 confirmatory pool (456 pairs, 74 mice, 12 sequences). Registered: median over mice of the corrected
+  $R^2$ and the number of mice in the predicted direction. Revised: sequences in the predicted direction and
+  Holm-corrected $p$.}
+  \label{tab:a22res}
+  \centering\small
+  \begin{tabular}{lccl}
+    \toprule
+    Test & Registered & Revised & Reading \\
+    \midrule
+    K1 Bayesian beyond memories & $-0.0046$, 21 of 74 & 6 of 12, 0.93 & inconclusive (underpowered) \\
+    K2 choices beyond stimuli & $-0.0008$, 33 of 74 & 6 of 12, 0.93 & inconclusive (underpowered) \\
+    K3 stimuli beyond choices & $-0.0001$, 36 of 74 & 9 of 12, 0.93 & inconclusive (underpowered) \\
+    K4 beyond 8 trials & $+0.0003$, 38 of 74 & 7 of 12, 0.62 & inconclusive (underpowered) \\
+    K5 behaviour minus ideal & $+0.0019$, 44 of 74 & 7 of 12, 0.93 & not supported (power 0.54--0.99) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Secondary results.} These are descriptive (Figure~\ref{fig:a22}).
+
+\emph{Timescale.} Memories of past sides and of past choices are both decodable at every time constant up to 32
+trials (mouse-level $p \le 0.003$). Stimulus memory peaks at 4 trials (median corrected $R^2$ 0.021, positive in 59
+of 74 mice). Choice memory peaks at 2 trials (0.024, 62 of 74). Both fall to about a third by 16 to 32 trials. The
+ideal prior (0.015, 57 of 74) and the behaviour prior (0.018, 63 of 74) are decodable too. The strongest regions
+with at least nine pairs are the midbrain reticular nucleus, the superior colliculus (motor layers) and the
+gigantocellular reticular nucleus.
+
+\emph{Behaviour.} The mice do not use the ideal prior. In 160 of 161 sessions their choices are better predicted by
+memories of past sides and of their own past choices (median 0.023 nats per trial). Choice memory alone beats
+stimulus memory alone in 88\% of sessions, with time constants mostly between 2 and 8 trials. Across mice, the
+neural and behavioural time constants are unrelated (Spearman 0.07, $p = 0.57$; both medians 4 trials).
+
+\emph{After block switches.} The decoded readout moves towards the new block more slowly than the ideal prior. Over
+the 30 trials after a switch, its average trajectory correlates 0.94 with a 16-trial stimulus memory, 0.91 with a
+4-trial choice memory, 0.90 with the behaviour prior and 0.71 with the ideal prior (Figure~\ref{fig:a22}c). Per pair
+this is noisy: the median pair has 12 switches.
+
+\begin{figure}[t]
+  \centering
+  \maybefig{rfig_a22_kernel.pdf}{width=\linewidth}{4cm}
+  \caption{A22 confirmatory pool (456 pairs, 74 mice). (a) Corrected $R^2$ of memories of past sides and of past
+  choices against their time constant. Each line is the median over mice of each mouse's mean over its pairs; the band
+  is the interquartile range over mice. Reference lines mark the ideal and behaviour priors. (b) The four residual
+  targets, one dot per mouse, with medians. (c) Trajectories aligned to block switches. Each is signed towards the
+  new block, averaged over switches and pairs, and rescaled so that 0 is the mean over the 10 trials before the
+  switch and 1 the mean over trials 20 to 30 after it. This shows the speed of the update, not its size, which is
+  far smaller for the neural readout. Built by \texttt{scripts/43\_figures\_A22.py}.}
+  \label{fig:a22}
+\end{figure}
+
+\paragraph{Reading.} Pre-stimulus activity across many regions carries a real, widespread history signal. It spans
+the last two to four trials, the same effective timescale as the ideal prior and as the mice's own choice history.
+These data cannot say whether that signal is a Bayesian block belief or a linear memory, or whether it is a memory of
+stimuli or of the mouse's own choices. The gate showed this holds even when the answer is planted at two to three times
+the recorded size. In this task the accounts differ only in about a tenth of the prior's variance, and that tenth is below what
+these recordings resolve. Better models of the same data can use that tenth more efficiently but cannot enlarge it.
+Separating the accounts robustly would need the same animals under different block statistics, where a block belief
+predicts that the effective memory changes and a fixed memory predicts that it does not.
+
+\vfill
+\clearpage
 \section{Additional figures}
 \label{app:figs}
 

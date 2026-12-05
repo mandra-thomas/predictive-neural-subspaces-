@@ -1743,3 +1743,17 @@ statement "activity does not follow the behaviour prior better than the ideal on
 detected; power at the pool's signal size is X". K1 to K4 are already unpowered at the larger amplitude and are not
 rerun.
 
+**Part 2 outcome (2026-12-05; `results_a22_gate/power_matched.json`; 456 of 456 pairs, no errors).** The planted
+size depends very steeply on the amplitude. At 0.025, 0.03 and 0.035 the planted behaviour prior decodes at medians
+over mice of -0.002, 0.002 and 0.007, and the planted ideal prior at -0.002, 0.000 and 0.004. At 0.045 they were 0.038
+and 0.041. So none of the new amplitudes matches the pool (0.018 and 0.015); the matching amplitude lies between 0.035
+and 0.045. K5's power to detect a planted behaviour prior, revised (calibrated) version: 0.007, 0.307 and 0.540 at the
+three new amplitudes, against 0.988 at 0.045. Its power in the opposite direction under a planted ideal prior: 0.007,
+0.019 and 0.605, against 0.926. The registered version (ineligible: null false-positive rate 0.736) reaches 0.957 at
+0.03 and 1.0 at 0.035. Power at the pool's own signal size is therefore between about 0.54 and 0.99 for the revised
+test and was not pinned down. By the use rule above, the K5 reading stays "not supported" by the registered rule, but
+the statement is weakened: no difference was detected between how well activity follows the behaviour prior and the
+ideal prior, and power at the pool's signal size is between 0.54 and 0.99, so a real difference of that size could
+have been missed. A side finding: the 24-pair calibration of the "realistic" amplitude did not represent the full
+pool. Near the detection threshold the decoder's response to amplitude is steep, so small calibration errors move
+planted sizes several-fold.

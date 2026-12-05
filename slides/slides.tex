@@ -1,6 +1,7 @@
 % Final presentation, CSE 8803 NBD (Fall 2026).
-% Build: `make` in this directory -> slides.pdf (classroom copy, no notes), presentation_andra-thomas.pdf (identical submission copy)
-% and slides_notes.pdf (printable handout: each slide with its speaker notes below).
+% Build: `make` in this directory -> slides.pdf (no notes) and slides_notes.pdf (printable handout: each slide with its
+% speaker notes below). presentation_andra-thomas.pdf is the frozen submission copy of the talk as presented; the
+% post-talk section (A21, A22; after "Takeaways") was added on 4 December 2026 and is not in it.
 %
 % Number sources (every number on a slide comes from one of these; paths relative to the repo root):
 %   RESULTS.md                                  summary tables (primary, secondary, robustness, pilots A12-A14)
@@ -617,6 +618,162 @@ questions.
 \qa{Isn't this just a failed hypothesis?}{Yes, and here is what it taught us: predictive methods rank by variance, so a
 small belief signal loses to a large session ramp; and we characterized that ramp. (The proposal's risk table planned
 for this outcome.)}}
+\end{frame}
+
+% =====================================================================================
+% =====================================================================================
+% Post-talk section (added 4 December 2026). Not part of the presented talk: the presented version is
+% presentation_andra-thomas.pdf and tag freeze-2026-11-23-post-talk. Number sources: RESULTS.md (A21, A22),
+% results_a21_{sim,pool}_fixed/, results_a22_{gate,pool}/, results_task_kernel/; figures from
+% scripts/38_figures_A21.py --suffix _fixed, 43_figures_A22.py and 44_task_identifiability.py (report/figures/).
+\section{After the talk (post hoc)}
+\begin{frame}{After the talk: two follow-ups on 74 new mice}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\textbf{Two open questions}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Could the registered design have detected the effect at all?
+\item Is the decoded ``prior'' a belief about the block, or a memory of the last few stimuli?
+\end{itemize}
+
+\column{0.49\textwidth}
+\textbf{What was run}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item New sample: 456 region-sessions, 74 mice, 118 regions, 12 stimulus sequences; none of the original 13 mice.
+\item \hl{A21}: the horizon test, redesigned.
+\item \hl{A22}: which trial-history signal the population carries.
+\item Designs and simulation gates committed before any outcome.
+\end{itemize}
+\end{columns}
+
+\medskip
+\muted{\footnotesize Post hoc relative to the registered study; prospectively documented. Registered results unchanged.}
+\note{%
+After the talk I ran two follow-ups. A review argued that the registered design could not have found the effect even if
+it were there, and the question from the talk, belief or memory, was still open. Both follow-ups use a new sample, 74
+mice that were not in the original data, across 118 regions. Each design was committed before any outcome. Each started
+with a simulation gate: plant a known signal into realistic data and check that the test finds it and does not find it
+when it is absent. If a test fails the gate, a result from it is capped at ``inconclusive''.}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{A21: the current stimulus fades with horizon; the prior signal does not rise}
+\centering
+\figorplaceholder{../report/figures/rfig_a21_profiles.pdf}{\textwidth}{4.1cm}
+
+\raggedright\footnotesize
+Directions ranked by persistence (blue) or by predicted variance (orange, the registered objective). Current side
+(d): falls with horizon in \hl{55 of 74 mice}, Holm $p = 0.0008$: \hl{supported}. Prior (a): no rise under either
+ranking, and the mean of the last 6 sides (b) carries as much. Gate: a 6-trial memory alone made the ``prior'' rise in
+87--99\% of simulated datasets, so the prior readings are capped at \emph{inconclusive}.
+\note{%
+Each panel is a decoded quantity against horizon, median over 74 mice. Panel d is the fast half of the hypothesis: the
+current stimulus is carried less at longer horizons. That is now supported in a sample six times larger. Panel a is
+the prior: about 0.02 and no rise, whether directions are ranked by variance or by persistence. Panel b, the mean of
+the last six sides, looks the same, and panel c, the block beyond those six sides, is zero. The gate showed beforehand
+that a six-trial memory alone produces a rising ``prior'', so this test cannot tell the two apart.
+\qa{Were there bugs?}{Two, found after the run and fixed: an in-fold detrend that extrapolated at session ends, and
+per-fold feature scaling that inflated nearly silent features (the cause of one outlier session). Everything was
+rerun with both fixes; no reading changed, and the current-side result got slightly stronger.}}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{Why: in this task the ideal prior is almost a 4-trial memory}
+\centering
+\figorplaceholder{../report/figures/rfig_task_kernel.pdf}{\textwidth}{4.1cm}
+
+\raggedright\footnotesize
+(a) Ideal prior against a 4-trial memory of past sides: $r = 0.93$ (median session). Each trial is strong evidence
+(80:20), so the ideal observer updates within 2--3 trials. (b) Seven memories (1--64 trials) leave \hl{about 10\%} of
+the prior's variance, and only 2--11\% in any of 15 block tasks. (c) What changes with the task is the memory's
+\hl{length}: 1.5 to 20 trials.
+\note{%
+This is a property of the task, with no neural data. The ideal observer's prior and a running average of the last
+four stimuli move almost together. Mixing seven such averages leaves only a tenth of the prior unexplained. That tenth
+is the only part where a block belief and a memory disagree. Changing the block statistics does not make that part
+much larger: across 15 kinds of block task it stays between 2 and 11 percent. What does change is how long the memory
+behaves, from about 1.5 trials to 20. So the clean signature of a belief is adaptation: if the same animal faces longer
+blocks or weaker evidence, a belief changes its memory and a fixed memory does not.}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{A22: a short history signal is everywhere; what kind it is can't be decided}
+\centering
+\figorplaceholder{../report/figures/rfig_a22_kernel.pdf}{\textwidth}{4.1cm}
+
+\raggedright\footnotesize
+(a) Memories of past stimuli and choices decode from whole pre-stimulus populations, peaking at \hl{2--4 trials}
+(59 and 62 of 74 mice positive). (b) The four contrasts that separate the accounts sit at zero. (c) After a block switch
+the neural readout updates more slowly than the ideal observer. Mice: own choice history beats the ideal prior in
+\hl{160 of 161} sessions.
+\note{%
+A22 decodes, from the whole population before the stimulus, memories of past stimuli and of the mouse's own past
+choices at many lengths. Panel a: both are there, across most mice, peaking at two to four trials and fading by 16 to
+32. That is the ideal prior's own timescale, and the mice's behavioural timescale too. Panel b: the four contrasts
+built to separate the accounts are all at zero. Panel c, descriptive: after a block switch the neural readout moves
+towards the new block more slowly than the ideal observer, more like a slower memory or the mouse's own fitted prior.
+Behaviourally, the mice are not ideal observers: their own choice history predicts their choices better in 160 of
+161 sessions.}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{A22: the gate said in advance which questions these data can answer}
+\footnotesize
+\centering
+\begin{tabular}{L{5.5cm}ccL{4.3cm}}
+\toprule
+Test & power (gate) & pool & reading \\
+\midrule
+K1 Bayesian part beyond all memories & 0.01 & 6/12 & inconclusive (underpowered) \\
+K2 choice memory beyond stimuli & 0.06 & 6/12 & inconclusive (underpowered) \\
+K3 stimulus memory beyond choices & 0.36 & 9/12 & inconclusive (underpowered) \\
+K4 memory beyond 8 trials & 0.00 & 7/12 & inconclusive (underpowered) \\
+K5 mouse's own prior vs ideal prior & 0.54--0.99 & 7/12 & no difference detected \\
+\bottomrule
+\end{tabular}
+
+\raggedright
+\medskip
+\footnotesize
+Power: share of 1{,}000 resampled 74-mouse datasets that detect a planted signal of the pool's size (K1--K4: at about
+twice it, so lower still). Pool: stimulus sequences (of 12) in
+the predicted direction; every Holm $p \ge 0.62$. The test was revised after the gate, before the pool run: the 74 mice
+share 12 sequences, so the unit of inference is the sequence.
+\note{%
+The gate decided what these data could answer before the real data were scored. The four contrasts that separate a
+belief from a memory, or choices from stimuli, could not find a planted signal even at two to three times the real
+size: power from 0 to 36 percent. So their null results mean ``not detectable here'', not ``absent''. Only the
+fifth test, whether activity follows the mouse's own prior better than the ideal one, had reasonable power, and it
+found no difference. A later check showed its planted signal had been about twice the real size: at the real size its
+power is somewhere between about one half and nearly one, so ``no difference detected'', not ``no difference''.
+\qa{Why change the test?}{The gate showed the registered mouse-level test was miscalibrated: the score has a long
+negative tail, and the 74 mice share only 12 stimulus sequences, so the mice are not independent. The revised test
+works at the sequence level. It was fixed before the pool run, and both versions give the same readings.}}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{Updated takeaways}
+\small
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item The fast half of the hypothesis holds in 74 new mice: the current stimulus fades with horizon.
+\item The prior-related signal is a widespread memory of the last 2--4 trials with no horizon dependence, so horizon
+selection cannot isolate it, however directions are ranked.
+\item Block belief or memory? In this task they differ in about a tenth of the prior's variance, below what these
+recordings resolve. That is a limit of the task, not of the model.
+\end{enumerate}
+
+\medskip
+Next: the same animals under \hl{different block statistics}, where a belief must change its memory length and a fixed
+memory need not.
+\note{%
+Three updated takeaways. First, the fast half replicates. Second, the slow ``prior'' signal is really a short history
+signal, the same at every horizon, so a horizon-based method has nothing to select. Third, belief versus memory cannot
+be settled in this task. The two predictions differ in about ten percent of the prior's variance, and that difference
+is smaller than these recordings resolve.
+\qa{Would a different model help?}{Only partly. A model that fits one latent history variable to all neurons at
+once, or jointly to neurons and choices, would use that ten percent more efficiently than separate decoders do. But no
+model can create information the task does not contain. The decisive test is a design where block statistics change.}}
 \end{frame}
 
 % =====================================================================================

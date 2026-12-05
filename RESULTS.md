@@ -19,7 +19,9 @@ night of 3 to 4 December the redesigned horizon test (A21; pre-registered in `AM
 commit `4043dba`) ran on the `redesign-a21` branch: simulation gate, development set and the confirmatory pool of
 74 new mice (section "Redesigned horizon test" below). On 4 December two decoder bugs in A21 were fixed and measured
 (`AMENDMENTS.md` notes 13 and 14), and the history-kernel test (A22; pre-registered before any pool outcome,
-commit `d013db5`, gate `c22b23d`) ran on the same pool.
+commit `d013db5`, gate `c22b23d`) ran on the same pool. Later the same day a task-only calculation and a
+supplementary power check for A22 were added (`AMENDMENTS.md`, note 15), and the report (appendices on A21 and A22,
+a summary paragraph in the discussion) and the slides (a post-talk section) were updated.
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -53,7 +55,8 @@ registry) before the relevant data were analysed. That covers the three primary 
 additions A1 to A11 and the first pilot A12. A13 to A15 are *prospectively documented exploratory follow-ups*: each
 design and reading rule was committed before its data were analysed, but after the 20 November analysis freeze. D10
 (a bug fix), P1h (robustness), the two A14 post hoc checks, A16, A17, A18, A19 and A20 are *post hoc*: designed after the relevant results
-were seen. *AI-agent review* means a review by Claude subagents; no independent human review has taken place. Nothing outside the three primary tests is corrected for multiplicity. `AMENDMENTS.md` has an index of
+were seen, as are notes 13 to 15. A21 and A22 are post hoc relative to the registered study but *prospectively
+documented*: each design, simulation gate and reading rule was committed before any of its own outcomes. *AI-agent review* means a review by Claude subagents; no independent human review has taken place. Nothing outside the three primary tests is corrected for multiplicity. `AMENDMENTS.md` has an index of
 every entry.
 
 ## Summary
@@ -1430,9 +1433,9 @@ Two qualifications set how far this goes. First, the readings for the prior are 
 not "not supported". The simulation gate showed beforehand that a positive horizon slope could come from a six-trial
 memory alone, and that without drift a real prior gives a flat-to-falling slope under the persistence-ranked
 objective. So a flat slope is what a block prior and a short stimulus memory would both produce, and this test
-cannot tell them apart. Second, the decoder D1 has a numerical fragility (unpenalised in-fold detrending that
-extrapolates at session ends). It affected 3 of the 456 pool pairs and does not drive the rank-based readings, but
-it should be fixed before D1 is reused.
+cannot tell them apart. Second, the decoders had two bugs (in-fold detrending that extrapolated at session ends,
+and per-fold feature scaling that inflated nearly silent features). Both were fixed and everything was rerun (notes 13
+and 14; section above): no reading changed.
 
 What the A21 results support saying is narrower than the proposal's hypothesis but firmer than the registered
 result:
@@ -1441,9 +1444,9 @@ result:
 - *What horizon selection does.* It does not isolate it. That is because the signal has no horizon dependence to
   exploit, not only because variance ranking hides it.
 
-Separating a block belief from stimulus memory needs a design that changes the two independently, such as
-trial-by-trial alignment to block switches or a behaviour-fitted prior with a long kernel (S6 and S7, not run
-overnight). Horizon selection is not that design.
+Separating a block belief from stimulus memory needs a design that changes the two independently. Horizon selection
+is not that design. Block-switch alignment and a behaviour-fitted prior (S6 and S7, not run overnight) were run as
+part of A22 (next section).
 
 ## Which history kernel does pre-stimulus activity carry? (A22, post hoc, prospectively documented)
 
@@ -1484,7 +1487,7 @@ alignment with the task, at a realistic and a strong amplitude.
 | K2 choices beyond stimuli | -0.0008, 33 of 74 | 6 of 12, 0.93 | inconclusive (underpowered) |
 | K3 stimuli beyond choices | -0.0001, 36 of 74 | 9 of 12, 0.93 | inconclusive (underpowered) |
 | K4 beyond 8 trials | +0.0003, 38 of 74 | 7 of 12, 0.62 | inconclusive (underpowered) |
-| K5 behaviour prior minus ideal prior | +0.0019, 44 of 74 (Holm 0.63) | 7 of 12, 0.93 | not supported (powered) |
+| K5 behaviour prior minus ideal prior | +0.0019, 44 of 74 (Holm 0.63) | 7 of 12, 0.93 | not supported (no difference detected; power at the pool's signal size 0.54 to 0.99, note 15) |
 
 **What else the pool shows** (secondary; figure `report/figures/rfig_a22_kernel.pdf`):
 - *Timescale.* Memories of past stimuli and of past choices are both decodable across the 74 mice. They peak at 2 to
@@ -1502,10 +1505,55 @@ alignment with the task, at a realistic and a strong amplitude.
 **What A22 shows.** The history signal in pre-stimulus activity is real, widespread and short: it reflects the last
 few trials. At the signal sizes present, though, these data cannot say whether it is a Bayesian block belief or a
 linear memory, nor whether it is a memory of stimuli or of the mouse's own choices. The gate shows that this holds
-even when the answer is planted. The one powered comparison finds no sign that activity follows the mouse's fitted
-prior better than the ideal observer's. So the question is not unanswerable in principle, but answering it needs
+even when the answer is planted. The one comparison the gate rated as powered detects no difference in how well
+activity follows the mouse's fitted prior and the ideal observer's. Note 15 found that power at the pool's own signal
+size is between 0.54 and 0.99, so this is "not detected" rather than evidence of no difference. So the question is not unanswerable in principle, but answering it needs
 either much stronger single-session signals or designs that manipulate the two candidates independently, for
 example sessions with different block statistics or hazard rates. More sessions from the same task would not help.
+
+### Task statistics and K5's power at the pool's signal size (note 15, post hoc)
+
+**Would another block task separate belief from memory?** This is a task-only calculation, with no neural data
+(`scripts/44_task_identifiability.py`, `results_task_kernel/`, figure `report/figures/rfig_task_kernel.pdf`). It used
+15 block tasks generated like the IBL one, with 200 simulated sessions of 600 trials each. Two things varied:
+- the probability that the stimulus is on the favoured side: 0.55, 0.6, 0.7, 0.8 (IBL) or 0.9;
+- the block lengths: 10 to 50, 20 to 100 (IBL) or 40 to 200 trials.
+
+For each task, the ideal prior was computed with the project's own filter, generalised to these settings (identical
+output for IBL), and regressed on the seven A22 stimulus memories.
+
+| Block lengths | Favoured side 0.55 | 0.6 | 0.7 | 0.8 | 0.9 |
+|---|---|---|---|---|---|
+| 10 to 50 trials: share no memory explains; best single memory (trials) | 2.2%; 5.0 | 3.3%; 4.5 | 7.9%; 3.2 | 9.0%; 2.4 | 6.5%; 1.5 |
+| 20 to 100 (IBL): same | 2.8%; 9.4 | 5.5%; 8.4 | 10.6%; 5.5 | 10.0%; 4.0 | 6.5%; 2.4 |
+| 40 to 200: same | 5.3%; 19.8 | 7.4%; 16.0 | 10.4%; 9.4 | 9.5%; 6.1 | 6.1%; 3.6 |
+
+Each cell gives two medians over sessions: the share of the prior's variance that no memory explains (the A22 K1
+target), and the time constant of the single most correlated memory. That memory's correlation with the prior is 0.86
+to 0.96 in every task (IBL 0.93).
+
+The Bayesian-only part never exceeds about a tenth of the prior in any task, and IBL's settings are already near the
+maximum. So changing the block statistics does not by itself make the residual test feasible. What changes is the
+memory's length, from 1.5 to 20 trials. A block belief predicts that the effective memory adapts when the statistics
+change, and a fixed memory predicts that it does not. That comparison needs the same animals under different block
+statistics.
+
+**K5's power at the pool's own signal size.** The registered "realistic" gate amplitude produced planted signals two
+to three times the pool's. Medians over mice of the planted corrected R² were 0.041 for the ideal prior and 0.038 for
+the behaviour prior, against 0.015 and 0.018 decoded from the pool. A supplementary gate planted the two priors at
+smaller amplitudes (`scripts/45_gate_A22_matched.py`, `results_a22_gate/power_matched.json`; specified in note 15
+before it ran).
+
+The planted size depends very steeply on the amplitude. At 0.025, 0.03 and 0.035 the planted behaviour prior decodes
+at medians of −0.002, 0.002 and 0.007, below the pool's 0.018; the registered 0.045 gave 0.038, above it. So the
+pool's size falls between 0.035 and 0.045. Power of the calibrated (revised) K5 test against a planted behaviour prior
+is 0.54 at 0.035 and 0.99 at 0.045. Against a planted ideal prior, in the opposite direction, it is 0.61 and 0.93.
+
+**Consequence for the K5 reading.** By the rule fixed before this run, the reading stays "not supported", but its
+meaning is weakened. No difference was detected between how well activity follows the mouse's fitted prior and the
+ideal prior. Power at the pool's own signal size lies between about 0.54 and 0.99, so a real difference of that size
+could have been missed. The 24-pair calibration of the "realistic" amplitude did not represent the full pool: near the
+decoder's detection threshold, a small change in amplitude moves the decoded size several-fold.
 
 ## Where the session-time mode stands
 
@@ -1552,18 +1600,44 @@ cognitive, and it is not explained by any single recording artifact tested.
    recordings. Refitted without its trial-history inputs (A20 part 5), it passed a positive control and kept
    most of the prior without drift, but still lost it under calibrated drift, so it was again not run on the
    recordings.
-5. **Separating a block belief from stimulus memory**: done as A22, inconclusive by its own gate (above). What could
-   still separate them is not more sessions of this task but designs where the candidates come apart: tasks with
-   different block lengths or hazard rates (the ideal prior's kernel changes, a fixed memory does not), or many
-   more trials per session. The A21 decoder fixes (notes 13 and 14) are in `pns.a21`.
-6. **A block-transition-aligned analysis**: done descriptively as A22 S4 (above).
+5. **Separating a block belief from stimulus memory**: done as A22, inconclusive by its own gate (above). Note 15
+   sharpens what could still separate them. Within any block task of this family the Bayesian-only part of the ideal
+   prior is at most about a tenth of its variance, so other block statistics do not by themselves make the residual
+   test feasible. What they change is the length of the memory that best matches the ideal prior (1.5 to 20 trials).
+   The decisive design is therefore the same animals under two or more block statistics: a block belief must change
+   its effective memory with them, and a fixed memory need not. The IBL release has one block structure, so this
+   needs other data. The A21 decoder fixes (notes 13 and 14) are in `pns.a21`.
+6. **Is a different kind of model needed?** Mostly no, for the belief-versus-memory question. The models used so far
+   are lagged reduced-rank regression, PCA, ridge canonical correlation, one linear-Gaussian state-space model,
+   linear ridge decoders, and a logistic choice model with exponential history terms. A different model cannot
+   create information the task does not contain. Here the accounts differ in about a tenth of the prior's variance,
+   and the A22 gate shows that tenth is not detectable even at two to three times the recorded signal size (K1
+   power 0.01). Three model changes could use that information more efficiently, and each should be gated the same
+   way before use:
+   - *A parametric history model fitted to all neurons at once.* Activity would be modelled as a low-rank readout of
+     one latent history variable whose update rule is a parametric family (Bayesian with a hazard rate and evidence
+     strength; linear with a time constant; inputs from stimuli, choices or outcomes). Families would be compared by
+     held-out likelihood. One shared latent pools evidence that A22 spends on separate decoders, one per target.
+   - *A joint model of choices and activity.* The same latent would also drive the choice bias, so the mouse's
+     choices constrain the latent trial by trial instead of being fitted separately (S2) and correlated afterwards (S3).
+   - *A state-switching behaviour model (a GLM-HMM).* The behaviour model assumed one stationary history kernel
+     per session. Mice switch between engaged and biased states, which could explain why neural and behavioural
+     time constants are unrelated per mouse (S3, Spearman 0.07).
+
+   For the original horizon question, the answer is clearer: no unsupervised predictive objective can select a
+   variable that has no horizon dependence (A21). A behaviour-aware dynamical method (for example preferential
+   subspace identification with the choice bias as the behaviour) would find where the history signal lives, but not
+   what kind of signal it is.
+7. **A block-transition-aligned analysis**: done descriptively as A22 S4 (above).
 
 Done already: the stationarity control (A12), the engagement, satiety, amplitude and multi-unit checks (A13), the
 amplitude-corrected refits (A14), the same-session second-area run (A15), the detrended refits (A16), and the
 timescale measurements and long-lag sweep (A17 parts 0 to 2), the calibrated simulation and latent-model gate (A18),
 the one-session sensitivity analysis (A19), and the long-horizon, power, memory, latent-model and in-fold checks
 (A20),
-the redesigned horizon test with a simulation gate on 74 new mice (A21), and the history-kernel test (A22).
+the redesigned horizon test with a simulation gate on 74 new mice (A21) and its rerun with both decoder fixes (notes 13
+and 14), the history-kernel test (A22), and the task-statistics calculation and supplementary power check (note 15).
 
-The presented talk is `slides/slides.tex`; the earlier suggested slide outline in this file was superseded by it and
-has been removed.
+The presented talk is `slides/presentation_andra-thomas.pdf` (frozen; `slides/slides.tex` at tag
+`freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 and A22, after
+"Takeaways". The earlier suggested slide outline in this file was superseded and has been removed.

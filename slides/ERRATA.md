@@ -1,7 +1,10 @@
 # Errata for the presented slides (recorded 2026-12-03)
 
-The slides (`slides.tex`, `speaker_script.tex`) are the version presented in the course talk and are left unchanged
-as a record of what was shown. The corrections below come from later analyses (A17, A19) and from an AI-agent audit
+The talk as presented is `presentation_andra-thomas.pdf` (frozen) and `slides.tex` at tag
+`freeze-2026-11-23-post-talk`; `speaker_script.tex` is unchanged. The presented slides are left unchanged as a record
+of what was shown. On 4 December 2026 a post-talk section on the follow-ups A21 and A22 was added to `slides.tex`
+after "Takeaways" (before the backup slides); it is not part of the presented talk, and its numbers come from
+`RESULTS.md`. The corrections below come from later analyses (A17, A19) and from an AI-agent audit
 of 3 December 2026 that recomputed every number from the result files. None of them changes a registered result.
 Where `RESULTS.md` or `report/main.tex` differ from the slides, those documents are current.
 

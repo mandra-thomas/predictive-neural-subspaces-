@@ -35,9 +35,29 @@ Post hoc follow-ups on the `pilot-timescale-fix` branch (the registered study is
     calibrated drift.
   - *In-fold subspaces.* Fitting the subspaces inside the decoder's folds leaves P2 negative.
 
+Two further follow-ups on the `redesign-a21` branch use a new sample: 456 (session, region) pairs from 74 mice that
+share no data with the original 13. Each design and its simulation gate were committed before any outcome
+(prospectively documented, post hoc relative to the registered study).
+- **A21** re-asks the horizon question with directions ranked by persistence instead of variance.
+  - The current stimulus fades with horizon. This is supported (55 of 74 mice, Holm p = 0.0008).
+  - The prior-related signal does not rise with horizon, and the mean of the last six stimuli carries as much.
+  - The gate showed that a horizon slope cannot tell a prior from a six-trial memory, so the prior readings are
+    "inconclusive".
+  - Two decoder bugs found afterwards were fixed and everything was rerun (notes 13 and 14); no reading changed.
+- **A22** asks which function of the trial history the whole pre-stimulus population follows.
+  - Memories of past stimuli and of past choices are decodable across the brain, peaking at 2 to 4 trials.
+  - The mice's choices follow their own choice history, not the ideal prior (160 of 161 sessions).
+  - After block switches the neural readout updates more slowly than the ideal observer.
+  - The tests that would separate a block belief from a memory were unpowered by the gate. The reason is the task
+    itself: the ideal prior is about 90% a linear memory of the last few stimuli, and in any block task of this kind
+    the Bayesian-only part stays at about a tenth or less (note 15). What changes with block statistics is the
+    memory's length.
+
 All reviews of this repository so far were AI-agent reviews (Claude subagents), not independent human review. The
-report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, and updated on 1 December with A20 (draft; the AI-use
-statement is left for the author).
+report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, updated on 1 December with A20, and on
+4 December with A21 (rerun with both decoder fixes) and A22 as appendices, with a summary paragraph in the discussion
+and one added sentence each in the abstract and conclusion (draft; the AI-use statement is left for the author). The slides gained a
+post-talk section on A21 and A22 the same day.
 
 ## Where to find what
 
@@ -47,7 +67,7 @@ statement is left for the author).
 | `AMENDMENTS.md` | The dated pre-registration record: deviations from the proposal (D1 to D10), additions (A1 to A20), the post hoc robustness check (P1h) and dated correction notes. An index at the top gives each entry's date and status |
 | `ANALYSIS_LOG.md` | Append-only log; every script run adds a row |
 | `report/` | Final report (`main.tex`, `main.pdf`) |
-| `slides/` | Final presentation (`slides.tex`, `slides.pdf`, `slides_notes.pdf`) and the office-hours notes of 24 November (`office_hours_2026-11-24.md`) |
+| `slides/` | Final presentation (`slides.tex`, `slides.pdf`, `slides_notes.pdf`; the post-talk section after "Takeaways" was added on 4 December), the frozen submission copy as presented (`presentation_andra-thomas.pdf`), corrections to the presented slides (`ERRATA.md`) and the office-hours notes of 24 November (`office_hours_2026-11-24.md`) |
 | `reports/` | Literature review on slow neural modes; `math_walkthrough/` (a mathematical explainer) and `project_briefing_2026-11-24.md` (a working briefing). Both were prepared by Claude (an AI assistant) for the author and are not part of the course report |
 | `research_notes/` | Literature notes |
 
@@ -55,7 +75,9 @@ Three labels are used throughout. **Pre-registered** means written in a timestam
 were analysed; it applies to the primary tests, the deviations D1 to D9, and additions A1 to A12. **Prospectively documented
 exploratory** applies to A13 to A15: each design and reading rule was committed before its data were analysed, but
 after the 20 November analysis freeze. **Post hoc** applies to D10 (a bug fix), P1h, the two A14 post hoc checks, A16,
-A17, A18, A19 and A20, which were designed after the relevant results were seen.
+A17, A18, A19 and A20, which were designed after the relevant results were seen, and to notes 13 to 15. A21 and A22
+are post hoc relative to the registered study but prospectively documented: each was committed before any of its own
+outcomes, with a simulation gate that caps its readings.
 
 ## Setup
 
@@ -202,20 +224,6 @@ followed is `reports/overnight_plan_2026-12-03.md`.
 | `39_fix_check_A21.py` | post hoc (note 13) | Size of the D1 in-fold detrend bug: `screen` (task timing only), `rerun` (affected pairs with the fix, into `results_a21_fix/`), `summary` (tests with fixed pairs swapped in or susceptible pairs dropped; S1 with the mean). Writes `results_a21_fix/` |
 | `run_A21_fixed_overnight.sh` | post hoc (notes 13 and 14) | Full rerun of the gate, development set and pool with both decoder fixes (detrend ridge, fold scaling) into `results_a21_*_fixed/` (`PNS_A21_SUFFIX=_fixed`; job count `NJ`, default 14); about 1.5 to 2 h on 14 cores |
 
-### History kernel of pre-stimulus activity (A22, scripts 40 to 43); post hoc, prospectively documented
-
-A22 (`AMENDMENTS.md`, written 4 December before any A22 pool outcome) asks which function of the trial history the
-full pre-stimulus population follows: the ideal prior, the mouse's behaviour-fitted prior, or exponential memories of
-past stimuli or past choices, with residual targets that separate them (`pns.a22`).
-
-| Script | Role | What it does |
-|---|---|---|
-| `40_run_A22.py` | A22 | Session analysis (`pns.a22.analyse_session`): behaviour model, targets on the real sequence and 100 pseudo-sessions, cross-validated ridge decoder with inner-CV penalty. `--set dev` or `--set pool`; writes `results_a22_{set}/sessions/` |
-| `41_gate_A22.py` | A22 gate | `library`: per pool pair, real activity rotated in trial order plus planted signals (6 conditions, 2 amplitudes; resumable, `--reverse` for a second process). `gate`: rejection rates from 1,000 resampled sets of 74 mice, eligibility and power per test. Writes `results_a22_gate/` |
-| `42_confirm_A22.py` | A22 | K1 to K5 with Holm, readings capped by the gate, sequence-level and mixed-model robustness, secondaries S1 to S5. Refuses to run on the pool without the gate or with pairs missing. Writes `results_a22_{set}/confirm.json` and tables |
-| `43_figures_A22.py` | A22 figure; reads results only | `report/figures/rfig_a22_kernel.pdf` (timescale profiles, residual targets, block-switch trajectories) |
-
-Run: `python scripts/41_gate_A22.py --stage library --n-jobs 14 && python scripts/41_gate_A22.py --stage gate && python scripts/40_run_A22.py --set pool --n-jobs 14 && python scripts/42_confirm_A22.py --set pool && python scripts/43_figures_A22.py` (about 30 min for the gate library and 10 min for the pool on 14 cores).
 | `37_isolated_per_unit_A14.py` | post hoc (audit of 3 December) | Per-unit isolated-spike fraction for A14 (the stored column is per session). Writes `results/a14/isolated_per_unit.csv` |
 
 ```bash
@@ -228,7 +236,26 @@ OMP_NUM_THREADS=1 python scripts/34_run_A21.py --set pool --n-jobs 14 && python 
 ```
 
 `data_pool/` (raw pool sessions, preprocessed) is gitignored. `results_a21_sim/`, `results_a21_dev/` and
-`results_a21_pool/` are committed.
+`results_a21_pool/` (the committed first run) and `results_a21_{sim,dev,pool}_fixed/` (the rerun with both decoder
+fixes, which the report uses; `python scripts/38_figures_A21.py --suffix _fixed` draws its figure) are committed.
+
+### History kernel of pre-stimulus activity (A22, scripts 40 to 43, and note 15, scripts 44 and 45); post hoc, prospectively documented
+
+A22 (`AMENDMENTS.md`, written 4 December before any A22 pool outcome) asks which function of the trial history the
+full pre-stimulus population follows: the ideal prior, the mouse's behaviour-fitted prior, or exponential memories of
+past stimuli or past choices, with residual targets that separate them (`pns.a22`).
+
+| Script | Role | What it does |
+|---|---|---|
+| `40_run_A22.py` | A22 | Session analysis (`pns.a22.analyse_session`): behaviour model, targets on the real sequence and 100 pseudo-sessions, cross-validated ridge decoder with inner-CV penalty. `--set dev` or `--set pool`; writes `results_a22_{set}/sessions/` |
+| `41_gate_A22.py` | A22 gate | `library`: per pool pair, real activity rotated in trial order plus planted signals (6 conditions, 2 amplitudes; resumable, `--reverse` for a second process). `gate`: rejection rates from 1,000 resampled sets of 74 mice, eligibility and power per test. Writes `results_a22_gate/` |
+| `42_confirm_A22.py` | A22 | K1 to K5 with Holm, readings capped by the gate, sequence-level and mixed-model robustness, secondaries S1 to S5. Refuses to run on the pool without the gate or with pairs missing. Writes `results_a22_{set}/confirm.json` and tables |
+| `43_figures_A22.py` | A22 figure; reads results only | `report/figures/rfig_a22_kernel.pdf` (timescale profiles, residual targets, block-switch trajectories) |
+| `44_task_identifiability.py` | post hoc (note 15, part 1); task only, no neural data | How far the ideal prior is from a linear mix of exponential memories in 15 block tasks (favoured-side probability 0.55 to 0.9, three block-length laws). Writes `results_task_kernel/` and `report/figures/rfig_task_kernel.pdf`; about 30 s |
+| `45_gate_A22_matched.py` | post hoc (note 15, part 2) | K5's power when the planted signals match the pool's decoded size (amplitudes 0.025 to 0.035). `--stage library` then `--stage power`; writes `results_a22_gate/library_matched/` and `power_matched.json`; about 15 min on 12 cores |
+
+Run: `python scripts/41_gate_A22.py --stage library --n-jobs 14 && python scripts/41_gate_A22.py --stage gate && python scripts/40_run_A22.py --set pool --n-jobs 14 && python scripts/42_confirm_A22.py --set pool && python scripts/43_figures_A22.py` (about 30 min for the gate library and 10 min for the pool on 14 cores).
+
 
 ### Figures (scripts 19 and 20)
 
@@ -303,8 +330,13 @@ The slides read their two image figures from `figures/` (gitignored), so build t
 ```bash
 python scripts/20_slide_figures.py           # figures/slide_fig5.pdf, figures/slide_figS1.pdf
 python scripts/20_slide_figures.py timescales   # figures/slide_timescales.pdf (A17 part 0)
-(cd slides && make)                           # slides.pdf, slides_notes.pdf, presentation_andra-thomas.pdf
+(cd slides && make)                           # slides.pdf, slides_notes.pdf, speaker_script.pdf
 ```
+
+The report's A21 and A22 appendices and the slides' post-talk section use `report/figures/rfig_a21_profiles.pdf`,
+`rfig_a22_kernel.pdf` and `rfig_task_kernel.pdf`, from scripts 38 (`--suffix _fixed`), 43 and 44.
+`slides/presentation_andra-thomas.pdf` is the frozen submission copy of the talk as presented (23 November) and is no
+longer rebuilt; `slides.tex` has since gained a post-talk section on A21 and A22.
 
 ## Smoke test without IBL data
 

@@ -1,5 +1,9 @@
 # Suggested main-text changes after A21 (for the author to decide; not applied)
 
+> **Superseded (4 December 2026).** The report now includes A21 (rerun with both decoder fixes) and A22: a summary
+> paragraph in the discussion ("Two follow-ups on 74 new mice"), one added sentence each in the abstract and the
+> conclusion, revised limitations, and Appendices A21 and A22. The drafts below are kept as a record.
+
 The overnight run added A21 only as an appendix (`report/main.tex`, Appendix "A redesigned horizon test on 74 new
 mice") and left the abstract, introduction and conclusion unchanged, as the plan required. If you want the main text
 to reflect A21, these are drafts. Each is labelled post hoc, as A21 is post hoc relative to the registered study.
