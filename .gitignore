@@ -27,3 +27,6 @@ data_detrend_c/
 
 # A21 (post hoc redesign) derived data
 data_pool/
+
+# A23 gate per-candidate profiles (34 MB; rebuilt by 46_gate_A23.py --stage library; not read by any script)
+results_a23_gate/profiles/

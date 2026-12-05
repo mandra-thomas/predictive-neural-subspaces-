@@ -57,7 +57,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
 | Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
 | Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
-| A23 | 2026-12-05, before any A23 outcome on unrotated activity | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
+| A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note after the gate, before the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1906,3 +1906,47 @@ in note 15; the reading rule itself is unchanged.
 **Rules.** The pool run (`47_run_A23.py --set pool`) starts only after this entry and the gate outcome are
 committed. The gate's eligibility is read from `results_a23_gate/gate.json`. The confirmatory analysis runs once, on
 every included pair.
+
+## A23 gate note (2026-12-05; after the A23 gate ran on rotated pool activity, before any A23 pool outcome)
+
+**Gate as registered** (`results_a23_gate/gate.json`; 456 pairs, 0 errors; 1,000 resamples of 74 mice; rank score,
+mouse means, sequence means, exact sign-flip test).
+
+| Test | Largest false-positive rate (where) | Eligible | Power at 0.035 / 0.04 / 0.045 / 0.06 / 0.1 | Powered at 0.04 |
+|---|---|---|---|---|
+| J0 (> 0) | 0.002 (null) | yes | 0.342 / 0.701 / 0.851 / 0.991 / 1.000 (behlat) | no |
+| J1, positive reading | 0.020 | yes | 0.000 / 0.000 / 0.001 / 0.028 / 0.201 (ideal) | no |
+| J1, negative reading | 0.154 (null; ideal 0.114 at 0.035 and 0.04) | no | 0.076 / 0.072 / 0.079 / 0.138 / 0.999 (beh) | no |
+| J2 (> 0) | 0.777 (behlat at 0.1; below 0.06 elsewhere) | no | 0.011 / 0.016 / 0.011 / 0.018 / 0.921 (ideal) | no |
+
+The latent the choice model selects on all analysed trials (the behlat plant) is a mix latent in 404 of 456 pairs,
+Bayesian in 29, choice memory in 12 and stimulus memory in 11.
+
+**What the gate shows, before any outcome.**
+- *J0 is the one usable test.* It is calibrated (false-positive rate 0.002) and close to powered: 0.70 at the
+  reference amplitude, 0.85 at 0.045. A J0 rejection on the pool is "supported"; a non-rejection is
+  "inconclusive", and the power at the pool's own signal size (pre-specified) says how much that means. J0 also
+  rejects when other history latents are planted (ideal 0.59, beh 0.65, act 0.48, short 0.37 at 0.04; long 0.01),
+  as expected: the choice-selected latent correlates with most of them. J0 > 0 therefore means "the choice latent
+  explains activity", not "only the choice latent does".
+- *J1 cannot answer the model-class question at this signal size.* With the ideal prior planted, the best
+  Bayesian latent beats the best linear one in essentially no resample below amplitude 0.1 (0.20 there). The linear
+  class contains mixes of choice and stimulus memories that approximate the ideal prior closely enough that, with
+  one latent per session and the folds' selection noise, the held-out difference is lost. This is the expectation
+  written in the A23 entry (note 15: the families differ in about a tenth of the prior's variance), now measured on
+  the model built to use that tenth. The negative direction is miscalibrated: with nothing planted J1 sits slightly
+  below its pseudo distribution (median rank -0.04) and the sign-flip test rejects in 0.15 of resamples. Under the
+  registered readings J1 can only be "supported" in the positive direction (practically unreachable) or
+  "inconclusive".
+- *J2 is ineligible.* With the choice latent planted at amplitude 0.1, the activity-selected latent beats the
+  choice-selected one in 0.78 of resamples. Probable reason (not separately checked): per fold, the choice model
+  picks a neighbour of the planted candidate (the choices determine it only roughly), while a strong activity signal
+  picks the planted candidate itself, so J2 > 0 reflects the imprecision of the choice selection rather than a
+  different latent. Its power is also near zero at the realistic amplitudes. J2 is reported descriptively only.
+- B1 (choices only, Bayesian minus linear) does not depend on the plant because the choices are real: its median
+  rank is +0.134 in every condition. That is a behaviour (task-data) result, not a neural one, and is reported with
+  the pool under D3.
+
+**Unchanged.** The pool run, confirmatory tests, readings and descriptive analyses follow the A23 entry unchanged.
+The gate profiles (`results_a23_gate/profiles/`, 34 MB, every candidate in every condition) are not committed:
+no script reads them and `46_gate_A23.py --stage library` rebuilds them.
