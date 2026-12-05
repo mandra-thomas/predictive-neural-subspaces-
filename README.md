@@ -59,13 +59,15 @@ share no data with the original 13. Each design and its simulation gate were com
   - Block filters, the ideal prior and short linear memories explain activity about equally. The Bayesian-versus-
     linear test is inconclusive, and the gate shows it has no power at this signal size, so the model change does
     not overcome the task's limit.
-  - The report and slides do not yet include A23.
+  - The report has an A23 appendix and the slides two A23 frames (5 December).
 
 All reviews of this repository so far were AI-agent reviews (Claude subagents), not independent human review. The
 report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, updated on 1 December with A20, and on
 4 December with A21 (rerun with both decoder fixes) and A22 as appendices, with a summary paragraph in the discussion
 and one added sentence each in the abstract and conclusion (draft; the AI-use statement is left for the author). The slides gained a
-post-talk section on A21 and A22 the same day.
+post-talk section on A21 and A22 the same day. On 5 December A23 was added: an appendix, a sentence in the abstract,
+conclusion and limitations, a discussion paragraph extended to three follow-ups, an amendments-table row, and two
+post-talk slides.
 
 ## Where to find what
 
@@ -356,10 +358,10 @@ python scripts/20_slide_figures.py timescales   # figures/slide_timescales.pdf (
 (cd slides && make)                           # slides.pdf, slides_notes.pdf, speaker_script.pdf
 ```
 
-The report's A21 and A22 appendices and the slides' post-talk section use `report/figures/rfig_a21_profiles.pdf`,
-`rfig_a22_kernel.pdf` and `rfig_task_kernel.pdf`, from scripts 38 (`--suffix _fixed`), 43 and 44.
+The report's A21 to A23 appendices and the slides' post-talk section use `report/figures/rfig_a21_profiles.pdf`,
+`rfig_a22_kernel.pdf`, `rfig_task_kernel.pdf` and `rfig_a23.pdf`, from scripts 38 (`--suffix _fixed`), 43, 44 and 48.
 `slides/presentation_andra-thomas.pdf` is the frozen submission copy of the talk as presented (23 November) and is no
-longer rebuilt; `slides.tex` has since gained a post-talk section on A21 and A22.
+longer rebuilt; `slides.tex` has since gained a post-talk section on A21 to A23.
 
 ## Smoke test without IBL data
 

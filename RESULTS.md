@@ -23,8 +23,8 @@ commit `d013db5`, gate `c22b23d`) ran on the same pool. Later the same day a tas
 supplementary power check for A22 were added (`AMENDMENTS.md`, note 15), and the report (appendices on A21 and A22,
 a summary paragraph in the discussion) and the slides (a post-talk section) were updated. On 5 December a joint
 latent model of choices and activity (A23; pre-registered before any outcome on unrotated activity, commit
-`6c6ffcc`, gate `b6a7767`) ran on the same pool (section "Joint latent model" below); the report and slides do not
-yet include it.
+`6c6ffcc`, gate `b6a7767`) ran on the same pool (section "Joint latent model" below), and the report (an appendix) and slides (two
+post-talk frames) were updated with it.
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -1721,5 +1721,5 @@ and 14), the history-kernel test (A22), the task-statistics calculation and supp
 joint latent model of choices and activity (A23).
 
 The presented talk is `slides/presentation_andra-thomas.pdf` (frozen; `slides/slides.tex` at tag
-`freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 and A22, after
+`freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 to A23, after
 "Takeaways". The earlier suggested slide outline in this file was superseded and has been removed.
