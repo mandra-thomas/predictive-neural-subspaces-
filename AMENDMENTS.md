@@ -57,6 +57,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A22 | 2026-12-04, before any A22 outcome on pool data | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | History kernel of pre-stimulus activity (A22) | `pns.a22`, `40_run_A22.py` to `42_confirm_A22.py` |
 | Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
 | Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
+| A23 | 2026-12-05, before any A23 outcome on unrotated activity | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -1757,3 +1758,151 @@ ideal prior, and power at the pool's signal size is between 0.54 and 0.99, so a 
 have been missed. A side finding: the 24-pair calibration of the "realistic" amplitude did not represent the full
 pool. Near the detection threshold the decoder's response to amplitude is steep, so small calibration errors move
 planted sizes several-fold.
+
+## A23: a joint latent model of choices and activity (written 2026-12-05, before any A23 outcome on unrotated pool or development activity; post hoc relative to the registered study, prospectively documented)
+
+**Why.** A22 and note 15 left one question open: would a different kind of model, rather than more data, separate a
+block belief from a memory of recent trials? A22 decoded each candidate history variable with its own decoder and
+spent the data once per candidate; its residual tests (K1 to K4) were unpowered. The answer given after A22 was
+"mostly no, because the task, not the model, limits how far the accounts differ (about a tenth of the prior's
+variance)", with two model changes that could use that tenth more efficiently: one latent history variable read out
+by all neurons at once, with a parametric update rule compared across families by held-out likelihood; and the same
+latent also driving the choices, so the mouse's choices constrain it trial by trial. A23 builds that model and gates
+it before any outcome. Expectation stated now: J0 (below) is likely powered; J1 is likely unpowered (note 15: the
+families differ in about a tenth of the prior's variance); J2 is uncertain.
+
+**What was done before this entry was written.** The code (`pns.a23`) was written and debugged on pool activity
+rotated in trial order only (alignment with the task destroyed): one pair with all conditions and 100
+pseudo-sessions (timing, 55 s per pair), three pairs and then 24 and 48 pairs with 40 pseudo-sessions (null, ideal
+and behlat conditions at amplitude 0.045, and the ideal and behlat conditions at 0.1 on three pairs), and the
+real-session path once on one rotated pair. Two design changes came from those runs, both before this entry:
+1. The choice-selected latent is selected once, on the real choices, and the same formula is then evaluated on
+   every pseudo-session. Re-selecting it on simulated pseudo choices made J0 sit above its pseudo distribution with
+   nothing planted (rank +0.02 to +0.30 in four of four pairs), because latents of different kinds lose different
+   amounts of held-out likelihood to overfitting.
+2. The readout weights are shrunk across units by empirical Bayes. With one unshrunk least-squares weight per unit,
+   a latent planted at amplitude 0.045 barely moved J0: per unit it explains about 0.2% of the variance, about the
+   held-out cost of fitting one free weight on about 400 trials. With shrinkage, the mean ranks over 48 rotated pairs
+   with nothing planted are J0 -0.008, J1 -0.012, J2 -0.019 and size -0.024. At amplitude 0.045, J0 is +0.097 with
+   the choice latent planted and +0.085 with the ideal prior planted, while J1 and J2 stay within 0.04 of zero.
+
+No A23 statistic has been computed on unrotated pool or development activity. Every A21 and A22 pool result is
+known (A22 and note 15: the prior and behaviour prior are decodable, the residual tests are unpowered, behaviour
+prefers a memory of past choices and sides to the ideal prior in 160 of 161 sessions).
+
+**Model** (`pns.a23`). On each trial t a scalar latent z_t, computed from trials before t, enters
+- the choice model: logit P(choice = +1) = intercept + one weight per nonzero signed contrast + beta z_t (L2 penalty
+  0.1 on every weight but the intercept, as the A22 behaviour model);
+- the activity model: x_it = mu_i + w_i z_t + slow drift + noise, for every unit i (square-root spike counts in the
+  pre-stimulus window -0.6 to -0.1 s, z-scored and clipped at 4 SD as in A22). The drift is removed inside each
+  training fold on the slow cosine basis (`pns.a21._detrend_fold`, ridge 1), from the features and the latents
+  alike. Noise is Gaussian and independent across units (variance floored at 0.05). The weights w_i are shrunk by
+  empirical Bayes: a normal prior with variance tau^2 per candidate, tau^2 estimated as the mean squared
+  least-squares weight minus its mean sampling variance (floored at 0), and each weight multiplied by
+  tau^2 / (tau^2 + its sampling variance).
+
+Candidate latents (352; each z-scored over the analysed trials):
+- none (no latent);
+- stimulus memory, time constants 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48 and 64 trials;
+- choice memory (choices in stimulus coordinates), the same 13 time constants;
+- mix: choice memory (tau_a) plus kappa times stimulus memory (tau_s), with tau_a and tau_s each one of 1, 2, 4, 8,
+  16, 32 or 64 and kappa one of -1, -0.5, -0.25, 0.25, 0.5 or 1;
+- Bayesian block belief: a two-state block filter on past stimulus sides, 2 P(left block) - 1, with switch
+  probability per trial h of 0.2, 0.1, 0.05, 0.025, 0.0125 or 0.00625 and evidence gamma (probability that the
+  stimulus is on the block's side) of 0.6, 0.7, 0.8, 0.9 or 0.95;
+- the ideal prior (the task's exact filter, `pns.prior`).
+
+The stimulus, choice and mix candidates form the linear class; the Bayesian and ideal candidates form the Bayesian
+class.
+
+**Fitting and scoring.** The trials, folds and pseudo-sessions are as in A22:
+- *Trials:* masked trials with finite windows, from trial 30 on.
+- *Folds:* 20 contiguous chunks in 5 folds, with a 3-trial embargo.
+- *Pseudo-sessions:* 100 per pair. Sides come from the task generator, and choices are simulated from the session's
+  A22 behaviour model with the real contrast magnitudes.
+
+In each training fold, every candidate is fitted to the activity (closed form) and to the choices (batched Newton),
+on the real sequence and every pseudo-session. Selection within a class, or over all candidates, uses
+training-fold likelihood. Scoring uses the summed held-out log-likelihood, in nats per held-out trial. The
+statistics are:
+- **J0:** held-out activity likelihood of the latent selected by the real choices, minus that of no latent. The
+  latent is selected per fold, and its formula is evaluated on each pseudo-session.
+- **J1:** held-out activity likelihood of the best Bayesian-class latent minus the best linear-class latent, both
+  selected on activity.
+- **J2:** held-out activity likelihood of the latent selected on activity (over all candidates) minus the latent
+  selected by the choices.
+- **size:** held-out activity likelihood of the activity-selected latent minus no latent.
+- **B1 and JB1 (descriptive):** the J1 comparison on the choices alone, and on choices plus activity.
+
+The per-pair score is the rank 0.5 minus the pseudo-session p-value (the A22 revised version). Seed from the pair key,
+salt "a23".
+
+**Simulation gate** (`46_gate_A23.py`, on every pool pair, before the pool run). Each pair's activity is rotated as
+in A22 (a new rotation, salt "a23gate") and a latent is planted along a random direction with per-unit amplitude
+0.035, 0.04, 0.045, 0.06 or 0.1. The choices stay real. The conditions are:
+- null (nothing planted);
+- short (stim_2);
+- ideal (ideal prior);
+- long (stim_32);
+- act (act_8);
+- beh (the A22 behaviour prior);
+- behlat (the latent the A23 choice model selects on all analysed trials).
+
+The test is 1,000 resamples of 74 mice, each mouse with all its pairs: mean over pairs within mouse, then over mice
+within stimulus sequence, then an exact sign-flip test over the sequence means at alpha 0.05.
+
+| Test | Direction | False-positive conditions | Power condition |
+|---|---|---|---|
+| J0 | one-sided > 0 | null | behlat |
+| J1, positive reading | two-sided | null, short, long, act, beh, behlat | ideal |
+| J1, negative reading | two-sided | null, ideal | beh |
+| J2 | one-sided > 0 | null, behlat | ideal |
+
+A reading is *eligible* if its false-positive rate is at most 0.10 in each of its false-positive conditions at every
+amplitude. It is *powered* if its power is at least 0.80 at the reference amplitude 0.04. Note 15 places the pool's
+A22 signal size between the A22 gate's 0.035 and 0.045; 0.04 is the interpolated match, and the power at 0.035 and
+0.045 is reported with it.
+
+**Confirmatory tests** (`48_confirm_A23.py`; the same sequence-level sign-flip test on the pool, Holm over J0, J1
+and J2).
+- J0 > 0: the latent that biases the mouse's choices is carried by pre-stimulus activity.
+- J1 two-sided: positive means activity follows a block belief better than any linear memory; negative means a
+  linear memory better than any block belief.
+- J2 > 0: activity follows a different history variable from the one that biases choices.
+
+Readings:
+- *Supported:* Holm p < 0.05 and the reading in that direction is eligible.
+- *Not supported:* Holm p >= 0.05 and the test is powered; for J1, powered in both directions.
+- *Inconclusive:* otherwise.
+
+Reported with each test:
+- the mouse-level Wilcoxon on the rank scores;
+- the sequence-mean interval;
+- the median raw and corrected statistic in nats per trial.
+
+**Power at the pool's own signal size** (pre-specified because of note 15). The pool's J0 corrected statistic
+(median over mice) is compared with the gate's planted J0 under behlat at each amplitude. The matching amplitude is
+interpolated, and each test's power is read there by linear interpolation of its power curve. This is reported next
+to the reading. If it differs from the reference-amplitude power across the 0.80 line, the statement is qualified as
+in note 15; the reading rule itself is unchanged.
+
+**Descriptive.**
+- D1: profiles of the held-out activity gain over all candidates (median over mice), and the best candidate in each
+  family.
+- D2: which family the activity and the choices select, per pair and session.
+- D3: the choices alone, best Bayesian against best linear latent (held-out), per session.
+- D4: the time constant of the best choice-memory latent for activity against that for choices, per mouse
+  (Spearman), redoing A22 S3 with likelihood-selected time constants.
+- D5: the joint comparison (JB1), and size.
+
+**What would change the conclusion.**
+- *If J1 is supported in the positive direction:* activity carries a block belief that no linear memory matches, and
+  the joint model found what A22's separate decoders could not.
+- *If J1 is inconclusive:* the model change does not overcome the task's limit; that confirms the answer given after
+  A22, now measured rather than argued.
+- *If J2 is supported:* the history variable in activity is not the one that biases choices.
+- *If J2 is not supported and powered:* activity and choices are consistent with one shared latent.
+
+**Rules.** The pool run (`47_run_A23.py --set pool`) starts only after this entry and the gate outcome are
+committed. The gate's eligibility is read from `results_a23_gate/gate.json`. The confirmatory analysis runs once, on
+every included pair.
