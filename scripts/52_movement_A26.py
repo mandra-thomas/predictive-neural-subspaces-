@@ -110,7 +110,8 @@ def stage_analyse(cfg):
                     "corr_pseudo_mouse_median": float(d.groupby("subject")[f"{v}_corr_pseudo"].mean().median()),
                     "corr_swap_mouse_median": float(d.groupby("subject")[f"{v}_corr_swap"].mean().median()),
                     "rank_pseudo": S49.seq_test(d, f"{v}_rank_pseudo", rng),
-                    "rank_swap": S49.seq_test(d.dropna(subset=[f"{v}_rank_swap"]), f"{v}_rank_swap", rng)}
+                    "rank_swap": S49.seq_test(d.dropna(subset=[f"{v}_rank_swap"]), f"{v}_rank_swap", rng),
+                    "c_swap_post_hoc": S49.seq_test(d.dropna(subset=[f"{v}_c_swap"]), f"{v}_c_swap", rng)}
         ch = d.assign(dc=d.adj_corr_pseudo - d.unadj_corr_pseudo).groupby("subject").dc.mean()
         r["change_corr_pseudo_mouse_median"] = float(ch.median())
         r["substantially_reduced"] = bool(r["adj"]["corr_pseudo_mouse_median"] < 0.5 * r["unadj"]["corr_pseudo_mouse_median"])

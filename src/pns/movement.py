@@ -191,4 +191,5 @@ def adjusted_pair(pre: dict, cov: pd.DataFrame, cols: list[str], rng: np.random.
             a = np.array(sw[v])
             out[f"{v}_rank_swap"] = float(0.5 - (1 + np.sum(a[:, 1] >= a[:, 0])) / (1 + len(a)))
             out[f"{v}_corr_swap"] = float(np.median(a[:, 0] - a[:, 1]))
+            out[f"{v}_c_swap"] = float((np.sum(a[:, 1] < a[:, 0]) - np.sum(a[:, 1] > a[:, 0])) / (2 * len(a)))
     return out

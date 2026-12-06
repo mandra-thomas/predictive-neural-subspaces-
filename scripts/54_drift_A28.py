@@ -67,7 +67,7 @@ def stage_analyse(cfg):
              "corr_pseudo_mouse_median": float(d.groupby("subject").corr_pseudo.mean().median()),
              "corr_swap_mouse_median": float(d.groupby("subject").corr_swap.mean().median()),
              "delta_mouse_median": float(d.groupby("subject").delta.mean().median())}
-        for s in ("rank_pseudo", "rank_swap", "delta"):
+        for s in ("rank_pseudo", "rank_swap", "c_swap", "delta"):
             r[s] = S49.seq_test(d.dropna(subset=[s]), s, rng)
         out["periods"][f"{P:g}"] = r
     gate = ROOT / "results_a27_gate" / "rates.csv"

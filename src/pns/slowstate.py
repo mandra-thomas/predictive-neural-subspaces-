@@ -213,5 +213,6 @@ def real_pair(pre: dict, rng: np.random.Generator, donors: list[tuple[str, dict]
             a = np.array(sw[P])
             r["rank_swap"] = float(0.5 - (1 + np.sum(a[:, 1] >= a[:, 0])) / (1 + len(a)))
             r["corr_swap"] = float(np.median(a[:, 0] - a[:, 1]))
+            r["c_swap"] = float((np.sum(a[:, 1] < a[:, 0]) - np.sum(a[:, 1] > a[:, 0])) / (2 * len(a)))  # centred, null mean 0 (A24 note)
         rows.append(r)
     return rows
