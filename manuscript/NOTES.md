@@ -66,9 +66,15 @@ Structure:
 - Literature positioning: the classical sources of each result are stated (Anderson 1951, Izenman 1975, Reinsel and
   Velu 1998, Velu et al. 1986, Hotelling 1936, Box and Tiao 1977, Akaike 1975, subspace identification, Gaussian IB,
   SFA, DCA, time-lagged ICA), with no novelty claimed for them.
-- New figures built from result files and closed forms: analytic eigenvalue rule (labelled hypothetical), A29 stage 1
-  budget scatter, consolidated J0 controls (A23, A24, A26, A28 with control power), A32 rest vs task, A35 recovery
-  grid. Reused: registered content figure, task-kernel and simulation figures, A21/A22/A23 figures in appendices.
+- New figures built from result files and closed forms (`scripts/make_figures.py`): analytic eigenvalue rule
+  (labelled hypothetical), A29 stage 1 budget scatter, A41 planting, consolidated J0 controls (A23, A24, A26, A28 with
+  control power), A32 rest vs task, A44 deceleration, A35 recovery grid, A36 exact phase boundaries, A37 learning curves,
+  A40 nuisance-aware objectives. Reused: registered content figure, task-kernel and simulation figures, A21/A22/A23
+  figures in appendices.
+- Results added overnight and integrated into the argument: A34, A36 to A44, A29 stage 2 (with its post hoc
+  decodability-corrected margin), A31, A33. The A41 planting is now the main empirical support for the capacity account
+  (Section 5.1); A33 weakens the recording-contribution reading of A25 (Section 5.4); A31 leaves mouse specificity
+  unsupported by the pre-specified test with a small post hoc lean (Section 5.2).
 
 Interpretation:
 - The A32 reading ("the mode stops because the task stops", arguing against recording causes) is replaced by the A44
@@ -128,8 +134,10 @@ Interpretation:
 | (methods study complete; A42 incorporated about 07:45) | 6.4, 7, 8 |
 | (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25; A43 about 07:30) | 5.1, 6.4, 7, 8 |
 
-When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
-population vs finite-sample curves, objective comparison).
+Only A30 remains. When it arrives, the A30 pending boxes (Section 5.3, Appendix D.6) need replacing and the sentences
+on movement adjustment in Sections 5.3 and 8 and in the abstract ("roughly halved by movement adjustment") need
+checking. Section 6 now has figures for A35, A36, A37 and A40; A38, A39 and A43 are reported in text only, and the
+section is long and should be condensed once the thesis is chosen.
 
 ## (f) Preliminary assessment of the relation to existing literature
 
