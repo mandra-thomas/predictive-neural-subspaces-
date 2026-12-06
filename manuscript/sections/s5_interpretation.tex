@@ -81,11 +81,45 @@ rank). No result note exists at the time of writing.}
   \label{fig:budget}
 \end{figure}
 
-\paragraph{Reading.} The variance budget, the simulation and the theory of Section~\ref{sec:framework} agree that a
-variance-ranked predictive objective would not have selected a prior of the recorded size and persistence in the
-presence of the recorded slow mode, whether or not the prior is represented. That is a statement about the estimator
-on these data. It is supported by theory and simulation, but its quantitative form has not been tested on the
-recordings (A29 stage 1 inconclusive; stage 2 pending).
+\paragraph{Planting a prior-like latent into the recordings (A41).} The most direct test of the capacity account
+plants a known latent into the real sessions, so that it competes with the recordings' own drift, noise and task
+structure. A pseudo-session prior was added to each of the 16 registered sessions' square-root counts along a random
+unit loading, at variance shares from 0.05\% to 10\% (3 plants per share and session), and the registered pipeline was
+rerun unchanged; the planted variable was decoded with the registered decoder against unplanted pseudo-priors. The
+consistency rule was fixed before the run: the P2 null is ``quantitatively consistent'' with the planting if the real
+prior's variance share lies below the smallest planted share that the 30\,s subspace recovers in at least half of the
+sessions. At share 0, 3 of 48 plants exceeded the null's 95th percentile (6\%), as a calibrated null should. The 30\,s
+subspace detected the planted latent (at least 2 of 3 plants above the null) in 0, 0, 1, 6, 11 and 15 of 16 sessions at
+shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%, so its recovery strength is 1\%; measured with the budget's own variance
+function, that is a median $V/p$ of 1.55\% (Figure~\ref{fig:a41}). The real prior's median is 0.19\% (recomputed;
+0.21\% in the earlier budget), a factor of 5 to 8 below, so by the pre-specified rule the P2 null is
+\emph{consistent} with what a prior-sized latent would show. Decoded from its own planted direction, the same latent
+was detected in 12, 15 and 16 of 16 sessions at 0.05, 0.1 and 0.2\%: the decoder, window and null are adequate for a
+signal of the prior's size, and the predictive subspace is the bottleneck. Two further observations were not
+anticipated. The 30\,s subspace had no consistent advantage over PCA or the 0.5\,s subspace for this slow, prior-like
+latent (6 against 1 and 3 sessions at 0.5\%, level at 1\%), and its angle to the planted loading plateaued near
+$35^\circ$ even at 10\%, where PCA reached $8^\circ$: the long-horizon subspace's dimensions remained largely taken by
+the drift. The plants used random loadings; the real prior's loading may align more or less with the drift
+directions, and 16 sessions give coarse counts.
+
+\begin{figure}[t]
+  \centering
+  \maybefig{mfig_a41.pdf}{width=\linewidth}{2.2in}
+  \caption{\textbf{A prior-like latent planted into the recorded sessions} (A41; 16 sessions, 3 plants per share;
+  exploratory). \textbf{a}, fraction of sessions in which at least 2 of 3 plants exceed the pseudo-prior null's 95th
+  percentile, against the planted share of variance, for the registered 30\,s and 0.5\,s RRR subspaces, PCA, and the
+  planted direction itself (a privileged reference showing that the decoder and null can detect the signal). Grey band:
+  the recorded prior's share. \textbf{b}, median angle between the planted loading and each subspace. Source:
+  \texttt{results\_sim/a41/plant\_summary.csv}.}
+  \label{fig:a41}
+\end{figure}
+
+\paragraph{Reading.} The variance budget, the calibrated simulation, the theory of Section~\ref{sec:framework} and the
+planting analysis agree that the registered lagged-RRR subspaces would not have selected a prior of the recorded size
+in the presence of the recordings' own slow structure, whether or not the prior is represented. That is a statement
+about the estimator on these data. The planting is the strongest of these lines of evidence because it uses the real
+nuisance; it is exploratory, uses random loadings, and does not show that the brain represents the prior, only that the
+registered test could not have found it if it did. The rank-dependent form of the account (A29 stage 2) is pending.
 
 % -----------------------------------------------------------------------------------------------------
 \subsection{Identifiability of behavioural history and cognitive variables}

@@ -443,7 +443,35 @@ def fig_a37():
     print("wrote mfig_a37.pdf")
 
 
-ALL = ["theory", "budget", "history", "spont", "a35", "a36", "a37", "a40", "a44"]
+def fig_a41():
+    f = REPO / "results_sim" / "a41" / "plant_summary.csv"
+    if not f.exists():
+        print("skip a41"); return
+    s = pd.read_csv(f)
+    s = s[s.share > 0]
+    x = s.share * 100
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.4), constrained_layout=True)
+    series = [("rrr_30s", "30 s RRR subspace", BLUE, "-"), ("rrr_0.5s", "0.5 s RRR subspace", AQUA, "-"),
+              ("pca", "PCA", GREY, "-"), ("oracle_dir", "planted direction (privileged)", ORANGE, "--")]
+    for ax, col_suffix, ylab, title, letter in (
+            (axs[0], "share_units_majority", "fraction of 16 sessions detected", "Detection of a planted prior", "a"),
+            (axs[1], "median_angle", "median angle to planted loading (deg)", "Angle between loading and subspace", "b")):
+        for key, lab, col, ls in series:
+            if key == "oracle_dir" and col_suffix == "median_angle":
+                continue
+            ax.plot(x, s[f"{key}_{col_suffix}"], ls=ls, color=col, marker="o", ms=3, label=lab)
+        ax.axvspan(0.19, 0.21, color=DARK, alpha=0.25, lw=0)
+        ax.set_xscale("log")
+        ax.set_xlabel("planted share of variance (%)"); ax.set_ylabel(ylab)
+        ax.set_title(title)
+        panel(ax, letter)
+    axs[0].text(0.23, 0.45, "recorded prior\n(0.19-0.21%)", fontsize=6)
+    axs[0].legend(fontsize=5.8, loc="center right")
+    fig.savefig(OUT / "mfig_a41.pdf"); plt.close(fig)
+    print("wrote mfig_a41.pdf")
+
+
+ALL = ["theory", "budget", "history", "spont", "a35", "a36", "a37", "a40", "a41", "a44"]
 
 if __name__ == "__main__":
     import sys
