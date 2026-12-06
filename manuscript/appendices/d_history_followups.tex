@@ -58,8 +58,33 @@ history signals; its power is that of A27.
 primary sample requires every core covariate on at least 90\% of trials; readings ``survives'' at $p<0.05$ and ``further
 reduced'' if the corrected median falls below half the A26-covariate value on the same trials).}
 
-\pending{A31 (many-donor swap test: up to about 80 donors per pair from 298 Brain-Wide-Map sessions outside the pool on
-the same 12 sequences; centred score with null mean zero; primary at the 20\,min detrend, secondary without detrend and
-A26-adjusted). Its donors' choices are new, but its targets are A24's, so it is not independent of the post hoc check
-that motivated it, and ``mouse-specific'' would not mean ``history-specific'' (a mouse's own slow state is also
-mouse-specific).}
+\subsection{Many-donor swap test (A31, exploratory)}
+\label{app:a31}
+
+All 456 pairs ran; donors per pair median 79 (range 2 to 91); 271 donor-pair combinations were skipped for fewer than
+200 common trials. Four sequences have only 2 to 6 sessions in the whole Brain-Wide Map.
+
+\begin{table}[H]
+  \caption{A31: centred swap score (from the A31 result note; \texttt{results\_a31/summary.json}). Top three rows
+  pre-specified (12 sequences); bottom three post hoc (the 8 sequences with many donors, the restriction of A24's post
+  hoc check, same 74 mice).}
+  \label{tab:a31}
+  \centering\footnotesize
+  \begin{tabular}{llccc}
+    \toprule
+    Sequences & Version & Mean centred score (sequences $>0$) & Sign-flip $p$ & Mice $>0$ \\
+    \midrule
+    12 & 20\,min detrend (primary) & $-0.001$ (8) & 0.51 & 45 of 74 \\
+    12 & no detrend & $+0.030$ (7) & 0.099 & 34 of 74 \\
+    12 & A26 covariates & $-0.015$ (8) & 0.62 & 38 of 70 \\
+    \midrule
+    8 & 20\,min detrend & $+0.053$ (7) & 0.008 & -- \\
+    8 & A26 covariates & $+0.017$ (7) & 0.016 & -- \\
+    8 & no detrend & $-0.004$ (3) & 0.59 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The pre-specified reading is ``not detected''. The centred score is unrelated to donor count across pairs (correlation
+0.03), so the statistic's bias problem is solved, but the equal-weight design still gives the four few-donor sequences a
+third of the weight. The post hoc lean is small (about 55\% of donors beaten) and is not an independent replication.

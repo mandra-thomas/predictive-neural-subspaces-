@@ -225,7 +225,21 @@ value (the sequence mean of the swap-corrected value is $0.005$). Most of the as
 other mice that saw the same stimuli, which points to stimulus history and to choice tendencies common to mice. A31
 re-tests mouse specificity with up to 80 donors per pair drawn from 298 Brain-Wide-Map sessions outside the pool.
 
-\pending{A31 (many-donor centred swap test). No result note exists at the time of writing.}
+A31 repeated the test with the centred score, whose null mean is zero for any number of donors, and with donors drawn
+from every Brain-Wide-Map session on the same sequences (median 79 donors per pair). By the pre-specified rule a
+mouse-specific component was \emph{not detected}: mean centred score $-0.001$ over the 12 sequences (8 positive),
+sign-flip $p = 0.51$; without detrending $+0.030$ ($p = 0.099$); with the A26 covariates $-0.015$ ($p = 0.62$). Four of
+the sequences have only 2 to 6 sessions in the whole Brain-Wide Map, so they keep few donors and a third of the weight in
+the equal-weight test. Restricted post hoc to the 8 sequences with many donors, the restriction already used in A24's
+post hoc check, the score was $+0.053$ (7 of 8 positive, exact $p = 0.008$) at the 20\,min detrend and $+0.017$ (7 of 8,
+$p = 0.016$) with the A26 covariates, but absent without detrending ($-0.004$). The targets are the same 74 mice as in
+A24, so this repeats that observation with more donors rather than replicating it, and its size is small: a score of
+$+0.05$ means the mouse's own choices fit its activity better than about 55\% of other mice's choices on the same
+stimuli. Mouse-specificity therefore remains not supported by the pre-specified test, with a post hoc lean towards a
+small mouse-specific component that, if real, would still not be history-specific, since a mouse's own slow state would
+also be mouse-specific. The A31 pattern also contradicts A28's descriptive reading that the mouse-specific part
+appears only without drift removal (Section~\ref{sec:movement}); A28's no-detrend result may have rested partly on the
+few-donor sequences, which were positive without detrending.
 
 \paragraph{Reading.} At level (ii), pre-stimulus activity in many regions tracks recent stimulus and choice history,
 and a slow choice-history latent, more than matched artificial histories. Level (i) is not established for the
@@ -274,8 +288,8 @@ rather than on bias. At A23's 20\,min detrend none of them produced $J_0$ reject
 at strengths several times anything in the real choices: ramps are removed by the detrend, and lapses are unsigned
 and do not align with signed history latents. Without detrending, trending bias states did fool $J_0$ against
 pseudo-sessions (up to 0.74 for a ramp and 1.00 for a step at the stronger bias) and partly fooled the swap null (up
-to 0.21 on the rank, 0.32 on the centred score), which matches A28's finding that the mouse-specific part appears only
-without drift removal. The pre-specified ``cannot distinguish'' rule had no qualifying case, because no simulated
+to 0.21 on the rank, 0.32 on the centred score), which would fit A28's descriptive finding (with pool donors only) that the mouse-specific part appeared only
+without drift removal, a finding that A31, with many more donors, did not reproduce. The pre-specified ``cannot distinguish'' rule had no qualifying case, because no simulated
 state was as weak as the real choices allow: real mice show slow signed-error variation at 1.03 times their stationary
 behaviour model and slow easy-trial-error variation at only 0.62 times it, while the simulated states gave 2.4 to 7.8
 and 2.7 to 6.5 times. The verdict is therefore empty in the strict sense; what the gate shows is that the tested
@@ -290,8 +304,8 @@ $J_0$ disappears at 5 and 2.5\,min, but so does the power to detect a planted tw
 cosine basis with tens of columns fitted on training chunks and extrapolated across held-out chunks damages every
 signal. Without drift removal the planted signals are nearly undetectable and strong slow states reject. The sweep
 therefore cannot distinguish removing a confound from removing the target. The part of the association specific to the
-mouse's own choices (the centred swap score) is significant only without drift removal ($+0.055$, $p = 0.015$), which is
-what slow drift, not choice history, would produce.
+mouse's own choices (the post hoc centred swap score, with pool donors only) was significant only without drift removal ($+0.055$, $p = 0.015$), which is
+what slow drift, not choice history, would produce; with many more donors (A31) that pattern reversed, the no-detrend score was not significant, and a small post hoc lean appeared at the 20\,min detrend instead (Section~\ref{sec:identifiability}).
 
 \begin{figure}[t]
   \centering
