@@ -3194,3 +3194,46 @@ above).
 - The observed-entry criterion has its own false-positive rate under the null, which was not computed. So 2 of 16
   sessions may be at or near chance.
 - Claim 4 in `CLAIMS.md` remains a heuristic, not a quantitative predictor of the entry rank.
+
+## A33 result note (2026-12-06 ~07:55; after `56_fetch_followups.py --part sort0` and `61_sort0_A33.py`)
+
+**What ran.** The original pykilosort output (revision 2024-03-12) was fetched for every MOs probe of the 16
+sessions. Every probe passed the check of one metrics row per cluster
+(`data/meta/sort0_inventory.csv`). One session (DY_014, ee8b36de) has 0 sort-0 good units in MOs above the rate
+floor, so 15 sessions are analysed. Sort 0 has fewer good units: a median of 37 against 50 per session, range 21 to
+123. Outputs: `results/a33/` (`sessions.csv`, `draws.csv`, `summary.json`).
+
+The run took 2.6 h under machine overload (one session per 20 to 80 min at its worst). Nothing was changed in it.
+
+**1. The mode (pre-specified reading: "the mode reproduces in the original sorting").**
+- The correlation between the two sortings' slow-mode time courses (30 s windows) has a median of 0.976 (range 0.82
+  to 0.995). It is at least 0.9 in 14 of 15 sessions; the exception is KS046 (0.82, with 27 against 48 units).
+- Elapsed-time R² from the 30 s subspace: median 0.85 in sort 0 against 0.91 in the registered sort. Sort 0 is lower
+  in 11 of 15 sessions, by a median of 0.02, consistent with fewer units. PCA: 0.80 against 0.86.
+
+**2. The amplitude finding (pre-specified reading: "does not reproduce").**
+- Sort-0 units with an amplitude trend (A13 rule): median fraction 0.61.
+- 5 sessions are informative (at least 20 amplitude-stable and at least 5 unstable units).
+- The amplitude-stable subset is below the median of 40 random same-size subsets in 3 of 5, and below their 5th
+  percentile in 2 of 5. Sign test p = 0.5.
+
+| Session | In A25 addendum? | Stable-subset R² | Random draws: median (5th pct) | Below median |
+|---|---|---|---|---|
+| fb70ebf7 (CSHL058) | no | 0.517 | 0.634 (0.527) | yes, below 5th |
+| aad23144 (KS023) | yes (below 5th there) | 0.357 | 0.539 (0.454) | yes, below 5th |
+| 0f77ca5d (NR_0027) | yes (below 5th there) | 0.780 | 0.826 (0.660) | yes |
+| 4d8c7767 (SWC_038, 123 units) | no | 0.916 | 0.898 (0.866) | no |
+| ff4187b5 (ZM_2241) | no | 0.877 | 0.780 (0.682) | no (above) |
+
+**Interpretation.**
+- *The session-time mode does not depend on the sorting version.* Both IBL sortings give the same slow time course.
+  That is what A13's multi-unit refit, which used no sorting at all, already implied.
+- As the specification said, agreement shows robustness to sorting version, not that the mode is neural.
+- *The concentration of the mode in amplitude-unstable units is not robust.*
+  - It recurs in the two sessions informative in both A25 and A33.
+  - It reverses in two sessions newly informative in sort 0, one of them the largest session (123 units).
+  - Its standing was "mixed" in A25 and is "does not reproduce" here.
+- *The A25 argument for a recording contribution is therefore weaker than A25 alone suggested.* Together with A32
+  and A44 (time-driven, decelerating, stopping before the task ends), the origin of the mode remains open.
+- The sessions that are informative differ between sortings, because the amplitude-trend classification depends on
+  each sorting's units. The two tests are not on the same units.

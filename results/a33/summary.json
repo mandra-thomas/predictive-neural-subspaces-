@@ -1,0 +1,17 @@
+{
+ "n_sessions_available": 15,
+ "median_slow_mode_corr": 0.9763385779224351,
+ "mode_reproduces": true,
+ "median_elapsed": {
+  "registered_rrr_60": 0.9066032900171366,
+  "registered_pca": 0.8601001179818801,
+  "sort0_rrr_60": 0.8484963115510307,
+  "sort0_pca": 0.804510063980636
+ },
+ "median_frac_amp_unstable": 0.6071428571428572,
+ "n_informative": 5,
+ "below_median": 3,
+ "below_p05": 2,
+ "sign_test_p": 0.5,
+ "amp_finding": "does not reproduce"
+}
