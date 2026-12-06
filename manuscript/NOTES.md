@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
 | A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (A36, A37, A39, A40 done; others pending) | Section 6.4, Appendix F |
+| A36 to A43 (A36 to A40 done; A41 to A43 pending) | Section 6.4, Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -98,8 +98,9 @@ Interpretation:
   easier than predicted, by about 0.1 to 0.3 log10 units) with overlapping loadings. Near the boundary A35's RRR agreement was 0.67
   and 0.33 (T = 20k and 5k).
 - That whitening, multi-horizon, nuisance adjustment or multiple environments help: A40 (one configuration) found no
-  unsupervised gain that survives N = 20,000 and large gains only with privileged information; multi-horizon (A38) and
-  environments (A43) pending. The draft states analytic constraints only for these (multi-horizon cannot beat the best
+  unsupervised gain that survives N = 20,000 and large gains only with privileged information; multi-horizon gave no
+  matched-capacity advantage in 1,600 conditions (A38);
+  environments (A43) pending. The draft states analytic constraints for these (multi-horizon cannot beat the best
   single horizon with one nuisance; pooling is coherent averaging).
 - A40 and A39 rest on one base configuration each (k = 1 or 2, p = 60, unit noise); generality across configurations is
   not established.
@@ -119,8 +120,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
-| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35) | 6.4, 7, 8 |
+| A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00) | 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).

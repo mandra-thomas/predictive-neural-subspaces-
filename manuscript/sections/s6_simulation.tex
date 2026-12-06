@@ -195,7 +195,24 @@ cannot beat the best single horizon, and with equal-variance orthogonal nuisance
 not first at some horizon; the specified grid therefore tests whether the remaining cases (unequal nuisances,
 non-orthogonal loadings, finite samples) produce any advantage at matched capacity.
 
-\pending{A38. No result note at the time of writing.}
+\emph{Result (A38; 1{,}600 population conditions with two nuisance sets, four relevant time constants, ranks 1 to 8,
+orthogonal and random loadings; finite-sample check at $N = 20{,}000$).} No advantage at matched capacity: in none of
+the 1{,}600 conditions did any multi-horizon objective (uniform over $\{1,4,16,64\}$, uniform over $\{1,\dots,128\}$,
+inverse-predictable-variance weights, or separate rank-$k/4$ subspaces) recover the relevant latent when no single
+horizon of its set did, and the finite-sample check agreed (0 of 144 conditions). The reverse was common (152 to 213
+conditions of 800, by method). Multi-horizon boundaries lay at or above the best single horizon's, as the weighted-mean
+argument requires, by up to 0.33 $\log_{10}$ units with uniform weights and 0.78 with inverse-variance weights. The
+clearest case of a multi-horizon objective \emph{accumulating} predictable nuisance came with a fast nuisance (time
+constant 3): a single long horizon, at which that nuisance has no predictable variance left, recovered the latent at
+every ratio down to $10^{-6}$, while every multi-horizon sum needed a ratio of $10^{-0.85}$ to $10^{-0.4}$ because the
+fast nuisance's large short-horizon eigenvalue entered the sum. The multi-nuisance phenomenon of
+Section~\ref{sec:variants} exists but is narrow: 84 of 181{,}170 searched combinations, all with a relevant latent
+nearly as fast as the fast nuisance, a winning margin under the sum of at most 18\%, and in each case beaten by a single
+intermediate horizon. Matched separate subspaces were the worst matched method, because with orthogonal loadings the
+four rank-1 subspaces collapse onto the same slowest-nuisance direction. No matched method predicted best at both short
+and long horizons. Long single horizons were estimation-limited at $N = 20{,}000$ (the learned encoder matched the
+optimum's status in 79\% of fits at $h = 64$ against 97 to 98\% for short and multi-horizon objectives), consistent with
+the A37 threshold, since eigenvalues shrink with $\rho^{2h}$.
 
 \paragraph{Beyond independent orthogonal latents (A39).} Non-orthogonal loadings, correlated innovations, coupled
 dynamics, a low-variance latent that drives a high-variance observed latent (low marginal variance but high conditional

@@ -229,7 +229,9 @@ instance a medium-timescale latent between a fast nuisance that wins short horiz
 horizons. Whether this happens depends on the horizon set: in our numerical check (relevant time constant 20, fast
 nuisance 3, slow nuisance 1000) it occurred for horizons $\{1,2,4,8\}$ but for no variances on our grid with
 $\{1,4,16,64\}$ or $\{1,\dots,128\}$; with equal-variance nuisances and orthogonal loadings it cannot occur at all,
-because the nuisances are then ranked in the same order at every horizon (Appendix~\ref{app:derivations}).
+because the nuisances are then ranked in the same order at every horizon (Appendix~\ref{app:derivations}). The
+simulation study found it in 84 of 181{,}170 searched configurations, never by a large margin
+(Section~\ref{sec:full-study}).
 
 A \emph{pooled} objective over environments $e = 1, \dots, E$ that share the relevant loading but have their own
 nuisance directions sums the objective matrices; the shared direction's eigenvalue grows as $E \mu_r$ while each
