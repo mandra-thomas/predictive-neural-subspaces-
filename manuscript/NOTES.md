@@ -94,7 +94,8 @@ Interpretation:
   pending test.
 - That the eigenvalue rule describes recovery beyond two orthogonal latents: A39 shows it is exact for independent
   orthogonal latents (also nonstationary ones) and fails in characteristic ways for correlated, coupled and rotating
-  structure; A36 (phase diagrams, rank, noise, ridge) pending. Near the decision boundary A35's RRR agreement was 0.67
+  structure; A36 shows it is exact with orthogonal loadings at any rank, noise and ridge, and conservative (recovery
+  easier than predicted, by about 0.1 to 0.3 log10 units) with overlapping loadings. Near the boundary A35's RRR agreement was 0.67
   and 0.33 (T = 20k and 5k).
 - That whitening, multi-horizon, nuisance adjustment or multiple environments help: A40 (one configuration) found no
   unsupervised gain that survives N = 20,000 and large gains only with privileged information; multi-horizon (A38) and
@@ -118,8 +119,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A36, A37, A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
-| (A39, A40 incorporated at about 04:40) | 6.4, 7, 8 |
+| A37, A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated about 04:40; A36 about 05:10) | 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).
