@@ -2497,3 +2497,80 @@ alter both a unit's amplitude and its apparent rate), and away from a mode carri
 not decisive. A neuron's spike amplitude can change for physiological reasons, an amplitude-unstable unit can still
 carry a genuine slow signal, and the evidence is 4 informative sessions. The formal readings are "mixed", because the
 4-of-5 rule was not reached.
+
+## A27 result note (2026-12-05; after `53_gate_A27.py --stage library` and `--stage gate`)
+
+**What ran.** 161 pairs (one per session, 74 mice), 0 errors, 26 conditions x 5 detrend periods
+(`results_a27_gate/gate.json`, `rates.csv`).
+
+**Recording-informed plausibility.** The variance of the 64-trial signed-error memory, relative to choices simulated
+from the session's own behaviour model, has these medians:
+- real choices: 0.99;
+- simulated slow states: 1.54 (tau_u 30, b 0.5), 3.27 (30, 1.0), 1.98 (100, 0.5), 5.01 (100, 1.0), 2.12 (300, 0.5) and
+  5.82 (300, 1.0).
+
+Real mice show no slow choice bias beyond what their fitted behaviour model produces. (That model includes choice
+memories of up to 64 trials, which can absorb some slow drift.) Every simulated slow state adds more, so the
+pre-specified plausibility window (ratios 1.0 to 1.5) contains no condition. The nearest is tau_u 30, b 0.5.
+
+**Rejection rates at the A23 detrend (20 min)**, J0 vs pseudo-sessions / J0 vs swap donors / Delta:
+
+| Condition | Rates |
+|---|---|
+| Null | 0.001 / 0.010 / 0.133 |
+| H_sel, a = 0.05 / 0.10 | 0.893 / 0.726 / 0.721; 1.000 / 1.000 / 1.000 |
+| H_short, a = 0.05 / 0.10 | 0.840 / 0.650 / 0.604; 1.000 / 1.000 / 0.997 |
+| S, tau_u 30, b 0.5 (nearest to plausible), a = 0.05 / 0.1 / 0.2 | 0.002 / 0 / 0; 0.006 / 0 / 0; 0.108 / 0.005 / 0 |
+| S, b 1.0, a = 0.2 (tau_u 30 / 100 / 300) | J0 vs pseudo 0.729 / 0.508 / 0.690; vs swap 0.547 / 0.454 / 0.285 |
+| S, a at most 0.1, any tau_u and b | J0 vs pseudo at most 0.184 (tau_u 300, b 1.0); vs swap at most 0.041 |
+| S, tau_u 100 or 300, b 0.5 | Delta 0.48 to 0.55 |
+| SH | 0.997 / 0.677 / 0.998 |
+
+**Readings by the pre-specified rules.**
+- *J0 procedures under a shared slow state.* The rule applies to slow states with a at most 0.1 and a variance ratio
+  of 1.0 to 1.5. No simulated condition falls inside that window. At the nearest condition (ratio 1.54), J0 vs pseudo
+  rejects in at most 0.006 of resamples and J0 vs swap in 0. So neither procedure is shown to be fooled by a shared
+  slow state at strengths consistent with the real choices. A shared slow state can produce J0 rejections, but only
+  when its effect on choices gives the mice 3 to 6 times the slow choice bias real mice show, and its effect on
+  activity is large (a = 0.2).
+- *Delta is ineligible:* false positives 0.133 under the null and up to 0.548 under slow states at 20 min. It is not
+  interpreted on the real data (A28 reports it descriptively only). Its power under H_sel at a = 0.05 is 0.721.
+
+**Cannot distinguish (as specified, now measured).**
+- The time-asymmetry idea fails here because Delta is miscalibrated. Selecting the candidate on past choices
+  advantages the past-built latent even when activity has no history representation.
+- A slow state that affects choices only weakly, at plausible b, cannot produce J0 here; one that affects them
+  strongly would show in the choice statistics, and does not.
+- *Not covered:* a nonstationary state (a trend, not AR(1)), or a state acting on lapses rather than bias.
+
+## A28 result note (2026-12-05; after `54_drift_A28.py --stage run` and `--stage analyse`)
+
+**What ran.** All 456 pairs, 0 errors (`results_a28/summary.json`, with the A27 control rates per period attached).
+At the 20 min period every number reproduces A23 and A24 (J0 rank +0.097, p = 0.0007; swap rank -0.083). The centred
+swap score, added after the A24 note (commit `fa24890`, before this run), is reported as post hoc.
+
+| Detrend (minimum cosine period) | Raw J0 > 0 (pairs) | J0 vs pseudo: mean rank (sequences > 0), p | Swap rank, p | Centred swap (post hoc), p | Delta (descriptive), p | Control power, H_sel / H_short at a = 0.05 (vs pseudo) | Max S rejection with a at most 0.1 (vs pseudo) |
+|---|---|---|---|---|---|---|---|
+| none | 22% | +0.114 (9/12), 0.003 | -0.058, 0.99 | +0.055, 0.015 | +0.036, 0.033 | 0.038 / 0.019 | 0.975 (tau_u 300, b 1) |
+| 20 min (A23) | 38% | +0.097 (11/12), 0.0007 | -0.083, 0.98 | +0.009, 0.37 | +0.020, 0.014 | 0.893 / 0.840 | 0.184 |
+| 10 min | 45% | +0.104 (11/12), 0.011 | -0.069, 0.93 | +0.030, 0.29 | +0.054, 0.093 | 0.749 / 0.604 | 0.252 |
+| 5 min | 37% | +0.045 (7/12), 0.14 | -0.076, 0.98 | +0.029, 0.28 | +0.033, 0.17 | 0.130 / 0.088 | 0.067 |
+| 2.5 min | 33% | -0.006 (6/12), 0.58 | -0.129, 1.00 | -0.042, 0.96 | +0.077, 0.097 | 0.012 / 0.015 | 0.226 |
+
+**Readings by the pre-specified rules.**
+- "J0 behaves like a slow confound" requires J0 to lose significance at a period where both history controls keep
+  power of at least 0.80. Only the 20 min period meets that, and J0 is significant there. Not met.
+- "J0 robust to drift removal" requires J0 significant at every period where slow-state rejection is at most 0.10.
+  At 5 min, S rejection is at most 0.067 and J0 is not significant. Not met.
+- The reading is therefore **cannot distinguish**. J0 disappears at 5 and 2.5 min, but the planted history controls
+  lose their power there as well (0.13 and 0.01).
+
+**Descriptive.**
+- *Short detrend periods damage everything.* With a 2.5 min period the cosine basis has about 40 columns, fitted
+  on training chunks and extrapolated across contiguous held-out chunks. Even a fast 2-trial memory planted at a =
+  0.05 is then no longer detected. The sweep below 10 min is therefore uninformative about the target.
+- *Without drift removal,* J0 is significant, but the planted controls are nearly undetectable and strong slow states
+  reject. That regime is drift-dominated.
+- *The mouse-specific part* (the post hoc centred swap score) is significant only without drift removal. The part
+  of J0 specific to the mouse's own choices appears only when slow drift is left in, which is what a slow state or
+  drift, not choice history, would produce.

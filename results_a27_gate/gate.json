@@ -1,0 +1,19 @@
+{
+ "n_pairs": 161,
+ "n_mice": 74,
+ "plausibility_var_ratio_median": {
+  "var_ratio_real": 0.992954199644309,
+  "var_ratio_tau30_b0.5": 1.5421771471140298,
+  "var_ratio_tau30_b1": 3.2694137345385,
+  "var_ratio_tau100_b0.5": 1.9840554628273674,
+  "var_ratio_tau100_b1": 5.011139505055427,
+  "var_ratio_tau300_b0.5": 2.11840349818902,
+  "var_ratio_tau300_b1": 5.822809075781082
+ },
+ "delta_eligibility": {
+  "max_false_positive_at_20min": 0.548,
+  "eligible": false,
+  "power_H_sel_a0.05_at_20min": 0.721,
+  "powered": false
+ }
+}
