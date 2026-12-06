@@ -7,6 +7,11 @@
   --stage analyse  predicted (d*) and observed (d_obs) entry ranks per session and target; Spearman with a session
                    bootstrap; the pre-specified readings. Writes results/a29/stage2.csv and stage2.json.
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "1")  # avoid BLAS oversubscription under joblib (no effect on results)
+
 import argparse
 import json
 

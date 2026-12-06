@@ -7,6 +7,11 @@
   --stage analyse  sequence-level sign-flip of the centred score (primary: p20), donors per pair, mismatches.
                    Writes results_a31/summary.json.
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "1")  # avoid BLAS oversubscription under joblib (no effect on results)
+
 import argparse
 import importlib.util
 import json

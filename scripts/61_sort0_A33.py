@@ -9,6 +9,11 @@ amplitude trends (A13 rule) in sort 0; in informative sessions (>= 20 amplitude-
 amplitude-stable subset against 40 random subsets of its size from all sort-0 units.
 Writes results/a33/sessions.csv, draws.csv, summary.json.
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "4")  # avoid BLAS oversubscription under joblib (no effect on results)
+
 import importlib.util
 import json
 
