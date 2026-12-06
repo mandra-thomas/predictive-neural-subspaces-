@@ -34,6 +34,16 @@ would produce, and a positive P2 would have shown only that the prior was persis
 shapes neural coding. This is distinct from, and does not bear on, the question whether the prior is represented at
 all; the full-population gate says that something prior-like is decodable.
 
+\paragraph{An illustrative calculation under the orthogonal model.} Plugging round recorded values into
+\eqref{eq:mu-rrr} shows the size of the gap. For a session of 50 z-scored units, a prior with summed variance $V_\pi
+\approx 0.1$ (0.2\% of the total) and $\rho_\pi^2 = 0.59$ at 30\,s, with $s \approx 1$, has $\mu_\pi \approx 0.1 \times
+0.59 \times 0.1/1.1 \approx 0.005$. A slow component with 22.6\% of the variance (summed variance about 11) and
+autocorrelation near 1 at 30\,s has $\mu \approx 11 \times 11/12 \approx 10$, three to four orders of magnitude larger,
+and trial-locked responses (8.6\%) and other structured variance supply further competitors. Including the reliability
+factor also moves the prior about tenfold further below the empirical fifth eigenvalue than the heuristic budget
+placed it. Real activity is not orthogonal and the slow variance is spread over several directions, so the calculation
+is illustrative only; its point is that the gap is not marginal.
+
 \paragraph{Simulation: a prior of the recorded size is lost to drift of the recorded size.} A calibrated simulation
 (A18; Section~\ref{sec:gates}) planted a prior of the recorded decodability. Without drift, the 30\,s subspace carried
 41\% [31, 50] of the full-population prior score and beat the 0.5\,s subspace ($\Delta_\pi = +0.050$, positive in 13
