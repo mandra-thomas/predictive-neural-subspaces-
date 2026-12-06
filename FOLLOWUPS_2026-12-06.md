@@ -810,3 +810,23 @@ pseudo-generated sequence). A column is used only if finite on at least 90% of t
 All jobs run on `coc-cpu` with 16 cores, about 22 jobs in total, within the 50-job user cap. Outputs are summaries and
 per-cell tables only (large tables gzip-compressed); no fitted models are saved. Job IDs and the storage check are
 recorded below after submission.
+
+## Second-round submission record
+
+Submitted 2026-12-06 15:24 (PACE clock) from `~/scratch/pns_fu`, fast-forwarded to commit `998c73d` (the
+second-round specification commit). Pool data uploaded to `~/scratch/pns_fu/data_pool/` (`interim`, `meta`,
+`movement`: 174 MB, 930 files). PSID 1.2.6 is in `~/scratch/pns_fu/.pylib/` (50 KB). The first-round bundles were
+deleted.
+
+*Storage before submission* (`pace-quota`): scratch 275.3 of 300 GB (91.8%, flagged WARNING by the tool), 399,701 of
+1,000,000 files. Of this, this project uses `~/scratch/pns` 2.2 GB and `~/scratch/pns_fu` 757 MB (including the pool
+data). Nothing that is not this project's was touched.
+
+| Experiment | Job script | Job ID | Dependency |
+|---|---|---|---|
+| FU-PSID validation | `slurm/fu_psid_validate.sbatch` | 7596484 | none |
+| FU-A2 | `slurm/fu_history_fine.sbatch` | 7596485 (array 0-3) | none |
+| FU-B2 | `slurm/fu_b2.sbatch` | 7596486 (array 0-3) | none |
+| FU-PSID sessions | `slurm/fu_psid.sbatch` | 7596487 (array 0-7) | afterok 7596484 |
+| FU-D1 | `slurm/fu_d1.sbatch` | 7596488 (array 0-3) | none |
+| Summaries | `slurm/fu_round2_analyse.sbatch` | 7596489 | afterany on all of the above |
