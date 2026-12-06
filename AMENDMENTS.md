@@ -61,6 +61,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A24 | 2026-12-05, after the A23 outcome and two outside reviews, before any A24 outcome | exploratory | Robustness of A23 (A24) | `pns.a24`, `49_robust_A23.py` |
 | A25 | 2026-12-05, before any A25 outcome | exploratory | Session-time mode (A25) | `pns.a25`, `50_stability_A25.py` |
 | A25 addendum, A26, A27, A28 | 2026-12-05, before any of their outcomes (A24, A25 still running) | exploratory | Robustness of A23; session-time mode | `pns.j0fast`, scripts 50 to 54 |
+| A29 (specification) | 2026-12-05, before any A29 computation | exploratory | P2 variance budget and rank | (stage 1: existing results) |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -2300,3 +2301,62 @@ so periods are approximate.
 
 Fetch movement data (running), then implement A26 to A28. Run A27's gate and the A25 addendum when A24 and A25
 finish, then A28 and A26. Interim outputs of A24 and A25 are not examined until their runs are complete.
+
+## A29 specification: does the variance budget predict when a history signal enters a lagged-RRR subspace as its rank grows? (written 2026-12-05, before any A29 computation; exploratory)
+
+**Question.** The variance budget (RESULTS.md, "Variance budget for the registered P2 test") explained the P2 null
+after the fact. Can it predict, quantitatively and in advance, how much of a task-history signal a rank-d lagged-RRR
+subspace recovers, as d and the lag vary? If so, the original failure becomes a predictable property of the
+objective, and the same calculation could set the rank needed for a target.
+
+**Audit of what exists.** The 16 original MOs sessions are in `data/interim/`, with the frozen penalties in
+`results/subspaces/{eid}_d{3,5,10}.json` (d = 10 in 12 sessions only, those with more than 40 units).
+Per session, lag, rank and feature set, `results/stats/d{3,5,10}/session_scores.csv` holds the decoded prior score
+(cross-validated R², pseudo-session corrected) and the previous-side AUC (a 1-trial stimulus memory), for
+rrr_{0.5, 2, 8, 30 s}, PCA and random subspaces. Per-dimension raw scores exist without a null. Nothing exists for
+other ranks, for A22's memory targets on these sessions, or for the budget beyond the outside review's d = 5,
+30 s calculation.
+
+**Prediction.** For a target signal y (the prior; secondarily, the 4-trial stimulus memory, which carries about 87%
+of the prior's variance), lag L and rank d, per session:
+- V_y, the pseudo-corrected population variance y explains (as in the budget script);
+- rho_y(L), its autocorrelation at the lag;
+- lambda_k(L), the eigenvalues of the population ridge-RRR operator C_L^T (C_0 + lambda I)^-1 C_L, with the session's
+  frozen penalty.
+
+The predicted margin is m(d, L) = log(rho_y(L)² V_y / lambda_d(L)). The heuristic predicts that the target enters the
+rank-d subspace when m > 0, and that its decoded score rises with m.
+
+**Stage 1** (existing results only; no new fits). Across sessions x lags x d in {3, 5, 10}, the Spearman correlation
+between m(d, L) and the observed corrected prior score of rrr_L at rank d. Also the share of cells with m > 0 whose
+corrected score exceeds that of the matched random subspace, against cells with m < 0.
+
+**Stage 2** (only if stage 1 is informative; new fits). d from 1 to 20 at the 30 s lag on the 16 sessions, using the
+registered pipeline with each session's frozen penalty, decoding the prior and the 4-trial stimulus memory. The
+predicted crossing rank d* (the first d with m > 0) is compared with the rank at which the decoded score first exceeds
+its pseudo-session 95th percentile.
+
+**Competing explanations and expected outcomes.**
+- *The budget heuristic holds:* positive rank correlation in stage 1; observed recovery rank tracks d*.
+- *Directions mix:* the decoded score is high even where m < 0, because the target leaks into high-variance
+  directions (correlation with drift). Then the heuristic under-predicts recovery, and recovery reflects chance
+  alignment rather than selection.
+- *Noise:* the corrected scores are too noisy across 16 sessions to say anything. Stage 1 would show this as an
+  interval spanning zero.
+
+**Interpretation rules.**
+- "The budget predicts recovery" if the stage-1 Spearman correlation is positive with a 95% bootstrap interval (over
+  sessions) excluding zero.
+- "Not predictive" if the interval includes zero and its upper end is below 0.3.
+- Otherwise "inconclusive".
+- Stage 2 runs only on "predicts" or "inconclusive".
+
+**Cannot distinguish.**
+- With one task variable per session and 16 sessions, the margin and the score share session-level confounds
+  (sessions with more units have larger V and better decoding). Stage 1 is reported with and without each session's
+  mean removed.
+- The heuristic ignores mixing between components, so a failure could mean mixing matters rather than that variance
+  ranking is wrong.
+- A positive result would not show that any neural objective, as opposed to this estimator, has this property.
+
+**Rules.** Stage 1 runs once, after this entry is committed, when the CPU is free of the A24 to A28 runs.
