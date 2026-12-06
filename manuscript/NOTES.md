@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
 | A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (A36, A39, A40 done; others pending) | Section 6.4, Appendix F |
+| A36 to A43 (A36, A37, A39, A40 done; others pending) | Section 6.4, Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -119,8 +119,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A37, A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
-| (A39, A40 incorporated about 04:40; A36 about 05:10) | 6.4, 7, 8 |
+| A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35) | 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).
@@ -167,7 +167,7 @@ As a neuroscience paper, the most defensible contribution is cautionary and meth
 how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
 
 **(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
-Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A39 and A40 so far), and much of the linear
+Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A37, A39 and A40 so far), and much of the linear
 theory is classical. It would become viable if the simulation study yields non-obvious, robust findings beyond the
 eigenvalue rule (for example: where the rule fails for coupled or nonstationary latents; finite-sample regimes where
 recovery falls with more data; quantitative boundaries for nuisance adjustment with contaminated proxies; whether
