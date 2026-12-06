@@ -901,3 +901,102 @@ decisive: the population gain of differencing does not survive 20,000 samples.
 - The proxy is a same-time linear measurement.
 - Finite-sample checks only at N = 20,000 in one trajectory.
 - The ratio grid stops at 1e-4 (a -inf boundary means recovered down to 1e-4).
+
+## A36 result note (2026-12-06, 05:10; after the full A36 sweep)
+
+**What was run.** `scripts/64_a36_phase.py` (exact population objectives, `pns.predsim` at commit c9fbd77 plus
+this script), after gates G1 to G4 had passed (`results_sim/gates.json`; G1 via the pre-declared 10x diagnostic,
+see the amendments). The full factorial grid: 5 relevant time constants x 8 horizons x 3 ranks x 5 loading designs
+(one nuisance with cosine 0 or 0.5; three nuisances with cosine 0 or 0.5 and the other loadings random; the added
+all-orthogonal three-nuisance design) x 3 noise levels x 2 dimensions x 3 ridge levels = 10,800 cells, each for RRR,
+CCA and PCA (32,400 rows; PCA does not depend on h and is counted once per h below, 1,350 cells). For each, the exact
+boundary variance ratio and the rule's boundary (ridge and noise included) were found by the same grid-plus-bisection
+search, so the two are directly comparable to 1e-4 log10 units. A pilot (2 chunks) was run and checked first. Results:
+`results_sim/a36/` (`cells.csv.gz`, `summary.json`, `table_a36_*.csv`, figures `fig_a36_*.png`, made by
+`scripts/sim_figures_a36_a38.py a36`). Run time 54 min on 4 workers (the machine was heavily loaded).
+
+**Reading 1, orthogonal loadings (expected: the rule equals the exact boundary).** Confirmed without exception. In
+the two orthogonal designs (4,320 cells per method, of which 2,160 are trivial because k >= K, every latent fits in
+the encoder), the exact and rule categories (always recovered / finite boundary / never recovered) agree in 100% of
+cells for all three methods, and where both boundaries are finite (RRR 1,793 cells, CCA 1,480, PCA 270) the largest
+absolute difference is 0.0 log10 units for RRR and CCA and 6e-5 for PCA (the bisection tolerance at an exact tie of
+variances). This includes k = 2 with three nuisances (1,204 finite cells in the all-orthogonal design), so ranking the
+K eigenvalues is exact for k > 1 as long as the loadings are orthogonal; with orthogonal loadings and diagonal
+dynamics C(0) and every C(h) are diagonal in the loading basis, so the eigenvectors cannot mix.
+
+**Reading 2, disagreement (expected with non-orthogonal loadings and with k > 1 with mixed eigenvectors).** All
+disagreement is confined to the non-orthogonal designs, and there it is common:
+
+| method | non-orthogonal cells | both finite | median abs. difference | 95th pct | max | cells > 0.1 | category mismatches |
+|---|---|---|---|---|---|---|---|
+| RRR | 6,480 | 2,998 | 0.087 | 0.29 | 1.13 | 1,313 | 60 |
+| CCA | 6,480 | 2,492 | 0.110 | 0.34 | 1.71 | 1,360 | 83 |
+| PCA | 810 | 450 | 0.096 | 0.22 | 0.28 | 180 | 0 |
+
+(differences in log10 units of the variance ratio). Its sign is systematic: the exact boundary is *below* the rule's
+(the latent is recovered at a smaller variance than the rule predicts) in 88% (RRR), 85% (CCA) and 83% (PCA) of the
+finite non-orthogonal cells, and above it by more than 0.1 in none (RRR, PCA) or 1.2% (CCA). By factor
+(`table_a36_diff_by_factor.csv`), the median difference for RRR is -0.10 with cosine 0.5 and -0.06 with only random
+other loadings, -0.05 at p = 20 against -0.005 at p = 100 (random cosines shrink like 1/sqrt(p)), -0.04 at noise 4
+against -0.02 at noise 0.25, and -0.04 at k = 2 against 0.00 at k = 1; CCA and PCA follow the same pattern.
+
+**Mechanism, checked with the exact eigenvectors (before any finite-sample explanation).** In every discrepant cell
+the loadings are non-orthogonal (no orthogonal cell is discrepant, so there is no sign of an error in the rule's
+derivation). Three exact quantities show what happens:
+- the exact recovery is a smooth function of the ratio rather than a step: the log10-ratio span over which it rises
+  from 0.1 to 0.9 has median 1.9 (RRR and CCA) in discrepant cells against exactly 0 in orthogonal cells. The
+  objective's eigenvectors are mixtures of the relevant and nuisance directions, so the top direction already carries
+  part of z before the eigenvalues "cross";
+- at the exact boundary the exact eigenvalues differ from the rule's by a median 60% (RRR), 33% (CCA) and 8% (PCA),
+  because overlapping loadings change the whitened cross-covariance itself, not only its eigenvectors;
+- at the rule's predicted boundary the exact recovery is already about 0.68 to 0.70 (median, just below / just above).
+Normalising by the ceiling contributes too: with overlapping loadings the ceiling (R^2 of z from all of x) is lower,
+so a mixed direction reaches half of it sooner. The rule is not wrong; it assumes orthogonal loadings, and with
+overlap of cosine 0.5 it is conservative by about 0.1 to 0.3 log10 units, occasionally by more than 1.
+
+The 143 category mismatches (rule "never", exact finite: 60 RRR, 83 CCA) are a separate class: all have exact
+boundaries at high ratios (minimum 10^0.47, most near 10^3, where the relevant latent has hundreds of times the
+nuisance variance), 126 of 143 are at p = 20 and 115 at lambda_frac = 1. The relevant latent is too fast to be
+predictable at that horizon, so the encoder is the nuisance's predictive direction; with strong ridge the encoder
+does not whiten the enormous z variance away, and because that direction overlaps z's loading it carries z. The
+random-subspace 95th percentile at these boundaries has median 0.999 (minimum 0.58): this "recovery" is not
+distinguishable from chance and is not predictive recovery.
+
+**Reading 3, noise and ridge (expected: they move both boundaries and the rule must track them).** Confirmed: with
+ridge and noise included the rule is exact in the orthogonal designs at every noise and ridge level
+(`fig_a36_noise_ridge.png`). The A35 form (no ridge, unit noise) is off by more than 0.1 log10 units in 401 of the
+orthogonal RRR cells and 637 of the CCA cells (up to 0.93 and 3.0 log10 units; category agreement 98.5% and 92%), all
+at noise 0.25 or 4 or lambda_frac 1; at noise 1 with little ridge it equals the full rule. At A35's own settings (noise
+1, lambda_frac 1e-3) the omitted terms therefore cannot explain A35's poor agreement near the boundary; the
+remaining candidates are A35's cosine-0.5 loadings (which lower the boundary by about 0.1 to 0.2 log10 units here)
+and finite-sample estimation (A37).
+
+**Phase diagrams** (`fig_a36_phase_*.png`; reference slice one nuisance of time constant 500, orthogonal, k = 1,
+p = 20, noise 1, lambda_frac 0.01). The RRR boundary rises with horizon and falls with the relevant time constant: for
+time constant 20 it is 10^0.03 at h = 1, 10^0.55 at h = 16, 10^2.45 at h = 64 and "never" at h = 128; for time
+constant 2 it is "never" from h = 16; for 320 it stays at or below 10^0.10. CCA's boundaries are higher and its
+"never" region larger (time constant 20, h = 8: 10^1.22 against 10^0.26), because its eigenvalue for z is bounded by
+rho_z^h however large z's variance. PCA's boundary is the variance tie (ratio 1 with one nuisance, 1/3 with three).
+Across the whole grid no method recovers the relevant latent below a ratio of 10^-0.84 (about 0.14) in the
+population, for any rank that does not already include every latent.
+
+**Nuisance recovery at the boundary** (`table_a36_nuisance_at_boundary.csv`). With one nuisance and k = 1 the
+nuisance's recovery drops when z enters (median 0.86 just below to 0.49 RRR, 0.27 CCA, 0.28 PCA just above; 1 to 0
+in orthogonal cells). With three nuisances, z mainly displaces the 300-step nuisance (RRR median 0.44 to 0.06), the
+2,000-step nuisance is mostly kept (0.76 to 0.60) and the 50-step nuisance is essentially never in the encoder
+(0.009).
+
+**Chance.** The boundaries are defined by the 0.5 crossing, as specified. At 39% (RRR) and 37% (CCA) of the
+non-trivial finite boundaries at p = 20 (16% at p = 100), the random-subspace 95th percentile at the boundary is
+itself >= 0.5, because those boundaries are at ratios where z dominates the variance. There the full "recovered"
+criterion (>= 0.5 and above chance) is not met at the boundary, and the boundary is better read as "where the
+objective starts to prefer z" than as recovery beyond chance.
+
+**Expected versus surprising.** Expected: exact agreement in the orthogonal case and disagreement with non-orthogonal
+loadings. Not as expected: k > 1 by itself produces no disagreement (eigenvectors only mix when loadings overlap),
+and non-orthogonality almost always makes recovery *easier* than the rule predicts, not harder. The category-mismatch
+class (incidental "recovery" of a dominant, unpredictable latent under strong ridge) was not anticipated.
+
+**Limitations.** Population only, isotropic white noise, diagonal dynamics. The random "other" loadings are a single
+fixed draw per (p, design), so the size of their effect is one realisation. The 0.5 threshold on a smooth recovery
+curve makes the non-orthogonal boundary partly a matter of definition (the transition is 1 to 2 log10 units wide).
