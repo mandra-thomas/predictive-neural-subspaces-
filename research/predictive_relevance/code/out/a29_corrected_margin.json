@@ -1,0 +1,18 @@
+{
+  "n_cells": 176,
+  "check_reproduces_a29_margin_maxabsdiff": 8.072380511728579,
+  "median_R2lam_pseudo_corrected": 0.0785963824993014,
+  "median_log_overstatement": 2.5434296047880363,
+  "cells_positive_a29": 38,
+  "cells_positive_corrected": 8,
+  "spearman_a29": 0.06672903367818622,
+  "spearman_a29_ci": [
+    -0.2860668081248475,
+    0.43178620464927214
+  ],
+  "spearman_corrected": 0.1022143957737178,
+  "spearman_corrected_ci": [
+    -0.23123374167863606,
+    0.46445644389573415
+  ]
+}
