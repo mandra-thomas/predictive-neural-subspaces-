@@ -122,7 +122,30 @@ predictive information), intermittent relevance, and nonstationary nuisances (sw
 loadings, random-walk drift). The analysis separates failures of the rule (exact solution and rule disagree) from
 failures of prediction (the exact solution does not recover the latent).
 
-\pending{A39. No result note at the time of writing.}
+\emph{Result (A39; 266 cells, population exact or windowed).} Where the latents stay independent with orthogonal
+loadings, the rule held exactly, including under intermittent relevance, switching time constants and random-walk
+nuisance once windowed variances and autocorrelations are used (0 of 42 cells differ). This follows from the
+block-diagonal covariance and is not a discovery; intermittency acts only through the effective variance (the boundary
+rises by $\log_{10}(1/0.3) = 0.51$). The rule failed in 105 of 266 cells, but most disagreements (2{,}030 of 2{,}071
+grid points) were of one kind: the rule said ``not recovered'' while normalised recovery said ``recovered''. In 803 of
+these, the relevant latent's $R^2$ from all of $\bm x$ was below 0.05, so the encoder captured most of a negligible
+amount of information. This exposes a limit of the normalised metric rather than a success of the objective, and it
+is the simulation counterpart of the identifiability problem of Section~\ref{sec:identifiability}: with nearly parallel
+loadings (cosine 0.9), correlated innovations, or a relevant latent driven by the slow nuisance, capturing the nuisance
+captures most of what is linearly knowable about the relevant latent. Five phenomena absent from the independent model
+were found: \emph{recovery without identifiability} (as just described); \emph{non-monotone recovery} in the variance
+ratio with correlated latents (recovered when the relevant latent is weak, through its correlation with the nuisance,
+lost at intermediate ratios, recovered again above the rule's boundary); \emph{inherited predictability} (a relevant
+latent driven by a slow nuisance, with 50\% or more of its variance nuisance-driven, is recovered at every ratio by
+every method, PCA included, because it largely is the nuisance); \emph{recovery through a downstream observable} (a
+low-variance latent that drives a high-variance observed latent is recovered via that latent, by PCA too, so a rule
+based on its own variance is pessimistic by more than two orders of magnitude when it explains 90\% of the observed
+latent); and \emph{dimension inflation} (a nuisance whose loading rotates over the analysis window occupies two encoder
+dimensions, so the rule is too optimistic by up to 2.3 $\log_{10}$ units at rank 2). Non-orthogonal loadings at cosine
+0.6 made transitions gradual and shifted boundaries by $-0.15$ at rank 1 and $+0.2$ to $+0.3$ at rank 2. Of these,
+the rotating loading is the one that matters most for the recordings, whose session-time mode is carried by
+non-reproducible sets of units (Section~\ref{sec:sessionmode}): a nonstationary nuisance can cost more rank than its
+eigenvalue count suggests. The study used one base model ($p = 60$, unit noise) and one fast relevant latent.
 
 \paragraph{Nuisance-aware and alternative objectives (A40).} Residualising on a proxy of the nuisance of varying
 quality and contamination, conditional (partial) RRR, partial whitening, PCA followed by RRR, innovations
@@ -131,7 +154,47 @@ claimed for any of these; each corresponds to an existing method (covariate adju
 prewhitening, differencing, supervised or multi-task RRR \citep{kobak2016}, preferential subspace identification
 \citep{sani2021,sani2024}). The question is when each helps and when adjustment also removes the relevant signal.
 
-\pending{A40. No result note at the time of writing.}
+\emph{Result (A40; one slow nuisance with time constant 500 and variance 2, relevant time constant 20, $h = 4$,
+$k = 1$, $p = 60$; population exact with finite-sample checks at $N = 20{,}000$).} The exact RRR boundary was a
+variance ratio of $10^{0.128} = 1.34$, which is the closed-form value of Corollary~\ref{cor:boundary} for these
+parameters (an independent check of the derivation). Table~\ref{tab:a40} gives the other boundaries. Among
+unsupervised variants, partial whitening and PCA-then-RRR did not help, CCA was worse (Section~\ref{sec:a35}), and
+innovations (prewhitened) inputs helped by 0.06 $\log_{10}$ units. First differences moved the population boundary down
+by 2.8 $\log_{10}$ units, because differencing suppresses a slow nuisance far more than a faster latent, but the gain
+did not survive finite samples: at $N = 20{,}000$ the differenced encoder recovered the relevant latent in 0 of 20 seeds
+at ratios 0.01, 0.1 and 1, although the population optimum recovered it at all three, because the differenced lagged
+covariances of the latent were below the sampling noise. This is failure mode (2) in its clearest form. Every large
+gain required privileged information. Residualising on a same-time proxy of the nuisance helped in proportion to the
+proxy's quality, steeply only near perfect quality (boundary $-1.41$ at correlation 0.9 with the nuisance, $-3.33$ at
+0.99); conditioning only the input on the proxy gained less. A proxy contaminated by the relevant latent removed part of
+it at high ratios (recovery 0.67 to 0.74 at ratio 10 with contamination 0.5) but, more importantly, acted as a noisy
+label at low ratios: the adjusted features then carried information about the relevant latent through the proxy
+itself, which would look like successful recovery in an analysis that adjusts for a contaminated movement measure.
+Supervision by labels of the relevant latent acted as a threshold: label weights of 0.01 and 0.1 moved the boundary by
+at most 0.07, a weight of 1 recovered the latent at every ratio, and at finite $N$ regressing the latent on activity
+from the labelled points alone did as well as or better than the combined objective. All of these are known
+consequences of partial covariance, prewhitening, differencing and supervised reduced-rank regression; the
+contribution is their quantification in one model.
+
+\begin{table}[t]
+  \caption{A40: population boundary variance ratio ($\log_{10}$, relevant over nuisance; lower is better) for one
+  configuration (Section~\ref{sec:full-study}). Proxy rows assume an uncontaminated same-time proxy with the stated
+  correlation with the nuisance. Source: \texttt{METHODS\_STUDY.md}, A40 result note; \texttt{results\_sim/a40/}.}
+  \label{tab:a40}
+  \centering\small
+  \begin{tabular}{lc@{\hspace{2.5em}}lc}
+    \toprule
+    Unsupervised & Boundary & Residualised on a proxy (quality) & Boundary \\
+    \midrule
+    RRR & 0.128 & 0.3 & 0.022 \\
+    PCA then RRR & 0.128 & 0.5 & $-0.184$ \\
+    Partial whitening ($\beta = 0.5$) & 0.179 & 0.7 & $-0.558$ \\
+    CCA & 0.322 & 0.9 & $-1.413$ \\
+    Innovations input & 0.070 & 0.99 & $-3.327$ \\
+    First differences (population only) & $-2.714$ & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Empirically calibrated planting (A41).} A pseudo-session prior is planted along a random loading into each
 real registered session at variance shares from 0.05\% to 10\%, and the registered pipeline is rerun unchanged. The

@@ -211,7 +211,9 @@ Slow choice-bias variables can be produced without any history representation, b
 \citep{musall2019,stringer2019,cowley2020,ashwood2022}. Four analyses address this; adjustment results must be read
 with one caveat in mind: if a history signal is expressed partly through movement (a mouse that expects the left side
 may prepare to move), then removing movement removes signal, so attenuation after adjustment does not distinguish a
-confound from a mediated history signal.
+confound from a mediated history signal. The simulation study quantifies both sides of this in a linear model
+(A40, Section~\ref{sec:full-study}): a nuisance measurement contaminated by the relevant latent removes part of it when
+used for adjustment, and, used in the other direction, can carry the relevant latent into the adjusted data.
 
 \paragraph{Wheel movement and reaction time (A24).} Partialling out pre-stimulus wheel speed, wheel speed in the 2\,s
 before that, and the previous trial's log reaction time inside each training fold left $J_0$ at $+0.088$ (11 of 12

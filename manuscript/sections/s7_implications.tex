@@ -23,8 +23,12 @@ know in advance, which is why the registered design failed. The remedies that th
 assumption: whitening assumes that variance is not informative; nuisance adjustment assumes a measured proxy that is
 not contaminated by the relevant latent; pooling across environments assumes that the relevant structure is shared and
 the nuisance is not, and that observation coordinates are aligned; supervision assumes the relevant variable is known.
-Which of these help, and by how much, is the subject of the pending simulation study; we do not assume that any of them
-does. The corresponding hypotheses for nonlinear self-supervised learning, contrastive predictive coding
+In the one configuration studied so far (A40, Section~\ref{sec:full-study}), no unsupervised variant moved the
+recovery boundary by more than 0.06 $\log_{10}$ units in a way that survived 20{,}000 samples; differencing helped
+greatly in the population and not at all in finite samples; and every large gain needed privileged information, a
+near-perfect nuisance measurement or labels of the relevant variable, with a contaminated nuisance measurement partly
+acting as a label. Whether pooling across environments or multiple horizons help is still pending; we do not assume
+that they do. The corresponding hypotheses for nonlinear self-supervised learning, contrastive predictive coding
 \citep{vandenoord2018} and world models \citep{ha2018}, are that the same competition operates whenever the loss is a
 sum over predicted dimensions or an information measure dominated by high-information nuisance. Studies of model-based
 reinforcement learning with visual distractors report, empirically, that world models trained to predict observations
