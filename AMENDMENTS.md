@@ -3162,8 +3162,8 @@ percentile at three consecutive ranks.
 - But it predicts entry in 8 prior sessions (5 stimulus-memory sessions) where none happens.
 - The registered margin is therefore optimistic about *whether* a signal enters and roughly right about *where* when
   it does.
-- The "within 3 ranks" criterion counts sessions where both d* and d_obs are censored at 21: 6 of the 8 such
-  sessions for the prior. The rule did not anticipate how strongly double censoring would drive it.
+- The "within 3 ranks" criterion counts sessions where both d* and d_obs are censored at 21: for the prior, 6 of its 8
+  within-3 agreements are such sessions. The rule did not anticipate how strongly double censoring would drive it.
 
 **Post hoc secondary: decodability-corrected margin** (specified before these outputs were read; see the entry
 above).
