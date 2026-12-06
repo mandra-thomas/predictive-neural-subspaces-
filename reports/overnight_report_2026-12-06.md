@@ -401,8 +401,10 @@ objective-level question)? Does the learned encoder reach the optimum (a finite-
 
   $$N^* \approx \frac{2p}{\lambda_z},$$
 
-  where $\lambda_z$ is z's eigenvalue in the whitened objective. The product $N^*\lambda_z/p$ stays between 1.7 and
-  2.1 across 10 settings. This behaves like a spiked random-matrix detection threshold, and it explains why N_eff
+  where $\lambda_z$ is z's eigenvalue in the whitened objective. The product $N^*\lambda_z/p$ is 1.7 to 2.1 in the
+  weak-latent settings with the default ridge. Across all committed settings it ranges more widely: 0.96 under
+  strong ridge, and 3.0 to 3.3 at the larger variance ratio 0.67 (`table_a37_threshold.csv`; the reproducibility
+  review caught the omission). This behaves like a spiked random-matrix detection threshold, and it explains why N_eff
   orders the cases wrongly: a slower latent has fewer effective samples but a larger eigenvalue. It was fitted post
   hoc.
   - The mathematical-ML review points out that it follows from known spiked random-matrix results (for example
@@ -502,7 +504,8 @@ This is the simulation result most directly about the neuroscience.
 
 - *Recovery strength.* The registered 30 s subspace detects a planted latent in at least half the sessions from about
   1% planted share. In the units of the variance budget, that is a median of 1.55%.
-- *The real prior is far below that.* Its median is 0.19% to 0.21%, a factor of 5 to 8 below majority detection.
+- *The real prior is far below that.* Its median is 0.19% to 0.21%. In like-for-like budget units that is about 8 times below majority detection (1.55%
+  against 0.19%); against the 1% planted share it is about 5 times.
   Some detection starts earlier: 6 of 16 sessions at 0.5% planted share, about 2.5 times the prior's share. A planted
   latent of the prior's own size is detected at the null rate (0 to 1 of 16 sessions).
 - *Decoded from its own planted direction,* the same latent is detected in 15 to 16 of 16 sessions. So the decoder,
@@ -587,7 +590,7 @@ not aligned across sessions.
   expectation is not valid, because that expectation assumes a weak latent and the simulated methods are not the
   analysed objective (mathematical-ML review).
 - *The prior is too small to be found.* A prior-sized latent planted into real activity is found by the registered
-  30 s subspace at the null rate, and the real prior is 5 to 8 times below the recovery strength (A41). This was the
+  30 s subspace at the null rate, and the real prior is about 8 times below the recovery strength in like-for-like units (A41). This was the
   variance budget's qualitative claim, and A41 gives it a number. But PCA and the 0.5 s subspace do no better, so
   temporal prediction specifically is not isolated as the cause.
 - *Slow states.* Nonstationary or lapse-acting slow states do not produce the history association at A23's detrend
@@ -799,7 +802,7 @@ nuisances look most promising.
 
 **Suggested changes to `CLAIMS.md`,** not made:
 
-- *Claim 4:* add that A41 makes the budget quantitative for the P2 null (real prior 5 to 8 times below recovery
+- *Claim 4:* add that A41 makes the budget quantitative for the P2 null (real prior about 8 times below recovery
   strength), while A29 stage 2 shows the margin does not predict entry rank.
 - *Claim 5:* add A32, A44 and A33. The mode reproduces across sortings; the amplitude finding does not; the status
   moves from "leans towards a recording contribution" to "origin open".
