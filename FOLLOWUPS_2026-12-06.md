@@ -635,3 +635,178 @@ project's rule failures in the covariance structure.
 
 Not run, as specified. Each item is deferred for the reason given in its specification (data not on PACE, a
 validated GLM-HMM, a two-probe census and download, or a matching rule still to be decided).
+
+---
+
+# Second round (specified 2026-12-06, evening, before any second-round run)
+
+Requested by the coordinating session after the first round's results. Same discipline: everything below was written
+and committed before any of these runs started. Local smoke checks only touched code paths (one planted half-session
+decode with a duplicated pseudo target, the pool file layout), and only output keys were inspected. Four experiments:
+
+- **FU-A2, finer history-encoder grid.** Resolve FU-A's one-step difference between the history-window and the
+  instantaneous encoder with a finer share grid and three times as many plants.
+- **FU-B2, the half-session horizon advantage.** Find out why half-sessions showed a 30 s advantage (FU-B) that A41's
+  full sessions did not: session length, the share definition, or the 30 s subspace's higher false-positive rate.
+- **FU-PSID, preferential subspace identification.** The authors' implementation, unsupervised and supervised, on
+  the 16 sessions, after validation on simulated data.
+- **FU-D1, previous-trial covariates.** Does the history association (claim 8b) survive adjustment for the previous
+  trial's events?
+
+A *plant-level detection count* below is, for one session, the number of individual plants (over all positive shares)
+whose decoding exceeds the null 95th percentile. It uses every plant, where FU-A's count used only the per-share
+majority, so it is more sensitive. *Null-rate matching* means: for each method separately, the threshold on the per-cell
+null p value (1 + number of null scores at or above the real score, over 51) is lowered to the largest attainable value
+at which the share-0 decodings exceed it at most 5% of the time; detection is then recomputed with that threshold. This
+removes differences between methods' false-positive rates (FU-A and FU-B saw 4% to 15%).
+
+## FU-A2: finer planted-share grid for the history encoders
+
+**Design.** Identical to FU-A: same script functions (`scripts/75_fu_history.py`, driven by
+`scripts/78_fu_history_fine.py`), folds, encoders, decoders and FU-A's alpha tables. Only the grid changes:
+- planted shares 0, 0.1%, 0.2%, 0.3%, 0.5%, 0.7% and 1% of the total square-root-count variance;
+- 9 plants per share: A41's seeding extended, so plants 0 to 2 are FU-A's and A41's plants and 3 to 8 are new;
+- majority detection in a session = at least 5 of 9 plants;
+- recovery strength = smallest share with majority detection in at least 8 of 16 sessions.
+No real-target decoding (FU-A did it). FU-A2 is not independent of FU-A: it shares 3 of 9 plants and 4 of 6 shares. It
+refines FU-A's estimate rather than replicating it.
+
+**Rules.**
+1. Null calibration: share-0 exceedance over 144 decodings (16 sessions × 9 plant latents) above 0.15 flags a method
+   as miscalibrated.
+2. **Primary**: history-window RRR against instantaneous RRR, 30 s, rank 5. Per session, the plant-level detection
+   count over the 6 positive shares (0 to 54); one-sided Wilcoxon signed-rank (history minus instantaneous).
+   - "History lowers the share needed" if the history encoder's recovery strength is at least one step lower on the
+     fine grid **and** p < 0.05.
+   - "History does not help" if it is not lower **and** p ≥ 0.05.
+   - "Inconclusive" otherwise.
+3. Secondary: the same rule after null-rate matching (the "matched reading"). If the primary reading is "lowers" and
+   the matched reading is not, the advantage is attributed to the history encoder's higher false-positive rate.
+4. Secondary: every other encoder against instantaneous RRR at the same horizon and rank, same rule (nominal p values).
+
+## FU-B2: why half-sessions showed a 30 s advantage and full sessions did not
+
+**Design** (`scripts/79_fu_b2_horizon.py`). The registered pipeline (`fit_session_fast`) is refitted on every planted
+copy, and the plant is decoded from the 30 s and 0.5 s RRR subspaces and PCA (rank 5) with the registered decoder,
+against A41's 50 pseudo-priors. Three planting conditions:
+- *full_raw*: full sessions, A41's planting (Gaussian loading in square-root-count coordinates, share of the raw
+  variance). Plants 0 to 2 are A41's exactly (checked in the smoke test: same pseudo-priors and loadings).
+- *full_z*: full sessions, FU-B's planting (Gaussian loading in z-scored coordinates, share of the z-scored variance).
+- *half_z*: each registered half-session separately, FU-B's planting (new random loadings).
+
+6 plants per share (pseudo-priors from A41's seeding extended to plants 0 to 5); shares 0, 0.2%, 0.5%, 1%, 2% and 5%.
+Majority = at least 4 of 6 plants; recovery strength = majority in at least half of the units (8 of 16 sessions, or 16
+of 32 halves).
+
+**Rules.**
+1. Per condition, "horizon-specific advantage" if the 30 s subspace's recovery strength is at least one grid step
+   below the 0.5 s subspace's **and** a one-sided Wilcoxon on the per-session plant-level detection counts (30 s
+   minus 0.5 s; halves summed within session) has p < 0.05. Computed with the standard thresholds and again after
+   null-rate matching.
+2. Attribution, fixed now:
+   - advantage in half_z but not in full_z: "session length (halving) is necessary for the advantage";
+   - advantage in full_z but not in full_raw: "the share definition and loading coordinates produce it";
+   - advantage under standard thresholds but not after matching, in any condition: "the null-rate difference
+     accounts for it in that condition";
+   - advantage in all three: "A41's no-advantage reading does not reproduce with 6 plants and the plant-level
+     statistic";
+   - advantage in none: "FU-B's half-session result does not reproduce".
+   Several readings can hold at once; all that hold are reported.
+3. Reproduction check: for full_raw plants 0 to 2 at 0.5%, 1%, 2% and 5%, the exceedance decisions of the 30 s
+   subspace must agree with A41's `plant_cells.csv` in at least 95% of cells. If not, comparisons with A41 are not read.
+
+## FU-PSID: preferential subspace identification
+
+**Implementation.** The `PSID` package (Sani, Pesaran and Shanechi 2021), version 1.2.6 from PyPI, is installed into a
+private directory of the PACE checkout (`.pylib/`, 50 KB, `--no-deps`; its dependencies are already in the venv).
+Script `scripts/80_fu_psid.py`. Filtered states x(t|t) come from a vectorised steady-state Kalman filter of the
+identified model, which is checked against PSID's own filter (V0). PSID's workspace-reuse option is **not** used
+across targets: it decides reuse by sample counts and the first sample only, so it would silently reuse one target's
+projections for another (the pseudo-priors all start at 0.5).
+
+**Validation on simulated linear dynamical systems (part `validate`), all fixed now.**
+- *V0*: the vectorised filter equals PSID's `LSSM.kalman` (largest absolute difference of filtered states below 1e-6).
+- *V1, identification*: three AR(1) latents (time constants 5, 20 and 200 bins, unit variances), 30 units,
+  orthonormal loadings, unit noise, 8,000 bins; unsupervised PSID with 3 states and 5 block rows. Pass if, over 5
+  seeds, the median of the largest error of the sorted identified eigenvalues of A is at most 0.05.
+- *V2, prioritisation*: a weak z (variance 0.05, time constant 50) with a strong slow nuisance (variance 2, time
+  constant 500), 30 units, 8,000 training bins and an independent 8,000-bin test trajectory. Supervised PSID (2
+  states, 1 relevant): the held-out R² of a ridge decoder of z from the filtered states must reach at least 0.7 of a
+  history ceiling (ridge from the stacked last 20 bins of activity) in at least 4 of 5 seeds. The unsupervised
+  one-state model's R² is reported beside it.
+- *V3, null behaviour*: the target is an AR(1) process (time constant 50) independent of the activity; supervised
+  PSID's held-out R² must be at most 0.02 in at least 4 of 5 seeds.
+
+**The real-data runs are read only if V0 to V3 all pass.** The session jobs depend on the validation job succeeding.
+
+**Real-data design (part `session`).**
+- FU-A's folds: protected interval, training bins outside it (as two segments), per-fold z-scoring, FU-A's
+  pre-stimulus anchors.
+- PSID with 5 block rows (2.5 s past and future) and 5 states (the registered rank).
+- *Unsupervised PSID* (no relevant states): one fit per fold, every target decoded from the same states.
+- *Supervised PSID* (1 relevant state of 5): one fit per fold **and per target column**, with the target mapped to
+  bins. Every pseudo-session target therefore gets its own refit, and the null includes the overfitting of the
+  supervised stage.
+- Features: the 5 filtered states at the anchor (primary), and the relevant state alone (secondary, supervised only).
+  The registered ridge decoder is pooled over folds.
+- Targets: A41's plants 0 to 2 at shares 0, 0.2%, 0.5%, 1%, 2% and 5% (50 A41 null pseudo-priors); then the real prior
+  against 200 pseudo-sessions (FU-A's null seeds, so the null draws match FU-A's).
+- Fits that fail numerically are counted and reported; their folds are skipped.
+
+**Rules.**
+1. Null calibration per method (share 0, 48 decodings): above 0.15 is "miscalibrated".
+2. Recovery strength: majority (at least 2 of 3 plants) in at least 8 of 16 sessions.
+3. **Positive control (primary 1).** Supervised PSID (5 states) against FU-A's instantaneous RRR at 30 s, rank 5. The
+   comparison uses the same plants, shares and folds: FU-A's stored cells, a deterministic computation on identical
+   inputs. Per-session plant-level detection count over the 5 positive shares; one-sided Wilcoxon.
+   - "More sensitive than instantaneous RRR" if the recovery strength is at least one step lower **and** p < 0.05.
+   - "Not more sensitive" if neither holds.
+   - "Inconclusive" otherwise.
+   Unsupervised PSID gets the same comparison (secondary).
+4. **Real prior (primary 2).** Per method: corrected R² per session, averaged within mouse, one-sided Wilcoxon over the
+   13 mice. "Detected" if p < 0.05.
+   **Interpretation fixed now:** supervised PSID is a supervised decoder with a dynamical bottleneck. A detection means
+   that 2.5 s of activity history carries prior-correlated information, which past stimulus responses alone could
+   supply. It is not evidence for a represented belief, nor about predictive subspaces.
+
+## FU-D1: previous-trial events as covariates for the history association
+
+**Feasibility.** The pool data needed (`data_pool/interim`, `meta`, `movement`; 173 MB) fit the storage budget, and the
+existing A30 machinery (`pns.followups.j0_versions`) takes arbitrary covariates. So FU-D item 1 is run now. Items 2 to 5
+stay deferred for the reasons given in FU-D.
+
+**Design** (`scripts/81_fu_d1_prevtrial.py`). Every pool pair (456 pairs, 74 mice, 12 stimulus sequences), A23's seeds
+and pseudo-sessions. J0 is computed on identical trials for four covariate versions:
+- *unadj*: no covariates;
+- *prev*: the previous trial's signed contrast (side × contrast), side, choice, feedback and choice × feedback;
+- *a26*: A26's movement and arousal covariates (which already include the previous trial's log reaction time);
+- *a26_prev*: both.
+
+As in A26 and A30, the covariates enter the per-fold nuisance design that is regressed out of activity and latents
+alike. The same real covariates are used for every pseudo-session latent (previous-trial events are not part of the
+pseudo-generated sequence). A column is used only if finite on at least 90% of the A23 trials.
+
+**Rules.**
+1. **Primary**: version *prev*, A30's sequence-level statistic (rank of J0 against pseudo-sessions, averaged over pairs
+   within mouse and over mice within sequence; one-sided exact sign-flip over the 12 sequences). "The association
+   survives adjustment for previous-trial events" if p < 0.05; otherwise "does not survive".
+2. Secondary: version *a26_prev*, same test; the share of the unadjusted (or A26-adjusted) sequence mean that remains.
+3. **Interpretation fixed now:** the choice-history latent is built from past choices, so the previous choice is its
+   most recent input. Adjusting for previous-trial events therefore removes the one-trial part of the history
+   association by construction.
+   - Survival means the association is carried by older history (or by more than a linear response to last-trial
+     events).
+   - Failure means last-trial events can account for it. That weakens a "history" reading but does not prove
+     carry-over of sensory or motor responses, since the latent itself is dominated by recent trials.
+
+## Second-round jobs (planned)
+
+- FU-A2: 4 array tasks (4 sessions each).
+- FU-B2: 4 array tasks.
+- FU-PSID: 1 validation job, then 8 session tasks (2 sessions each) with `afterok` on it.
+- FU-D1: 4 array tasks.
+- One summary job with `afterany` on all of them.
+
+All jobs run on `coc-cpu` with 16 cores, about 22 jobs in total, within the 50-job user cap. Outputs are summaries and
+per-cell tables only (large tables gzip-compressed); no fitted models are saved. Job IDs and the storage check are
+recorded below after submission.
