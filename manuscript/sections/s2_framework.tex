@@ -280,11 +280,18 @@ correlation; slow feature analysis \citep{wiskott2002} and time-lagged independe
 \citep{molgedey1994,perezhernandez2013} whiten first; dynamical components analysis \citep{clark2019} maximises a
 variance-free predictive information. \citet{boxtiao1977} already noted that the most predictable components of a
 nonstationary series are the slowly wandering ones, and random-walk-like drift produces apparent low-dimensional
-structure in PCA \citep{antognini2018,shinn2023}. Proposition~\ref{prop:eig} and its corollaries are elementary
+structure in PCA \citep{antognini2018,shinn2023}. The observation that ranking directions by variance can discard the
+direction that matters for a downstream variable is old in regression \citep{jolliffe1982}. In subspace system
+identification, the standard algorithms differ by the weighting applied to the past-future projection
+\citep{vanoverschee1995}, and the weighting is what decides which dynamics a reduced-order model keeps, which is the
+system-identification form of the competition analysed here. In molecular kinetics, the slowest processes found by
+lagged, whitened objectives can mask the reaction coordinates of interest, and deflating them has been proposed as a
+remedy \citep{husic2019}. Factor models for high-dimensional time series built from sums of lagged autocovariances
+\citep{lam2012} are close relatives of the unwhitened multi-horizon objective of Section~\ref{sec:variants}. Proposition~\ref{prop:eig} and its corollaries are elementary
 consequences of these results for an orthogonal model; we state them because they make the empirical failure
-quantitative, not because they are new. What we have not found stated in the neuroscience literature is the
-reliability factor of \eqref{eq:mu-rrr} as a reason why a weak task variable is quadratically disadvantaged in
-predictive subspaces, but we make no novelty claim for it. The finite-sample question, whether an eigenvector carrying
+quantitative, not because they are new. The canonical-correlation version of the entry condition corresponds to the ordering in the
+Gaussian information bottleneck, in which each canonical dimension enters the optimal
+representation at a critical value of the trade-off parameter \citep{chechik2005}; we have not done the literature search needed to say whether the reliability-weighted RRR form \eqref{eq:mu-rrr} has been stated before, and make no claim either way. The finite-sample question, whether an eigenvector carrying
 a weak signal is estimated at all, has a well-developed random-matrix theory for sample covariance matrices
 \citep{baik2005} and, with a similar phase transition, for sample canonical correlations \citep{bao2019}; we do not derive the analogue for lagged reduced-rank regression of a time series and treat it numerically
 (Section~\ref{sec:simulation}).
