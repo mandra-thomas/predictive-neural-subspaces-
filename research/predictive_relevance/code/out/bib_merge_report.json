@@ -1,0 +1,71 @@
+{
+ "duplicates": [
+  {
+   "kept": "lam2011estimation",
+   "dropped": "lam2011estimation",
+   "from": "02_finite_sample_rmt.bib"
+  },
+  {
+   "kept": "lam2012factor",
+   "dropped": "lam2012factor",
+   "from": "02_finite_sample_rmt.bib"
+  },
+  {
+   "kept": "zhang2021learning",
+   "dropped": "zhang2021learning",
+   "from": "05_rl_identifiability.bib"
+  },
+  {
+   "kept": "wang2022denoised",
+   "dropped": "wang2022denoised",
+   "from": "05_rl_identifiability.bib"
+  },
+  {
+   "kept": "molgedey1994separation",
+   "dropped": "molgedey1994separation",
+   "from": "05_rl_identifiability.bib"
+  },
+  {
+   "kept": "sani2021modeling",
+   "dropped": "sani2021modeling",
+   "from": "06_neuroscience_methods.bib"
+  },
+  {
+   "kept": "clark2019unsupervised",
+   "dropped": "clark2019unsupervised",
+   "from": "06_neuroscience_methods.bib"
+  },
+  {
+   "kept": "tong1991indeterminacy",
+   "dropped": "tong1991indeterminacy",
+   "from": "07_gap_topics.bib"
+  },
+  {
+   "kept": "molgedey1994separation",
+   "dropped": "molgedey1994separation",
+   "from": "07_gap_topics.bib"
+  },
+  {
+   "kept": "belouchrani1997blind",
+   "dropped": "belouchrani1997blind",
+   "from": "07_gap_topics.bib"
+  },
+  {
+   "kept": "pan2022review",
+   "dropped": "pan2022review",
+   "from": "07_gap_topics.bib"
+  },
+  {
+   "kept": "harris2020nonsense",
+   "dropped": "harris2020nonsense",
+   "from": "07_gap_topics.bib"
+  },
+  {
+   "kept": "viering2023shape",
+   "dropped": "viering2023shape",
+   "from": "07_gap_topics.bib"
+  }
+ ],
+ "renamed": [],
+ "n_entries": 230
+}

@@ -7,6 +7,7 @@ what it computes. Small and single-threaded. Writes code/out/explore_extensions.
   E3  nonstationary nuisance: per-window recovery vs recovery at the expected windowed covariance (random-walk drift).
   E4  indirect influence: a low-variance latent driving a high-variance latent; RRR vs PCA.
   E5  finite sample: does a strong slow nuisance (also inside the rank budget) slow the estimation of a weak latent?
+  E6  exact per-window recovery probability under a random-walk nuisance from the Brownian functional (predicts E3).
 """
 from __future__ import annotations
 
@@ -229,8 +230,29 @@ def e5():
     print("E5 finite sample:", json.dumps(out, indent=1))
 
 
+# ------------------------------------------------------------------------------------------------ E6
+def e6():
+    """Exact prediction of E3's per-window recovery probability from the Brownian functional
+    Q = int_0^1 (W - Wbar)^2 = sum_k xi_k^2 / (pi^2 k^2). A window's nuisance variance is V_w = 12 Q x (mean 2), its
+    lag-4 autocovariance ~ V_w (h << T), and rank-1 RRR recovers z iff V_w^2 / (V_w + n) < (v_z rho_z^4)^2 / (v_z + n)."""
+    rng = np.random.default_rng(26)
+    K, M = 400, 400000
+    lam = 1 / (np.pi ** 2 * np.arange(1, K + 1) ** 2)
+    Q = np.full(M, 1 / 6 - lam.sum())
+    for l in lam:
+        Q += l * rng.standard_normal(M) ** 2
+    rz, h, n = np.exp(-1 / 20), 4, 1.0
+    out = {"Q_mean": float(Q.mean()), "Q_sd": float(Q.std())}
+    for vz in (0.6, 1.0, 1.5, 2.5):
+        ez = (vz * rz ** h) ** 2 / (vz + n)
+        vstar = (ez + np.sqrt(ez ** 2 + 4 * ez * n)) / 2
+        out[f"vz={vz}"] = round(float(np.mean(12 * Q < vstar)), 3)
+    RES["E6"] = out
+    print("E6 predicted per-window recovery probability:", json.dumps(out))
+
+
 if __name__ == "__main__":
-    for f in (sys.argv[1:] or ["e1", "e2", "e3", "e4", "e5"]):
+    for f in (sys.argv[1:] or ["e1", "e2", "e3", "e4", "e5", "e6"]):
         globals()[f]()
     OUT.mkdir(exist_ok=True)
     (OUT / "explore_extensions.json").write_text(json.dumps(RES, indent=1, default=float))
