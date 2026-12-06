@@ -45,7 +45,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A22, note 15 | Section 5.2, Appendix D |
 | A23 | Section 5.2, Appendix D |
 | A24 (swap, wheel/RT), A26, A27, A28, A34 | Sections 5.2 and 5.3, Appendix D |
-| A25 and addendum, A32, A44, A33 (pending) | Section 5.4, Appendix E |
+| A25 and addendum, A32, A44, A33 | Section 5.4, Appendix E |
 | A29 stage 1, stage 2 | Section 5.1 |
 | A30 (pending), A31 | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
@@ -110,8 +110,8 @@ Interpretation:
 - A40 and A39 rest on one base configuration each (k = 1 or 2, p = 60, unit noise); generality across configurations is
   not established.
 - That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; the A42 pilot (one untuned recipe, one data seed) found networks lost a weak latent that RRR recovered, which cannot be generalised.
-- That the session-time mode is a recording artifact, or neural: unresolved (A25 leans recording; A32 and A44 fit both;
-  A33 pending).
+- That the session-time mode is a recording artifact, or neural: unresolved (A25 leaned recording but its amplitude finding did not reproduce in the original sorting, A33;
+  the mode itself reproduces across sortings; A32 and A44 fit both recording settling and saturating neural processes).
 - That the J0 association reflects the animal's own history: not established (fails the pre-specified swap null in A24 and, with many donors, in A31;
   A31 shows only a small post hoc lean in 8 many-donor sequences); that it is not movement: partly (halved by A26; A30 pending); mechanism: unsupported.
 - Belief vs memory: not decidable with this design (structural non-identifiability).
@@ -124,7 +124,7 @@ Interpretation:
 | (A29 stage 2 incorporated about 07:40) | 5.1 |
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | (A31 incorporated about 07:05) | 5.2, Appendix D |
-| A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
+| (A33 incorporated about 07:55) | 5.4, Appendix E.3 |
 | (methods study complete; A42 incorporated about 07:45) | 6.4, 7, 8 |
 | (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25; A43 about 07:30) | 5.1, 6.4, 7, 8 |
 
@@ -217,9 +217,9 @@ also forces deciding which paper owns the mathematical framework (probably the m
 citing it).
 
 **(iv) A revised neuroscience-centred manuscript, if outstanding empirical analyses reveal a substantial new result.**
-The pending empirical analyses (A30, A33) are mostly controls; none is designed to produce a
-new positive neuroscience finding. A31 has now reported "not detected" for a mouse-specific component (with only a small post hoc lean), so the remaining candidate is
-A33 (if the mode does not reproduce in the original sorting, that points to the recording). It would not make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
+The only pending empirical analysis (A30) is a control; it is not designed to produce a
+new positive neuroscience finding. A31 has now reported "not detected" for a mouse-specific component (with only a small post hoc lean), and A33 found that the mode reproduces in the original sorting while the amplitude finding does not, which leaves the origin of the mode open.
+None of this makes the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
 likely outcome.
 
 **Overall:** today, (i) is the honest fit; (ii)/(iii) have become more plausible with A36 to A41 and A43 (summarised above) but depend on generality across configurations (each part used one or a few base configurations) and on a literature check

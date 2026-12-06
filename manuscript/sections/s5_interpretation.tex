@@ -370,7 +370,8 @@ the stable subset decoded elapsed time worse than random subsets of the same siz
 30\,s subspace); unit count accounted for about half of the drop. Random subsets of rate-stable units decoded as well
 as random units, whereas amplitude-stable units decoded worse even when there were more of them. The pre-specified
 4-of-5 rule was not met, so the formal reading is ``mixed''; four sessions are informative. Amplitude can change for
-physiological reasons, so this leans towards, but does not establish, a recording contribution.
+physiological reasons, so this leans towards, but does not establish, a recording contribution; and it did not
+reproduce in the original spike sorting (A33, below).
 
 \paragraph{It stops drifting after the task (A32), but had mostly stopped before (A44).} In 14 sessions with a
 spontaneous period recorded 1 to 2\,min after the task (5 to 10\,min long), the mode's slope at rest was $-0.003$ task
@@ -418,9 +419,24 @@ saturated by the end of the session, with at most a small change at the task bou
 insertion, which is typically fastest early and slows, fits it; so do saturating neural processes such as satiety or
 fatigue. Task-driven learning would be expected to advance with trials rather than with time, which A44 does not find,
 though trial count and time are nearly collinear except for changes of pace. A44 removes the argument against a
-recording cause that A32 had seemed to supply, while A25 still leans towards a recording contribution. The origin of
-the mode remains unresolved. A33 asks whether the mode and its concentration in amplitude-unstable units reproduce in
-the original (pre-2024) spike sorting of the same recordings; agreement would show robustness to the sorting version,
-not that the mode is neural.
+recording cause that A32 had seemed to supply.
 
-\pending{A33 (session-time mode in the original spike sorting). No result note exists at the time of writing.}
+\paragraph{The original spike sorting (A33).} A true re-sort with a different algorithm was not feasible (it needs the
+raw 30\,kHz data and a GPU), so A33 repeated the analysis on IBL's original pykilosort output of the same recordings
+(revision 2024-03-12), which has fewer good units (median 37 against 49 per session; 15 of 16 sessions, DY\_014 having
+no good original-sort MOs units). By the pre-specified rule the mode \emph{reproduces}: the correlation between the two
+sortings' slow-mode time courses had a median of 0.976 (range 0.82 to 0.995; at least 0.9 in 14 of 15 sessions), and
+elapsed-time $R^2$ from the 30\,s subspace was 0.85 against 0.91, consistent with fewer units. This shows robustness to
+the sorting version, as the multi-unit refit (A13) had already implied; it does not show that the mode is neural. The
+amplitude finding \emph{did not reproduce}: in the 5 sessions informative in the original sort, the amplitude-stable
+subset fell below the median of random same-size subsets in 3 (sign test $p = 0.5$). It recurred in the two sessions
+informative in both sortings and reversed in two newly informative ones, including the largest (123 units). Because the
+amplitude classification depends on each sorting's units, the two tests are not on the same units.
+
+\paragraph{Where this leaves the mode.} The mode is robust to sorting version and to sorting altogether (multi-unit
+activity); it advances with time, decelerates during the session and has largely stopped by the end of the task; it is
+not explained by the measured covariates; and the evidence that it lives in amplitude-unstable units, which had leaned
+towards a recording contribution, is weaker than it looked. Recording settling after insertion and saturating neural
+processes (satiety, fatigue) both fit; the origin of the mode remains open. For the methodological argument this
+uncertainty does not matter: whatever its origin, the mode is the competitor that takes the predictive subspaces. For a
+neuroscience reading of the long-horizon subspaces it matters a great deal.
