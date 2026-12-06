@@ -3134,7 +3134,7 @@ secondary, added because of a critique of the predictor, not because of any stag
 **Script.** `scripts/73_a29s2_corrected.py` writes `results/a29/stage2_corrected.csv` and
 `stage2_corrected.json`. It reads stage 2's per-rank files and does no refitting.
 
-## A29 stage 2 result note (2026-12-06 ~07:45; after `57_budget_A29_stage2.py --stage run` and `--stage analyse`, then the post hoc `73_a29s2_corrected.py`)
+## A29 stage 2 result note (2026-12-06 ~07:30; after `57_budget_A29_stage2.py --stage run` and `--stage analyse`, then the post hoc `73_a29s2_corrected.py`)
 
 **What ran.** All 16 sessions × ranks 1 to 20: 320 fits, 0 errors. Outputs:
 - registered: `results/a29/stage2/` (one JSON per session and rank), `stage2.csv`, `stage2.json`;
