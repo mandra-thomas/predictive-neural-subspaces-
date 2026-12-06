@@ -2811,6 +2811,8 @@ registered `fit_session` at d = 5. Measures:
   informative), the amplitude-stable subset is below the random draws' median, and the sign test over sessions has
   p < 0.05.
 - Otherwise "does not reproduce", or "uninformative" if fewer than 4 sessions qualify.
+- *Definition added before the A33 run:* a session is informative for measure 4 if it has at least 20
+  amplitude-stable units and at least 5 that are not, so that the random draws can differ from the subset.
 
 **Cannot distinguish.** Both sortings start from the same raw data with related algorithms. Agreement shows
 robustness to sorting version, not that the mode is neural. The physiological-amplitude caveat of A25 stands.

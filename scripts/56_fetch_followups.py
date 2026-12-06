@@ -7,7 +7,8 @@ reads neural data except to check file lengths.
   --part sort0     the original (pre-2024) pykilosort output of every MOs probe of the 16 sessions: spikes.times,
                    spikes.clusters, spikes.amps, spikes.depths, clusters.channels, channels.brainLocationIds_ccf_2017
                    and clusters.metrics, all from revision 2024-03-12 (which ONE resolves to the un-revisioned
-                   files; checked on 6 December: 811 clusters against 1088 in the 2024-05-06 re-sort). Writes
+                   files, except the metrics, recomputed for this sorting in #2024-03-12# and checked to have one row
+                   per cluster; checked on 6 December: 811 clusters against 1088 in the 2024-05-06 re-sort). Writes
                    data/meta/sort0_inventory.csv (A34).
 """
 import argparse
@@ -65,9 +66,14 @@ def part_sort0(one, cfg):
                 row["collection"] = coll
                 for f in SORT0_FILES:
                     p = one.load_dataset(eid, f, collection=coll, revision=SORT0_REV, download_only=True)
-                    if "#" in str(p.parent.name):
+                    if "#" in str(p.parent.name) and not (f == "clusters.metrics.pqt" and SORT0_REV in p.parent.name):
                         raise RuntimeError(f"{f}: resolved to a revision folder {p.parent.name}")
                     row[f] = str(p)
+                n_cl = len(np.load(row["clusters.channels.npy"]))
+                n_met = len(pd.read_parquet(row["clusters.metrics.pqt"]))
+                if n_cl != n_met:
+                    raise RuntimeError(f"metrics rows {n_met} != clusters {n_cl}")
+                row["n_clusters"] = n_cl
                 row["ok"] = True
             except Exception as e:  # noqa: BLE001
                 row["ok"], row["error"] = False, f"{type(e).__name__}: {e}"
