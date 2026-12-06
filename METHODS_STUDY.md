@@ -1114,8 +1114,8 @@ single RRR at h = 1, 4, 16, 64 (and every h in {1, 2, ..., 128} for the "no sing
 multi-horizon uniform over {1, 4, 16, 64}, uniform over {1, 2, ..., 128}, inverse predictable variance over
 {1, 4, 16, 64}, separate rank-k/4 subspaces (k = 4, 8); the unmatched 4k-dimensional reference. Boundaries by the
 A36 search. Finite-sample spot check: N = 20,000 in one trajectory, seeds 0 to 9, orthogonal loadings, every third
-ratio, k = 1 and 2 (144 conditions, 1,440 fits per method). Results in `results_sim/a38/` (`population.csv`,
-`boundaries.csv`, `finite_sample.csv`, `table_a38_method_summary.csv`, `demo_search_hits.csv`,
+ratio, k = 1 and 2 (144 conditions, 1,440 fits per method). Results in `results_sim/a38/` (`population.csv.gz`,
+`boundaries.csv`, `finite_sample.csv.gz`, `table_a38_method_summary.csv`, `demo_search_hits.csv`,
 `demo_and_normalisation.json`, figures `fig_a38_*.png`). Population 7 min, finite-sample part 20 min, 4 workers.
 
 **Reading: "no advantage at matched capacity".** In 0 of the 1,600 population conditions does a matched-capacity
@@ -1166,7 +1166,7 @@ captures 0.558 of the predictable variance at h = 1 and 0.699 at h = 16, against
 0.516 and 0.732 for single h = 16; no matched method is best at both horizons.
 
 **Finite sample.** The recovered/not-recovered status of the learned encoder at N = 20,000 matches the population
-optimum's in 97 to 98% of fits for multi-horizon methods and for h = 1 and 4, but in 92% for h = 16 and 79% for h = 64:
+optimum's in 96.6 to 98.5% of fits for multi-horizon methods and for h = 1 and 4, but in 92% for h = 16 and 79% for h = 64:
 long-horizon objectives are estimation-limited at this N (at k = 2, h = 64's population optimum recovers z in 57% of
 conditions and the learned encoder in 19%), consistent with A37's threshold N* of about 2p / lambda_z, since the
 eigenvalues shrink with rho^(2h).

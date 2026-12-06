@@ -319,7 +319,7 @@ def a37():
 # ============================================================================ A38
 def a38():
     out = R / "a38"
-    pop = pd.read_csv(out / "population.csv")
+    pop = pd.read_csv(out / "population.csv.gz")
     bnd = pd.read_csv(out / "boundaries.csv")
     show = ["single_h1", "single_h4", "single_h16", "single_h64", "multi_uniform_4", "multi_uniform_log",
             "multi_invvar_4"]

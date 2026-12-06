@@ -263,7 +263,7 @@ def main():
             jobs = [("two", "orth", 20.0)]
         res = Parallel(n_jobs=args.n_jobs, verbose=5)(delayed(run_pop_chunk)(n, d, t, args.pilot) for n, d, t in jobs)
         sfx = "_pilot" if args.pilot else ""
-        pd.concat([pd.read_csv(a) for a, _ in res]).to_csv(OUT / f"population{sfx}.csv", index=False)
+        pd.concat([pd.read_csv(a) for a, _ in res]).to_csv(OUT / f"population{sfx}.csv.gz", index=False)
         pd.concat([pd.read_csv(b) for _, b in res]).to_csv(OUT / f"boundaries{sfx}.csv", index=False)
         print("pop done", round(time.time() - t0, 1), flush=True)
     if args.part in ("demo", "all"):
@@ -276,7 +276,7 @@ def main():
     if args.part in ("finite", "all") and not args.pilot:
         tasks = [(n, t, ri, s) for n in NUIS for t in TAU_Z for ri in FS_RATIO_IDX for s in SEEDS_FS]
         paths = Parallel(n_jobs=args.n_jobs, verbose=5)(delayed(run_fs_task)(*a) for a in tasks)
-        pd.concat([pd.read_csv(pth) for pth in paths]).to_csv(OUT / "finite_sample.csv", index=False)
+        pd.concat([pd.read_csv(pth) for pth in paths]).to_csv(OUT / "finite_sample.csv.gz", index=False)
         print("finite done", round(time.time() - t0, 1), flush=True)
     cfg = {"analysis": "A38", "nuisance_sets": NUIS, "tau_z": TAU_Z, "ratios": RATIOS.tolist(), "k": KS, "p": P,
            "noise": NOISE, "lam_frac": LF, "H4": H4, "HLOG": HLOG, "loadings": LOADINGS,
