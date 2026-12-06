@@ -231,4 +231,13 @@ theory for whitened lagged objectives). Either could become a real contribution,
   - Anderson 1951 and Izenman 1975 in full;
   - Tieplova and Loubaton 2021 beyond its introduction;
   - Harris 2020 beyond its abstract.
-- **Commits:** COMMIT_IDS_PENDING.
+- **Commits** (branch `redesign-a21`; only files under `research/predictive_relevance/` were committed):
+  - `a350869`: verification code (checks V1–V11), explorations E1–E5, and the post hoc A29 corrected-margin
+    recomputation;
+  - `01c3e03`: exploration E6, the bibliography merger, and rerun outputs;
+  - `d25ce5d`: all documents, the area notes, `references.bib` and the independent verification report;
+  - the commit that records these identifiers follows `d25ce5d`.
+- **The A39 and A40 result note** committed overnight by the computational agent (`2c9609c`) says the rule "holds for
+  independent orthogonal latents incl. nonstationary ones". For the random-walk case that agreement is evaluated at
+  the expected windowed covariance, which is exactly the estimand concern above (`EXPERIMENTS_COMMENTARY.md`,
+  A39).
