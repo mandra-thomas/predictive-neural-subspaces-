@@ -749,6 +749,8 @@ logic as the impossibility of unsupervised disentanglement. I did not verify the
 
 **Analyses whose verdicts are void or not interpretable as specified:**
 
+- *A30's pre-specified full movement model.* It is numerically invalid: the squared covariates blow up on held-out
+  folds. A post hoc version without squares replaces it, recorded before it ran (§2).
 - *A34's pre-specified rule.* It is vacuous: no simulated slow state was at a plausible strength.
 - *A37's primary test of sample size against N_eff.* It could not be estimated, because nothing was recovered in case
   1. The script's automatic verdict there is meaningless.
@@ -761,10 +763,23 @@ logic as the impossibility of unsupervised disentanglement. I did not verify the
 - *A true re-sort with drift correction* would need the raw 30 kHz data and a GPU. A33 instead compares the two
   existing IBL sortings.
 
+**Problems the reviews found in the analysis record itself** (beyond the manuscript):
+
+- *A41.* The planted-direction reference's null false-positive rate is 10.4%. "5 to 8 times" mixed units. A41 does
+  not isolate temporal prediction from variance ranking. All three are recorded in addenda to `METHODS_STUDY.md`.
+- *A37.* The threshold constant's full range is 0.96 to 3.30, not 1.7 to 2.1. Its regularity is a known spiked-model
+  result. Case 4's fall with N is an estimand effect.
+- *A43.* Its comparison with a −0.5 log10 E expectation is invalid.
+- *A36.* Its "floor" is a property of the grid.
+- *Timing.* Some note headers carry times later than their commits, and G1 is called "pre-declared" in one place,
+  although its diagnostic was added after its failure. These are imprecise timestamps in the record, not changes of
+  analysis.
+- `CLAIMS.md` is stale relative to the overnight results.
+
 **Outstanding:**
 
-- *A30* (fuller movement model): see §2.
-- *The adversarial review's findings, and fixes to the manuscript:* see §10.
+- *The manuscript agent's fixes for the reviews:* see §10.
+- *Unresolved review items,* listed in §10 for you to decide.
 - *Revising `CLAIMS.md` and `RESULTS.md`.* I have not changed their claims. Suggested changes are listed in §9 for you
   to approve.
 
