@@ -189,8 +189,8 @@ As a neuroscience paper, the most defensible contribution is cautionary and meth
 how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
 
 **(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
-Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A37, A39
-and A40 so far), and much of the linear theory is classical. It would become viable if the simulation study yields
+Potentially the stronger paper, but not yet established: its core content (A36 to A43) is mostly in (A36 to A41 and A43; A42 pending)
+, and much of the linear theory is classical. It would become viable if the simulation study yields
 non-obvious, robust findings beyond the eigenvalue rule, and if positioning against PSID/DPAD, SFA/DCA and the RL
 distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge (A41 is now done and supports the capacity account on real data).
 
@@ -221,7 +221,7 @@ new positive neuroscience finding. A31 has now reported "not detected" for a mou
 A33 (if the mode does not reproduce in the original sorting, that points to the recording). It would not make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
 likely outcome.
 
-**Overall:** today, (i) is the honest fit; (ii)/(iii) depend entirely on what A36 to A43 show and on a literature check
+**Overall:** today, (i) is the honest fit; (ii)/(iii) have become more plausible with A36 to A41 and A43 (summarised above) but depend on generality across configurations, on A42, and on a literature check
 of the PSID/DPAD and SFA/DCA lines; (iv) is unlikely given what is pending.
 
 ## (h) Problems and doubts found in the underlying analyses and records
