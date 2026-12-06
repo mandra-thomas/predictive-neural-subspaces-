@@ -3237,3 +3237,30 @@ The run took 2.6 h (05:07 to 07:45), slowed by machine overload. Nothing was cha
   and A44 (time-driven, decelerating, stopping before the task ends), the origin of the mode remains open.
 - The sessions that are informative differ between sortings, because the amplitude-trend classification depends on
   each sorting's units. The two tests are not on the same units.
+
+## A30: numerical failure of the full version, and a post hoc no-squares version (written 2026-12-06 ~08:00, after the A30 run and analysis, before the no-squares version was run)
+
+**What was found on reading the output.** The pre-specified full version (A26 covariates, pose, lagged terms and the
+squares of every standardised covariate; about 56 to 64 columns) gives absurd J0 values in many pairs:
+- |J0| > 1 nat per trial in 127 of 456 pairs, and > 5 nats in 53;
+- the 1st percentile is -9,861 nats per trial, and some values are large and positive (+62.6).
+
+The unadjusted and A26 versions on the same trials have 4 and 2 pairs above 1 nat, and none above 5.
+
+**Cause (diagnostic, scratch only).** The 6 worst pairs were recomputed with the same covariates without the
+squares. J0 went from -9,798 to -26,082 to between -0.22 and -1.20. A26's 10 covariates with squares added also blow
+up in some of them (to -17). The squared standardised covariates are heavy-tailed. They are fitted by in-fold
+ordinary least squares and applied to contiguous held-out folds, where they extrapolate. The nuisance-removed
+held-out features and latents become extreme.
+
+**Consequence.** The pre-specified full-version readings in `results_a30/summary.json` are invalid. They are not
+evidence that movement explains J0, and they are not used. The file is kept unchanged as the record.
+
+**Post hoc version, decided now.** The decision follows from seeing the squares fail. Only the 6 diagnostic pairs
+have been seen without squares.
+- "full_nosq" uses all the same covariates, including pose and lags, without the squares. It is computed on the same
+  trials as before, together with the unadjusted and A26 versions as a reproduction check.
+- The same statistics and interpretation rules as A30 are applied with full_nosq in place of full.
+- Outputs go to `results_a30/nosq/`. Script: `scripts/74_a30_nosq.py`.
+- This is post hoc and is reported as such. The nonlinear part of the pre-specified question (squares) is not
+  answered. Answering it would need a regularised or winsorised nuisance model, specified in advance.
