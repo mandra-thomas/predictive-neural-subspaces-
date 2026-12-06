@@ -184,3 +184,29 @@ likely outcome.
 
 **Overall:** today, (i) is the honest fit; (ii)/(iii) depend entirely on what A36 to A43 show and on a literature check
 of the PSID/DPAD and SFA/DCA lines; (iv) is unlikely given what is pending.
+
+## (h) Problems and doubts found in the underlying analyses and records
+
+None of these was fixed in analysis code; they are reported for the author.
+
+1. **"About a fifth" (A24 note, archived report).** The swap-corrected J0 (+0.005) is a *sequence mean*; A23's
+   pseudo-corrected J0 (0.023) is a *mouse median*. On matched mouse medians the swap-corrected value is 0.0007
+   (`results_a24/summary.json`, `swap.corrected_mouse_median`), about 3%, not a fifth. The manuscript reports both.
+2. **A29 stage 1 margin floor.** 6 of 16 sessions have a non-positive pseudo-corrected prior variance V; the script
+   floors V at 1e-6, so their margins (about -14 to -15) are set by the floor and occupy the low end of the Spearman
+   correlation. The summary field `median_V_pct_of_units` (0.082) is the median of V summed over z-scored units, not
+   a percentage.
+3. **Budget heuristic.** The budget used for P2 and A29 is the strong-latent limit of the RRR eigenvalue; the exact
+   orthogonal-model eigenvalue has an extra reliability factor (signal over signal-plus-noise-plus-ridge along the
+   latent's direction), roughly 0.1 for the prior. A29 stage 2's margin uses the same heuristic, so its predicted entry
+   ranks will be optimistic for weak targets.
+4. **A34 plausibility.** For lapse states the rule used the easy-error ratio (all far outside the window), but their
+   signed-error ratios (1.16 to 1.56 in `results_a34_gate/rates.csv`) are partly inside the 1.0 to 1.5 window. The
+   verdict is unchanged under the rule as written, but a reader could ask why the signed ratio was not used.
+5. **Multi-horizon (A38).** The "medium latent wins only under the sum" phenomenon depends on the horizon set: in a
+   check here it occurs for {1,2,4,8} but was not found for {1,4,16,64} or {1,...,128} on the same variance grid.
+   This agrees with the A38 pre-run analytic note (impossible with equal-variance orthogonal nuisances).
+6. **A35 rule form.** The A35 rule omitted the ridge and used unit noise; A36 uses the full form. Near-boundary
+   agreement for RRR (0.67 and 0.33) rests on 9 cells.
+7. **Archived A22 appendix** headed its pre-specified pool results "Confirmatory results"; relabelled here.
+8. **A32 interpretation** is superseded by A44 (a pointer is already in `AMENDMENTS.md`).
