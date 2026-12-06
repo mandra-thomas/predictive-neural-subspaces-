@@ -493,29 +493,228 @@ nuisance, does pooling help, and when does misalignment of the loadings break it
 This is a known consequence of averaging covariance matrices. Its relevance to IBL is the caution that neurons are
 not aligned across sessions.
 
-## 4. Expected, surprising, unresolved
+## 4. Expected, surprising and unresolved
 
-To be completed when all results are in.
+**Expected, and confirmed.**
+
+- *Independent latents with orthogonal loadings.* The analytic eigenvalue rule matches the exact population solution
+  in every such cell, including nonstationary latents once windowed moments are used (A36, A39 cases e, f and h).
+  This is guaranteed by the block structure.
+- *Whitening.* CCA does not rescue a weak latent from a persistent nuisance; it is worse than RRR (A35, A36, A40).
+- *Privileged information.* Large gains come only from it: a good nuisance proxy, or labels (A40).
+- *Pooling environments.* It helps as coherent averaging predicts when loadings are aligned (A43).
+- *The P2 null is quantitatively what the recordings predict.* A prior-sized latent planted into real activity is
+  found by the registered 30 s subspace at the null rate. The real prior is 5 to 8 times below the recovery strength
+  (A41). This was the variance budget's qualitative claim; A41 gives it a number.
+- *Slow states.* Nonstationary or lapse-acting slow states do not produce the history association at A23's detrend
+  (A34).
+
+**Surprising.**
+
+- *Overlapping loadings move the boundary.* The exact boundary is lower than the rule's in most non-orthogonal cells,
+  and recovery becomes gradual (A36). At the rule's predicted boundary, recovery is already about 0.7.
+- *Correlated or coupled latents break the rule in qualitatively new ways* (A39):
+  - recovery without identifiability;
+  - recovery that is non-monotone in the variance ratio;
+  - inherited predictability;
+  - recovery through a downstream observable;
+  - a rotating nuisance loading that consumes two encoder dimensions. Here the rule is too optimistic, by up to 2.3
+    log10 units.
+- *Estimation can fail where the population succeeds* (A37 case 1). With the population optimum recovering z at
+  rank 2, estimation still fails at 200,000 samples. The sample size needed tracks 2p/λ_z (post hoc), not N_eff.
+- *Removing short windows' means changes the target.* It absorbs a slow nuisance (A37); this is a change of estimand,
+  not of precision.
+- *Differencing's large population gain vanishes at N = 20,000* (A40).
+- *A contaminated nuisance proxy leaks the latent of interest* (A40). An analysis adjusting for a movement measure
+  that partly reflects the latent would show this as spurious success.
+- *A network can match the linear objective's loss and still miss the weak latent* (A42). Linear history models
+  recover it.
+- *The 30 s subspace has no consistent advantage over PCA or the 0.5 s subspace* for a slow, prior-like planted latent
+  (A41).
+- *The session-time mode decelerates and stops about 7 minutes before the task ends.* It follows elapsed time, not
+  trials (A44). That reversed A32's reading.
+- *With many donors, the post hoc mouse-specific lean appears with detrend, not without* (A31). That contradicts A28's
+  descriptive reading.
+- *The variance-budget margin has two problems* (A29 stage 2 and the separate review):
+  - it omits a decodability factor;
+  - neither form predicts entry rank well. The registered form predicts too many entries; the corrected one places
+    real entries too late.
+
+**Unresolved.**
+
+- *Whether the session-time mode is neural or recording-related.* A25 leans towards recording; A32 and A44 show it is
+  time-driven and decelerating. A33 (original sorting) is reported in §2.
+- *Whether any part of the history association is mouse-specific.* The pre-specified test says no; a post hoc lean
+  says perhaps 5 percentage points.
+- *Why the margin fails.* Overlap with drift directions and window decoding are untested hypotheses.
+- *Whether the A37 threshold regularity has a derivation.* The separate review notes that the relevant
+  random-matrix result for ridge-whitened lagged objectives with dependent data is open.
+- *Whether real neural data show the A39 phenomena,* especially recovery through downstream observables and
+  dimension inflation by drifting loadings.
+- *The A34 anomaly at the 5 min detrend.*
 
 ## 5. Which methods succeed under which conditions
 
-To be completed when all results are in.
+"Succeeds" means that normalised population recovery exceeds 0.5, and that it survives finite samples where that was
+checked. The variance ratio is relevant ÷ strongest nuisance.
+
+| Condition | RRR (registered) | CCA (whitened) | PCA | Multi-horizon sum | Differencing / innovations | Nuisance proxy (privileged) | Labels (privileged) |
+|---|---|---|---|---|---|---|---|
+| Independent latents, orthogonal loadings, nuisance more persistent | only above a ratio of about 1, lower with short horizon and slow z | worse than RRR | only if more variance than the nuisance | never better than the best single horizon | differencing: population yes, finite N no; innovations +0.06 | yes, in proportion to quality, steep near 1 | yes if label weight ~ nuisance eigenvalue; labels alone suffice |
+| Overlapping loadings | gradual; boundary usually lower than the rule's | same pattern | same pattern | not tested separately | not tested | not tested | not tested |
+| Latent coupled to or correlated with nuisance | non-monotone, or recovered because it is mostly the nuisance | same | same | not tested | not tested | contaminated proxy leaks z | not tested |
+| Latent drives a strong observable | recovered through the observable, even at low variance | same | yes | not tested | not tested | not tested | not tested |
+| Rotating nuisance loading | fails where the rule says success (nuisance takes 2 dimensions) | same | not affected the same way | not tested | not tested | not tested | not tested |
+| Rank at or above the number of latents | always | always | always | always | n/a | n/a | n/a |
+| Finite samples, population recovers | needs N of about 2p/λ_z (post hoc); in-sample recovery badly inflated | similar | similar | no finite-sample advantage | fails | not tested | yes at 10% labels |
+| Several aligned environments | pooled gain −0.2 to −0.8 log10 at E = 10 | — | — | — | — | — | — |
+| Misaligned environments (60°) | fails on held-out environments | — | — | — | — | — | — |
+| Nonlinear networks (pilot) | linear k = 2 recovers | — | — | — | — | — | — |
+| Real recordings (A41 planting) | 30 s subspace detects ≥ about 1% planted share (1.55% budget units); real prior 0.19% | — | about the same as RRR | — | — | — | the planted direction itself detects 0.05% |
+
+In the "nonlinear networks" row, the networks lose z where linear RRR recovers it, and linear history models recover
+z. The table summarises the result notes in `METHODS_STUDY.md`, and those notes are the authority.
 
 ## 6. Counterexamples to the theory
 
-To be completed when all results are in.
+The "theory" here is the simple rule: the encoder keeps the latents with the largest per-latent eigenvalue, scored
+by variance, persistence at the horizon, noise and ridge. Its counterexamples, all in the exact population solution:
+
+1. *Overlapping loadings* (A36, A39 case a). The boundary is wrong by up to 1.1 (RRR) and 1.7 (CCA) log10 units,
+   usually in the latent's favour.
+2. *A rotating nuisance loading* (A39 g). The rule is too optimistic by up to 2.3 log10 units.
+3. *A latent driving a strong observable* (A39 d). The rule is too pessimistic by more than 2 log10 units.
+4. *A latent driven by a slow nuisance* (A39 c). It is recovered at every ratio, because it is mostly the nuisance.
+5. *Correlated innovations* (A39 b). Recovery is non-monotone in the variance ratio.
+6. *Finite samples* (A37 case 1). The population optimum recovers the latent and the estimate does not.
+7. *The A29 margin as applied to real data.* It omits decodability and over-predicts entry.
+
+Separately, the normalised recovery metric can report success where the latent is barely present in the data
+(A39). Every recovery claim therefore needs the absolute R² beside it.
 
 ## 7. Potential contributions: established and speculative
 
-To be completed when all results are in.
+The separate review's novelty audit (`research/predictive_relevance/NOVELTY_AUDIT.md`) and my own reading agree on
+the main point. The general statement, "predictive relevance is not computational relevance", is established in
+several literatures:
 
-## 8. Failed jobs, invalid analyses, outstanding tasks
+- subspace identification (weightings decide which states survive order reduction);
+- slow-mode kinetics (TICA/VAMP);
+- slow feature analysis;
+- weak factors;
+- contrastive learning (feature suppression);
+- reinforcement learning (exogenous noise);
+- neuroscience (PSID and DPAD).
 
-To be completed when all results are in.
+The eigenvalue rule is a form of weighted Hankel truncation, and its CCA version a corollary of the Gaussian
+information bottleneck. The separate review also judged the precise thesis to be close to a tautology, with the same
+logic as the impossibility of unsupervised disentanglement. I did not verify the citations independently.
+
+**Established and useful, but not new:**
+
+- the population rule and its orthogonal-case exactness;
+- whitening's failure against persistent nuisances;
+- proxy residualisation and supervision;
+- coherent pooling.
+
+**Defensible as a contribution in a neuroscience paper:**
+
+- *A quantitative account of why the registered P2 test failed* (A41). It uses the recordings' own nuisance structure
+  and planting through the registered pipeline. This is a "recoverability certificate" for the null, a framing the
+  separate review also identified. Its weakness is random loadings for the plants.
+- *A careful negative.* The history association is null-relative, largely shared across mice, partly
+  movement-related, and not explained by tested slow states.
+- *The session-time mode's description.* It is time-driven, decelerates, and stops before the end of the task.
+
+**Speculative; would need new work:**
+
+- *A finite-sample theory* for ridge-whitened lagged objectives with dependent latents. The A37 regularity hints at a
+  spiked-model threshold, but no derivation exists.
+- *Recovery under non-ergodic nuisances* (random-walk or long-memory drift, drifting loadings). The separate review
+  rates this the best balance of novelty and tractability, and notes that a random walk's windowed variance never
+  concentrates.
+- *A catalogue of the A39 failure modes* as a characterisation of when the rule fails. Useful, but each phenomenon
+  follows from the covariance structure. The novelty would lie in the systematic treatment and the metric warnings,
+  not the phenomena.
+- *History-window encoders as a positive method.* A42's linear history result is suggestive, but it is a single
+  post hoc reading in a pilot.
+
+## 8. Failed jobs, invalid analyses and outstanding tasks
+
+**No job failed in the end.** Every specified analysis ran to completion with 0 errors. Problems met on the way:
+
+- *Gate G1 failed on its first run* for one model, at a lag where the Monte Carlo error is itself large. A diagnostic
+  with 10 times the data passed. Both results are kept.
+- *The original-sorting download first rejected the metrics file.* It is stored in a revision folder. The check was
+  corrected to verify one metrics row per cluster, and the files refetched.
+- *A35's held-out recovery metric was inflated by chance* at small ceilings, which the smoke test showed. The primary
+  metric was switched to population recovery before the run, as a recorded amendment.
+- *Machine overload.* Load reached 186 on 16 cores. A33 got a third of a core, and I lowered the A31 and A29 stage 2
+  workers' priority. The simulation agents capped themselves at 3 to 4 workers.
+- *A41* switched to a faster fitting path mid-run. It was verified bitwise identical, but adopted after interim
+  results had been seen. A42's run was restarted once, and orphaned workers were stopped.
+- *One of my commits accidentally included two files another agent was editing.* I undid it before pushing and
+  recommitted only my file. No pushed history contains it.
+
+**Analyses whose verdicts are void or not interpretable as specified:**
+
+- *A34's pre-specified rule.* It is vacuous: no simulated slow state was at a plausible strength.
+- *A37's primary test of sample size against N_eff.* It could not be estimated, because nothing was recovered in case
+  1. The script's automatic verdict there is meaningless.
+- *A29 stage 2's post hoc corrected reading.* "Predicts" is produced by double censoring, and its rule's
+  "within 3 ranks" criterion was dominated by sessions with no entry.
+- *A29 stage 2's observed-entry criterion.* Its false-positive rate under the null was not computed.
+
+**Not done, by design or for lack of means:**
+
+- *A true re-sort with drift correction* would need the raw 30 kHz data and a GPU. A33 instead compares the two
+  existing IBL sortings.
+
+**Outstanding:**
+
+- *A30* (fuller movement model): see §2.
+- *The adversarial review's findings, and fixes to the manuscript:* see §10.
+- *Revising `CLAIMS.md` and `RESULTS.md`.* I have not changed their claims. Suggested changes are listed in §9 for you
+  to approve.
 
 ## 9. Recommended next direction
 
-To be completed when all results are in.
+These are my recommendations. The decisions are yours, as you asked.
+
+**On the manuscript.** The completed results favour a neuroscience-centred paper with a mathematical explanation,
+the first or fourth of your four directions. Three findings carry it:
+
+- the registered test failed;
+- A41 shows quantitatively why, from the recordings themselves;
+- the history and session-mode findings are characterised carefully, including their nulls.
+
+The methodological material belongs in it as an explanatory framework and a set of cautions, without novelty claims:
+
+- the rule;
+- where it breaks;
+- the finite-sample gap;
+- the leakage of a contaminated proxy.
+
+A separate methods paper is justified only if one of the speculative items in §7 produces a real result. Non-ergodic
+nuisances look most promising.
+
+**On the next computations,** in order of value:
+
+1. *Strengthen A41's certificate.* Plant along realistic loadings, for example the real prior's estimated loading, or
+   loadings drawn to match its overlap with the drift directions. Compute the null rate of A29's entry criterion.
+2. *Test history-window encoders on the real data.* Suggested by A42 and by the separate review. Specify it first, as
+   a fresh exploratory analysis.
+3. *If you pursue the methods direction,* start with recovery under non-ergodic nuisances. That would test the
+   expected-covariance estimand used for random-walk drift in A39 and A43, which the separate review shows can
+   misrepresent single sessions.
+
+**Suggested changes to `CLAIMS.md`,** not made:
+
+- *Claim 4:* add that A41 makes the budget quantitative for the P2 null (real prior 5 to 8 times below recovery
+  strength), while A29 stage 2 shows the margin does not predict entry rank.
+- *Claim 5:* add A32, A44 and A33.
+- *Claim 8c:* add A31's "not detected" with many donors, and the post hoc detrended lean.
+- *Claim 8d:* add that A34's nonstationary and lapse states do not produce J0 at A23's detrend.
 
 ## 10. The manuscript
 
