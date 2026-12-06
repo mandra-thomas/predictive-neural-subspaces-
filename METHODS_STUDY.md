@@ -1447,3 +1447,12 @@ above. The qualifications are recorded here; the notes themselves are unchanged.
 - *Windowed nonstationary cases* (A39 e, f and h; A43 drift). These are evaluated at the expected windowed covariance.
   For a random walk the within-window variance does not concentrate (coefficient of variation about 0.89), so single
   sessions can differ greatly from the expected case.
+
+## Addendum after the reproducibility review of the manuscript (2026-12-06 ~08:40)
+
+- *A37.* The A37 note says the product N* λ_z / p "stays between 1.7 and 2.1". That holds in the weak-latent settings
+  with the default ridge only. Across all committed settings where the population recovers z
+  (`results_sim/a37/table_a37_threshold.csv`, opt = 1, finite N*) it ranges from 0.96 (lambda_frac 1) to 3.30 (ratio
+  0.672, k = 2), with 3.03 at k = 4.
+- *A41.* "A factor of 5 to 8" mixes units. Like for like, in budget-V units, the recovery strength is 1.55% against
+  the prior's 0.19%, a factor of about 8. The planted share of 1% against 0.21% gives about 5.
