@@ -394,7 +394,19 @@ each is recorded with its design and its blocker. They should be specified in fu
 
 Filled in after the specification commit. Job IDs, partition and the commit the jobs ran.
 
-(empty at specification time)
+Submitted 2026-12-06 14:40 (US Eastern, PACE clock) from `~/scratch/pns_fu` on PACE ICE, a fresh checkout of commit
+`a413248` (the specification commit), with `data/interim` linked to `~/scratch/pns/data/interim` (all 16 session
+files md5-identical to the local copies). Partition `coc-cpu`, venv `~/scratch/venvs/pns` (numpy 2.5.5, scipy 1.18.1,
+pandas 2.3.3, scikit-learn 1.9.1, the same versions as the local `pns` environment).
+
+| Experiment | Job | ID | Resources |
+|---|---|---|---|
+| FU-A history encoders | `slurm/fu_history.sbatch` | 7595825 (array 0-7, 2 sessions each) | 16 cores, 48 GB, 5 h |
+| FU-B loadings and P2 sensitivity | `slurm/fu_loadings.sbatch` | 7595826 (array 0-7, 2 sessions each) | 16 cores, 32 GB, 5 h |
+| FU-C audit | `slurm/fu_audit.sbatch` | 7595827 | 16 cores, 16 GB, 3 h |
+| FU-A and FU-B summaries | `slurm/fu_analyse.sbatch` | 7595828 (afterany on 7595825 and 7595826) | 2 cores, 30 min |
+
+Outputs on PACE: `~/scratch/pns_fu/results_fu/{history,loadings,audit}/`; logs in `~/scratch/pns_fu/slurm/logs/`.
 
 ## Result notes
 
