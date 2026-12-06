@@ -3098,3 +3098,38 @@ pair in `sessions/`).
   but none of them was at a plausible strength, so that is not a bound on real slow states.
 - Claim 8c in `CLAIMS.md` stays "not supported by the pre-specified test", now with many donors. The post hoc lean
   is recorded, now with the detrended direction.
+
+## A29 stage 2, post hoc secondary: decodability-corrected margin (written 2026-12-06 ~07:20, while stage 2 was running and before any of its outputs were read)
+
+**Why.** A separate overnight review (`research/predictive_relevance/`, `MATHEMATICAL_FRAMEWORK.md` §4.3, and
+`code/a29_corrected_margin.py`, commit `a350869`) points out a missing term. An isolated rank-one signal $y_t a$
+contributes
+
+$$\rho^2\,\|a\|^2\,(a^\top C_\lambda^{-1} a)$$
+
+to the spectrum of the ridge-whitened lagged objective, not $\rho^2\|a\|^2$. The A29 margin therefore omits the
+factor $R^2_\lambda = a^\top C_\lambda^{-1} a$, which is at most 1. It is optimistic by $\log(1/R^2_\lambda)$. I
+checked the algebra and agree.
+
+**Status.** The registered stage-2 analysis and its readings are unchanged and are reported first. This is a post hoc
+secondary, added because of a critique of the predictor, not because of any stage-2 outcome.
+
+**Definition.** For each session, target (prior, 4-trial stimulus memory) and rank d:
+
+- *The decodability term.* $R^2_\lambda$ is computed as in the review's script:
+
+  $$R^2_\lambda = r^\top (C_z + \lambda_d I)^{-1} r,$$
+
+  where:
+  - $r$ is the cross-covariance between z-scored activity on the trial-assigned valid bins and the standardised
+    target;
+  - $C_z$ is the covariance of that activity;
+  - $\lambda_d = \alpha_d \,\mathrm{tr}(C_z)/p$, with $\alpha_d$ the penalty stage 2's fit chose at rank d.
+- *Pseudo-correction.* $R^2_\lambda$ is corrected by subtracting its mean over the same 40 pseudo targets that stage
+  2 used for V (the same seed), and floored at $10^{-6}$.
+- *The corrected margin.* $m^* = m + \log R^2_\lambda$, with m stage 2's registered margin.
+- *Readings.* $d^*$ is recomputed from $m^*$ and compared with the unchanged $d_{\mathrm{obs}}$ under stage 2's
+  rules.
+
+**Script.** `scripts/73_a29s2_corrected.py` writes `results/a29/stage2_corrected.csv` and
+`stage2_corrected.json`. It reads stage 2's per-rank files and does no refitting.
