@@ -2879,7 +2879,11 @@ Methods, all rank 1, fitted on the first half and scored on the second:
 - PCA;
 - ridge-RRR after regressing out a noisy proxy of d (proxy = d + noise of equal variance).
 
-Recovery is the held-out R² of z from the 1-dimensional projection.
+Recovery is the held-out R² of z from the 1-dimensional projection, divided by the largest R² any single
+projection can reach in the population (a^T Sigma^-1 a times the relevant variance). *Clarification added before
+any A35 run:* an unnormalised R² cannot exceed 0.5 when the relevant latent is weak, even if the recovered
+direction is exactly right, so the 0.5 criterion below applies to the normalised value. For the proxy method the
+prediction uses half the nuisance variance (the proxy explains half of it).
 
 **Prediction.** For orthogonal loadings in the population limit, the relevant latent wins when its eigenvalue exceeds
 the nuisance's. For component $i$, with $\rho_i = e^{-1/\tau_i}$ and horizon $\Delta$, the RRR eigenvalue is
