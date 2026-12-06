@@ -206,7 +206,7 @@ detectability each suffice (Figure~\ref{fig:a37}).
   \centering
   \maybefig{mfig_a37.pdf}{width=\linewidth}{2.3in}
   \caption{\textbf{Population optimum versus finite samples (A37; simulation only).} \textbf{a}, population recovery of
-  the learned RRR encoder (median and interquartile range over 20 seeds; one trajectory, joint centring) against
+  the learned RRR encoder (median and interquartile range over 20 seeds; one trajectory, joint centring; base configuration $p = 60$, relevant time constant 20, $\lambda_{\mathrm{frac}} = 10^{-3}$) against
   sample size for the four designated cases; the exact optimum recovers the latent in the solid blue and green cases and
   ignores it in the others. \textbf{b}, the case just below the boundary: recovery at small $N$ depends on how
   trajectories are centred, because removing each window's mean removes much of a nuisance slower than the window.
@@ -353,7 +353,7 @@ recordings themselves.
 
 \emph{Result (A41).} The planting part is reported in Section~\ref{sec:capacity} because it bears directly on the
 empirical question: the 30\,s subspace recovered a planted prior-like latent in at least half of the sessions only from
-the 1\% grid point (budget-function $V/p$ 1.55\%), 5 to 8 times the real prior's share (6 of 16 sessions at 0.5\%, about 2.5 times; 1 of 16 at the prior's size), and PCA and the 0.5\,s subspace did about as well; so by the pre-specified rule the registered null is
+the 1\% grid point (budget-function $V/p$ 1.55\%, about 8 times the real prior's 0.19\% in like-for-like units; the 1\% planted share is about 5 times the 0.21\% of the earlier budget) (6 of 16 sessions at 0.5\%, about 2.5 times; 1 of 16 at the prior's size), and PCA and the 0.5\,s subspace did about as well; so by the pre-specified rule the registered null is
 quantitatively consistent with the variance budget (a latent of the prior's size would not have been detected); this is not evidence that the prior is encoded. The descriptive part measured, over the 16
 sessions, a 30\,s-window slow share of 20 to 51\% of the z-scored variance (median 34\%), a leading slow mode with
 autocorrelation 0.73 to 0.98 at 30\,s and fitted time constants of 7 to 602\,min, effective sample sizes of 105 to

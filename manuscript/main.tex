@@ -25,8 +25,8 @@
   colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 
 \makeatletter
-\renewcommand{\@noticestring}{Provisional draft, 6 December 2026. Not for circulation; sections marked
-\textsc{provisional} or \textsc{pending} will change.}
+\renewcommand{\@noticestring}{Provisional draft, 6 December 2026. Not for circulation; the whole draft is provisional, and results in Sections 5 and 6 were incorporated within hours of being produced.
+}
 \makeatother
 
 \graphicspath{{figures/}}
@@ -85,8 +85,8 @@ All recordings are from the public IBL Brain-Wide Map release \citep{ibl2025bwm}
 \texttt{2024\_Q2\_IBL\_et\_al\_BWM}). Code, the dated amendment record (\texttt{AMENDMENTS.md}), the methods-study
 record (\texttt{METHODS\_STUDY.md}), the claim-to-evidence matrix (\texttt{CLAIMS.md}) and all result files are in the
 project repository. The registered analysis is tag \texttt{freeze-2026-11-23-post-talk}; post hoc analyses through
-A20 are on branch \texttt{pilot-timescale-fix}; A21 onwards on branch \texttt{redesign-a21}. The figures of this
-draft are built by \texttt{manuscript/scripts/make\_figures.py} and the equations of Section~\ref{sec:framework} are
+A20 are on branch \texttt{pilot-timescale-fix}; A21 onwards on branch \texttt{redesign-a21}. The figures whose files begin with \texttt{mfig\_} are built by
+\texttt{manuscript/scripts/make\_figures.py} from the result files (read from the working tree of the analysis repository, not a pinned commit); the twelve \texttt{rfig\_} and \texttt{fig5\_} figures are reproduced unchanged from the archived report and were built by its own script (\texttt{report/scripts/make\_figures.py}). The equations of Section~\ref{sec:framework} are
 checked numerically by \texttt{manuscript/scripts/verify\_equations.py}.
 
 \section*{AI use}

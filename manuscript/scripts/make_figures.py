@@ -192,10 +192,12 @@ def fig_history():
     ax.set_xlabel("drift removed: shortest period (min)")
     ax.set_title("A28: drift-removal sweep")
     panel(ax, "b")
-    # power of planted history controls (A28 result note; A27 gate at each period)
+    # power of planted history controls at each period (A27 gate rates stored in results_a28/summary.json, "controls")
     ax = axs[2]
-    power_sel = [0.038, 0.893, 0.749, 0.130, 0.012]
-    power_short = [0.019, 0.840, 0.604, 0.088, 0.015]
+    ctl = a28["controls"]
+    power_sel = [ctl[k]["H_sel|taunan|b0|a0.05"]["rej_pseudo"] for _, k in det]
+    power_short = [ctl[k]["H_short|taunan|b0|a0.05"]["rej_pseudo"] for _, k in det]
+    print("  A28 control power (selected, 2-trial):", power_sel, power_short)
     ax.plot(x, power_sel, "s-", color=ORANGE, ms=3.5, label="planted selected latent")
     ax.plot(x, power_short, "^-", color=AQUA, ms=3.5, label="planted 2-trial memory")
     ax.set_ylim(0, 1); ax.axhline(0.8, color=GREY, lw=0.6, ls="--")
@@ -409,7 +411,8 @@ def fig_a37():
     if not f.exists():
         print("skip a37"); return
     s = pd.read_csv(f)
-    b = s[(s.kind == "base") & (s.centering == "pooled") & (s.m == 1)]
+    base = (s.lam_frac == 0.001) & (s.p == 60) & (s.tau_z == 20)   # the base configuration only (not the sweeps)
+    b = s[(s.kind == "base") & (s.centering == "pooled") & (s.m == 1) & base]
     fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.5), constrained_layout=True)
     ax = axs[0]
     cases = [("c1", "ratio 0.01, rank 2 (optimum recovers)", BLUE, "-"),
@@ -427,7 +430,7 @@ def fig_a37():
     ax.legend(fontsize=5.3, loc="upper left")
     panel(ax, "a")
     ax = axs[1]
-    c4 = s[(s.case == "c4") & (s.kind == "base")]
+    c4 = s[(s.case == "c4") & (s.kind == "base") & base]
     for (cen, m), col, ls in (((("pooled", 1)), DARK, "-"), (("pooled", 64), GREY, "-"),
                               (("per_traj", 4), BLUE, "--"), (("per_traj", 64), ORANGE, "--")):
         g = c4[(c4.centering == cen) & (c4.m == m)].sort_values("N")
@@ -460,12 +463,13 @@ def fig_a41():
             if key == "oracle_dir" and col_suffix == "median_angle":
                 continue
             ax.plot(x, s[f"{key}_{col_suffix}"], ls=ls, color=col, marker="o", ms=3, label=lab)
-        ax.axvspan(0.19, 0.21, color=DARK, alpha=0.25, lw=0)
+        # recorded prior: 0.19% in budget-V units, about 1.5 x planted share, so about 0.13% on the planted-share axis
+        ax.axvspan(0.12, 0.14, color=DARK, alpha=0.25, lw=0)
         ax.set_xscale("log")
         ax.set_xlabel("planted share of variance (%)"); ax.set_ylabel(ylab)
         ax.set_title(title)
         panel(ax, letter)
-    axs[0].text(0.23, 0.45, "recorded prior\n(0.19-0.21%)", fontsize=6)
+    axs[0].text(0.15, 0.45, "recorded prior\n(planted-share\nequivalent)", fontsize=5.5)
     axs[0].legend(fontsize=5.8, loc="center right")
     fig.savefig(OUT / "mfig_a41.pdf"); plt.close(fig)
     print("wrote mfig_a41.pdf")

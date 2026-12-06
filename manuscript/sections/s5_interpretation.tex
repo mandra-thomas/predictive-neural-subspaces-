@@ -125,12 +125,12 @@ shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%, so its recovery strength (the grid poi
 sessions detect it) is 1\%; measured with the budget's own variance function, that is a median $V/p$ of 1.55\%
 (Figure~\ref{fig:a41}). Some detection starts earlier: 6 of 16 sessions at 0.5\%, about 2.5 times the prior's share,
 and the 50\% crossing interpolates to about 0.66\%, roughly 3.5 times. The real prior's median is 0.19\% (recomputed;
-0.21\% in the earlier budget), so by the pre-specified rule the P2 null is \emph{consistent} with what a prior-sized
+0.21\% in the earlier budget), about 8 times below the recovery strength in like-for-like budget units (the 2.5 and 3.5 above compare planted share with budget variance and are approximate), so by the pre-specified rule the P2 null is \emph{consistent} with what a prior-sized
 latent would show; at the prior's own size the 30\,s subspace detected the planted latent in 1 of 16 sessions.
 
 Four qualifications limit what this shows. First, the recordings do not separate temporal prediction from variance
 ranking: PCA and the 0.5\,s subspace detected the planted latent about as often (11, 12 and 10 of 16 sessions for the
-30\,s subspace, 0.5\,s subspace and PCA at 1\%; median corrected scores 0.73, 0.67 and 0.60), and the 30\,s subspace's
+30\,s subspace, 0.5\,s subspace and PCA at 1\%; fractions of all plants above the null 0.73, 0.67 and 0.60, although the 30\,s subspace's median corrected score was higher, 0.46 against 0.26 and 0.15), and the 30\,s subspace's
 angle to the planted loading plateaued near $35^\circ$ even at 10\%, where PCA reached $8^\circ$. The bottleneck is
 therefore any of these five-dimensional unsupervised summaries of drift-dominated activity, not specifically the
 predictive objective. Second, the registered P2 \emph{contrast} would have been uninformative even for a strong planted
@@ -144,7 +144,7 @@ decoder would detect a prior-sized latent. Fourth, the plants used random dense 
 real stimuli, choices and movements, whereas a real prior signal would be entangled with previous-trial responses; the
 simulations show that loading geometry can move recovery either way (A36, A39), so the sign of this bias is unknown.
 In addition, during the run, after interim results up to the 1\% share had been seen, the fitting was switched to a
-faster code path, verified to be bitwise identical to the registered fit and recorded as an amendment; and 16 sessions
+faster code path (used for 134 of 432 cells), verified to be bitwise identical to the registered fit on one session and recorded as an amendment; and 16 sessions
 give coarse counts. The result supports the quantitative consistency of the P2 null with the variance budget; it is not
 evidence that the prior is encoded.
 
@@ -154,8 +154,8 @@ evidence that the prior is encoded.
   \caption{\textbf{A prior-like latent planted into the recorded sessions} (A41; 16 sessions, 3 plants per share;
   exploratory). \textbf{a}, fraction of sessions in which at least 2 of 3 plants exceed the pseudo-prior null's 95th
   percentile, against the planted share of variance, for the registered 30\,s and 0.5\,s RRR subspaces, PCA, and the
-  planted direction itself (a privileged reference showing that the decoder and null can detect the signal). Grey band:
-  the recorded prior's share. \textbf{b}, median angle between the planted loading and each subspace. Source:
+  planted direction itself (a privileged reference, added after the pilot had been seen, with a 10.4\% null exceedance at share 0). Grey band:
+  the recorded prior's share (0.19\% in budget units) converted to the planted-share axis (about 0.13\%). \textbf{b}, median angle between the planted loading and each subspace. Source:
   \texttt{results\_sim/a41/plant\_summary.csv}.}
   \label{fig:a41}
 \end{figure}
@@ -385,8 +385,8 @@ what slow drift, not choice history, would produce; with many more donors (A31) 
   and arousal covariates, and against the pre-specified swap null (orange; other mice's real choices on the same
   stimulus sequence). \textbf{b}, $J_0$ against pseudo-sessions as the shortest removed drift period shrinks (A28;
   numbers are $p$). \textbf{c}, at the same settings, the detection rate of planted history latents in the A27 gate
-  (dashed: 0.8). Sources: \texttt{results\_a24}, \texttt{results\_a26}, \texttt{results\_a28} summaries; panel c from
-  the A28 result note.}
+  (dashed: 0.8). Sources: \texttt{results\_a24}, \texttt{results\_a26}, \texttt{results\_a28} summaries (panel c from the A27 gate rates stored in the A28 summary).
+}
   \label{fig:history}
 \end{figure}
 

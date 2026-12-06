@@ -10,16 +10,26 @@ subspaces carry more of the block prior, and the confirmatory A21 test of the sa
 showed that stimulus memory alone mimics a rising prior). Neither result is evidence that MOs, or the brain, lacks a block belief. (2) \emph{Evidence that the
 test was poorly suited to the hypothesis.} The prior is weak and short-lived relative to the slow mode, the budget
 calculation made the null nearly predictable, the calibrated simulation lost a recorded-size prior to recorded-size
-drift, planting a prior-like latent into the real sessions showed that the registered subspace detects it only at 5 to 8 times the prior's share while the decoder detects it from its own direction at the prior's size, and the prior score cannot separate a belief from a stimulus memory. These are post hoc and partly simulation-based,
+drift (without reproducing the recorded sign pattern), planting a prior-like latent along random loadings into the real sessions showed that the registered subspace, like PCA and the 0.5\,s subspace, detects it in most sessions only at about eight times the prior's variance (a post hoc privileged reference detected it from its own direction at the prior's size), and the prior score cannot separate a belief from a stimulus memory; the pre-specified quantitative test of the budget (A29) was inconclusive. These are post hoc and partly simulation-based,
 but they concern measurable properties of the data and the estimator. (3) \emph{Established mathematics.} The population
 solution of ridge RRR and the per-latent eigenvalues are classical or elementary consequences of classical results;
 they explain the failure qualitatively and, under idealised assumptions, quantitatively. (4) \emph{Simulation results
 under stated assumptions.} The pilot shows that the eigenvalue rule predicts finite-sample recovery in a two-latent model
-away from the boundary. The completed parts of the full study show that the rule is exact for independent orthogonal
-latents even when they are nonstationary, that correlated, coupled and rotating structure produces phenomena the rule
-misses (some making recovery easier, one making it harder), and that in one configuration no unsupervised modification
-of the objective helped in finite samples while privileged information did. In the population, across horizon, rank, noise and ridge, no objective recovered a latent below about a seventh of the nuisance variance, on the A36 grid and at ranks that did not already include every latent. In finite samples (A37), more data drove the estimate towards the population optimum even when that optimum excluded the latent, so recovery could fall with sample size, and a latent the optimum does include needed of the order of $2p$ divided by its eigenvalue samples to be estimated. Multiple horizons gave no matched-capacity advantage (A38).
-Pooling across environments helped only with aligned loadings (A43). In a small pilot with one untuned recipe, nonlinear networks did not recover a weak latent that RRR recovered (A42). (5) \emph{Potentially generalisable claims.} That a predictive objective
+away from the boundary. The full study shows that the rule is exact for independent latents with orthogonal loadings
+(for nonstationary ones, at the expected windowed covariance), that correlated, coupled and rotating structure
+produces phenomena the rule misses (some making normalised recovery easier, partly through the metric, one making it
+harder), and that in one configuration no unsupervised modification of the objective helped in finite samples while
+privileged information did (a nuisance measurement in the population, labels in finite samples too). On the A36 grid
+no objective recovered a latent below about a seventh of the nuisance variance, a property of that grid rather than a
+general bound (A38 recovered far weaker latents at a long horizon when the nuisance was fast). In finite samples
+(A37), estimation failed for weak latents that the population optimum includes, at sample sizes consistent with known
+spiked random-matrix thresholds (a post hoc regularity, $N^\ast \approx 2p\tau^2/\mu_z$); the apparent fall of recovery
+with sample size just below the boundary was a window-length effect. Multiple horizons gave no matched-capacity
+advantage (A38). Pooling across environments helped with aligned or modestly misaligned loadings, by an amount that
+depended on the form of pooling, and failed on held-out environments at 60 degrees (A43). In a small pilot with one
+untuned recipe, nonlinear networks did not recover a weak latent that RRR recovered (A42). These simulations check that
+the theory is internally consistent and map its behaviour under stated assumptions; they are not evidence that it
+explains the recordings. (5) \emph{Potentially generalisable claims.} That a predictive objective
 allocates capacity by predictable variance rather than relevance is general for linear RRR by construction; whether it
 holds, in a useful sense, for nonlinear self-supervised objectives is a hypothesis this work motivates but does not test.
 
@@ -28,8 +38,11 @@ sequences) and had little power for P2 even at effects twice the full population
 many times by one analyst, each analysis chosen after the previous results were known; only the registered study and A21
 are protected from this, and the exploratory $p$-values are not corrected across the many analyses. The pool analyses
 reuse one set of 456 pairs for A21 to A34, so their results are not independent of one another. Several controls are
-incomplete: movement adjustment is linear in measured covariates (a fuller model is pending), the slow-state gates cover
-specific families of states, and the swap null was biased as specified. The decoded prior and history signals are small
+incomplete: movement adjustment is linear in measured covariates (the pre-specified nonlinear version failed numerically
+and the post hoc linear pose model added nothing), the slow-state gates cover specific, implausibly strong families of
+states, and the swap null was biased as specified in A24 (A31 repeated it with an unbiased score and many donors, and
+did not detect a mouse-specific component). Slow feature analysis and dynamical components analysis were discussed as
+theory but not applied to the recordings. The decoded prior and history signals are small
 (corrected $R^2$ of about 0.01 to 0.1), and the corrected $R^2$ is unbounded, so means can be driven by single sessions
 (one session scores 1.59; Appendix~\ref{app:registered}). Generalisability beyond acute Neuropixels recordings in this task
 is unknown. The source of the session-scale activity remains uncertain: A25 leaned towards a recording contribution but its amplitude finding did not reproduce in the original sorting (A33), A32
@@ -49,8 +62,10 @@ favourable to the prior or to the association than it should have been.
 emerged iteratively, as successive analyses replaced the question ``do long horizons isolate the prior?'' with ``why
 would they?''. The risk of such a sequence is that the explanation is fitted to the failure. Two features limit that risk
 here, without removing it: the mathematical account is classical and was not tuned to the data, and the simulation study
-was specified, with expected and alternative outcomes, before its results were seen. The risk remains for the
-interpretation of the empirical analyses, which were selected and ordered in light of one another.
+was specified, with expected and alternative outcomes, before its own results were seen (though after the A35 pilot's
+results, and with several components decided after some output had been seen; Section~\ref{sec:full-study}). The
+risk remains for the interpretation of the empirical analyses, which were selected and ordered in light of one another,
+and the simulations test the theory's own model rather than the recordings.
 \paragraph{Future work.} Three directions follow from the evidence rather than from the narrative. First, the simulation
 study used one or a few base configurations per question; whether its findings hold across configurations, for real-data nuisance structure and for tuned nonlinear models is untested (Section~\ref{sec:full-study}).
 Second, the planting control (A41) could be extended to loadings aligned with the measured drift and to other regions,

@@ -51,12 +51,33 @@ One value is unexplained and recorded without interpretation: at the 5\,min sett
 rests on one simulated library per pair, so rates across conditions are not independent replicates. A34 had no planted
 history signals; its power is that of A27.
 
-\subsection{Pending pool analyses}
+\subsection{A fuller movement model (A30, pre-specified, with a post hoc repair)}
 \label{app:pool-pending}
 
-\pending{A30 (fuller movement model: DeepLabCut pose speeds and positions, squared covariates, previous-trial values;
-primary sample requires every core covariate on at least 90\% of trials; readings ``survives'' at $p<0.05$ and ``further
-reduced'' if the corrected median falls below half the A26-covariate value on the same trials).}
+\begin{table}[H]
+  \caption{A30 (from the A30 result note; \texttt{results\_a30/nosq/}). The pre-specified full version (with squared
+  covariates) was numerically invalid and is not shown; ``full, no squares'' is the post hoc repair.}
+  \label{tab:a30}
+  \centering\footnotesize
+  \begin{tabular}{llcccc}
+    \toprule
+    Sample & Version & Rank (sequences $>0$) & Sign-flip $p$ & Corrected median & Raw $J_0>0$ \\
+    \midrule
+    Primary (275 pairs, 58 mice) & unadjusted & $+0.079$ (9) & 0.023 & $+0.022$ & 32\% \\
+     & A26 covariates & $+0.038$ (9) & 0.080 & $+0.001$ & 26\% \\
+     & full, no squares & $+0.043$ (8) & 0.074 & $-0.002$ & 14\% \\
+    All (456 pairs, 74 mice) & unadjusted & $+0.065$ (10) & 0.016 & $+0.027$ & 34\% \\
+     & A26 covariates & $+0.043$ (10) & 0.044 & $+0.008$ & 27\% \\
+     & full, no squares & $+0.048$ (8) & 0.036 & $+0.003$ & 17\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Covariates dropped by the 90\% rule were mainly left-paw columns (66 to 72 pairs; that paw is mostly occluded from the
+camera) and pupil (67 pairs). The squared covariates of the pre-specified full version are heavy-tailed; fitted in-fold
+and applied to contiguous held-out folds they extrapolate, giving $|J_0| > 1$ nat per trial in 127 of 456 pairs and
+$> 5$ in 53. The nonlinear part of the question would need a regularised or winsorised nuisance model specified in
+advance.
 
 \subsection{Many-donor swap test (A31, exploratory)}
 \label{app:a31}

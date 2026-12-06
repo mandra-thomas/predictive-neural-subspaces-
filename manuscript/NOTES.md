@@ -100,7 +100,7 @@ Interpretation:
   This indicates (for random loadings) that the registered test would not have found such a prior; it does not show that the prior is
   represented, nor that capacity competition rather than absence is the actual cause. Caveats: random loadings (the real
   prior's loading may align differently with drift), 16 sessions, exploratory, and the fit was switched to a faster
-  (verified bitwise-identical) code path after interim results up to 1% had been seen (recorded as an amendment). The rank-dependent quantitative form
+  (verified bitwise-identical on one session; used for 134 of 432 cells) code path after interim results up to 1% had been seen (recorded as an amendment). The rank-dependent quantitative form
   was not supported: A29 stage 1 and stage 2 were inconclusive, and neither the registered nor the decodability-corrected
   margin predicts the entry rank (the prior enters the 30 s subspace in only 2 of 16 sessions up to rank 20).
 - That the eigenvalue rule describes recovery beyond two orthogonal latents: A39 shows it is exact for independent

@@ -4,12 +4,15 @@
 
 The project record (\texttt{AMENDMENTS.md}, \texttt{METHODS\_STUDY.md}) numbers analyses chronologically. This table
 gives, for every identifier, what it is, its status, its outcome in one phrase and where it is discussed here.
-``Reg.'' is the registered study; ``Conf.'' a confirmatory test on fresh data; ``Expl.'' pre-specified but exploratory
-or post hoc; ``Pend.'' no result note at the time of writing. Section numbers refer to the main text, letters to
-appendices.
+Statuses: ``Reg.'' the registered study; ``Conf.'' confirmatory on fresh data; ``Pilot'' an exploratory pilot
+documented before it ran; ``Pre-spec.'' written down before its own outcome but run on data already analysed
+(exploratory); ``Post hoc'' designed after related results were known (from A16 on, most were still written down before
+their own main computation); ``Record'' a correction note. A dagger ($\dagger$) marks analyses with components decided
+after some of their own output had been seen (listed in Section~\ref{sec:full-study} for the simulations and in the
+rows). Section numbers refer to the main text, letters to appendices.
 
 {\footnotesize
-\begin{longtable}{@{}p{1.1cm}p{4.8cm}p{0.85cm}p{3.9cm}p{1.5cm}@{}}
+\begin{longtable}{@{}p{1.1cm}p{4.6cm}p{1.25cm}p{3.75cm}p{1.4cm}@{}}
 \toprule
 ID & What & Status & Outcome & Where \\
 \midrule
@@ -17,7 +20,7 @@ ID & What & Status & Outcome & Where \\
 P1 & Geometry: cross-horizon angle exceeds split-half floors & Reg. & Passed ($\holm=0.0026$); mostly reproducibility & \S\ref{sec:horizons}, \ref{app:registered} \\
 P2 & Prior content rises from 0.5 to 30\,s & Reg. & Failed ($\holm=0.89$); low power & \S\ref{sec:horizons}, \ref{sec:capacity} \\
 P3 & Current-side content falls with horizon & Reg. & Passed ($\holm=0.0061$); fails at $d=3$ & \S\ref{sec:horizons} \\
-P1h & Leave-one-mouse-out, flagged session & Expl. & No reading changed & \ref{app:registered} \\
+P1h & Leave-one-mouse-out, flagged session & Post hoc & No reading changed & \ref{app:registered} \\
 D1--D9 & Deviations from the proposal (binning, trial counts, prior without skips, shared $\alpha$, tests) & Reg. & Fixed before any fit & \ref{app:chronology} \\
 D10 & z-score floor bug fix ($10^{-3}\to0.218$) & Bug fix & Moved some sensitivity $p$; P2 unchanged & \S\ref{sec:preproc}, \ref{app:chronology} \\
 A1 & Full-population prior gate & Reg. & Passed (median 0.064; Fisher $p=1.2\times10^{-5}$) & \S\ref{sec:horizons} \\
@@ -27,45 +30,45 @@ A5 & Side variables as gain over prior & Reg. & Table~\ref{tab:content} & \ref{a
 A6--A8 & Null construction, summaries, embargo & Reg. & Methods & \S\ref{sec:decode} \\
 A9--A10 & Probe windows; drift flag & Reg. & Methods & \ref{app:registered} \\
 A11 & Trial-locked residual rerun & Reg. & Same readings & Table~\ref{tab:primary} \\
-A12 & Pilot: stable units, probe motion, pupil & Expl. & Mode survives stable units; no covariate explains it & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
-A13 & Pilot: multi-unit, amplitude, engagement & Expl. & Multi-unit reproduces mode; amplitude loading $p=0.029$ & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
-A14 & Pilot: amplitude--rate coupling & Expl. & Detection loss cannot account for mode & \ref{app:sessionmode} \\
-A15 & Neighbouring areas; behaviour & Expl. & Shared raw, not detrended; no behaviour link & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
-A16 & Detrend-and-refit; same-scale reference; reproducibility; step sessions & Expl. & P2 null persists after detrending & \S\ref{sec:horizons}, \ref{app:sessionmode} \\
-A17 & Prior timescales, variance shares, horizons to 4\,min (detrended) & Expl. & Prior memory $\approx$ 1\,min; 0.2\% variance & \S\ref{sec:capacity} \\
-A18 A & Calibrated simulation: prior, drift, memory & Expl. & Drift removes prior (``intermediate''); memory mimics prior & \S\ref{sec:capacity}, \ref{sec:identifiability}, \ref{app:simulations} \\
-A18 B & Latent state-space model on simulated sessions & Expl. & Failed its gate; not applied to recordings & \ref{app:simulations} \\
-A19 & Sensitivity to one session & Expl. & P2 unchanged; post hoc reference falls & \ref{app:simulations} \\
-A20 & Long horizons (sim and raw), P2 power, longer memories, LDS refit, in-fold subspaces & Expl. & No band selection; power $\le$80\% below 0.19 & \S\ref{sec:horizons}, \ref{sec:capacity}, \ref{app:simulations} \\
+A12 & Pilot: stable units, probe motion, pupil & Pilot & Mode survives stable units; no covariate explains it & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A13 & Pilot: multi-unit, amplitude, engagement & Pilot & Multi-unit reproduces mode; amplitude loading $p=0.029$ & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A14 & Pilot: amplitude--rate coupling & Pilot & Detection loss cannot account for mode & \ref{app:sessionmode} \\
+A15 & Neighbouring areas; behaviour (prior nearly absent there) & Pilot & Shared raw, not detrended; no behaviour link & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A16 & Detrend-and-refit; same-scale reference; reproducibility; step sessions & Post hoc & P2 null persists after detrending & \S\ref{sec:horizons}, \ref{app:sessionmode} \\
+A17 & Prior timescales, variance shares, horizons to 4\,min (detrended) & Post hoc & Prior memory $\approx$ 1\,min; 0.2\% variance & \S\ref{sec:capacity} \\
+A18 A & Calibrated simulation: prior, drift, memory & Post hoc$^\dagger$ & Drift removes prior (``intermediate''); memory mimics prior & \S\ref{sec:capacity}, \ref{sec:identifiability}, \ref{app:simulations} \\
+A18 B & Latent state-space model on simulated sessions & Post hoc & Failed its gate; not applied to recordings & \ref{app:simulations} \\
+A19 & Sensitivity to one session & Post hoc & P2 unchanged; post hoc reference falls & \ref{app:simulations} \\
+A20 & Long horizons (sim and raw), P2 power, longer memories, LDS refit, in-fold subspaces & Post hoc & No band selection; power $\le$80\% below 0.19 & \S\ref{sec:horizons}, \ref{sec:capacity}, \ref{app:simulations} \\
 Notes 1--10 & Corrections and record-keeping after the 25 Nov reviews (AI-agent reviews; A17 part 6 dropped; provenance; interpretation corrections; timescale units) & Record & Wording and numbers corrected; nothing removed & \ref{app:chronology} \\
 Notes 11--12 & Audit corrections (3 Dec) & Record & Numbers corrected & \ref{app:chronology} \\
 A21 & Redesigned horizon test, 74 new mice & Conf. & H2 supported; H1, H3 inconclusive (gate cap) & \S\ref{sec:a21}, \ref{app:followups} \\
 Notes 13--14 & Two A21 decoder bugs fixed; full rerun & Bug fix & No reading changed & \ref{app:followups} \\
-A22 & History kernel of pre-stimulus activity & Expl. & K1--K4 underpowered; K5 not supported; memories decodable & \S\ref{sec:identifiability}, \ref{app:followups} \\
-Note 15 & Prior vs memory across 15 tasks; K5 power & Expl. & Residual 2--11\% in every task & \S\ref{sec:identifiability} \\
-A23 & Joint latent model of choices and activity & Expl. & $J_0$ association ($\holm=0.002$), no raw gain; $J_1$, $J_2$ inconclusive & \S\ref{sec:identifiability}, \ref{app:followups} \\
-A24 & Swap null; wheel/RT control & Expl. & Fails swap null; survives wheel/RT & \S\ref{sec:identifiability}, \ref{sec:movement} \\
-A25 (+add.) & Session-time mode in stable units & Expl. & ``Mixed''; amplitude-unstable units carry the mode & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
-A26 & Video movement and arousal adjustment & Expl. & Survives at about half size & \S\ref{sec:movement} \\
-A27 & Gate: stationary shared slow state & Expl. & Cannot produce $J_0$ at plausible strength & \S\ref{sec:movement} \\
-A28 & Drift-removal sweep with controls & Expl. & Cannot distinguish & \S\ref{sec:movement} \\
-A29 st.\,1 & Budget margin vs prior score & Expl. & Inconclusive (Spearman 0.12) & \S\ref{sec:capacity} \\
-A29 st.\,2 & Rank sweep 1--20 at 30\,s & Expl. & Inconclusive; prior enters in 2 of 16 sessions; neither margin predicts entry & \S\ref{sec:capacity} \\
-A30 & Pose, nonlinear and lagged movement model & Pend. & -- & \S\ref{sec:movement} \\
-A31 & Many-donor centred swap test & Expl. & Not detected (p 0.51); post hoc lean in 8 many-donor sequences & \S\ref{sec:identifiability} \\
-A32 & Session-time mode in spontaneous activity & Expl. & ``Does not continue'' & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
-A33 & Session-time mode in original sorting & Expl. & Mode reproduces (r 0.976); amplitude finding does not & \S\ref{sec:sessionmode} \\
-A34 & Gate: ramp, step and lapse slow states & Expl. & No $J_0$ rejection at 20\,min detrend; verdict empty (no plausible state) & \S\ref{sec:movement}, \ref{app:followups} \\
-A35 & Pilot simulation: eigenvalue rule in finite samples & Expl. & Rule predicts recovery away from boundary & \S\ref{sec:a35}, \ref{app:simulations} \\
-A36 & Population phase diagrams & Expl. & Rule exact with orthogonal loadings; overlap makes recovery easier; nothing below ratio 0.14 & \S\ref{sec:full-study} \\
-A37 & Finite-sample vs objective-level failure & Expl. & Recovery can fall with N; estimation-limited at ratio 0.01; window centring acts as high-pass; N* about 2p over eigenvalue (post hoc) & \S\ref{sec:full-study} \\
-A38 & Multi-horizon objectives & Expl. & No matched-capacity advantage in 1,600 conditions; can accumulate nuisance & \S\ref{sec:full-study} \\
-A39 & Beyond independent orthogonal latents & Expl. & Rule exact for independent orthogonal latents; five new phenomena; normalised metric misleads when R$^2$ ceiling is tiny & \S\ref{sec:full-study} \\
-A40 & Nuisance-aware and alternative objectives & Expl. & No unsupervised gain survives finite N; large gains need privileged information & \S\ref{sec:full-study} \\
-A41 & Calibrated planting in real sessions & Expl. & ``Consistent'': 30\,s subspace needs 1\% share (prior 0.19\%); own direction detects 0.05--0.2\% & \S\ref{sec:capacity}, \ref{sec:full-study} \\
-A42 & Nonlinear predictive models (pilot) & Expl. & Expressivity did not help; equal loss without the latent direction & \S\ref{sec:full-study} \\
-A43 & Cross-environment objectives & Expl. & Coherent averaging with aligned loadings; held-out failure at 60 degrees & \S\ref{sec:full-study} \\
-A44 & Follow-ups of A32 (breakpoint, time vs trials, movement) & Expl. & Mode decelerates before task end; advances with time & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A22 & History kernel of pre-stimulus activity & Pre-spec.$^\dagger$ & K1--K4 underpowered; K5 not supported; memories decodable & \S\ref{sec:identifiability}, \ref{app:followups} \\
+Note 15 & Prior vs memory across 15 tasks; K5 power & Post hoc & Residual 2--11\% in every task & \S\ref{sec:identifiability} \\
+A23 & Joint latent model of choices and activity & Pre-spec. & $J_0$ association ($\holm=0.002$), no raw gain; $J_1$, $J_2$ inconclusive & \S\ref{sec:identifiability}, \ref{app:followups} \\
+A24 & Swap null; wheel/RT control (centred score post hoc) & Pre-spec.$^\dagger$ & Fails swap null; survives wheel/RT & \S\ref{sec:identifiability}, \ref{sec:movement} \\
+A25 (+add.) & Session-time mode in stable units & Pre-spec. & ``Mixed''; amplitude-unstable units carry the mode & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A26 & Video movement and arousal adjustment & Pre-spec. & Survives at about half size & \S\ref{sec:movement} \\
+A27 & Gate: stationary shared slow state & Pre-spec. & Cannot produce $J_0$ at plausible strength & \S\ref{sec:movement} \\
+A28 & Drift-removal sweep with controls & Pre-spec. & Cannot distinguish & \S\ref{sec:movement} \\
+A29 st.\,1 & Budget margin vs prior score & Pre-spec. & Inconclusive (Spearman 0.12) & \S\ref{sec:capacity} \\
+A29 st.\,2 & Rank sweep 1--20 at 30\,s (corrected margin post hoc) & Pre-spec.$^\dagger$ & Inconclusive; prior enters in 2 of 16 sessions; neither margin predicts entry & \S\ref{sec:capacity} \\
+A30 & Pose, nonlinear and lagged movement model (no-squares version post hoc) & Pre-spec.$^\dagger$ & Full version invalid (numerical); no-squares version adds nothing beyond A26 & \S\ref{sec:movement} \\
+A31 & Many-donor centred swap test (8-sequence restriction post hoc) & Pre-spec.$^\dagger$ & Not detected (p 0.51); post hoc lean in 8 many-donor sequences & \S\ref{sec:identifiability} \\
+A32 & Session-time mode in spontaneous activity & Pre-spec. & ``Does not continue'' & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
+A33 & Session-time mode in original sorting & Pre-spec. & Mode reproduces (r 0.976); amplitude finding does not & \S\ref{sec:sessionmode} \\
+A34 & Gate: ramp, step and lapse slow states & Pre-spec. & No $J_0$ rejection at 20\,min detrend; verdict empty (no plausible state) & \S\ref{sec:movement}, \ref{app:followups} \\
+A35 & Pilot simulation: eigenvalue rule in finite samples & Pre-spec.$^\dagger$ & Rule predicts recovery away from boundary & \S\ref{sec:a35}, \ref{app:simulations} \\
+A36 & Population recovery-boundary maps & Pre-spec. & Rule exact with orthogonal loadings; overlap makes recovery easier; nothing below ratio 0.14 & \S\ref{sec:full-study} \\
+A37 & Finite-sample vs objective-level failure (threshold regularity post hoc) & Pre-spec.$^\dagger$ & Recovery can fall with N; estimation-limited at ratio 0.01; window centring acts as high-pass; N* about 2p over eigenvalue (post hoc) & \S\ref{sec:full-study} \\
+A38 & Multi-horizon objectives (search widening post hoc) & Pre-spec.$^\dagger$ & No matched-capacity advantage in 1,600 conditions; can accumulate nuisance & \S\ref{sec:full-study} \\
+A39 & Beyond independent orthogonal latents & Pre-spec. & Rule exact for independent orthogonal latents; five new phenomena; normalised metric misleads when R$^2$ ceiling is tiny & \S\ref{sec:full-study} \\
+A40 & Nuisance-aware and alternative objectives & Pre-spec. & No unsupervised gain survives finite N; large gains need privileged information & \S\ref{sec:full-study} \\
+A41 & Calibrated planting in real sessions (planted-direction reference, fast path post hoc) & Pre-spec.$^\dagger$ & ``Consistent'': 30\,s subspace needs 1\% share (prior 0.19\%); own direction detects 0.05--0.2\% & \S\ref{sec:capacity}, \ref{sec:full-study} \\
+A42 & Nonlinear predictive models, pilot (history comparison post hoc) & Pre-spec.$^\dagger$ & Expressivity did not help; equal loss without the latent direction & \S\ref{sec:full-study} \\
+A43 & Cross-environment objectives (draw count post hoc) & Pre-spec.$^\dagger$ & Coherent averaging with aligned loadings; held-out failure at 60 degrees & \S\ref{sec:full-study} \\
+A44 & Follow-ups of A32 (breakpoint, time vs trials, movement), designed after A32's result & Post hoc & Mode decelerates before task end; advances with time & \S\ref{sec:sessionmode}, \ref{app:sessionmode} \\
 \bottomrule
 \end{longtable}
 }

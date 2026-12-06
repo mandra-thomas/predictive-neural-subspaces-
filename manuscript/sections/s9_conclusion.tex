@@ -4,12 +4,19 @@
 
 \noindent\textsc{[Provisional.]}
 Predicting the future of population activity and recovering the variables that matter for the animal's computation are
-different objectives. For linear reduced-rank prediction the difference is explicit: the objective ranks latent
-directions by predictable variance times reliability, so a weak latent is disadvantaged quadratically in its variance and
-a longer horizon favours whichever competitor is more persistent. In mouse secondary motor cortex, the block prior was
-too weak and too short-lived, and a session-scale mode too strong and too slow, for any tested horizon to isolate the
-prior; the decoded prior signal could not, in this task, be distinguished from a memory of recent stimuli or choices; and
-the one history association that survived its controls is largely shared across animals and partly explained by movement.
-A prior-like latent planted into the recordings was found by the registered subspace only at 5 to 8 times the prior's
-variance share. In linear-Gaussian simulations, the per-latent rule was exact for orthogonal loadings; more data could make
-recovery of a weak latent worse; no single-environment unsupervised modification of the objective that we tested helped in finite samples, whereas privileged information did, and pooling across environments helped only with aligned observation coordinates. These conclusions have been shown for one linear estimator, one region, one task design and a small number of simulated configurations; whether they hold for richer objectives and other designs is open.
+different objectives. For linear reduced-rank prediction the difference is explicit: for independent, orthogonally
+loaded latents the objective ranks them by predictable variance times reliability, so a weak latent is disadvantaged
+quadratically in its variance, and at rank 1 a longer horizon favours whichever competitor is more persistent. In mouse
+secondary motor cortex no tested horizon isolated the block prior. The prior was weak and short-lived next to a
+session-scale mode of unresolved origin; a prior-like latent planted along random loadings was found by the registered
+subspace, and equally by PCA and the 0.5\,s subspace, in most sessions only at about eight times the prior's variance;
+a single session may be too short to estimate a latent of the prior's size even if an objective ranked it first; and a
+pre-specified quantitative test of the variance budget was inconclusive. The null is therefore consistent with these
+accounts and overdetermined, and says little about whether a block belief is represented. The decoded prior signal
+could not, in this task, be distinguished from a memory of recent stimuli or choices, and the one history association
+that survived its controls is not specific to each mouse by the pre-specified test and is partly explained by
+movement. In linear-Gaussian simulations, the per-latent rule was exact for independent latents with orthogonal
+loadings; estimation failed for weak latents at sample sizes consistent with spiked random-matrix thresholds; and no
+single-environment unsupervised modification of the objective that we tested helped in finite samples, whereas
+privileged information did. These conclusions have been shown for one linear estimator, one region, one task design and
+a small number of simulated configurations; whether they hold for richer objectives and other designs is open.

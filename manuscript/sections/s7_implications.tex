@@ -9,7 +9,7 @@ framing is chosen.]}
 RRR rewards: predictable variance weighted by reliability \eqref{eq:mu-rrr}. Nothing in that quantity refers to whether
 a latent matters for the animal's computation. A belief that changes every minute and explains a fraction of a percent of
 activity variance competes, under this objective, with a mode that changes over tens of minutes and explains a fifth of
-it, and on the account of Section~\ref{sec:framework} loses at every horizon. The registered study therefore tested two hypotheses at once, that the brain carries a
+it, and on the orthogonal-model account of Section~\ref{sec:framework} it loses at every tested horizon in a rank-1 comparison; at rank 5 the outcome depends on how many competitors are more persistent and larger, which we have not established. The registered study therefore tested two hypotheses at once, that the brain carries a
 slow belief in this region and that a variance-ranked predictive objective would select it, and the second could fail
 irrespective of the first. This is the sense in which predictive relevance is not computational relevance: an objective
 allocates capacity by its own statistics, and a weak but behaviourally important latent can be passed over in favour of
@@ -27,7 +27,7 @@ In the one configuration studied so far (A40, Section~\ref{sec:full-study}), no 
 recovery boundary by more than 0.06 $\log_{10}$ units in a way that survived 20{,}000 samples; differencing helped
 greatly in the population and not at all in finite samples; and every large gain needed privileged information, a
 near-perfect nuisance measurement or labels of the relevant variable, with a contaminated nuisance measurement partly
-acting as a label. Predicting several horizons at once gave no advantage over the best single horizon at matched capacity in any of 1{,}600 conditions, and could be much worse when a fast nuisance dominates short horizons (A38). Pooling across environments helped when the environments shared aligned loadings, by an amount that depended strongly on the form of pooling, and failed on held-out environments when loadings were misaligned (A43); neural recordings from different sessions are not aligned, so we do not assume
+acting as a label. Predicting several horizons at once gave no advantage over the best single horizon at matched capacity in any of 1{,}600 conditions, and could be much worse when a fast nuisance dominates short horizons (A38). Pooling across environments helped when the environments shared aligned or modestly misaligned (30 degrees) loadings, by an amount that depended strongly on the form of pooling, and failed on held-out environments when loadings were rotated by 60 degrees (A43); neural recordings from different sessions are not aligned, so we do not assume
 that it does. The corresponding hypotheses for nonlinear self-supervised learning, contrastive predictive coding
 \citep{vandenoord2018} and world models \citep{ha2018}, are that the same competition operates whenever the loss is a
 sum over predicted dimensions or an information measure dominated by high-information nuisance. Studies of model-based
@@ -55,4 +55,4 @@ the computation if the variable is nearly a function of simpler ones in the task
 candidate computations diverge, for example by changing block statistics within animals so that a belief's effective
 memory must change (Section~\ref{sec:identifiability}). Third, slow session-scale structure in acute recordings needs
 to be characterised, and ideally attributed, before slow cognitive variables are sought with predictive objectives;
-otherwise the slowest predictable signal will be whatever the recording supplies.
+otherwise the slowest predictable signal, whether neural or a recording effect, will dominate the predictive subspaces.
