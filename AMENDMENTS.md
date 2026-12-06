@@ -3264,3 +3264,57 @@ have been seen without squares.
 - Outputs go to `results_a30/nosq/`. Script: `scripts/74_a30_nosq.py`.
 - This is post hoc and is reported as such. The nonlinear part of the pre-specified question (squares) is not
   answered. Answering it would need a regularised or winsorised nuisance model, specified in advance.
+
+## A30 result note (2026-12-06 ~08:20; after `58_pose_A30.py --stage build`, `run`, `analyse`, then the post hoc `74_a30_nosq.py`)
+
+**What ran.**
+- Pose (DeepLabCut) tables were available for 155 of 161 pool sessions.
+- All 456 pairs ran without errors. The median fraction of A23 trials kept is 0.99.
+- Covariates dropped by the 90% rule, by number of pairs: left-paw columns 66 to 72 (that paw is mostly occluded from
+  this camera), pupil 67, right-paw columns 16 to 17.
+- *Primary sample* (all primary covariates usable): 275 pairs, 105 sessions, 58 mice.
+- *Secondary sample:* all 456 pairs, 74 mice.
+- The full version has a median of 64 covariate columns.
+- Outputs:
+  - `results_a30/summary.json` (pre-specified, with the invalid full version, kept as the record);
+  - `results_a30/sessions/`;
+  - `results_a30/nosq/` (post hoc).
+
+**The pre-specified full version is invalid** (see the entry above). Its readings ("does not survive", "further
+reduced", primary rank +0.037 with p 0.23) are computed on numerically broken values, and are not interpreted.
+
+**Results.** Unadjusted and A26 rows are identical in both runs. The full version below is the post hoc no-squares
+version.
+
+| Sample | Version | Rank vs pseudo, mean over 12 sequences (sequences > 0) | Sign-flip p | Corrected median over mice | Raw J0 > 0 (pairs) |
+|---|---|---|---|---|---|
+| Primary (275 pairs, 58 mice) | unadjusted | +0.079 (9) | 0.023 | +0.022 | 32% |
+| | A26 covariates | +0.038 (9) | 0.080 | +0.001 | 26% |
+| | full, no squares | +0.043 (8) | 0.074 | -0.002 | 14% |
+| Secondary (456 pairs, 74 mice) | unadjusted | +0.065 (10) | 0.016 | +0.027 | 34% |
+| | A26 covariates | +0.043 (10) | 0.044 | +0.008 | 27% |
+| | full, no squares | +0.048 (8) | 0.036 | +0.003 | 17% |
+
+**Readings by A30's rules, applied to the post hoc version.**
+- *Primary:* "J0 survives the fuller movement model" is not met (p 0.074).
+- *"Further reduced"* is formally met (-0.002 against half of +0.001). But it is uninformative, because the A26-adjusted
+  corrected median on this sample is already about zero.
+- *Secondary:* p 0.036.
+
+**Interpretation.**
+- *Pose and lagged movement add nothing beyond A26.* The rank statistic barely moves from A26 to the fuller linear
+  model (+0.038 to +0.043 primary; +0.043 to +0.048 secondary). Whatever movement explains, A26's video covariates
+  already capture.
+- *On the A30 primary sample the association is weak even before pose is added.*
+  - On these identical trials, A26 adjustment alone gives p 0.080. A26's own primary result (+0.065, p 0.013) was on
+    a different, larger sample of sessions with usable pupil, motion energy and licks.
+  - The primary sample here requires pose as well, so it is smaller. On it, the movement-adjusted association does not
+    reach significance in either version.
+- *Raw gains fall as covariates are added* (32% to 14% of pairs positive), as the specification anticipated. With
+  about 60 columns against 400 to 900 trials, the in-fold nuisance fit costs held-out likelihood. The null-relative
+  rank is less affected.
+- *The nonlinear part of the question is not answered.* A regularised or winsorised nuisance model, specified in
+  advance, would be needed.
+- *Does A30 provide materially new evidence beyond A26?* No. Linear pose and lag terms neither explain the remaining
+  association nor strengthen it. Claim 8b stays as in A26: an association that survives video adjustment at about
+  half size, weakly; on the pose-complete sessions it is not significant after adjustment.
