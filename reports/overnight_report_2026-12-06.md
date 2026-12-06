@@ -826,8 +826,153 @@ nuisances look most promising.
 
 ## 10. The manuscript
 
-To be completed when the manuscript agent reports.
+**The archive.** The report as it stood before the rewrite is preserved in full:
+
+- it is in `report_archive/2026-12-06_pre_rewrite/`, with source, figures (force-added, because the originals were
+  gitignored), bibliography, the compiled PDF, the PDF as committed, and `ARCHIVE_README.md` with build instructions;
+- it was archived at commit `1f79656`, with tag `report-archive-pre-rewrite-2026-12-06` (source commit `f7ddbc7`);
+- it was checked to compile.
+
+**The provisional manuscript.**
+
+- *Where it is.* Branch `manuscript-rewrite`, final commit `907a451`, pushed. The files are under `manuscript/`:
+  `main.tex`, `sections/`, `appendices/`, `references.bib`, `figures/`, `scripts/make_figures.py`,
+  `scripts/verify_equations.py` and `main.pdf`.
+- *Build.* I rebuilt it from a fresh copy of that commit: 72 pages, no LaTeX warnings, no undefined references or
+  citations.
+- *Structure.*
+  - The main text, about 30 pages: introduction; framework (the population objective and per-latent eigenvalues, with
+    no novelty claimed); methods; horizon results; why the test is hard to interpret (capacity, identifiability,
+    movement and slow states, the session-time mode); the simulation study; implications; discussion; conclusion.
+  - The appendices: A, the ID mapping; B, derivations; C, the registered study; D, the history follow-ups; E, the
+    session-time mode; F, the simulations; G, the chronology.
+- *Every section is labelled provisional.*
+- *`manuscript/NOTES.md`* has nine parts:
+  - (a) the provisional thesis;
+  - (b) the ID mapping;
+  - (c) the changes from the archived report;
+  - (d) provisional or unsupported claims;
+  - (e) pending results (now none);
+  - (f) the literature assessment;
+  - (g) an assessment of your four directions;
+  - (h) problems found in the analysis record;
+  - (i) open review items.
+
+**How the thesis is now stated.** It changed during the night as results came in and the reviews landed. That is how
+you asked the two strands to interact: results shaped the thesis, not the reverse.
+
+- The registered null is consistent with the variance budget, and *overdetermined*. A prior-sized latent along
+  random loadings is missed by every low-rank summary tested (30 s RRR, 0.5 s RRR and PCA alike). On the
+  mathematical-ML reviewer's spiked-model estimate, it would be near or below a single session's detection threshold
+  even if ranked first.
+- So the null says little about whether a block belief is represented. The data do not separate temporal prediction
+  from variance ranking.
+- "Predictive relevance is not computational relevance" is offered as a hypothesis, shown for linear RRR under
+  stated assumptions, not as the contribution.
+
+**The adversarial reviews.** Three independent reviewers read the same frozen draft (`ada6c1b`): mathematical ML,
+computational neuroscience, and reproducibility and integrity. Their full reports and check scripts are in
+`reports/reviews_2026-12-06/` (commit `bd5ca84`).
+
+- *Mathematical ML.*
+  - Correct: the core propositions (the population RRR solution; the RRR, CCA and PCA eigenvalues for independent
+    orthogonal latents; the rank-1 boundary formula).
+  - Not correct: an over-generalised horizon argument (at rank k a latent is excluded at long horizons only if at
+    least k competitors are more persistent); the A43 yardstick; the abstract's orthogonality condition.
+  - Also flagged: the post hoc N* regularity is a known spiked-model result; the metric's inflation at small
+    ceilings; the random-walk estimand.
+- *Computational neuroscience.* The decisive point: A41 cannot separate temporal prediction from variance ranking. It
+  also found under-reported A14 and A27 caveats, the A21 framing, and several judgement items:
+  - previous-trial carry-over;
+  - GLM-HMM engagement states;
+  - a cross-probe test of the session-time mode;
+  - "cortical" in the title;
+  - crediting Findling et al.
+- *Reproducibility and integrity.* It checked 121 numbers: 98 match, about 20 shift emphasis and 4 are wrong. The build
+  is clean. The critical finding: the main text described A21 with numbers from the bug-fix rerun, not the
+  confirmatory run (gate false positives 0.69 to 0.99 before the data; H1 +0.0002, Holm 0.91, inconclusive). It also
+  found:
+  - the post hoc status of the A41 reference;
+  - the A37 constant's full range;
+  - a mis-filtered A37 figure;
+  - an ID map that merged pre-specified and post hoc statuses.
+
+**What was fixed.** I checked the key claims myself before passing them on: the A41 rates, the A21 gate numbers and
+the A37 table. The manuscript agent fixed every item that needed no new computation and could be verified. Its
+mapping of fixes to review items is in its NOTES and commit messages. Where a review exposed a problem in the
+analysis record itself, I added dated addenda to `METHODS_STUDY.md` rather than editing earlier notes, and I
+corrected this report.
+
+**What was not fixed,** and needs your decision or new work:
+
+- *New analyses suggested by the reviews:*
+  - previous-trial event regressors;
+  - GLM-HMM state covariates;
+  - a cross-probe test of the session-time mode;
+  - sequence-level tests for the prior gate and P3;
+  - planting along realistic or drift-aligned loadings, with a full-population decode;
+  - per-window recovery distributions.
+- *Citations the manuscript agent could not verify in time.* They are recorded as leads in NOTES, not cited: CEBRA,
+  Morcos and Harvey, Akrami, Urai, Gallego, Misra, Xue and others.
+- *Inconsistencies in the record:* timestamps, and the G1 "pre-declared" wording. The manuscript agent also reports two
+  things I have not verified:
+  - A24's "about a fifth" compared a sequence mean with a mouse median;
+  - the A43 note's drift comparison does not reproduce from the committed boundaries.
+- *The framing questions:* the paper's thesis, its novelty claims, and whether to split it. Both the manuscript agent
+  and the neuroscience reviewer find that only your direction (i) is well supported: an empirical paper with a
+  mathematical account of why the test failed, narrowed as the reviews suggest. My reading in §9 agrees. That
+  decision is yours.
 
 ## 11. Commits and locations
 
-To be completed at the end.
+**Branches.**
+
+- `redesign-a21`: all analyses, records and this report, pushed. Tonight's commits run from `37740cc` (the
+  follow-up specification) to the commit that adds this section.
+- `manuscript-rewrite`: the provisional manuscript, final commit `907a451`, pushed. It branched from `redesign-a21`
+  at `4dee202`.
+- Tag `report-archive-pre-rewrite-2026-12-06`: the archived report.
+- `master` and the freeze tag were not touched.
+
+**Key commits on `redesign-a21`, in order.**
+
+| What | Commit |
+|---|---|
+| Follow-up specification (A29 stage 2, A30 to A35) | `37740cc`, `b295e96` |
+| Methods-study specification (A36 to A44) | `f7ddbc7` |
+| Report archive | `1f79656` |
+| Simulation core and gates | `c9fbd77` |
+| A32 and A35 results | `62b80fb` |
+| A44 | `9b7108f` |
+| A34 | `279b507` |
+| A39 and A40 | `2c9609c` |
+| A36, A37, A38 | `22e11dc`, `9d70371`, `0735025` |
+| A41 | `e7738c4` |
+| A31 | `c1fa36e` |
+| A29 stage 2 corrected-margin specification, then results | `0f66319`, `9e890cc` |
+| A43, A42 | `1a9dc33`, `3ecc274` |
+| A33 | `265ecd4` |
+| A30 failure and post hoc specification, then results | `d681d4b`, `c3bde71` |
+| Addenda after the reviews | `05b6454`, `1c7b36c`, `de6e010` |
+| Reviews | `bd5ca84` |
+| Separate methods-theory review (not mine) | `a350869`, `01c3e03`, `d25ce5d`, `9f43afc` |
+
+**Where things are.**
+
+- *Records:*
+  - `AMENDMENTS.md`: the specification and notes for A29 stage 2 and A30 to A34, at the end;
+  - `METHODS_STUDY.md`: A35 to A44, the amendments and the review addenda.
+- *Empirical outputs:* `results/a29/` (`stage2*`), `results_a30/` (including `nosq/`), `results_a31/`, `results/a32/`,
+  `results/a33/`, `results_a34_gate/`, `results/a35/`, `results/a44/`.
+- *Simulation outputs and figures:* `results_sim/` (`gates.json`, `a36` to `a43`).
+- *Recovery-boundary maps:*
+  - `results_sim/a36/fig_a36_phase_*.png`;
+  - `results_sim/a39/fig_a39_*.png`;
+  - `results_sim/a40/fig_a40_proxy_boundaries.png`;
+  - `results_sim/a43/fig_a43_boundaries.png`.
+- *Learning curves:* `results_sim/a37/fig_a37_*.png` and `results_sim/a42/fig_a42_recovery.png`.
+- *Planting:* `results_sim/a41/fig_a41_*.png`.
+- *Scripts:* `scripts/56` to `63` (follow-ups), `scripts/67` to `71` (simulations), `scripts/72` (A44), `scripts/73`
+  (A29 stage 2 corrected margin), `scripts/74` (A30 without squares).
+- *Code:* `src/pns/followups.py`, `src/pns/predsim.py`, `src/pns/predsim_ext.py`, with tests in `tests/`.
+- *The separate methods-theory review:* `research/predictive_relevance/`.
