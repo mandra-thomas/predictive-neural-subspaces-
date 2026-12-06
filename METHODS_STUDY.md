@@ -1178,3 +1178,114 @@ sums can be much worse than one well-chosen long horizon when a fast nuisance do
 
 **Limitations.** Two nuisance sets with equal variances, as specified; independent AR(1) latents; RRR-type objectives
 only; the finite-sample check uses orthogonal loadings and a subset of ratios.
+
+## Amendments and implementation decisions (continued, second agent)
+
+The 04:40 entry above, placed after the A44 note, belongs to this section.
+
+**2026-12-06 06:20.**
+- *A41 part 2, compute (decided while the planting run was in progress).* The machine load slowed the registered
+  fits to about 1.4 per minute. From 05:47 the remaining planting fits use `fit_session_fast` in
+  `scripts/69_a41_calibrated.py`, which computes only what part 2 uses: alpha, the z-scoring, Vin_full for each lag,
+  and V_pca.
+  - It uses the same code path and skips what cannot affect those outputs: alpha comes from the RRR CV curves alone,
+    which do not depend on the other methods or on rng; the split halves, geometry and random floor are dropped.
+  - It was verified bitwise identical to `fit_session` on a planted session (`results_sim/a41/verify_fast.json`:
+    the same alpha, maximum absolute difference 0 for z_mu, z_sd, V_pca and every Vin_full).
+  - 134 of the 432 cells use it (38 of 48 at 2%, all of 5% and 10%); each cell records `fast_fit`.
+  - At that point results up to 1% had been seen in interim summaries. Nothing in the analysis rule changed.
+- *A42 (after the 15-epoch pilot, seen; before the full run).* A secondary reading was added: the history network
+  against its matched-history linear control (hist_rrr), so that history is not credited to expressivity. The
+  pre-specified reading compares every network with single-time RRR. In the pilot, hist_rrr's normalised recovery
+  exceeded 1, because normalisation uses the x_t-only ceiling. Both readings are reported.
+
+## A41 result note (2026-12-06 ~06:25; after `69_a41_calibrated.py --part params, plant, synth, analyse`)
+
+**What ran.**
+- Part 1: the 16 original MOs sessions.
+- Part 2: 16 sessions x 9 planted shares (0 and 0.05% to 10%) x 3 plants = 432 registered fits and decodings
+  (`results_sim/a41/plant/`, `plant_cells.csv`, `plant_summary.csv`).
+- Part 3: 20 synthetic draws x 9 shares x 2 nuisance models (`synth_cells.csv`, `synth_summary_*.csv`).
+- Summary in `summary.json`. Figures `fig_a41_plant.png`, `fig_a41_synth_ar1.png` and `fig_a41_synth_mix.png`.
+
+**Part 1 (ranges over sessions: minimum, median, maximum).**
+- Size: units 22, 48.5, 128; valid bins 6,464, 7,978, 11,895; masked trials 413, 534, 700.
+- 30 s-window slow share of the z-scored variance: 0.20, 0.34, 0.51. Residual share 0.49 to 0.80.
+- Slow mode (first 30 s basis column): variance share 0.04, 0.12, 0.23.
+  - Autocorrelation 0.85 to 0.99 at 0.5 s, 0.73 to 0.98 at 30 s, 0.19 to 0.96 at 10 min.
+  - Time constant fitted between 30 s and 10 min: 7, 130, 602 min.
+  - Spectral slope -1.23, -0.79, -0.40.
+- Effective sample sizes: slow mode 105, 307, 1,060 (of about 8,000 bins); prior 21, 28, 50.
+- Prior: V / p -1.07%, 0.19%, 3.19%, positive in 9 of 16 sessions; autocorrelation at 30 s 0.71, 0.77, 0.85.
+- 4-trial stimulus memory: V / p -1.54%, 0.32%, 3.35%.
+- Wheel speed's in-sample R^2 on the top 5 principal components: 0.08, 0.40, 0.61.
+- The recomputed median prior V (0.19%) matches the 0.21% in RESULTS.md up to the pseudo draws.
+
+**Part 2: planting in real activity.**
+
+*Null calibration.* At share 0 (the plant latents decoded from the unplanted registered fit), 3 of 48 plants exceed
+the null 95th percentile for the 30 s subspace (6%), as expected.
+
+*Number of the 16 sessions in which at least 2 of 3 plants exceed the null 95th percentile:*
+
+| Planted share | 0.05% | 0.1% | 0.2% | 0.5% | 1% | 2% | 5% | 10% |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 30 s subspace | 0 | 0 | 1 | 6 | 11 | 15 | 16 | 16 |
+| 0.5 s subspace | 0 | 0 | 0 | 3 | 12 | 13 | 16 | 16 |
+| PCA | 0 | 0 | 1 | 1 | 10 | 14 | 16 | 16 |
+| Planted direction itself (privileged reference) | 12 | 15 | 16 | 16 | 16 | 16 | 16 | 16 |
+
+*Median corrected R^2 of the 30 s subspace:* -0.04 (0.05%), -0.05, -0.02, 0.09 (0.5%), 0.46 (1%), 0.76, 0.99, 1.08.
+The corrected score can exceed 1 because the null median is negative.
+
+*Median angle between the planted loading and the 30 s subspace.* 74.5 degrees unplanted, 68 at 0.2%, 54 at 0.5%,
+42 at 1%, then a plateau of 33 to 36 degrees at 2% to 10%. PCA reaches 8 degrees and the 0.5 s subspace 16 degrees
+at 10%. Even a dominant prior-like latent stays partly outside the 30 s subspace, whose dimensions remain largely
+taken by the drift.
+
+*Recovery strength.* The 30 s subspace exceeds the null in at least half the sessions at **1% planted share**. The
+same holds for the share of all 48 plants. Measured with the budget function, the planted latent at 1% has a median
+V / p of **1.55%**. Measured V runs at about 1.5 times the planted share, because z-scoring up-weights low-variance
+units.
+
+**Consistency rule (pre-specified): "consistent".** The real prior's median V is below the recovery strength in all
+three comparisons:
+- recomputed 0.19% against 1.55% in budget-V units (primary, like with like);
+- 0.21% (RESULTS.md) against 1.55%;
+- 0.21% against the 1% planted share.
+
+The margin is a factor of 5 to 8. A planted latent of the prior's size (planted 0.1% to 0.2%, measured V 0.15% to
+0.29%) is recovered by the registered 30 s subspace in 0 to 1 of 16 sessions, i.e. at the null rate. Decoded from
+its own direction, the same latent is detected in 15 to 16 of 16 sessions. So the decoder, the pre-stimulus window
+and the null are adequate for a signal of the prior's size, and the registered subspace is the bottleneck. The P2
+null is quantitatively what a prior-sized latent would show under the recordings' own nuisance structure.
+
+**Part 3: synthetic ranges.** Draws are log-uniform within the part-1 ranges: p, number of bins, slow share, slow
+time constant, trial length and alpha. A single slow AR(1) nuisance, or (mixture) half AR(1) and half random walk,
+plus white residual noise.
+- Recovery strength 0.5% in both nuisance models. At 0.2%, 6 of 20 (AR(1)) and 8 of 20 (mixture) exceed the null.
+- The learned 30 s subspace's population recovery of the planted latent is 0.50 and 0.47 at 0.2%, and 0.86 and 0.85
+  at 0.5%. PCA behaves about the same.
+- The synthetic sessions are easier than the real ones by about a factor of 2 in planted share. Their nuisance is
+  one- or two-dimensional with white residual noise, whereas the real drift and residual activity occupy several
+  dimensions and have temporal structure. The real data, not the simplified model, set the recovery strength.
+- The synthetic recovery strength (0.5%) is also above the prior's 0.19 to 0.21%. The mixture's random-walk half
+  made no difference.
+
+**Expected or surprising.**
+- Expected: the null is consistent, as the variance budget suggested.
+- Not anticipated:
+  - The registered decoder detects a prior-sized latent easily from the right direction (from 0.05%), so the
+    failure lies entirely in the subspace.
+  - The 30 s subspace has no consistent advantage over PCA or the 0.5 s subspace for this slow, prior-like latent.
+    It is slightly ahead at 0.5% (6 against 1 and 3 sessions), level at 1%, and its angle to the loading plateaus
+    at about 35 degrees where PCA's reaches 8.
+
+**Limitations.**
+- Each plant is a pseudo-prior along a random loading. The real prior's loading may align more or less with the
+  drift directions.
+- 3 plants per session; 16 sessions.
+- The raw (not residualised) registered pipeline only.
+- The fast path for 134 cells (verified identical).
+- Session counts are coarse (steps of 1 in 16).
+- The synthetic part is deliberately simple. It is reported as a range check, not as a calibration.

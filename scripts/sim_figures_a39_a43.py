@@ -175,7 +175,7 @@ def a41():
     axes[2].set_ylabel("median angle planted loading vs subspace (deg)")
     summ = json.loads((d / "summary.json").read_text())
     for ax in axes:
-        ax.set_xlabel("planted share of total variance, log10 % (leftmost: 0)")
+        ax.set_xlabel("planted share, log10 % (leftmost = 0)")
         for v, ls in ((summ["real_prior_V_share_spec"], ":"),):
             ax.axvline(np.log10(v * 100), color=SERIES[7], ls=ls, lw=1)
     axes[0].text(np.log10(0.21) + 0.03, 0.9, "real prior V 0.21%", fontsize=6, color=TXT2)

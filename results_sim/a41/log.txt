@@ -1,0 +1,6 @@
+2026-12-06 04:24:21 params: 16 sessions; median V_prior_share 0.00189, median slow30_share 0.338
+2026-12-06 04:28:57 plant start: 16 sessions x 9 shares x 3 plants
+2026-12-06 05:47:50 plant start: 16 sessions x 9 shares x 3 plants
+2026-12-06 06:14:00 plant done
+2026-12-06 06:15:47 synth start: 20 seeds x 2 nuisance models
+2026-12-06 06:18:47 synth done

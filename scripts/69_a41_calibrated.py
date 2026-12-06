@@ -179,6 +179,38 @@ def angle_to(V, u):
     return float(np.degrees(np.arccos(c)))
 
 
+def fit_session_fast(pre, cfg, d, rng=None):
+    """The outputs of pns.pipeline.fit_session that part 2 uses (alpha, z-scoring, Vin_full per lag, V_pca),
+    computed by the same code path without the parts that cannot affect them: alpha is selected from the RRR CV
+    curves only (the RRR curve does not depend on the other methods or on rng), and the split-half fits, geometry,
+    estimator table, random subspace and random floor are skipped. Verified identical to fit_session
+    (scripts/69 --part verify_fast). Used from 2026-12-06 ~05:55 for the remaining planting fits (compute)."""
+    from pns.pipeline import check_lags, session_S
+    from pns.rrr import cv_lagged, fit_rrr, pca_basis
+    S = session_S(pre)
+    valid = np.asarray(pre["valid"], dtype=bool)
+    T, p = S.shape
+    lags = list(cfg["lags_bins"])
+    alphas = cfg["model"]["alphas"]
+    nf, emb = cfg["cv"]["n_folds"], cfg["cv"]["embargo_bins"]
+    alpha_lags = [int(x) for x in cfg["model"].get("alpha_lags", lags)]
+    check_lags(T, lags, valid, nf, emb, cfg["cv"]["half_gap_bins"])
+    cv = {lag: cv_lagged(S, lag, d, alphas, nf, emb, valid, methods=("rrr",))["rrr"] for lag in alpha_lags}
+    a_idx = int(np.argmax(np.stack([cv[lag] for lag in alpha_lags]).mean(0)))
+    alpha = float(alphas[a_idx])
+    zs = ZScore.fit(S[valid])
+    Z = zs.transform(S)
+    fits = {"z_mu": zs.mu, "z_sd": zs.sd, "alpha": alpha, "lags": np.array(lags), "d": d}
+    for lag in lags:
+        f, _ = fit_rrr(S, lag, d, alpha, valid, zscore=zs)
+        fits[f"Vin_full_{lag}"], fits[f"Vout_full_{lag}"] = f.Vin, f.Vout
+    fits["V_pca"] = pca_basis(Z[valid], d)
+    return fits, None, None, {"alpha": alpha, "fast": True}
+
+
+FAST = os.environ.get("A41_FAST", "0") == "1"
+
+
 def run_plant(eid, cfg, share, reps, pilot=False):
     d_out = OUT / ("plant_pilot" if pilot else "plant")
     todo = [r for r in reps if not (d_out / f"{eid}_r{r}_s{share}.json").exists()]
@@ -203,7 +235,8 @@ def run_plant(eid, cfg, share, reps, pilot=False):
         pre2["Swin_resid_pre_stim"] = W0 + a * np.outer(y - mu, u)
         if share > 0 or fit_cache is None:
             t0 = time.time()
-            fits, _, _, meta = fit_session(pre2, cfg, 5, np.random.default_rng(session_seed(eid, cfg["seed"], "a41_fit")))
+            fitter = fit_session_fast if FAST else fit_session
+            fits, _, _, meta = fitter(pre2, cfg, 5, np.random.default_rng(session_seed(eid, cfg["seed"], "a41_fit")))
             fit_s = time.time() - t0
             if share == 0:
                 fit_cache = (fits, meta, fit_s)
@@ -213,6 +246,7 @@ def run_plant(eid, cfg, share, reps, pilot=False):
         uz = u / fits["z_sd"]
         uz /= np.linalg.norm(uz)
         rec = {"eid": eid, "rep": r, "share": share, "p": p, "alpha": float(meta["alpha"]), "amp": float(a),
+               "fast_fit": bool(meta.get("fast", False)),
                "fit_seconds": fit_s, "n_trials_decoded": int(len(tr)),
                "V_planted": px.vshare_on(pre2["S_resid"], y, pre, y_null[:N_NULL_V]),
                "V_planted_raw": px.vshare_on(pre2["S_resid"], y, pre),
@@ -243,6 +277,30 @@ def part_plant(cfg, n_jobs, pilot):
     log(f"plant start: {len(ee)} sessions x {len(shares)} shares x {N_PLANT} plants", sfx)
     Parallel(n_jobs=n_jobs, verbose=5)(delayed(run_plant)(e, cfg, s, range(N_PLANT), pilot) for e, s in tasks)
     log("plant done", sfx)
+
+
+def verify_fast(cfg):
+    """fit_session_fast against fit_session on a planted session (smallest session, share 2%, plant 0)."""
+    prm = pd.read_csv(OUT / "params.csv")
+    eid = prm.sort_values("p").eid.iloc[0]
+    pre, _, plants = plant_inputs(eid, cfg)
+    y, u = plants[0]
+    S0, W0 = sqrt_counts(pre["counts"]), sqrt_counts(pre["win_pre_stim"])
+    valid = np.asarray(pre["valid"], bool)
+    yb = px.bins_from_trials(pre, y)
+    mu = yb[valid].mean()
+    a = np.sqrt(0.02 * float(np.sum(np.var(S0[valid], 0))) / np.var(yb[valid]))
+    pre2 = dict(pre)
+    pre2["S_resid"] = S0 + a * np.outer(yb - mu, u)
+    pre2["Swin_resid_pre_stim"] = W0 + a * np.outer(y - mu, u)
+    rng = lambda: np.random.default_rng(session_seed(eid, cfg["seed"], "a41_fit"))
+    f1, _, _, m1 = fit_session(pre2, cfg, 5, rng())
+    f2, _, _, m2 = fit_session_fast(pre2, cfg, 5, rng())
+    out = {"eid": eid, "alpha": [m1["alpha"], m2["alpha"]]}
+    for k in ["z_mu", "z_sd", "V_pca"] + [f"Vin_full_{L}" for L in cfg["lags_bins"]]:
+        out[k] = float(np.max(np.abs(np.asarray(f1[k]) - np.asarray(f2[k]))))
+    (OUT / "verify_fast.json").write_text(json.dumps(out, indent=1))
+    print(out)
 
 
 # ---------------------------------------------------------------- part 3 (synthetic)
@@ -410,7 +468,7 @@ def part_analyse(cfg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["params", "plant", "synth", "analyse"])
+    ap.add_argument("--part", required=True, choices=["params", "plant", "synth", "analyse", "verify_fast"])
     ap.add_argument("--n-jobs", type=int, default=3)
     ap.add_argument("--pilot", action="store_true")
     args = ap.parse_args()
@@ -430,6 +488,8 @@ def main():
         part_plant(cfg, args.n_jobs, args.pilot)
     elif args.part == "synth":
         part_synth(cfg, args.n_jobs, args.pilot)
+    elif args.part == "verify_fast":
+        verify_fast(cfg)
     else:
         part_analyse(cfg)
 

@@ -210,6 +210,15 @@ def main():
                 hits.append(f"{kind} k={k} {name} ({n_ok} of 3 seeds)")
     if hits:
         reading = "expressivity helps recovery: " + "; ".join(hits)
+    # secondary (added after the pilot, before the full run): the history network against its matched-history
+    # linear control rather than against single-time RRR, so that history is not credited to expressivity
+    hist_hits = []
+    for (kind, k), g in df.groupby(["data", "k"]):
+        ctrl = bool(g[g.model == "hist_rrr"].recovered_z.iloc[0])
+        n_ok = int(g[(g.model == "hist_mlp") & ~g.opt_failure].recovered_z.sum())
+        if not ctrl and n_ok >= 2:
+            hist_hits.append(f"{kind} k={k} hist_mlp ({n_ok} of 3) vs hist_rrr")
+    reading += " | matched-history reading: " + ("; ".join(hist_hits) if hist_hits else "no history network beats hist_rrr")
     msg = f"{time.strftime('%H:%M:%S')} A42 done ({time.time() - t0:.0f} s): {reading}"
     print(msg)
     with open(OUT / f"log{sfx}.txt", "a") as fh:
