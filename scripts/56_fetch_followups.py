@@ -4,6 +4,7 @@ reads neural data except to check file lengths.
   --part passive   _ibl_passivePeriods.intervalsTable.csv for the 16 original MOs sessions (A33).
   --part dlc       the DeepLabCut table (_ibl_{side}Camera.dlc.pqt) for every pool session, from the camera A26 used
                    (results_a26/coverage.csv); writes data_pool/meta/dlc_inventory.csv (A30).
+  --part movement0  wheel and left-camera motion energy of the 16 original sessions (A44).
   --part sort0     the original (pre-2024) pykilosort output of every MOs probe of the 16 sessions: spikes.times,
                    spikes.clusters, spikes.amps, spikes.depths, clusters.channels, channels.brainLocationIds_ccf_2017
                    and clusters.metrics, all from revision 2024-03-12 (which ONE resolves to the un-revisioned
@@ -82,9 +83,26 @@ def part_sort0(one, cfg):
             pd.DataFrame(rows).to_csv(ROOT / "data" / "meta" / "sort0_inventory.csv", index=False)
 
 
+def part_movement0(one, cfg):
+    """A44: wheel and left-camera motion energy (default revision) for the 16 original sessions."""
+    rows = []
+    for s in load_frozen(cfg)["sessions"]:
+        row = {"eid": s["eid"]}
+        for k, f in (("wheel_pos", "_ibl_wheel.position.npy"), ("wheel_t", "_ibl_wheel.timestamps.npy"),
+                     ("me", "leftCamera.ROIMotionEnergy.npy"), ("cam_t", "_ibl_leftCamera.times.npy")):
+            try:
+                row[k] = str(one.load_dataset(s["eid"], f, download_only=True))
+            except Exception as e:  # noqa: BLE001
+                row[k] = None
+                row[f"{k}_error"] = f"{type(e).__name__}: {e}"
+        rows.append(row)
+        print(row, flush=True)
+    pd.DataFrame(rows).to_csv(ROOT / "data" / "meta" / "movement0_inventory.csv", index=False)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--part", required=True, choices=["passive", "dlc", "sort0"])
+    ap.add_argument("--part", required=True, choices=["passive", "dlc", "sort0", "movement0"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n-shards", type=int, default=1)
     args = ap.parse_args()
@@ -93,7 +111,7 @@ def main():
     if args.part == "dlc":
         part_dlc(one, cfg, args.shard, args.n_shards)
     else:
-        {"passive": part_passive, "sort0": part_sort0}[args.part](one, cfg)
+        {"passive": part_passive, "sort0": part_sort0, "movement0": part_movement0}[args.part](one, cfg)
 
 
 if __name__ == "__main__":
