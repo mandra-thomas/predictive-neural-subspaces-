@@ -151,12 +151,17 @@ The post hoc ``variance budget'' used to explain the P2 null (Section~\ref{sec:c
 the prior's predictable variance, with the fifth eigenvalue of the empirical objective. That is the strong-latent
 limit of \eqref{eq:mu-rrr}. Under the orthogonal model the exact contribution is smaller by the reliability factor
 $V_\pi / (V_\pi + \sigma_\perp^2 + \lambda)$, where $\sigma_\perp^2$ is the non-prior variance along the prior's
-direction. For a general loading, an isolated rank-one signal $y_t \bm a$ with lag-$h$ autocorrelation $\rho$
-contributes $\rho^2 \lVert \bm a\rVert^2 (\bm a^\top \Cl^{-1} \bm a)$ to the spectrum of $G_h$; under \eqref{eq:orth},
-$\bm a = \sqrt{V}\,\bm\ell$ and $\bm a^\top \Cl^{-1}\bm a = V/(V+\sigma_\varepsilon^2+\lambda)$. A margin built from
-$\rho^2 V$ alone is therefore optimistic by $\log(1/\bm a^\top \Cl^{-1}\bm a)$, which in the recordings was about 2.5
-nats for the prior and for a four-trial stimulus memory (A29 stage 2). For a variance $V_\pi$ of order $0.1$ (summed
-over z-scored units) and $\sigma_\perp^2 + \lambda$ of order 1, the factor is roughly an order of magnitude. The heuristic was therefore generous to the prior; correcting it strengthens
+direction. For a general loading, the term of $G_h$ due to an isolated rank-one signal $y_t \bm a$ with lag-$h$
+autocorrelation $\rho$ has eigenvalue $\rho^2 \lVert \bm a\rVert^2 (\bm a^\top \Cl^{-1} \bm a)$; this is an eigenvalue of
+$G_h$ itself only when the cross terms with the other components vanish (exactly so for a single latent in white noise
+of any covariance, which \texttt{verify\_equations.py} checks). Under \eqref{eq:orth}, $\bm a = \sqrt{V}\,\bm\ell$ and
+$\bm a^\top \Cl^{-1}\bm a = V/(V+\sigma_\varepsilon^2+\lambda)$. With non-isotropic background covariance $D$, the
+factor involves $\bm\ell^\top D^{-1}\bm\ell \ge 1/(\bm\ell^\top D\bm\ell)$, so the ``variance along the direction'' form
+overstates the penalty. A margin built from $\rho^2 V$ alone is optimistic by $\log(1/\bm a^\top \Cl^{-1}\bm a)$, which
+in the recordings was a median of 2.7 nats for the prior and 2.5 for a four-trial stimulus memory (A29 stage 2 result
+note). For a variance $V_\pi$ of order $0.1$ (summed over z-scored units) and $\sigma_\perp^2 + \lambda$ of order 1, the
+factor is roughly an order of magnitude. The budget also compares a population quantity with a sample eigenvalue of one
+session. The heuristic was therefore generous to the prior; correcting it strengthens
 the conclusion that the prior was not eligible. Real activity violates \eqref{eq:orth}, so this is a statement about
 the model, not a measured quantity; on the recordings, a margin corrected by the general-loading form of this factor
 placed the few observed entries of task signals into the subspace too late (Section~\ref{sec:capacity}), so neither form
@@ -187,12 +192,22 @@ and never if $R_0 \le 1$. If the relevant latent is more persistent ($\tau_r > \
 $h > h^\ast$ (now with $\ln R_0 < 0$ and a negative denominator), and always if $R_0 > 1$.
 \end{corollary}
 
-Two consequences matter for the empirical study. First, a horizon selects latents by persistence \emph{relative to
-their competitors}, not by absolute timescale: lengthening the horizon never helps a latent that is less persistent
-than the strongest competitor, however slow it is in absolute terms. In the recordings the competitor is a mode that
-changes over tens of minutes (Section~\ref{sec:sessionmode}) and the prior forgets itself in about a minute, so on this
-account no horizon could favour the prior. Second, a short horizon is not tuned to fast signals: anything slower is
-predictable there too, so short-horizon subspaces contain slow components whenever these are strong.
+Corollary~\ref{cor:horizon} is a rank-1, one-nuisance statement. At rank $k$ with several competitors, the relevant
+latent is represented at horizon $h$ if and only if fewer than $k$ competitors have a larger eigenvalue there. Because
+each ratio $\mu_r(h)/\mu_j(h)$ is monotone in $h$, lengthening the horizon raises the relevant latent's standing against
+every \emph{less} persistent competitor and lowers it against every \emph{more} persistent one; as $h \to \infty$ the
+encoder keeps the $k$ most persistent latents. So a long horizon excludes the relevant latent only if at least $k$
+competitors are more persistent than it, and at intermediate horizons the answer depends on all of their variances. (For
+example, with $s = 1$, a fast nuisance of variance 3 and time constant 3, a slow nuisance of variance 2 and time constant
+1000, and a relevant latent of variance 0.5 and time constant 20, the rank-2 encoder contains the relevant latent at
+every $h \ge 8$ but not at $h \le 4$, although the slow nuisance is more persistent; the simulations of A38 show the same
+effect.) Two consequences follow for the empirical study. First, a horizon selects latents by persistence \emph{relative
+to their competitors}, not by absolute timescale. Whether any horizon could have favoured the prior in the rank-5
+registered subspaces therefore depends on how many components of the recordings are both more persistent than the
+prior and larger; the slow structure is multi-dimensional (Section~\ref{sec:sessionmode}), but we have not shown that
+at least five such components exist, so the argument from the corollary alone does not exclude every horizon. Second,
+a short horizon is not tuned to fast signals: anything slower is predictable there too, so short-horizon subspaces
+contain slow components whenever these are strong.
 
 \begin{corollary}[boundary and rank]
 \label{cor:boundary}
@@ -241,9 +256,12 @@ simulation study found it only in a supplementary search widened after the speci
 
 A \emph{pooled} objective over environments $e = 1, \dots, E$ that share the relevant loading but have their own
 nuisance directions sums the objective matrices; the shared direction's eigenvalue grows as $E \mu_r$ while each
-nuisance keeps $\mu_n$. This is coherent averaging of a shared component, a standard consequence of summing covariance
-matrices, and it is the linear analogue of the intuition behind invariance-seeking objectives
-\citep{peters2016,arjovsky2019}.
+nuisance keeps $\mu_n$ (this assumes each environment's objective is whitened by its own covariance). This is coherent
+averaging of a shared component, a standard consequence of summing covariance matrices; it is pooled risk
+minimisation, the baseline from which invariance-seeking objectives \citep{peters2016,arjovsky2019} depart, rather
+than an analogue of them. For a weak latent an $E$-fold gain moves the RRR boundary variance by $-\tfrac12\log_{10}E$;
+in general the shift is $-\log_{10}E/\varepsilon$ with $\varepsilon = d\ln\mu/d\ln\sigma^2 = 2 - \sigma_r^2/(\sigma_r^2+s)$,
+which is closer to $-\log_{10}E$ when the latent is not weak.
 
 \emph{Whitening} (CCA, partial whitening) and \emph{nuisance adjustment} (regressing a measured proxy of the
 nuisance out of inputs and targets) change the eigenvalues in ways that \eqref{eq:mu-rrr}--\eqref{eq:mu-cca} make
@@ -266,9 +284,10 @@ sample grows inversely with the residual share and with the signal-to-noise rati
 ideal prior's variance is not a linear function of memories of the last few stimuli
 (Section~\ref{sec:identifiability}), and the signal itself is weak, so the required sample is large.
 \emph{Structural non-identifiability}: the computational claim of interest is not a statement about $\pi$ in one
-task but about how the effective memory would change if the block statistics changed. A fixed memory whose time
-constant happens to match the task and an adaptive belief make identical predictions for every session recorded under
-one block structure. No number of such sessions can separate them; a different design can. More data, a better
+task but about how the effective memory would change if the block statistics changed. A fixed (non-adaptive) filter
+equal to the Bayes filter for this block structure and an adaptive belief make identical predictions for every session
+recorded under one block structure. (A fixed exponential memory is not such a filter: it leaves the roughly 10\%
+residual, which is the weakly identifiable part.) No number of such sessions can separate them; a different design can. More data, a better
 decoder or a richer model of the same design can only reduce weak non-identifiability, never structural
 non-identifiability.
 
@@ -293,11 +312,11 @@ identification, the standard algorithms differ by the weighting applied to the p
 system-identification form of the competition analysed here. In molecular kinetics, the slowest processes found by
 lagged, whitened objectives can mask the reaction coordinates of interest, and deflating them has been proposed as a
 remedy \citep{husic2019}. Factor models for high-dimensional time series built from sums of lagged autocovariances
-\citep{lam2012} are close relatives of the unwhitened multi-horizon objective of Section~\ref{sec:variants}. Proposition~\ref{prop:eig} and its corollaries are elementary
+\citep{lam2012} use the unwhitened multi-horizon objective of Section~\ref{sec:variants} (its large-ridge limit). Proposition~\ref{prop:eig} and its corollaries are elementary
 consequences of these results for an orthogonal model; we state them because they make the empirical failure
 quantitative, not because they are new. The canonical-correlation version of the entry condition corresponds to the ordering in the
 Gaussian information bottleneck, in which each canonical dimension enters the optimal
-representation at a critical value of the trade-off parameter \citep{chechik2005}; we have not done the literature search needed to say whether the reliability-weighted RRR form \eqref{eq:mu-rrr} has been stated before, and make no claim either way. The finite-sample question, whether an eigenvector carrying
+representation at a critical value of the trade-off parameter \citep{chechik2005}; the reliability-weighted RRR form \eqref{eq:mu-rrr} is an elementary computation (variance times decodability times persistence), of the kind found throughout the spiked- and factor-model literature, and no novelty is claimed for it. The finite-sample question, whether an eigenvector carrying
 a weak signal is estimated at all, has a well-developed random-matrix theory for sample covariance matrices
-\citep{baik2005} and, with a similar phase transition, for sample canonical correlations \citep{bao2019}; we do not derive the analogue for lagged reduced-rank regression of a time series and treat it numerically
+\citep{baik2005} and, with a similar phase transition, for low-rank perturbations of rectangular random matrices \citep{benaych2012} and sample canonical correlations \citep{bao2019}; we do not derive the analogue for lagged reduced-rank regression of an autocorrelated time series, and treat it numerically
 (Section~\ref{sec:simulation}).

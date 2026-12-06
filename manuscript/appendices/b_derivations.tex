@@ -50,10 +50,10 @@ nuisance, $\sum_h w_h \mu_r(h) / \sum_h w_h \mu_n(h) = \sum_h \omega_h \big(\mu_
 w_h \mu_n(h) / \sum_{h'} w_{h'} \mu_n(h')$, a weighted mean of single-horizon ratios. With equal-variance nuisances,
 $\mu_{n_j}(h)$ depends on $j$ only through $\rho_{n_j}^{2h}$, so the nuisances are ranked by time constant at every
 horizon; if the relevant latent is below the $k$th nuisance at every horizon it is below it under any nonnegative
-weighting. With unequal nuisances the ordering can change between horizons. The numerical check found a case for
-horizons $\{1,2,4,8\}$ (fast nuisance variance 0.28 with time constant 3; slow nuisance 0.12 with time constant 1000;
-relevant 0.15 with time constant 20; noise 1), in which the relevant latent is second at each horizon but first in the
-sum; no case was found on the same variance grid for $\{1,4,16,64\}$ or $\{1,2,\dots,128\}$.
+weighting. With unequal nuisances the ordering can change between horizons. An example with a margin (from the
+A38 supplementary search, checked here with $s = 1$): a fast nuisance of variance 2 and time constant 1, a slow nuisance
+of variance 0.25 and time constant 500, and a relevant latent of variance 0.71 and time constant 4. Under uniform weights on $\{1,4,16,64\}$ the summed eigenvalues are 0.219 (relevant), 0.185 (slow) and 0.181 (fast), so the relevant latent leads the sum by 18\%, while it is second at every one of the four horizons (the fast nuisance leads at $h = 1$, the slow one at 4, 16 and 64). The phenomenon is knife-edge in general: A38 found it in 84 of 181{,}170 searched configurations with a median margin of 4\%, and a single intermediate horizon ($h = 2$ here) recovers the latent on its own.
+A check with a relevant time constant of 20 found no case on our variance grid for $\{1,4,16,64\}$ or $\{1,2,\dots,128\}$.
 
 \paragraph{Pooled environments.} If environment $e$ has objective matrix $\mu_r \bm\ell_r \bm\ell_r^\top + \mu_n
 \bm u_e \bm u_e^\top$ with orthonormal $\{\bm\ell_r, \bm u_1, \dots, \bm u_E\}$, the sum over $e$ is $E \mu_r

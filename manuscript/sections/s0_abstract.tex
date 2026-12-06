@@ -1,26 +1,28 @@
 \begin{abstract}
-\noindent\textsc{[Provisional abstract; the framing will be revisited once the outstanding analyses are in.]}
+\noindent\textsc{[Provisional abstract; the framing will be revisited with the author.]}
 Temporal prediction is often proposed as an unsupervised route to latent structure: directions of population activity
 that predict activity far ahead should carry slow variables, possibly including beliefs about hidden task state. We
 tested this in a pre-specified study of mouse secondary motor cortex (16 Neuropixels sessions, 13 mice; International
 Brain Laboratory task), fitting lagged reduced-rank regression (RRR) at horizons of 0.5 to 30\,s. Longer horizons
-carried less information about the current stimulus, a result confirmed on 74 further mice, but there was no evidence
-that they carried more of the Bayes-optimal block prior (Holm-corrected $p = 0.89$); every predictive summary was
-instead dominated by a slow mode tracking elapsed session time. Post hoc analyses indicate that the test was poorly
-suited to its question. The prior explains about 0.2\% of activity variance and forgets itself in about a minute, so a
-variance-ranked objective would not select it even if it were represented (a prior-like latent planted into the recordings was found by the registered subspace only at 5 to 8 times the prior's variance share, although its own direction revealed it at the prior's size); in this task the ideal prior is about 90\% a
-linear memory of the last few stimuli, so decoded prior signal cannot be attributed to a block belief; and the
-session-scale mode, whose origin remains unresolved, supplies most of the predictable variance. An exploratory
-association between pre-stimulus activity and a slow choice-history variable does not improve held-out prediction, is
-largely shared across mice that saw the same stimuli, and is roughly halved by movement adjustment. For a
-linear-Gaussian latent model we write the population RRR solution and show, as an elementary consequence of classical
-theory, that each independent latent is ranked by its predictable variance times its reliability, so a weak latent's
-eligibility scales with the square of its variance and longer horizons favour the more persistent competitor. In
-simulations of linear-Gaussian latent models, the rule matched the exact population solution whenever loadings were
-orthogonal; with more data the learned representation converged to the population optimum even when that optimum
-excluded the relevant latent; whitening, multi-horizon prediction and other unsupervised modifications gave no gain
-that survived finite samples, whereas a near-perfect nuisance measurement or labels did; pooling across environments helped only when observation
-coordinates were aligned, and a small nonlinear pilot did no better than the linear objective. The evidence supports a narrow conclusion: a temporal prediction objective allocates capacity by
-predictable variance, not by relevance to the animal's computation, and here that allocation suffices to explain the
-null, which therefore says little about whether a block belief is represented.
+carried less information about the current stimulus, and a small decrease of the same sign was confirmed in a
+pre-specified test on 74 further mice across 119 brain regions; but there was no evidence that longer horizons carried
+more of the Bayes-optimal block prior (Holm-corrected $p = 0.89$), and every predictive summary was dominated by a slow
+mode tracking elapsed session time. Exploratory analyses indicate that the test was poorly suited to its question. The
+prior explains about 0.2\% of activity variance and forgets itself in about a minute; a prior-like latent planted into
+the recordings along random loadings was detected by the registered 30\,s subspace in at least half of the sessions only
+from the 1\% grid point, about five times the prior's share (in 1 of 16 sessions at the prior's size), and PCA and the 0.5\,s subspace did
+no better, so the recordings do not separate temporal prediction from variance ranking as the bottleneck. In this task
+the ideal prior is about 90\% a linear memory of the last few stimuli, so a decoded prior signal cannot be attributed to
+a block belief, and the origin of the session-scale mode (recording change or a slow neural process) remains unresolved.
+An exploratory association between pre-stimulus activity and a slow choice-history variable does not improve held-out
+prediction, is not specific to each mouse's own choices by the pre-specified test, and is roughly halved by video-based
+movement adjustment. For a linear-Gaussian latent model we write the population RRR solution and note, as an elementary
+consequence of classical theory, that each independent, orthogonally loaded latent is ranked by its predictable variance
+times its reliability, so a weak latent's eligibility scales with the square of its variance. In simulations, this rule
+matched the exact population solution whenever the latents were independent with orthogonal loadings; whitening was
+worse than RRR, and multi-horizon and other unsupervised modifications gave no gain that survived finite samples,
+whereas a near-perfect nuisance measurement or labels did. The registered null is consistent with these accounts and
+is overdetermined: the prior lies below what any of the tested low-rank summaries detects in these sessions, and near or
+below a single session's detection threshold even if the objective ranked it first. It therefore says little about
+whether a block belief is represented.
 \end{abstract}

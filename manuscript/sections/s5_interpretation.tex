@@ -15,20 +15,27 @@ in this section are post hoc or exploratory (Section~\ref{sec:task}).
 
 \paragraph{The prior is short-lived and weak.} Assigning $\pi_k$ to the bins between stimuli $k-1$ and $k$, the fraction
 of its variance that its present value predicts $\Delta$ ahead, $\rho_\pi(\Delta)^2$, is 0.99 at 0.5\,s, 0.88 at 8\,s,
-0.59 at 30\,s, 0.27 at 60\,s and about 0.01 at 2\,min (session medians; A17). Its integrated timescale is 67\,s, or 12.2
-trials, much shorter than a block (46 trials), because blocks alternate and a signal that changes sign every block or so
-loses most of its correlation within a quarter of a block. The design had assumed that 30\,s would be ``slow'' relative
-to the prior; in fact a 30\,s horizon spans about eight trials and the prior's memory is about a minute. Its variance is
-small: periods of 20\,min and longer explain 22.6\% of the variance of the z-scored activity and trial-locked responses
-8.6\%, while the prior, after pseudo-session correction, explains 0.20\% of pre-stimulus window activity (session
-medians). The leading slow component is thus about two orders of magnitude larger and far more persistent.
+0.59 at 30\,s, 0.27 at 60\,s and about 0.01 at 2\,min (session medians; A17). Its integrated timescale is 67\,s computed
+on 0.5\,s bins, or 12.2 trials computed on the trial sequence (the two agree through the mean inter-stimulus interval
+of 5.1\,s), much shorter than a block (46 trials), because blocks alternate and a signal that changes sign every block
+or so loses most of its correlation within a quarter of a block. The design had assumed that 30\,s would be ``slow''
+relative to the prior; in fact the prior's memory is about a minute. Its variance is small: periods of 20\,min and
+longer explain 22.6\% of the variance of the z-scored activity and trial-locked responses 8.6\%, while the prior, after
+pseudo-session correction, explains 0.20\% of pre-stimulus window activity (session medians). These shares are measured
+differently (the slow share in-sample on all bins and not null-corrected; the prior's pseudo-corrected, on pre-stimulus
+windows, after removing the slow component), so the slow component is about two orders of magnitude larger \emph{under
+the respective measurements}, not within one budget. With the budget function of A41, the prior's share was positive in
+only 9 of 16 sessions (range $-1.07\%$ to $3.19\%$ of $p$).
 
 \paragraph{The variance budget.} Under Proposition~\ref{prop:eig}, a rank-5 RRR subspace represents a latent only if its
 eigenvalue exceeds the fifth eigenvalue of the objective. An outside review computed, and the analysis was reproduced,
 how close the prior came using the strong-latent form $\rho_\pi^2 V_\pi$: with $\rho_\pi(30\,\mathrm s) \approx 0.77$ and
 a pseudo-corrected variance share of 0.21\%, the prior's contribution reached the fifth eigenvalue of the 30\,s objective
 in only 3 of 16 sessions, and 0.26 of it in the median session. By Remark~\ref{rem:budget} this is generous to the
-prior. The P2 null was close to predictable before any subspace was fitted. The same calculation shows that P2 had
+prior. The P2 null was close to predictable before any subspace was fitted, with two caveats from the record: an
+earlier claim that the prior ``could not have entered'' a rank-5 subspace was withdrawn as a bound (A17 review note), and
+the pseudo-corrected Rayleigh quotient along the prior's loading direction exceeded the fifth eigenvalue in 2 to 7
+sessions depending on the variant. The same calculation shows that P2 had
 limited diagnostic value \emph{even if the hypothesis were true}: a negative P2 is what a represented but weak prior
 would produce, and a positive P2 would have shown only that the prior was persistent and large, not that the horizon
 shapes neural coding. This is distinct from, and does not bear on, the question whether the prior is represented at
@@ -38,13 +45,15 @@ all; the full-population gate says that something prior-like is decodable.
 \eqref{eq:mu-rrr} shows the size of the gap. For a session of 50 z-scored units, a prior with summed variance $V_\pi
 \approx 0.1$ (0.2\% of the total) and $\rho_\pi^2 = 0.59$ at 30\,s, with $s \approx 1$, has $\mu_\pi \approx 0.1 \times
 0.59 \times 0.1/1.1 \approx 0.005$. A slow component with 22.6\% of the variance (summed variance about 11) and
-autocorrelation near 1 at 30\,s has $\mu \approx 11 \times 11/12 \approx 10$, three to four orders of magnitude larger,
-and trial-locked responses (8.6\%) and other structured variance supply further competitors. Including the reliability
-factor also moves the prior about tenfold further below the empirical fifth eigenvalue than the heuristic budget
-placed it. Real activity is not orthogonal and the slow variance is spread over several directions, so the calculation
-is illustrative only; its point is that the gap is not marginal.
+autocorrelation near 1 at 30\,s would have $\mu \approx 11 \times 11/12 \approx 10$ if it were one direction. That
+comparison with the \emph{leading} slow component overstates the relevant gap: eligibility for a rank-5 subspace depends
+on the fifth eigenvalue, and the leading slow mode itself carries 4 to 23\% of the variance (median 12\%; A41). Against
+the fifth eigenvalue (about 0.23 in the median session) the prior's orthogonal-model eigenvalue is still about 40 times
+too small, roughly ten times further below than the heuristic budget placed it. Real activity is not orthogonal, so the
+calculation is illustrative only; its point is that the gap is not marginal.
 
-\paragraph{Simulation: a prior of the recorded size is lost to drift of the recorded size.} A calibrated simulation
+\paragraph{Simulation: drift of the recorded size removes a prior of the recorded size, but the recorded pattern is not
+reproduced.} A calibrated simulation
 (A18; Section~\ref{sec:gates}) planted a prior of the recorded decodability. Without drift, the 30\,s subspace carried
 41\% [31, 50] of the full-population prior score and beat the 0.5\,s subspace ($\Delta_\pi = +0.050$, positive in 13
 of 16 simulated tasks): long-horizon prediction does prefer a slow prior when nothing slower competes. With low-rank
@@ -52,9 +61,13 @@ drift calibrated to the recorded slow share, the 30\,s subspace's prior score fe
 tasks) while the full population still decoded the prior (0.167, 16 of 16). At horizons up to 4\,min, prior content
 without drift peaked near 8\,s and fell beyond the prior's own timescale; with recorded drift no horizon carried it
 (A20). With a third of the recorded drift the prior stayed in every subspace, so the loss depends on drift strength.
-The pre-set rule read ``intermediate'' because $\Delta_\pi$ did not fall below zero. The recordings are consistent
-with this account but do not establish it: the profile of eight summary statistics was matched about as well by
-simulations with no prior at all (6 and 5 of 8 features) as by recorded-size drift with a prior (6 of 8).
+The pre-set rule read ``intermediate'' because $\Delta_\pi$ did not fall below zero: at recorded drift the simulated
+30\,s subspace still beat the 0.5\,s subspace in 21 of 32 seeds (mean $+0.027$), whereas the recordings gave $-0.099$.
+No simulated condition reproduced the two features that discriminate, the recordings' positive 0.5\,s prior score
+(0.054) and their negative P2 change, and the profile of eight summary statistics was matched about as well by
+simulations with no prior at all (6 and 5 of 8 features) as by recorded-size drift with a prior (6 of 8). The record
+states that drift is not established as the cause of the recorded result; the simulation shows only that drift of the
+recorded size can remove a prior of the recorded size from the 30\,s subspace.
 
 \paragraph{Does the budget predict recovery quantitatively? (A29.)} If capacity competition is the explanation, the
 budget margin $m(d,\Delta) = \log\big(\rho^2 V / \lambda_d(\Delta)\big)$ should predict where a signal enters the
@@ -81,9 +94,11 @@ about 2.5 to 2.7 nats). The corrected margin removed some false entries but plac
 and missed one; its formally positive correlation for the prior (0.35, 0.05 to 0.77) rested entirely on sessions in
 which both ranks were censored. Neither form of the margin is a good quantitative predictor of where a signal enters.
 One possible reason, not tested, is that the isolated-signal formula ignores the signal's overlap with other components,
-which the simulations show can make recovery easier than the rule predicts (A36, A39). What the sweep does show is
-consistent with A41: in these recordings the prior enters the 30\,s subspace in at most 2 of 16 sessions even at rank
-20. The variance budget remains a heuristic, not a quantitative predictor of entry rank.
+which the simulations show can make recovery easier than the rule predicts (A36, A39). Descriptively the prior entered
+the 30\,s subspace in only 2 of 16 sessions even at rank 20, but without a null rate for the entry criterion and without
+the same criterion applied to the full population (where the registered gate found the prior individually significant
+in only 5 of 16 sessions, with another decoder), this says little beyond the fact that the prior is weakly detectable per
+session. The variance budget remains a heuristic, not a quantitative predictor of entry rank.
 
 \begin{figure}[t]
   \centering
@@ -106,17 +121,32 @@ consistency rule was fixed before the run: the P2 null is ``quantitatively consi
 prior's variance share lies below the smallest planted share that the 30\,s subspace recovers in at least half of the
 sessions. At share 0, 3 of 48 plants exceeded the null's 95th percentile (6\%), as a calibrated null should. The 30\,s
 subspace detected the planted latent (at least 2 of 3 plants above the null) in 0, 0, 1, 6, 11 and 15 of 16 sessions at
-shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%, so its recovery strength is 1\%; measured with the budget's own variance
-function, that is a median $V/p$ of 1.55\% (Figure~\ref{fig:a41}). The real prior's median is 0.19\% (recomputed;
-0.21\% in the earlier budget), a factor of 5 to 8 below, so by the pre-specified rule the P2 null is
-\emph{consistent} with what a prior-sized latent would show. Decoded from its own planted direction, the same latent
-was detected in 12, 15 and 16 of 16 sessions at 0.05, 0.1 and 0.2\%: the decoder, window and null are adequate for a
-signal of the prior's size, and the predictive subspace is the bottleneck. Two further observations were not
-anticipated. The 30\,s subspace had no consistent advantage over PCA or the 0.5\,s subspace for this slow, prior-like
-latent (6 against 1 and 3 sessions at 0.5\%, level at 1\%), and its angle to the planted loading plateaued near
-$35^\circ$ even at 10\%, where PCA reached $8^\circ$: the long-horizon subspace's dimensions remained largely taken by
-the drift. The plants used random loadings; the real prior's loading may align more or less with the drift
-directions, and 16 sessions give coarse counts. During the run, after interim results up to the 1\% share had been seen, the fitting was switched to a faster code path; it was verified to be bitwise identical to the registered fit, and the change is recorded as an amendment. The result supports the quantitative consistency of the P2 null with the variance budget; it is not evidence that the prior is encoded.
+shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%, so its recovery strength (the grid point at which at least half of the
+sessions detect it) is 1\%; measured with the budget's own variance function, that is a median $V/p$ of 1.55\%
+(Figure~\ref{fig:a41}). Some detection starts earlier: 6 of 16 sessions at 0.5\%, about 2.5 times the prior's share,
+and the 50\% crossing interpolates to about 0.66\%, roughly 3.5 times. The real prior's median is 0.19\% (recomputed;
+0.21\% in the earlier budget), so by the pre-specified rule the P2 null is \emph{consistent} with what a prior-sized
+latent would show; at the prior's own size the 30\,s subspace detected the planted latent in 1 of 16 sessions.
+
+Four qualifications limit what this shows. First, the recordings do not separate temporal prediction from variance
+ranking: PCA and the 0.5\,s subspace detected the planted latent about as often (11, 12 and 10 of 16 sessions for the
+30\,s subspace, 0.5\,s subspace and PCA at 1\%; median corrected scores 0.73, 0.67 and 0.60), and the 30\,s subspace's
+angle to the planted loading plateaued near $35^\circ$ even at 10\%, where PCA reached $8^\circ$. The bottleneck is
+therefore any of these five-dimensional unsupervised summaries of drift-dominated activity, not specifically the
+predictive objective. Second, the registered P2 \emph{contrast} would have been uninformative even for a strong planted
+prior: at shares of 2 to 10\%, the 30\,s and 0.5\,s subspaces detected it in 13 to 16 of 16 sessions with similar scores
+(for example 0.99 against 0.94 at 5\%), so a null horizon contrast does not single out the prior's weakness as its
+cause. Third, the evidence that the decoder, window and null are adequate comes from decoding along the exact planted
+direction (detected in 12, 15 and 16 of 16 sessions at 0.05, 0.1 and 0.2\%). That privileged reference was added after
+the pilot had been seen, its null exceedance at share 0 was 10.4\% (5 of 48 plants, against 6\% for the 30\,s
+subspace), and no full-population decode of the plant was run, so A41 does not show that a realistic full-population
+decoder would detect a prior-sized latent. Fourth, the plants used random dense loadings and were independent of the
+real stimuli, choices and movements, whereas a real prior signal would be entangled with previous-trial responses; the
+simulations show that loading geometry can move recovery either way (A36, A39), so the sign of this bias is unknown.
+In addition, during the run, after interim results up to the 1\% share had been seen, the fitting was switched to a
+faster code path, verified to be bitwise identical to the registered fit and recorded as an amendment; and 16 sessions
+give coarse counts. The result supports the quantitative consistency of the P2 null with the variance budget; it is not
+evidence that the prior is encoded.
 
 \begin{figure}[t]
   \centering
@@ -130,12 +160,17 @@ directions, and 16 sessions give coarse counts. During the run, after interim re
   \label{fig:a41}
 \end{figure}
 
-\paragraph{Reading.} The variance budget, the calibrated simulation, the theory of Section~\ref{sec:framework} and the
-planting analysis agree that the registered lagged-RRR subspaces would not have selected a prior of the recorded size
-in the presence of the recordings' own slow structure, whether or not the prior is represented. That is a statement
-about the estimator on these data. The planting is the strongest of these lines of evidence because it uses the real
-nuisance; it is exploratory, uses random loadings, and does not show that the brain represents the prior, only that the
-registered test would not have found a latent of its size along a random loading if it were there. The rank-dependent quantitative form of the account was not supported: neither form of the budget margin predicted the entry rank (A29 stage 2).
+\paragraph{Reading.} The variance budget, the theory of Section~\ref{sec:framework} and the planting analysis are
+consistent with the registered lagged-RRR subspaces not selecting a prior of the recorded size in the presence of the
+recordings' own slow structure, whether or not the prior is represented: the prior lies below what any of the tested
+low-rank summaries (30\,s RRR, 0.5\,s RRR, PCA) detects along random loadings. The null is overdetermined: by a
+finite-sample argument derived by a reviewer (Section~\ref{sec:full-study}, A37), a latent with the prior's illustrative
+eigenvalue would also be near or below a single session's detection threshold even if the objective ranked it first. The
+evidence therefore does not single out the predictive objective's allocation as \emph{the} explanation, and no
+simulation reproduced the recorded sign pattern of P2. The planting is the strongest line of evidence because it uses
+the real nuisance; it is exploratory, uses random loadings, and shows only that the registered test would probably not
+have found a latent of the prior's size if it were there. The rank-dependent quantitative form of the account was not
+supported: neither form of the budget margin predicted the entry rank (A29 stage 2).
 
 % -----------------------------------------------------------------------------------------------------
 \subsection{Identifiability of behavioural history and cognitive variables}

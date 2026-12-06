@@ -25,8 +25,8 @@ useful downstream}: it lies in the representation in a form a given readout cann
 recovery through a correlated nuisance}: the latent's score rises because a nuisance correlated with it was recovered.
 The empirical study encountered (1) (Section~\ref{sec:capacity}), (3) (the A28 detrend sweep, the A21 decoder bugs and
 the unbounded corrected $R^2$) and (5) (stimulus memory scoring as prior, Section~\ref{sec:identifiability}). The
-simulations so far add instances of (2) (differenced objectives, A40) and of (5) (``recovery without
-identifiability'' through correlated or coupled nuisance, A39).
+simulations add instances of (2) (differenced objectives, A40; estimation-limited recovery, A37) and of (5) (``recovery
+by proxy'' through correlated or coupled nuisance, A39).
 
 \subsection{Model and metrics}
 \label{sec:sim-metrics}
@@ -51,8 +51,9 @@ A35 simulated $p = 60$ units carrying one relevant AR(1) latent (time constant 5
 (time constant 500, variance 2), unit noise, relevant-to-nuisance variance ratios from 0.001 to 10, horizons 1, 4, 16
 and 60, loading cosine 0 or 0.5, and $T = 5{,}000$ or $20{,}000$ steps (10 seeds; 432 cells). Rank-1 RRR, ridge-whitened
 CCA, PCA, and RRR after regressing out a noisy proxy of the nuisance (proxy = nuisance + noise of equal variance) were
-fitted on the first half and evaluated on the second; recovery was the learned projection's population $R^2$ for the
-relevant latent over its ceiling.
+fitted on the first half of each trajectory. The primary recovery measure was the learned projection's population $R^2$
+for the relevant latent over its ceiling (an infinite-test-set value from the known covariance); held-out recovery on
+the second half was kept as a secondary measure, because at small ratios it was dominated by chance correlation.
 
 \paragraph{Results.} The eigenvalue rule (in the A35 form, unit noise and no ridge) agreed with finite-sample recovery
 in 97\% of cells for RRR, 99\% for CCA and 91\% for PCA at orthogonal loadings and $T = 20{,}000$, and in 94\%, 96\% and
@@ -95,7 +96,7 @@ latent of its persistence against a nuisance of the slow mode's.
 The full study asks each question of Section~\ref{sec:framework} in turn. Its parts, and what would count as an answer,
 were specified before any of them ran (supplementary searches and regularities found afterwards are labelled post hoc).
 
-\paragraph{Population phase diagrams (A36).} Where, across variance ratio, persistence, horizon, rank, noise, dimension,
+\paragraph{Population recovery-boundary maps (A36).} Where, across variance ratio, persistence, horizon, rank, noise, dimension,
 number of nuisances and ridge, does each objective's exact population optimum recover the relevant latent, and where
 does the rule of Proposition~\ref{prop:eig} disagree with the exact solution? Disagreement is expected only with
 non-orthogonal loadings or mixed eigenvectors at rank above 1; disagreement in the orthogonal case would indicate an
@@ -110,17 +111,23 @@ $\log_{10}$ units for RRR, 95th percentile 0.29, maximum 1.13), and it had a sys
 \emph{below} the rule's in 88\% of finite non-orthogonal RRR cells, so overlapping loadings make recovery easier than
 the rule predicts, by about 0.1 to 0.3 $\log_{10}$ units at cosine 0.5. The mechanism, checked with the exact
 eigenvectors, is that the objective's eigenvectors mix the relevant and nuisance directions, so recovery rises smoothly
-over 1 to 2 $\log_{10}$ units rather than stepping, and at the rule's boundary it is already about 0.7. The A35 form of
+over 1 to 2 $\log_{10}$ units rather than stepping, and at the rule's boundary it is already about 0.7. Part of the
+effect is the metric: with overlapping loadings the ceiling ($R^2$ of the latent from all of $\bm x$) is lower, so a mixed
+direction reaches half of it sooner; the share due to the ceiling was not separated. The A35 form of
 the rule (unit noise, no ridge) was off by more than 0.1 in several hundred orthogonal cells, all at noise or ridge
 levels other than A35's own, so its omissions do not explain A35's weaker agreement near the boundary; A35's
 non-orthogonal loadings and finite-sample estimation (A37) remain as explanations. In the reference phase diagram (one
 nuisance with time constant 500, rank 1, $p = 20$, unit noise) the RRR boundary for a relevant time constant of 20 rose
-from a ratio of $10^{0.03}$ at $h = 1$ to $10^{0.55}$ at $h = 16$ and $10^{2.45}$ at $h = 64$, and the latent was never
-recovered at $h = 128$; CCA's boundaries were higher and its never-recovered region larger, because its eigenvalue is
-bounded by $\rho_z^h$ however large the latent's variance (Table~\ref{tab:ranking}). Across the whole grid, no method
-recovered the relevant latent in the population below a variance ratio of about 0.14, for any rank that did not
-already include every latent. For comparison, the recorded prior's share of variance is roughly a hundredth of the slow
-component's (0.2\% against 22.6\%). Two caveats: where boundaries fall at ratios at which the relevant latent dominates
+from a ratio of $10^{0.03}$ at $h = 1$ to $10^{0.55}$ at $h = 16$ and $10^{2.45}$ at $h = 64$, and the latent was not
+recovered at $h = 128$ at any ratio up to the search limit of $10^4$ (for RRR the boundary lies beyond it, near
+$10^{5.2}$); CCA's boundaries were higher and its never-recovered region genuine, because its eigenvalue is bounded by
+$\rho_z^h$ however large the latent's variance (Table~\ref{tab:ranking}). On this grid no method recovered the
+relevant latent in the population below a variance ratio of about 0.14 at ranks that did not already include every
+latent; that floor is a property of the grid, in which at least $k$ competitors were always as persistent as the
+relevant latent or more, and it does not hold in general (with a fast nuisance, A38 recovered a latent at ratios down
+to $10^{-6}$ at a long horizon). The ``boundaries'' here are crossings of eigenvalues (orthogonal loadings) or a 0.5
+convention on a smooth curve (overlapping loadings), searched over ratios from $10^{-6}$ to $10^4$, not phase
+transitions. Two caveats: where boundaries fall at ratios at which the relevant latent dominates
 the variance (39\% of non-trivial RRR boundaries at $p = 20$), random subspaces already reach 0.5, so the boundary marks
 where the objective begins to prefer the latent rather than recovery beyond chance; and a class of 143 cells with strong
 ridge showed incidental ``recovery'' of a dominant, unpredictable latent that was indistinguishable from chance
@@ -129,10 +136,10 @@ ridge showed incidental ``recovery'' of a dominant, unpredictable latent that wa
 \begin{figure}[t]
   \centering
   \maybefig{mfig_a36.pdf}{width=\linewidth}{2.3in}
-  \caption{\textbf{Exact population phase boundaries (A36; simulation only).} \textbf{a}, reference slice (one nuisance
+  \caption{\textbf{Exact population recovery boundaries (A36; simulation only).} \textbf{a}, reference slice (one nuisance
   with time constant 500, orthogonal loadings, rank 1, $p = 20$, unit noise, $\lambda_{\mathrm{frac}} = 0.01$): the
   variance ratio at which the exact optimum's normalised recovery of the relevant latent crosses 0.5, against horizon,
-  for RRR (solid) and CCA (dotted) and three relevant time constants; points on the top line are never recovered.
+  for RRR (solid) and CCA (dotted) and three relevant time constants; points on the top line are not recovered at any ratio up to the search limit of $10^4$.
   Compare the analytic Figure~\ref{fig:theory}b. \textbf{b}, exact minus rule boundary over all non-trivial finite RRR
   cells: zero in every orthogonal cell, mostly negative (recovery easier than the rule predicts) with non-orthogonal
   loadings. Source: \texttt{results\_sim/a36/cells.csv.gz}.}
@@ -148,10 +155,13 @@ sample size with the effective sample size $N(1-\rho^2)/(1+\rho^2)$ as predictor
 \emph{Result (A37; $p = 60$, one nuisance with time constant 500 and variance 2, relevant time constant 20, $h = 4$, RRR,
 exact rank-1 boundary at a ratio of 1.343; $N$ from 250 to 200{,}000 in 1 to 64 trajectories, 20 seeds).} The cases
 whose population optimum excludes the latent behaved as the optimum dictates: recovery stayed near zero and fell with
-$N$ (ratio 0.1, rank 1), and in the case just below the boundary (ratio 0.67, rank 1) recovery \emph{fell} with sample
-size, from 0.48 to 0.59 at $N \le 1{,}000$ to 0 at 200{,}000, while the learned encoder converged to the nuisance-only
-optimum. More data made the representation worse for the relevant latent, because the estimate converged to an
-objective that ignores it. Where the optimum includes the latent, estimation decided the outcome. At ratio 0.05 with
+$N$ (ratio 0.1, rank 1). In the case just below the boundary (ratio 0.67, rank 1), recovery from one trajectory went
+from about 0.5 to 0.6 at $N$ of 1{,}000 or less to 0 at 200{,}000 while the learned encoder converged to the
+nuisance-only optimum. With one trajectory, however, $N$ and the window length move together, and the high values at
+small $N$ come from removing the mean of a window shorter than the nuisance's time constant, which changes the estimand
+(below); with 64 jointly centred trajectories recovery was already 0.01 at $N = 1{,}000$. So this is a window-length
+effect, not estimation converging away from the latent; at a fixed window length recovery sat at its population value
+of zero from the smallest $N$. Where the optimum includes the latent, estimation decided the outcome. At ratio 0.05 with
 rank 2, recovery rose from 0.04 at $N = 5{,}000$ to 0.50 at 20{,}000 and 0.95 at 200{,}000; at ratio 0.01 with rank 2 it
 was still 0.075 at $N = 200{,}000$ (0 of 200 fits recovered), although the population optimum recovers the latent
 exactly. The learned subspace found the nuisance early and its second direction stayed noise. This is failure mode (2)
@@ -167,16 +177,24 @@ predictable direction. Apparent recovery at small $N$ can therefore be an effect
 the objective, which is worth remembering whenever recordings are detrended or analysed in segments
 (Sections~\ref{sec:horizons} and~\ref{sec:movement}). Second, the pre-specified comparison between raw and effective
 sample size was not estimable in its primary case (nothing was recovered), and where it was estimable raw $N$ predicted
-recovery better than the effective sample size of the latent (deviance 174 against 449). A post hoc regularity fitted
-across ten settings describes the results better: the median recovery crossed 0.5 at $N^\ast \approx 2p/\mu_z$, with
-$\mu_z$ the latent's population eigenvalue (constant 1.7 to 2.1 across $p$ of 20 to 200, time constants 5 to 80 and ranks
-2 and 4). A slower latent has fewer effective samples but a larger eigenvalue at a given horizon, so it is learned
-sooner. This is the behaviour expected of a spiked random-matrix detection threshold, at which a signal eigenvalue must
-clear a noise bulk of scale $p/N$ \citep{baik2005,bao2019}; it is an empirical regularity here, not a derivation. As an
-illustration only: if it carried over to a session of about 50 units, a prior with the eigenvalue of the illustrative
-calculation in Section~\ref{sec:capacity} ($\mu \approx 0.005$) would need of the order of $2\times10^4$ bins to be
-estimated even if the objective ranked it first, while a registered session has about 8{,}000 task bins of 0.5\,s
-(Figure~\ref{fig:a37}).
+recovery better than the effective sample size of the latent (deviance 174 against 449). In hindsight the test was
+ill-posed: what governs estimation is the effective sample size of the noise (equal to $N$ for white noise), not of the
+latent. A post hoc regularity fitted across ten settings describes the results: median recovery crossed 0.5 at
+$N^\ast \approx 2p/\mu_z$, with $\mu_z$ the latent's population eigenvalue (constant 1.7 to 2.1 across $p$ of 20 to 200,
+time constants 5 to 80 and ranks 2 and 4; 0.96 with strong ridge). A slower latent has fewer effective samples but a
+larger eigenvalue at a given horizon, so it is learned sooner. This is consistent with known spiked random-matrix
+results and is not new. In the rectangular spiked model \citep{benaych2012}, with whitened noise entries of variance
+$\tau^2/N$ and $\tau^2 = \sigma_\varepsilon^4/(\sigma_\varepsilon^2+\lambda)$, the estimated direction is detectable above
+$N = p\tau^2/\mu_z$ (the detection threshold) and its squared overlap with the true direction, approximately the
+normalised recovery of a weak latent, is $1 - p\tau^2/(N\mu_z)$ above it, which equals one half at
+$N^\ast = 2p\tau^2/\mu_z$, that is $2p/\mu_z$ for unit noise and small ridge; the strong-ridge constant and the A37 case-3
+value (predicted 19{,}700 against 19{,}900 observed) follow from the same formula (a reviewer's check). Temporally
+correlated noise inflates $\tau^2$. An observation derived from this by a reviewer, under the orthogonal model and white
+noise: for the illustrative prior eigenvalue of Section~\ref{sec:capacity} ($\mu \approx 0.005$, $p \approx 50$,
+$N \approx 8{,}000$ task bins), $\mu N/p \approx 0.8$, below the detection point of 1, so even if the objective ranked
+the prior first a single session would be near or below the threshold for estimating it, and autocorrelated residuals
+make this worse. The registered null is therefore overdetermined at the prior's size: competition and finite-sample
+detectability each suffice (Figure~\ref{fig:a37}).
 
 \begin{figure}[t]
   \centering
@@ -222,16 +240,23 @@ failures of prediction (the exact solution does not recover the latent).
 
 \emph{Result (A39; 266 cells, population exact or windowed).} Where the latents stay independent with orthogonal
 loadings, the rule held exactly, including under intermittent relevance, switching time constants and random-walk
-nuisance once windowed variances and autocorrelations are used (0 of 42 cells differ). This follows from the
-block-diagonal covariance and is not a discovery; intermittency acts only through the effective variance (the boundary
-rises by $\log_{10}(1/0.3) = 0.51$). The rule failed in 105 of 266 cells, but most disagreements (2{,}030 of 2{,}071
-grid points) were of one kind: the rule said ``not recovered'' while normalised recovery said ``recovered''. In 803 of
-these, the relevant latent's $R^2$ from all of $\bm x$ was below 0.05, so the encoder captured most of a negligible
-amount of information. This exposes a limit of the normalised metric rather than a success of the objective, and it
-is the simulation counterpart of the identifiability problem of Section~\ref{sec:identifiability}: with nearly parallel
-loadings (cosine 0.9), correlated innovations, or a relevant latent driven by the slow nuisance, capturing the nuisance
-captures most of what is linearly knowable about the relevant latent. Five phenomena absent from the independent model
-were found: \emph{recovery without identifiability} (as just described); \emph{non-monotone recovery} in the variance
+nuisance, when evaluated at the expected windowed covariance (0 of 42 cells differ). This follows from the
+block-diagonal structure of the averaged covariance and is not a discovery. It is also not a statement about any single
+recording: for a random walk the variance within one mean-removed window does not concentrate as the window lengthens
+(coefficient of variation about 0.89 at every length), and recovery is a threshold function of the covariance, so
+per-window recovery can differ sharply from recovery at the expected covariance (a separate review found per-window
+recovery in 66\% of windows where the expected-covariance recovery was 0.016); the per-window distribution was not
+computed here. Intermittency acts only through the effective variance (the boundary rises by $\log_{10}(1/0.3) =
+0.51$). The rule failed in 105 of 266 cells, but most disagreements (2{,}030 of 2{,}071 grid points) were of one kind:
+the rule said ``not recovered'' while normalised recovery said ``recovered''. In 803 of these, the relevant latent's
+$R^2$ from all of $\bm x$ was below 0.05, so the encoder captured most of a negligible amount of information. This
+exposes a limit of the normalised metric, which is a ratio of two $R^2$ values and is inflated when its ceiling is
+small, rather than a success of the objective: with nearly parallel loadings (cosine 0.9), correlated innovations, or a
+relevant latent driven by the slow nuisance, capturing the nuisance captures most of what is linearly knowable about the
+relevant latent, which remains a well-defined latent of the model but is poorly decodable. Normalised recovery should
+therefore always be read with the absolute $R^2$. The cases illustrate phenomena absent from the independent model, most
+of them immediate consequences of the covariance structure: \emph{high normalised recovery at negligible absolute $R^2$}
+(``recovery by proxy'', as just described); \emph{non-monotone recovery} in the variance
 ratio with correlated latents (recovered when the relevant latent is weak, through its correlation with the nuisance,
 lost at intermediate ratios, recovered again above the rule's boundary); \emph{inherited predictability} (a relevant
 latent driven by a slow nuisance, with 50\% or more of its variance nuisance-driven, is recovered at every ratio by
@@ -319,7 +344,7 @@ recordings themselves.
 
 \emph{Result (A41).} The planting part is reported in Section~\ref{sec:capacity} because it bears directly on the
 empirical question: the 30\,s subspace recovered a planted prior-like latent in at least half of the sessions only from
-a 1\% share (budget-function $V/p$ 1.55\%), 5 to 8 times the real prior's share, so by the pre-specified rule the registered null is
+the 1\% grid point (budget-function $V/p$ 1.55\%), 5 to 8 times the real prior's share (6 of 16 sessions at 0.5\%, about 2.5 times; 1 of 16 at the prior's size), and PCA and the 0.5\,s subspace did about as well; so by the pre-specified rule the registered null is
 quantitatively consistent with the variance budget (a latent of the prior's size would not have been detected); this is not evidence that the prior is encoded. The descriptive part measured, over the 16
 sessions, a 30\,s-window slow share of 20 to 51\% of the z-scored variance (median 34\%), a leading slow mode with
 autocorrelation 0.73 to 0.98 at 30\,s and fitted time constants of 7 to 602\,min, effective sample sizes of 105 to
@@ -340,14 +365,18 @@ aligned across sessions and within-session ``environments'' share the drift.
 
 \emph{Result (A43; 180 configurations with 2, 5 or 10 environments, relevant-loading rotations of 0, 30 or 60
 degrees, with and without environment-specific random-walk drift; $k = 1$, $h = 4$; population, windowed for drift).}
-With aligned loadings, pooling helped roughly as coherent averaging predicts: for RRR, whose eigenvalue scales with the
-square of the latent's variance, an $E$-fold gain in the shared eigenvalue moves the boundary by $-0.5\log_{10}E$
-($-0.15$, $-0.35$ and $-0.50$ $\log_{10}$ units at $E = 2$, 5 and 10). Normalised pooling and the common-direction
-objective came close ($-0.10$, $-0.25$, $-0.39$); the plain sum of objective matrices gained much less ($-0.22$ at
-$E = 10$), because whitening by the average input covariance under-whitens each environment's own nuisance; and one
-shared prediction head gained more ($-0.81$), because averaging cross-covariances shrinks each environment's nuisance
-term by $1/E$ in amplitude. How much pooling helps thus depends strongly on the form of pooling. Random-walk drift
-changed little. With loadings rotated by 30 degrees between environments most of the gain survived, but at 60 degrees
+With aligned loadings, pooling helped. Paired median gains over within-environment RRR at $E = 2$, 5 and 10 were
+$-0.10$, $-0.25$ and $-0.39$ $\log_{10}$ units for normalised pooling and the common-direction objective, $-0.02$,
+$-0.06$ and $-0.22$ for the plain sum of objective matrices, and $-0.23$, $-0.52$ and $-0.81$ for one shared prediction
+head. The specification's yardstick of $-0.5\log_{10}E$ assumed a weak latent; at these boundaries the latent is not
+weak, and with the correct elasticity (Section~\ref{sec:variants}) an $E$-fold gain in the shared eigenvalue predicts
+about $-0.2$, $-0.5$ and $-0.7$ (a reviewer's calculation). Normalised pooling and the common-direction objective thus
+reached only about half to two thirds of the coherent-averaging gain, and the shared head was near it. Moreover, every
+simulated pooled method whitened with the \emph{average} input covariance, not with each environment's own, so none of
+them is exactly the objective analysed in Section~\ref{sec:variants}: average whitening under-whitens each environment's
+own nuisance, which is why the plain sum gained least, while averaging cross-covariances in a shared head shrinks each
+environment's nuisance term by $1/E$ in amplitude. How much pooling helps depends strongly on its form. Random-walk drift
+changed little at the expected windowed covariance (the per-window caveat of A39 applies). With loadings rotated by 30 degrees between environments most of the gain survived, but at 60 degrees
 the training gains nearly vanished and \emph{held-out environments failed} (median held-out boundary 0.2 to 0.85
 $\log_{10}$ units against 0.0 to 0.25 in training): the common-direction objective latched onto a direction shared by
 the training environments that a new environment did not share. All of this is coherent averaging of covariance
@@ -363,7 +392,7 @@ recovery 0.68), every network failed in all three seeds (at most 0.25), and a no
 network was flagged by the optimisation check, since all reached a training loss at or below RRR's, but every
 MLP-encoder network predicted the test data worse than RRR: the networks fitted noise in the training set. The most
 informative observation is that a network with a linear encoder and a nonlinear head matched RRR's training loss to
-within 0.03\% yet contained the relevant latent's direction in at most 1 of 3 seeds: when a latent's contribution to
+within 0.03\% yet recovered the relevant latent in none of 3 seeds (0.25, 0.08 and 0.00): when a latent's contribution to
 the loss is tiny, a solution at essentially optimal loss need not contain it, so matching the objective value does not
 imply matching the representation. In a secondary comparison added after the pilot, a linear predictor on five lags of history recovered the latent (relative recovery
 above 1, because history adds information), whereas the history MLP stayed at chance. These results concern one
