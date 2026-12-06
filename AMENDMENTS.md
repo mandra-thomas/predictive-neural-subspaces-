@@ -60,6 +60,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note `b6a7767` after the gate, before the pool run; result note after the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
 | A24 | 2026-12-05, after the A23 outcome and two outside reviews, before any A24 outcome | exploratory | Robustness of A23 (A24) | `pns.a24`, `49_robust_A23.py` |
 | A25 | 2026-12-05, before any A25 outcome | exploratory | Session-time mode (A25) | `pns.a25`, `50_stability_A25.py` |
+| A25 addendum, A26, A27, A28 | 2026-12-05, before any of their outcomes (A24, A25 still running) | exploratory | Robustness of A23; session-time mode | `pns.j0fast`, scripts 50 to 54 |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -2092,3 +2093,210 @@ The measures are elapsed-time R² from the 30 s RRR subspace and from PCA.
 
 The rate-stable and unstable pools say which kind of instability carries the mode if stability matters. Results go
 to `results/a25/`.
+
+## Specifications A25 addendum, A26, A27, A28 (written 2026-12-05 ~19:45, while A24 and A25 were running and before any of their outcomes had been examined; all exploratory)
+
+These follow written instructions from the project author after the two outside reviews. A24 and A25 continue
+exactly as specified above; nothing below changes them. A fast implementation of J0 (`pns.j0fast`), which fits the
+activity model only for the candidates the choices select, was checked against stored A23 results on two pairs:
+real J0 and the pseudo-session median are identical to six decimals.
+
+Throughout, three quantities are kept apart:
+- *raw predictive improvement*: J0 itself, the held-out gain over the no-latent model;
+- *null-relative association*: J0 minus, or ranked against, a null distribution;
+- *mechanistic identification*: which computation produces the signal.
+
+A positive null-relative score with a negative raw gain means association, not better prediction.
+
+### A25 addendum: separate rate-stability and amplitude-stability selections
+
+**Question.** Is a drop in elapsed-time decoding tied to amplitude stability (closer to recording instability),
+rate stability, or neither? Rate-stability selection may remove genuine slow neural dynamics by construction, since a
+unit whose rate drifts slowly is excluded for drifting.
+
+**Added** (new stage `extra` of `50_stability_A25.py`, output `results/a25/extra_{eid}.csv`; the original A25
+stage is untouched). In each of the 5 sessions:
+- the amplitude-stable-only subset (all units passing the amplitude rule, whatever their rate);
+- the rate-stable-only subset;
+- 40 random subsets of the strict subset's size drawn from amplitude-stable units only.
+
+Each session's results are shown individually.
+
+**Competing explanations and expected outcomes.**
+- *Recording instability (amplitude) carries the mode.* The amplitude-stable subsets decode elapsed time worse than
+  matched random subsets.
+- *Rate selection removes slow dynamics.* Rate-stable subsets are worse but amplitude-stable subsets are not.
+- *Unit count explains it.* All subsets lie within the matched random range.
+
+**Interpretation rules.** As in A25, per session: below the matched draws' 5th percentile, or within their central
+90%. Overall: 4 of 5 sessions needed for either reading.
+
+**Cannot distinguish.** A unit whose spike amplitude drifts may still carry genuine slow signal, and an
+amplitude-stable unit may still be affected by sorting changes in its neighbours. With 5 sessions from 5 mice the
+result is descriptive. In two sessions the amplitude-stable pool is no larger than the strict subset, so its draws
+are not random there (marked).
+
+### A26: movement- and arousal-adjusted J0 (video-derived covariates)
+
+**Question.** Does the mouse's choice-selected history latent still explain pre-stimulus activity, relative to the
+nulls, once measured movement and arousal are removed?
+
+**Competing explanations.**
+- *E1, history representation:* activity carries the mouse's choice or bias history.
+- *E2, movement/arousal confound:* activity reflects movement or arousal, which co-varies with the slow choice bias.
+- *E3, mediation:* an internal bias drives both anticipatory movement and activity, or activity drives movement.
+
+**Data** (`scripts/51_fetch_movement.py`; inventory in `data_pool/meta/movement_inventory.csv`): left-camera ROI
+motion energy and frame times; pupil diameter (smoothed) from the left-camera features; lick times; wheel position
+and timestamps. The right camera is used only if the left camera is missing.
+
+**Covariates** (per trial, from stimulus onset):
+- motion energy, mean over the pre-stimulus window (-0.6 to -0.1 s) and over the 2 s before it (-2.6 to -0.6 s);
+- pupil diameter, mean over the pre-stimulus window;
+- lick counts in both windows;
+- signed wheel velocity, mean over both windows;
+- A24's unsigned wheel speed in both windows, and the previous trial's log reaction time.
+
+The previous trial's movement direction is *not* included: it is the previous choice, so adjusting for it would
+remove the variable being tested.
+
+**Fitting.** All nuisance fitting happens inside training folds. Covariates are standardised with training-fold
+means and SDs, and their coefficients are fitted on training trials only, jointly with A23's cosine drift basis
+(ridge 1 on non-intercept columns), from the features and the latents alike.
+
+**Missing data.**
+- Camera times and motion-energy lengths differing by at most 1%: truncate to the shorter. Larger differences: that
+  session's camera covariates are unavailable.
+- A window mean is missing if fewer than half its frames (motion energy, pupil) are finite.
+- *Identical samples:* the adjusted and unadjusted J0 are computed on the same trials, the A23 trials at which all of
+  that session's available covariates are finite.
+- *Primary sample:* sessions with motion energy, pupil, licks and wheel all available.
+- *Secondary sample:* every session, each with its available covariates.
+- The number of sessions, pairs and trials dropped is reported.
+
+**Statistics.** J0 (raw), against A23's 100 pseudo-sessions (A23 seed; rank and corrected) and against the A24 swap
+donors (on the common trials). Sequence-level one-sided sign-flip over sequences, as A23. Adjusted and unadjusted
+are reported side by side, plus the per-mouse change in corrected J0.
+
+**Expected outcomes.**
+- E1: adjusted J0 close to unadjusted.
+- E2: adjusted J0 falls to its null.
+- E3: adjusted J0 falls too.
+
+**Interpretation rules.** "J0 survives the movement adjustment" (separately for each null) if the adjusted
+sequence-level p is below 0.05. "Substantially reduced" if the median over mice of the adjusted corrected J0 is below
+half the unadjusted.
+
+**Cannot distinguish.**
+- *E2 from E3:* adjustment removes a mediated signal as well as a confound.
+- *If J0 survives:* unmeasured movements (body, face outside the motion-energy region, posture), nonlinear or lagged
+  movement effects, and arousal not reflected in pupil remain possible. So does a shared slow state not captured by
+  these covariates (A27).
+- *What survival does show:* only that J0 is not explained by these measured covariates entered linearly.
+
+### A27: simulation gate for an animal-specific shared slow state
+
+**Question.** Would the A23 procedure (J0 against pseudo-sessions), or the A24 session-swap procedure, reject when
+activity and choices share a slowly varying latent and activity represents no choice or stimulus history? Is there a
+statistic that separates the two mechanisms?
+
+**Competing explanations.**
+- *S, shared slow state:* a slow latent u_t drives both choice bias and activity.
+- *H, history representation:* activity represents a function of the mouse's past choices and stimuli.
+
+**Simulation** (`scripts/53_gate_A27.py`; one included pair per session, the session's first region in pool order,
+161 pairs from 74 mice).
+- *Activity:* each pair's real pre-stimulus activity, rotated in trial order by at least 100 trials (salt "a27"),
+  z-scored and clipped, plus planted signals along a random direction.
+- *Choices:* simulated from the session's A22 behaviour model (real sides and contrasts), plus b u_t in the logit.
+- *Slow state:* u_t is AR(1) across trials with time constant tau_u, standardised.
+- *Conditions:*
+  - null (b = 0, nothing planted);
+  - S(tau_u, a, b) with tau_u of 30, 100 or 300 trials (about 1.75, 6 and 18 min at the median 3.5 s per trial,
+    spanning the 4 to 20 min band that A23's detrend leaves in), activity amplitude a of 0.05, 0.1 or 0.2 (the pool's
+    J0 matched a planted history latent of about 0.05), and choice weight b of 0.5 or 1.0 (logit units);
+  - H_sel(a = 0.05, 0.1): the latent the choice model selects on all trials of the simulated choices (the A23
+    "behlat" plant, now a genuine representation of the simulated mouse's own history);
+  - H_short(a = 0.05, 0.1): a 2-trial choice memory;
+  - SH: S(100, 0.1, 0.5) plus H_sel(0.05).
+- *Recording-informed plausibility:* for every b, the ratio of the variance of the 64-trial signed-error memory in
+  the simulated choices to that at b = 0. The same ratio for the real choices against b = 0 simulations was 1.17 in
+  an outside review, and is recomputed here.
+
+**Statistics** (each computed at every detrend period of A28: none, 20, 10, 5 and 2.5 min):
+1. J0 rank against 100 pseudo-sessions, as A23. Pseudo choices come from a behaviour model refitted to the
+   simulated choices.
+2. J0 rank against 20 swap donors. Donors are independent simulations from the same behaviour model, each with its
+   own independent slow state (same tau_u and b): another animal with the same task and its own state.
+3. *Time asymmetry* Delta = J0(past) minus J0(future). J0(future) evaluates the same selected candidate formula
+   built from the trials *after* t (the rule run backwards in time). A memory can only depend on the past. A
+   stationary shared state is symmetric in time.
+
+Gate test: 1,000 resamples of 74 mice; mean within mouse, then within sequence; one-sided exact sign-flip over
+sequences, alpha 0.05.
+
+**Expected outcomes.**
+- Both J0 procedures reject under S whenever b and a are large enough. The swap null is not expected to protect
+  against S, because the slow state is animal-specific.
+- Delta is expected near 0 under S and positive under H_short.
+- Under H_sel with slow selected latents, Delta may be small, because a slow memory and its future counterpart are
+  correlated.
+
+**Interpretation rules.**
+- If a J0 procedure rejects in more than 0.10 of resamples under any S condition with a at most 0.1 and b whose
+  variance ratio is within 1.0 to 1.5, that procedure cannot distinguish a shared slow state from a history
+  representation at recording-like strengths. A23's and A24's J0 readings must then be described as association
+  only.
+- Delta is *eligible* for the real data if its false-positive rate is at most 0.10 under the null and every S
+  condition at the A23 detrend (20 min). It is *powered* if its power under H_sel at a = 0.05 is at least 0.80.
+- If eligible (powered or not), Delta is computed on all 456 real pairs at every detrend period (A28 run). The reading
+  is "activity follows past choices more than future choices" if p is below 0.05 at the A23 detrend. If not detected,
+  the reading is "not separable" when unpowered, and "no detectable history-specific component" when powered.
+
+**Cannot distinguish.**
+- *A slow history representation from a slow state:* a memory with a long time constant (the 64-trial latents
+  activity selected) is nearly as correlated with future choices as with past ones. Delta is expected to have little
+  power against slow memories, and A27 measures how little.
+- *A nonstationary state:* a state that trends over the session, rather than fluctuating stationarily, is not
+  symmetric. The drift sweep (A28) addresses trends.
+- *Model simplifications:* the slow state is one AR(1) process with linear effects. Real states may affect lapses
+  rather than bias.
+
+### A28: drift-removal sensitivity profile with positive and negative controls
+
+**Question.** How does J0 depend on how much slow drift is removed? Does stronger drift removal eliminate a
+confound, or the target signal itself?
+
+**Real data** (`scripts/54_drift_A28.py`, all 456 pairs).
+- *Detrend:* inside training folds, as A23, with the cosine basis cut at minimum periods of 20 min (A23), 10, 5 and
+  2.5 min, plus intercept only (none).
+- *At each period:* raw J0; rank and corrected against the A23 pseudo-sessions; rank against the A24 swap donors;
+  and Delta.
+- *Reporting:* every period is reported, with no preferred specification. The A23 period stays the reference.
+
+**Positive and negative controls.** From the A27 gate library at the same periods:
+- the history plants H_short and H_sel, whose power should survive any detrend that removes only a confound;
+- the slow-state plants S, whose rejection rate a confound-removing detrend should lower.
+
+**Competing explanations and expected outcomes.**
+- *Slow confound:* real J0 falls towards its null as the period shortens, at periods where H_short keeps its power.
+- *History signal:* real J0 is stable across periods while S rejection falls.
+- *Slow history signal (for example a 64-trial memory):* real J0 falls at short periods, and so does the power of
+  slow positive controls.
+
+**Interpretation rules.** Per period: J0 sequence-level p (each null) and its median corrected value, side by side
+with the control rejection rates at that period.
+- "J0 behaves like a slow confound" if real J0 loses significance at a period where H_short and H_sel at a = 0.05
+  keep power of at least 0.80.
+- "J0 robust to drift removal" if it stays significant at every period where S rejection is at most 0.10.
+- Otherwise "cannot distinguish".
+
+**Cannot distinguish.** If J0 disappears only at periods where the slow positive controls also lose power, a slow
+history representation and a slow confound cannot be separated by drift removal. That case is expected for 2.5 min
+(about 43 trials) against latents of 64 trials. A cosine basis cut also removes some variance just above its cutoff,
+so periods are approximate.
+
+### Order
+
+Fetch movement data (running), then implement A26 to A28. Run A27's gate and the A25 addendum when A24 and A25
+finish, then A28 and A26. Interim outputs of A24 and A25 are not examined until their runs are complete.
