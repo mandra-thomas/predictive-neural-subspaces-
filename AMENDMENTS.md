@@ -2884,6 +2884,11 @@ projection can reach in the population (a^T Sigma^-1 a times the relevant varian
 any A35 run:* an unnormalised R² cannot exceed 0.5 when the relevant latent is weak, even if the recovered
 direction is exactly right, so the 0.5 criterion below applies to the normalised value. For the proxy method the
 prediction uses half the nuisance variance (the proxy explains half of it).
+*Second clarification, after a 3-cell smoke test and before the A35 run:* at the smallest variance ratios the
+normalised held-out value is dominated by chance correlation between two autocorrelated series divided by a tiny
+ceiling (the smoke test gave 0.34 at ratio 0.01 with the nuisance winning). The primary recovery is therefore the
+learned projection's population R² for z (its value on an infinite test set, from the known covariance), over the
+same ceiling; the held-out value is kept as secondary.
 
 **Prediction.** For orthogonal loadings in the population limit, the relevant latent wins when its eigenvalue exceeds
 the nuisance's. For component $i$, with $\rho_i = e^{-1/\tau_i}$ and horizon $\Delta$, the RRR eigenvalue is
