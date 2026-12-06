@@ -78,12 +78,32 @@ does not:
 
 **Interpretation.** A32's own interpretation, that the mode stops because the task stops, is not supported. The data
 fit a process that runs on elapsed time and decelerates, whether that is the recording settling or a slow neural
-process. Neither A32 nor A44 can tell those two apart. A25 (amplitude-stable units lose the elapsed-time signal)
-still leans towards a recording contribution.
+process. Neither A32 nor A44 can tell those two apart.
 
 ### A33: the session-time mode in the original spike sorting
 
-PENDING (running; first session complete at 06:30).
+**What was asked.** Everything so far used IBL's 2024 re-sort of the spikes. Two questions follow:
+
+- Does the session-time mode also appear in the original (pre-2024) spike sorting?
+- Does its concentration in amplitude-unstable units, from the A25 addendum, also appear there?
+
+(A true re-sort with drift correction needs the raw 30 kHz data and a GPU, and was not feasible.)
+
+**Findings.** By the pre-specified rules:
+
+- *The mode reproduces.* The two sortings' slow-mode time courses correlate at a median of 0.976 across 15 sessions,
+  and at least 0.9 in 14 of 15. One session had no usable original-sorting units.
+- *The amplitude finding does not reproduce.* The amplitude-stable subset decodes elapsed time worse than random
+  subsets of the same size in only 3 of 5 informative sessions (sign test p = 0.5). It recurs in the two sessions
+  informative in both sortings. It reverses in two newly informative sessions, including the largest (123 units).
+
+**Interpretation.**
+
+- The mode is robust to the sorting version, which A13's multi-unit refit (no sorting at all) had already implied.
+  That is robustness, not evidence that the mode is neural.
+- The A25 argument that the mode lives in amplitude-drifting units is weaker than A25 alone suggested.
+- Combined with A32 and A44, the origin of the mode is open. It is time-driven, it decelerates, it is not tied to
+  movement or trials, and it is not concentrated in amplitude-drifting units by a test that holds across sortings.
 
 ### A34: can nonstationary or lapse-acting slow states produce the history association?
 
@@ -542,8 +562,8 @@ not aligned across sessions.
 
 **Unresolved.**
 
-- *Whether the session-time mode is neural or recording-related.* A25 leans towards recording; A32 and A44 show it is
-  time-driven and decelerating. A33 (original sorting) is reported in §2.
+- *Whether the session-time mode is neural or recording-related.* A33 removed the main argument for recording (A25's
+  amplitude finding does not reproduce); A32 and A44 show the mode is time-driven and decelerating.
 - *Whether any part of the history association is mouse-specific.* The pre-specified test says no; a post hoc lean
   says perhaps 5 percentage points.
 - *Why the margin fails.* Overlap with drift directions and window decoding are untested hypotheses.
@@ -712,7 +732,8 @@ nuisances look most promising.
 
 - *Claim 4:* add that A41 makes the budget quantitative for the P2 null (real prior 5 to 8 times below recovery
   strength), while A29 stage 2 shows the margin does not predict entry rank.
-- *Claim 5:* add A32, A44 and A33.
+- *Claim 5:* add A32, A44 and A33. The mode reproduces across sortings; the amplitude finding does not; the status
+  moves from "leans towards a recording contribution" to "origin open".
 - *Claim 8c:* add A31's "not detected" with many donors, and the post hoc detrended lean.
 - *Claim 8d:* add that A34's nonstationary and lapse states do not produce J0 at A23's detrend.
 
