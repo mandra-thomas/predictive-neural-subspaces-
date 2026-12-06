@@ -451,9 +451,47 @@ This is the simulation result most directly about the neuroscience.
 - From 05:47, a faster fitting path was used for the remaining fits. It was verified bitwise identical to the
   registered fit, but it was adopted after interim results up to 1% had been seen. This is recorded as an amendment.
 
-### A42 (nonlinear pilot) and A43 (cross-environment)
+### A42: a pilot with nonlinear predictive models
 
-PENDING.
+**What was asked.** Does a more expressive predictive model recover the weak latent where the linear one does not?
+Small neural networks (MLP or linear encoders with MLP or linear heads, k = 1 or 2) were trained to predict activity
+4 steps ahead. The data were linear-Gaussian, or square-root Poisson counts. Recovery was compared with linear RRR at
+the same rank.
+
+**Findings.**
+
+- *By the pre-specified reading, expressivity does not help.* No network recovered z in any cell or seed.
+- *The one case where linear RRR recovers z* is linear data at k = 2, with recovery 0.68. There every network loses it
+  in all 3 seeds.
+  - A network with a linear encoder matched RRR's training loss to within 0.03% and still missed z. Its contribution
+    to the loss is so small that a solution at essentially optimal loss need not contain z's direction.
+  - This is the clearest practical illustration of "the objective barely sees z".
+- *The MLPs overfit.* They reach lower training loss than RRR and lower held-out predictive R².
+- *Secondary reading, added after the pilot.* A linear model given a 5-step history window recovers z: 2.11 and 0.89
+  relative to the single-time ceiling, so history adds information about z. The history MLP stays at chance. History,
+  not nonlinearity, is what helped.
+
+**Limits.** This is one fixed training recipe without regularisation or early stopping, one data seed and 3
+initialisations. It says nothing general about nonlinear predictive learning.
+
+### A43: learning across several "environments"
+
+**What was asked.** When the same weak latent appears in several environments (think sessions), each with its own
+nuisance, does pooling help, and when does misalignment of the loadings break it?
+
+**Findings.**
+
+- *Pooling helps roughly as coherent averaging predicts.* At 10 environments the boundary falls by 0.81 log10 units
+  with a shared readout, and by 0.39 to 0.40 with normalised pooling or a common-direction objective. With
+  environment-specific readouts the gain is only 0.22: the pooled whitening under-whitens each environment's own
+  nuisance.
+- *Loadings rotated by 30° keep most of the gain.*
+- *At 60°, encoders learned on other environments fail on held-out ones.* The held-out boundary is 0.2 to 0.85, against
+  0.0 to 0.25 for the training environments.
+- *Random-walk drift changes little.*
+
+This is a known consequence of averaging covariance matrices. Its relevance to IBL is the caution that neurons are
+not aligned across sessions.
 
 ## 4. Expected, surprising, unresolved
 
