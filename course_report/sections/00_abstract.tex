@@ -1,20 +1,17 @@
 \begin{abstract}
-Temporal prediction is often proposed as an unsupervised route to computationally relevant latent structure:
-directions of population activity that predict activity far ahead should carry slowly varying variables, such as an
-animal's belief about hidden task state. We tested this idea in mouse secondary motor cortex (MOs) during the
-International Brain Laboratory decision task (16 Neuropixels sessions, 13 mice), fitting predictive reduced-rank
-regression at horizons from 0.5 to 30\,s and asking, in a pre-registered analysis, whether long-horizon subspaces
-carry more of the Bayes-optimal block prior. Longer horizons carried less information about the current stimulus
-(Holm-corrected $p = 0.006$), and a confirmatory test in 74 further mice found a small decrease of the same sign. There
-was no evidence that longer horizons carried more of the prior ($p = 0.89$), and the confirmatory test of that
-question was inconclusive because its pre-specified simulation gate showed that a memory of recent stimuli alone
-mimics a rising prior. Every predictive subspace was dominated by a slow mode that tracks elapsed session time.
-Follow-up analyses indicate that this null result says little about whether the prior is represented. In this task
-about 90\% of the prior's variance is a linear function of recent stimuli; a prior-like signal planted into the
-recordings is detected by the registered subspace in most sessions only at about eight times the prior's variance,
-and short-horizon and principal-component subspaces are no more sensitive; and a proposed variance-budget predictor
-of recovery failed. In linear-Gaussian simulations, ranking latents by their predictable variance describes the
-population solution exactly only for independent, orthogonally loaded latents, and finite samples impose a further
-threshold. A predictive representation's failure to show a variable is evidence of its absence only once recovery
-sensitivity and identifiability have been established.
+Temporal prediction is often proposed as an unsupervised route to slowly varying cognitive variables: directions of
+population activity that predict activity far ahead should carry, for example, an animal's belief about hidden task
+state. We tested this in mouse secondary motor cortex during the International Brain Laboratory decision task (16
+sessions, 13 mice), fitting predictive reduced-rank regression at horizons from 0.5 to 30\,s. In a pre-registered
+analysis, longer horizons carried less information about the current stimulus (Holm-corrected $p = 0.006$) but not
+more of the Bayes-optimal block prior ($p = 0.89$). A confirmatory test in 74 further mice across 118 brain regions
+agreed in sign for the stimulus and was inconclusive for the prior, because its pre-specified simulation gate showed
+that a memory of past stimuli alone mimics a rising prior. Every subspace tracked a slow mode of elapsed session time.
+Exploratory follow-ups indicate that the null result says little about whether the prior is represented. About 90\% of
+the prior's variance is a linear function of past stimulus sides; a prior-like signal planted into the recordings along
+random loadings was detected in most sessions only at five to eight times the prior's variance, with short-horizon and
+principal-component subspaces no more sensitive; and a predictor of recovery based on a per-latent ranking rule failed.
+In simulations, that rule is exact for independent latents with orthogonal loadings and isotropic noise, and departures
+from that case moved recovery in either direction. A null from a predictive representation is evidence of absence only
+once its sensitivity to a signal of the hypothesised size has been shown.
 \end{abstract}

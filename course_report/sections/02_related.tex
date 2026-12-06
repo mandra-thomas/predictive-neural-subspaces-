@@ -2,46 +2,32 @@
 \label{sec:related}
 
 \paragraph{Predictive and slow representations.} Reduced-rank regression (RRR) estimates the best low-rank linear map
-between two sets of variables \citep{anderson1951,izenman1975,reinsel1998}; in neuroscience it has been used to
-characterise ``communication subspaces'' between areas \citep{semedo2019}. Applied to a single population at a time
-lag, it becomes a linear predictive representation of the population's own future. Subspace identification estimates
-the state of a linear dynamical system from the covariance between stacked past and future observations, and its
-variants differ mainly in how they weight that covariance before truncating its rank
-\citep{akaike1975,larimore1990,vanoverschee1995,vanoverschee1996,katayama2005}. Canonical correlation between past
-and future is the Gaussian case of the past--future information bottleneck \citep{chechik2005,creutzig2009}, which
-formalises predictive information \citep{bialek2001}. Slow feature analysis extracts the most slowly varying
-projections of a signal \citep{wiskott2002,turner2007}. Time-lagged independent component analysis
-\citep{molgedey1994} does the same for molecular dynamics \citep{perezhernandez2013}, where the slowest processes
-are known to mask coordinates of interest \citep{husic2019}. Our horizon-indexed RRR is the simplest member of this family. We
-use its classical population solution and do not claim new theory.
+between two sets of variables \citep{anderson1951,izenman1975,reinsel1998} and has been used to characterise
+``communication subspaces'' between cortical areas \citep{semedo2019}; applied to one population at a time lag, it is
+a linear predictive representation of the population's own future. Subspace identification estimates linear-system
+states from the weighted covariance between stacked past and future observations
+\citep{akaike1975,larimore1990,vanoverschee1995,vanoverschee1996,katayama2005}. Canonical correlation between past and
+future is the Gaussian case of the past--future information bottleneck \citep{chechik2005,creutzig2009}. Slow feature
+analysis extracts the most slowly varying projections of a signal \citep{wiskott2002,turner2007}, and time-lagged
+independent component analysis \citep{molgedey1994} does the same for molecular dynamics
+\citep{perezhernandez2013}, where the slowest processes are known to mask coordinates of interest \citep{husic2019}.
+Our horizon-indexed RRR is the simplest member of this family; we use its classical solution and claim no new theory.
 
-\paragraph{Prioritising behaviourally relevant dynamics.} Preferential subspace identification (PSID) addresses the
-problem studied here directly, by using a measured behaviour to prioritise the latent states that are extracted, and
-shows that unsupervised models can miss behaviourally relevant dynamics that are present in the data
-\citep{sani2021}; its nonlinear extension, DPAD, does the same with neural networks \citep{sani2024}. In statistics,
-the corresponding observation is that the leading principal components need not carry the component relevant to a
-response \citep{jolliffe1982}. Our study asks the complementary question: what an unsupervised predictive objective
-retains when the target is deliberately withheld from it, and how to interpret its failure.
+\paragraph{Prioritising relevant dynamics.} Preferential subspace identification (PSID) uses a measured behaviour to
+prioritise the latent states it extracts \citep{sani2021}, and DPAD extends it to nonlinear models \citep{sani2024}.
+Our study asks the complementary question: what an unsupervised predictive objective retains when the target is
+withheld from it, and how to interpret its failure.
 
-\paragraph{Movement, state and slow change in neural activity.} Cortex-wide activity is dominated by movement and
-arousal \citep{musall2019,stringer2019}, internal states such as thirst modulate activity across the brain \citep{allen2019},
-mice in this task switch between engaged and disengaged strategies within a session \citep{ashwood2022}, and slow drifts of population activity can reflect cognitive state
-\citep{cowley2020}. Acute probes also move relative to tissue during a session, which changes recorded spike
-amplitudes and unit identities \citep{steinmetz2021,boussard2021,pachitariu2024}. Any of these can supply the slow,
-predictable variance that competes with a cognitive variable. Slowly varying signals also create statistical hazards:
-two independent slow series are often spuriously correlated, which motivates the pseudo-session nulls used here
-\citep{harris2020}, and apparent population structure can arise from simpler properties of the data
-\citep{elsayed2017}.
+\paragraph{Slow change in neural activity.} Cortex-wide activity is dominated by movement and arousal
+\citep{musall2019,stringer2019}; internal states such as thirst modulate activity across the brain \citep{allen2019};
+mice in this task switch between engaged and disengaged strategies within a session \citep{ashwood2022}; and slow
+population drift can reflect cognitive state \citep{cowley2020}. Acute probes also move relative to tissue during a
+session \citep{steinmetz2021,boussard2021,pachitariu2024}. Slow signals create statistical hazards: independent slow
+series are often spuriously correlated, which motivates pseudo-session nulls \citep{harris2020}, and apparent
+population structure can arise from simpler properties of the data \citep{elsayed2017}.
 
-\paragraph{The block prior in the IBL task.} \citet{findling2025} decoded the Bayes-optimal prior from activity in many
-regions during the inter-trial interval, using pseudo-session nulls, and found that an action-kernel model explains
-choices better than the Bayes-optimal prior. We use their prior computation and null logic, and focus on whether
-unsupervised predictive subspaces of MOs isolate the same signal.
-
-\paragraph{Weak-signal recovery and identifiability.} The recovery of a weak low-rank signal from noisy covariance
-estimates undergoes a phase transition: the leading sample eigenvalue separates from the noise bulk only above a
-threshold set by signal strength, dimension and sample size \citep{baik2005}, below which the sample eigenvectors
-carry no information about the signal \citep{benaych2012}; sample canonical correlations show an analogous
-threshold \citep{bao2019}. Identifiability results in representation learning show that latent factors
-cannot in general be recovered without assumptions or supervision \citep{hyvarinen2017,locatello2019}. We use these
-results as context for our simulations, which make no new claim about them.
+\paragraph{The block prior and weak-signal recovery.} \citet{findling2025} decoded the Bayes-optimal prior from many
+regions with pseudo-session nulls and found that an action-kernel model fits choices better than the Bayes-optimal
+prior; we use their prior computation and null logic. Recovering a weak low-rank signal from noisy covariance estimates
+undergoes a phase transition in sample size and signal strength \citep{baik2005,benaych2012,bao2019}, and latent
+factors are not identifiable in general without assumptions or supervision \citep{hyvarinen2017,locatello2019}.

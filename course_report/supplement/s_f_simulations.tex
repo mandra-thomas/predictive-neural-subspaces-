@@ -31,9 +31,9 @@ ID & Design & Main result \\
 ID & Design & Main result \\
 \midrule
 \endhead
-A35 & Pilot: rule against finite-sample recovery, orthogonal loadings, 20{,}000 steps & Rule predicts recovery away from the boundary; errors near it trace to overlapping loadings and finite samples \\
+A35 & Pilot: rule against finite-sample recovery; loading cosine 0 or 0.5; 432 cells; 5{,}000 and 20{,}000 steps & Rule predicts recovery away from the boundary; errors near it trace to overlapping loadings and finite samples \\
 A36 & Exact boundary on a factorial grid: relevant time constant 2--320 steps; horizon 1--128; rank 1, 2, 4; one or three nuisances; noise 0.25--4; $p$ = 20 or 100; three ridge levels; loading cosine 0 or 0.5; RRR, CCA, PCA & Rule exact for orthogonal loadings in every cell; with overlap the exact boundary is lower in 83--88\% of cells (median 0.087, maximum 1.13 $\log_{10}$ units for RRR, 1.71 for CCA); recovery becomes gradual. CCA recovers fewer cells than RRR \\
-A37 & Finite samples: $p = 60$, one nuisance (time constant 500, variance 2), relevant time constant 20, horizon 4; four designated cases; $N$ from 250 to 200{,}000 in 1 to 64 trajectories & Case 1 (population recovers at rank 2, variance ratio 0.01): estimation fails throughout (median 0.075 at 200{,}000). Cases 2--4 behave as expected. Removing each short trajectory's mean absorbs the slow nuisance and changes the estimand. Crossing near $N \approx 2p/\lambda_z$ (post hoc) \\
+A37 & Finite samples: $p = 60$, one nuisance (time constant 500, variance 2), relevant time constant 20, horizon 4; four designated cases; $N$ from 250 to 200{,}000 in 1 to 64 trajectories & Case 1 (population recovers at rank 2, variance ratio 0.01): estimation fails throughout (median 0.075 at 200{,}000). Cases 2--4 behave as expected. Removing each short trajectory's mean absorbs the slow nuisance and changes the estimand. Crossing near $N \approx c\,p/\mu_z$, $c$ about 1 to 3.3 (post hoc) \\
 A38 & Multi-horizon objectives at matched rank against the best single horizon; population and finite samples & Never better (0 of 1{,}600 population and 0 of 144 finite-sample conditions); worse in 152--213. A weighted-sum advantage exists but is rare (84 of 181{,}170 configurations in a search widened post hoc; margins at most 18\%) \\
 A39 & Nineteen departures from the base model: correlated and coupled latents, nonstationarity, drifting loadings & Independent orthogonal latents obey the rule even when nonstationary (windowed moments). New phenomena: high normalised recovery at negligible absolute $R^2$; non-monotone recovery; inherited predictability; recovery through a downstream observable (rule pessimistic by more than 2 units); a rotating nuisance loading occupies two dimensions (rule optimistic by up to 2.3 units) \\
 A40 & Nuisance-aware and alternative objectives: partial whitening, PCA first, innovations, differencing, residualising on a nuisance proxy, supervision & No unsupervised variant helps in a way that survives finite samples (differencing lowers the population boundary by 2.8 units but fails at 20{,}000 samples). Proxy residualising helps in proportion to proxy quality; a proxy containing the latent leaks it. Labels help only when their weight is comparable to the nuisance eigenvalue \\
@@ -43,6 +43,16 @@ A43 & Pooling across 2--10 environments with their own nuisances; loading misali
 \bottomrule
 \end{longtable}
 }
+
+\begin{figure}[ht]
+  \centering
+  \maybefig{figS3_rule_errors.pdf}{width=\linewidth}{2.0in}
+  \caption{\textbf{Where the ranking rule fails} (A39; population optimum at horizons 1, 4 and 16, ranks 1 and 2). Exact
+  minus rule boundary ($\log_{10}$ variance ratio) for each departure from the base model and each method; negative,
+  the latent is recovered earlier than the rule predicts. Arrows with counts mark cells where one of the two boundaries
+  is infinite.}
+  \label{fig:ruleerrors}
+\end{figure}
 
 \paragraph{Scope.} The phenomena in Table~\ref{tab:sims} follow from the covariance structure and are consistent with
 established results on reduced-rank regression, subspace identification, whitening, differencing and supervised

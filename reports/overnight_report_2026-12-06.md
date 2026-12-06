@@ -976,3 +976,12 @@ corrected this report.
   (A29 stage 2 corrected margin), `scripts/74` (A30 without squares).
 - *Code:* `src/pns/followups.py`, `src/pns/predsim.py`, `src/pns/predsim_ext.py`, with tests in `tests/`.
 - *The separate methods-theory review:* `research/predictive_relevance/`.
+
+## Correction (added 2026-12-06, afternoon)
+
+In §2, under A44, "the real task end is not special … (p = 0.006)" misreads the A44 result note. Per
+`METHODS_STUDY.md` (A44 result note) and `results/a44/summary.json`, the real task end showed a *small additional
+flattening* relative to cross-fitted pseudo-boundaries within the last 40% of the task (median percentile 0.19; 12 of
+14 sessions below 0.5; sign test p = 0.006), small next to the within-task deceleration. This is weak evidence for some
+task-linked contribution and leaves the mode's origin open. Found by the accuracy review of the course report; the text
+above is left as written.

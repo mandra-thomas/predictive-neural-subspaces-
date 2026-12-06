@@ -14,9 +14,10 @@ over horizons so that the penalty could not differ between horizons; it was 0.1 
 random subspaces. P1 used an intersection--union test: the cross-horizon angle had to exceed both floors.
 
 \paragraph{Power of P2.} Resampling the recorded spread of mouse-level P2 values and adding a true rise, a one-sided
-Wilcoxon test first reached 80\% power at a rise of 0.19 when the values were centred at their mean (a centring under
-which the test rejects 16\% of the time with no rise), and had 69\% power at 0.20 when centred at their median. Both
-exceed the full population's own corrected prior score (median 0.108).
+Wilcoxon test stayed below 80\% power for rises up to 0.20 when the values were centred at their median (69\% at
+0.20; 68\% with Hodges--Lehmann centring). A mean-centred version reached 80\% at 0.19, but it rejects 16\% of the time
+with no rise, so it is not used. These rises exceed the full population's own corrected prior score (mouse mean 0.159,
+session median 0.108).
 
 \paragraph{Horizons beyond 30\,s.} Post hoc, horizons of 60\,s, 2\,min and 4\,min were fitted on raw data and on two
 detrended copies (quadratic and cosine detrending removing periods of 20\,min or more). A rule written in advance would
@@ -33,9 +34,12 @@ every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99 and 0.
 six-trial stimulus-memory condition), so by the pre-set rule the decoder with the lowest worst case was used and H1 and
 H3 were capped at ``inconclusive''. Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
 decoder bugs were found and fixed and the whole analysis was rerun. The rerun changed the gate's false-positive rates
-and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result.
+and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result. Two further qualifications: the gate's power
+was 0.64 for H1 and 0.07 for H3, so H3 was unpowered even without the cap; and the selected decoder had an unfixed
+numerical fragility (an in-fold detrend that extrapolates at session ends) that produced extreme corrected scores in 3
+pool pairs, to which the rank-based tests are robust.
 
-\begin{table}[h]
+\begin{table}[ht]
   \caption{A21 on the pool (74 mice, 12 stimulus sequences; slopes of corrected scores per doubling of the horizon;
   Holm-corrected over three hypotheses; in brackets, mice with the predicted sign). The rerun is post hoc. Its H1 sign depends on the decoder: with the fixed
   version of the originally selected decoder the H1 slope is $-0.0004$ (34 of 74).}
@@ -52,3 +56,13 @@ and with them the selected decoder, and it changed no reading. We report the con
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{figure}[ht]
+  \centering
+  \maybefig{figS2_a21_confirmatory.pdf}{width=\linewidth}{1.8in}
+  \caption{\textbf{Confirmatory replication, confirmatory run} (74 mice). Per-mouse corrected slopes per doubling of the
+  horizon under the CCA objective, sorted; line and band, median with interval. \textbf{a}, Block prior (H1; capped at
+  inconclusive by the gate). \textbf{b}, Current stimulus side (H2).}
+  \label{fig:a21}
+\end{figure}
+

@@ -20,7 +20,7 @@ $\hat B_R$ and projects it onto the top eigenvectors of $\hat B_R^\top(X^\top X 
 Y^\top X (X^\top X + n\lambda I)^{-1} X^\top Y$.
 
 \paragraph{The ranking rule (equation~\ref{eq:rule}).} With independent AR(1) latents, orthonormal loadings and
-isotropic noise, $C(h) = \sum_i \sigma_i^2 \rho_i^h \bl_i\bl_i^\top$ for $h \ge 1$ and
+isotropic noise that is temporally white and independent of the latents, $C(h) = \sum_i \sigma_i^2 \rho_i^h \bl_i\bl_i^\top$ for $h \ge 1$ and
 $\Cl = \sum_i \sigma_i^2 \bl_i\bl_i^\top + (\sigma_\varepsilon^2 + \lambda) I$. Then
 $\Cl^{-1}\bl_i = \bl_i/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ and
 \begin{equation*}
@@ -28,21 +28,25 @@ $\Cl^{-1}\bl_i = \bl_i/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ and
 \end{equation*}
 while every direction orthogonal to all loadings has eigenvalue zero. The encoder spans the loadings with the $d$
 largest eigenvalues. The same calculation gives the canonical correlations
-$\sigma_i^2\rho_i^h/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ for ridge CCA and $\sigma_i^2 + \sigma_\varepsilon^2$
-for PCA. When loadings overlap or latents are correlated, $G_h$ is not diagonal in the loading basis, its eigenvectors
+$\sigma_i^2\rho_i^h/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ for ridge CCA and PCA eigenvalues
+$\sigma_i^2 + \sigma_\varepsilon^2$. With orthogonal loadings but unequal noise across units, $\Cl^{-1}\bl_i$ is no longer
+proportional to $\bl_i$ and the rule can fail. When loadings overlap or latents are correlated, $G_h$ is not diagonal in the loading basis, its eigenvectors
 mix latents, and the rule no longer holds; this is the regime of Section~\ref{sec:res-sim}.
 
-\paragraph{The variance-budget margin and its decodability correction.} The project's variance budget applied the rule
-to the recordings by treating the prior as an isolated signal. Suppose a unit-variance target $y_t$ with
-autocorrelation $\rho$ at the horizon enters activity along a loading $\bm a$, so that its summed variance across units
-is $V = \lVert\bm a\rVert^2$. Its contribution to $C(h)$ is $\rho\,\bm a\bm a^\top$, and if it does not interact with the
-rest of the spectrum its contribution to $G_h$ is the rank-one matrix
-$\rho^2\,\bm a\,(\bm a^\top \Cl^{-1}\bm a)\,\bm a^\top$, with eigenvalue
+\paragraph{The rank-sweep margin and its reliability correction.} The variance budget applied the rule to the
+recordings by treating the prior as an isolated signal. Suppose a unit-variance target $y_t$ with autocorrelation
+$\rho(h)$ at the horizon enters activity along a loading $\bm a$, so that its summed variance across units is
+$V = \lVert\bm a\rVert^2$. Its contribution to $C(h)$ is $\rho(h)\,\bm a\bm a^\top$. If it does not interact with the rest
+of the spectrum (precisely, if $\bm a^\top \Cl^{-1} C_{\mathrm{rest}}(h) = 0$ for the lagged covariance of everything
+else), its contribution to $G_h$ is the rank-one matrix $\rho(h)^2\,\bm a\,(\bm a^\top \Cl^{-1}\bm a)\,\bm a^\top$, with
+eigenvalue
 \begin{equation*}
-  \rho^2\, V\, R^2_\lambda , \qquad R^2_\lambda = \bm a^\top \Cl^{-1}\bm a \le 1 ,
+  \rho(h)^2\, V\, R^2_\lambda , \qquad R^2_\lambda = \bm a^\top \Cl^{-1}\bm a \le 1 .
 \end{equation*}
-where $R^2_\lambda$ is the ridge $R^2$ of $y_t$ from instantaneous activity. The pre-specified margin of A29 was
-$m = \log(\rho^2 V / \lambda_d)$, with $\lambda_d$ the $d$-th eigenvalue of the fitted objective; it omits the factor
+$R^2_\lambda$ is the population $R^2$ of $y_t$ from $\bx_t$ when $\lambda = 0$ and a ridge-shrunk version of it otherwise.
+For an orthogonal latent, $\bm a = \sigma_i\bl_i$, it equals the reliability $r_i$ of equation~\eqref{eq:rule}, so this
+is the rule written for a general loading. The pre-specified rank-sweep margin was
+$m = \log\big(\rho(h)^2 V / \hat\mu_d\big)$, with $\hat\mu_d$ the $d$-th eigenvalue of the fitted objective; it omits
 $R^2_\lambda$ and so overstates the signal by $\log(1/R^2_\lambda)$, a median of 2.7 nats for the prior. The corrected
 margin $m^* = m + \log R^2_\lambda$ was specified post hoc, before its outputs were read. Both forms assume the signal
 does not mix with other components, which the simulations show is a strong assumption.
@@ -50,7 +54,7 @@ does not mix with other components, which the simulations show is a strong assum
 \paragraph{Finite-sample threshold.} In spiked random-matrix models, the leading sample eigenvalue separates from
 the noise only above a threshold that grows with the ratio of dimension to sample size, $p/N$ \citep{baik2005}, and
 below it the leading sample eigenvector carries no information about the signal \citep{benaych2012}; sample canonical
-correlations show an analogous threshold \citep{bao2019}. The simulations found, post hoc, that median recovery crossed 0.5 near $N \approx 2p/\lambda_z$, with
-$\lambda_z$ the latent's eigenvalue in the whitened objective (the constant ranged from about 1 to 3.3 across
-settings). This is the kind of threshold these models predict, but we did not derive it for ridge-whitened lagged
+correlations show an analogous threshold \citep{bao2019}. The simulations found, post hoc, that median recovery crossed 0.5 near $N \approx c\,p/\mu_z$, with
+$\mu_z$ the latent's eigenvalue in $G_h$ ($c$ ranged from about 1 to 3.3 across settings,
+and about 2 in the weak-latent settings with the default ridge). This is the kind of threshold these models predict, but we did not derive it for ridge-whitened lagged
 objectives with temporally dependent data, and we make no claim about its exact form.
