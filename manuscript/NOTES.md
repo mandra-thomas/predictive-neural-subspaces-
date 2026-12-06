@@ -167,12 +167,24 @@ As a neuroscience paper, the most defensible contribution is cautionary and meth
 how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
 
 **(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
-Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A37, A39 and A40 so far), and much of the linear
-theory is classical. It would become viable if the simulation study yields non-obvious, robust findings beyond the
-eigenvalue rule (for example: where the rule fails for coupled or nonstationary latents; finite-sample regimes where
-recovery falls with more data; quantitative boundaries for nuisance adjustment with contaminated proxies; whether
-nonlinear models change the picture), and if positioning against PSID/DPAD, SFA/DCA and the RL distractor literature
-shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge.
+Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A37, A39
+and A40 so far), and much of the linear theory is classical. It would become viable if the simulation study yields
+non-obvious, robust findings beyond the eigenvalue rule, and if positioning against PSID/DPAD, SFA/DCA and the RL
+distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge.
+
+*Update after A36, A37, A39 and A40 (about 05:45).* Several results now go beyond restating the rule, all in single
+base configurations and all simulation-only: recovery that falls with more data just below the boundary (A37);
+estimation failure at ratio 0.01 even when the population optimum recovers the latent, with a post hoc threshold of
+about 2p divided by the latent's eigenvalue that resembles a spiked random-matrix detection threshold (A37, fitted
+post hoc, not derived); window-mean removal acting as a high-pass filter that changes which latent is optimal (A37);
+"recovery without identifiability" when normalised recovery is high but the absolute information is negligible (A39);
+contaminated nuisance proxies acting as labels (A40); differencing that helps in the population and fails at
+N = 20,000 (A40); and overlapping loadings making recovery easier than the rule predicts (A36). Most are recognisable
+consequences of known theory (partial covariance, prewhitening, spiked-model detection, high-pass filtering), so their
+value would be as a systematic, quantitative map for neuroscientists rather than as new theory. This makes (ii) more
+plausible than it was at 04:20, but the generality across configurations, the nonlinear pilot (A42) and the bridge to
+real data (A41) are still missing, and the literature check (especially subspace identification, spiked models for
+cross-covariance/CCA, and the PSID/DPAD line) has not been done.
 
 **(iii) Two manuscripts, if the methodological work becomes an independent contribution.** Reasonable only if (ii)
 materialises. The empirical paper would then be shorter (registered study, A21, the history association with its
