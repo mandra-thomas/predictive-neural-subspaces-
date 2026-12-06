@@ -830,3 +830,104 @@ data). Nothing that is not this project's was touched.
 | FU-PSID sessions | `slurm/fu_psid.sbatch` | 7596487 (array 0-7) | afterok 7596484 |
 | FU-D1 | `slurm/fu_d1.sbatch` | 7596488 (array 0-3) | none |
 | Summaries | `slurm/fu_round2_analyse.sbatch` | 7596489 | afterany on all of the above |
+
+## Second-round result notes
+
+### FU-A2 result note (2026-12-06, after job 7596485; summaries computed with the script's `--analyse` in a short job)
+
+**What ran.** All 16 sessions × 7 shares × 9 plants (1,008 cells), every FU-A encoder. Each array task took 2 to 3.3 min.
+
+**Null calibration (rule 1).** History-window RRR at 30 s 0.097, instantaneous RRR at 30 s 0.083 (144 decodings each).
+The highest at rank 5 is past-future CCA at 30 s (0.125). No method is flagged.
+
+**Sessions (of 16) with majority detection (at least 5 of 9 plants), rank 5, standard thresholds.**
+
+| Encoder | 0.1% | 0.2% | 0.3% | 0.5% | 0.7% | 1% | Recovery strength |
+|---|---|---|---|---|---|---|---|
+| History-window RRR, 30 s | 0 | 1 | 3 | 5 | 8 | 11 | 0.7% |
+| Instantaneous RRR, 30 s | 0 | 0 | 1 | 5 | 6 | 11 | 1% |
+| Smoothed-input RRR, 30 s | 0 | 0 | 2 | 5 | 10 | 12 | 0.7% |
+| Multi-timescale RRR, 30 s | 0 | 0 | 2 | 5 | 8 | 12 | 0.7% |
+| Instantaneous RRR, 0.5 s | 0 | 0 | 0 | 2 | 6 | 9 | 1% |
+| Smoothed-input RRR, 0.5 s | 0 | 0 | 2 | 7 | 12 | 12 | 0.7% |
+| PCA | 0 | 0 | 0 | 2 | 4 | 10 | 1% |
+
+**Primary (rule 2): "history lowers the share needed".** The history encoder's recovery strength is 0.7% against
+1%, one step on the fine grid. Per session, its plant-level detection count is higher in 12 sessions, lower in 3 and
+equal in 1 (median difference +3 plants of 54; one-sided Wilcoxon p = 0.0036). Both criteria hold.
+
+**Null-rate-matched reading (rule 3): "inconclusive", so by the rule the advantage is attributed to the history
+encoder's higher false-positive rate.** Matching set both encoders to the same, strictest threshold: the real score
+above all 50 null scores, a per-cell p of 1/51. Under that threshold the share-0 exceedance is 0.021 (history) and
+0.007 (instantaneous), and both recovery strengths are 1% (no step). The plant-level counts still favour the history
+encoder (12 higher, 2 lower, p = 0.008), so the rule's verdict rests entirely on the recovery-strength criterion. The
+following is a post hoc observation, not part of the rule: because the p values are discrete (steps of 1/51), the
+matching could not equalise the two null rates (0.021 against 0.007). A small, consistent per-plant advantage survives
+it, while the one-step difference in recovery strength does not.
+
+**Secondary (rule 4; nominal).** At rank 5 and the same horizon, these meet both criteria against instantaneous RRR:
+- at 30 s: smoothed-input RRR (0.7% against 1%, p = 0.019) and the readout control (p = 0.037);
+- at 0.5 s: smoothed-input RRR (p = 0.0008), past-future RRR (p = 0.016), past-future CCA (p = 0.019) and the readout
+  control (p = 0.027).
+
+Multi-timescale RRR at 30 s is "inconclusive" (0.7%, p = 0.09). At rank 10, history-window RRR, smoothed-input RRR and
+past-future CCA at 30 s meet both criteria (0.5% against 0.7%). Every advantage is one fine-grid step (a factor of
+about 1.4), and the readout control matches the trained encoders. That points to temporal averaging of the input
+rather than a different subspace (FU-A rule 5's logic, applied here descriptively).
+
+**What this means.** With three times as many plants and a finer grid, temporally pooled inputs (a 5-bin window, an
+8 s smoothing, or the instantaneous encoder applied to smoothed input) detect planted prior-like latents slightly more
+often than the single-bin encoder: about one fine-grid step, roughly 0.7% instead of 1% planted share. Part of the
+recovery-strength difference goes with the history encoder's slightly higher false-positive rate (by the
+pre-specified rule, all of it). Even the best case stays 3 to 4 times above the real prior's size (0.19% to 0.21%).
+FU-A's reading for the real prior, which no encoder detects, is therefore not expected to change. FU-A2 shares 3 of
+its 9 plants and 4 of its 6 shares with FU-A, so it refines FU-A rather than replicating it independently.
+
+### FU-B2 result note (2026-12-06, after job 7596486; summaries as above)
+
+**What ran.** Full sessions with A41's planting (full_raw) and with FU-B's planting (full_z), and half-sessions with
+FU-B's planting (half_z). 6 plants per share, shares 0.2% to 5%; 2,000 refits of the registered pipeline. Each task
+took 1.1 to 1.8 min.
+
+**Reproduction check (rule 3): passes.** The 30 s subspace's decisions for full_raw plants 0 to 2 at 0.5%, 1%, 2% and
+5% agree with A41's stored decisions in 192 of 192 cells. So comparisons with A41 are read.
+
+**Null rates.** Full sessions: 0.052 for all three methods (96 decodings). Half-sessions: 30 s RRR 0.073, 0.5 s RRR
+0.057, PCA 0.047 (192 decodings). Matching brought each to between 0.021 and 0.047.
+
+**Majority detection (at least 4 of 6 plants), standard thresholds: 30 s RRR / 0.5 s RRR / PCA.**
+
+| Condition (units) | 0.5% | 1% | 2% | Recovery strength 30 s / 0.5 s / PCA | Plant-level 30 s minus 0.5 s: higher, lower, p |
+|---|---|---|---|---|---|
+| full_raw (16 sessions) | 5 / 0 / 0 | 12 / 12 / 11 | 15 / 14 / 14 | 1% / 1% / 1% | 11, 4, p = 0.012 |
+| full_z (16 sessions) | 1 / 0 / 0 | 4 / 1 / 0 | 13 / 13 / 10 | 2% / 2% / 2% | 10, 5, p = 0.058 |
+| half_z (32 halves) | 4 / 1 / 2 | 19 / 5 / 5 | 30 / 28 / 24 | 1% / 2% / 2% | 12, 3, p = 0.0027 |
+
+**Readings (rules 1 and 2).**
+- Horizon-specific advantage: full_raw no (recovery strengths equal), full_z no, half_z **yes** (one step,
+  p = 0.0027).
+- After null-rate matching: unchanged (half_z yes, p = 0.008; full sessions no).
+- Attribution: **"session length (halving) is necessary for the advantage"**. The null-rate difference does not
+  account for it. The share definition and loading coordinates do not produce it (full_z shows no advantage either).
+
+**Post hoc observations, not tested.**
+- In full sessions the 30 s subspace has more plant-level detections than the 0.5 s subspace (nominally significant
+  under A41's planting). Its advantage is visible at 0.5% (5 of 16 sessions against 0), but the recovery strengths
+  coincide.
+- The half-session advantage comes mostly from the 0.5 s subspace and PCA doing worse in halves (5 of 32 halves at 1%
+  against 12 of 16 sessions in full sessions), while the 30 s subspace does about as well (19 of 32 against 12 of 16).
+  Why halving hurts the 0.5 s subspace more is not tested. A plausible but untested reason is that half the bins give a
+  noisier fast subspace, while the slow plant's few blocks weigh more in a half-session's lagged covariance.
+- FU-B's horizon-specificity finding is therefore specific to half-sessions. In full sessions, A41's no-advantage
+  reading stands at the recovery-strength level.
+
+### FU-PSID and FU-D1
+
+FU-PSID: validation job 7596484 passed every pre-specified check (`results_fu/psid/validation.json`):
+- V0: the vectorised filter equals PSID's own exactly (maximum difference 0).
+- V1: largest eigenvalue errors 0.009 to 0.027 over the 5 seeds (median 0.018).
+- V2: supervised PSID reached 1.06 to 1.23 times the 20-bin history ceiling. The unsupervised one-state model's
+  R² was −0.12 to 0.00.
+- V3: held-out R² for an unrelated target ranged from −0.18 to 0.007.
+
+The real-data result notes follow once the session jobs (7596487) and FU-D1 (7596488) finish.
