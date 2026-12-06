@@ -73,7 +73,7 @@ recorded size can remove a prior of the recorded size from the 30\,s subspace.
 budget margin $m(d,\Delta) = \log\big(\rho^2 V / \lambda_d(\Delta)\big)$ should predict where a signal enters the
 subspace as rank and horizon vary. Stage 1 used existing fits (16 sessions, 4 horizons, $d \in \{3,5,10\}$; 176
 cells). The Spearman correlation between margin and the observed corrected prior score was 0.12 (95\% session-bootstrap
-interval $-0.21$ to 0.46; 0.10 with session means removed): inconclusive by the pre-specified rule. Two features of
+interval $-0.21$ to 0.46; 0.10 with session means removed): inconclusive by the pre-specified rule. A separate review of the record found that excluding the six sessions with a floored margin (below) gives $-0.01$. Two features of
 this test limit it further (Figure~\ref{fig:budget}). In 6 of the 16 sessions the pseudo-corrected prior variance $V$
 was zero or negative, so their margins were set by a numerical floor and the margin effectively ranks sessions by the
 sign of $V$; and the margin uses the strong-latent form of the eigenvalue (Remark~\ref{rem:budget}). Stage 2 sweeps the
@@ -91,7 +91,7 @@ sessions for the prior, 5 for the memory). A post hoc secondary, specified befor
 the decodability factor $a^\top \Cl^{-1} a$ (the general-loading form of the reliability factor of
 Remark~\ref{rem:budget}; median 0.065 for the prior and 0.081 for the memory, so the registered margin overstated by
 about 2.5 to 2.7 nats). The corrected margin removed some false entries but placed the real ones 3 to 15 ranks too late
-and missed one; its formally positive correlation for the prior (0.35, 0.05 to 0.77) rested entirely on sessions in
+and missed one. For the prior it formally met stage 2's ``predicts'' criterion (Spearman 0.35, 0.05 to 0.77; within 3 ranks in 63\% of sessions), but all of its within-3 agreements were sessions in
 which both ranks were censored. Neither form of the margin is a good quantitative predictor of where a signal enters.
 One possible reason, not tested, is that the isolated-signal formula ignores the signal's overlap with other components,
 which the simulations show can make recovery easier than the rule predicts (A36, A39). Descriptively the prior entered
@@ -202,9 +202,9 @@ recordings' median; re-calibrated memories of three and six trials gave 0.037 an
 Figure~\ref{fig:identifiability}b). Regressing each target on its own last five sides before decoding removes the
 leak, but also most of a genuine prior (0.026 against 0.170), and in the recordings this history-controlled score is
 $-0.061$, indistinguishable from zero (6 of 16 sessions positive). The A21 gate showed the same at the pool's size
-(false positives 0.87 to 0.99 for a six-trial memory). The prior score alone cannot separate a block belief from a
-memory of recent stimuli; this is a known property of prior decoding, since the ideal prior is a function of past
-stimuli \citep{findling2025}, quantified here for this task.
+(false positives 0.69 to 0.99 for a six-trial memory in the gate run before the confirmatory data; 0.87 to 0.99 in the post hoc rerun). The prior score alone cannot separate a block belief from a
+memory of recent stimuli. This concern is not new: \citet{findling2025} discuss that animals may track the last actions or stimuli, analyse past actions and stimuli with an orthogonalisation approach, and control for slow drift; what is added here is the task-only bound on the part of the ideal prior that memories cannot explain, across 15 block tasks, and the structural argument of Section~\ref{sec:ident-def}, which implies that showing the signal depends on several past trials does not by itself separate a block belief from a memory of a few trials. The ideal prior is a function of past
+stimuli, so this limit applies to any decoding of it.
 
 \begin{figure}[t]
   \centering
@@ -233,13 +233,13 @@ stimulus memories; K3: the reverse; K4: a 32-trial memory beyond short ones; K5:
 minus the ideal prior). Its gate, run on rotated pool activity before the pool run, found the registered mouse-level
 test miscalibrated (K5 rejected in 74\% of null datasets, because mice on the same stimulus sequence share its quirks)
 and forced a revised, sequence-level test, fixed before the pool run. The revised test is calibrated, but K1 to K4 had
-power of 0.01 to 0.36 at the realistic amplitude; even a planted ideal prior about seven times the real decoded size
+power of 0.00 to 0.36 at the realistic amplitude; even a planted ideal prior about seven times the real decoded size
 left K1 at zero. On the pool, K1 to K4 were therefore inconclusive, and K5 was not supported (7 of 12 sequences,
 $\holm = 0.93$; its power at the pool's own signal size lies between 0.54 and 0.99 and was not pinned down).
 Descriptively, memories of past sides and of past choices were both decodable at every time constant up to 32 trials:
 stimulus memory peaked at 4 trials (median corrected $R^2$ 0.021, positive in 59 of 74 mice) and choice memory at 2
 trials (0.024, 62 of 74); the ideal prior scored 0.015 (57 of 74). Behaviourally, the mice did not use the ideal prior:
-in 160 of 161 sessions their choices were better predicted by memories of past sides and their own past choices. After
+in 160 of 161 sessions their choices were better predicted by memories of past sides and their own past choices, in line with the finding of \citet{findling2025} that an action-kernel prior explains IBL choices better than the Bayes-optimal prior. After
 block switches the decoded readout moved towards the new block more slowly than the ideal observer (its average
 trajectory correlated 0.94 with a 16-trial stimulus memory and 0.71 with the ideal prior).
 
@@ -272,9 +272,9 @@ of 12 sequences, $p = 0.98$; A24). That rank statistic is biased against rejecti
 $-0.5/(n+1)$ with $n$ donors, and four sequences have one or two). A post hoc centred score gave $+0.009$ ($p = 0.37$)
 over all sequences and $+0.034$ ($p = 0.023$) over the 8 sequences with at least 9 donors. On matched summaries the
 swap-corrected $J_0$ is small: mouse median $0.0007$ nats per trial against $0.023$ for the pseudo-session-corrected
-value (the sequence mean of the swap-corrected value is $0.005$). Most of the association is therefore shared with
+value (the sequence mean of the swap-corrected value is $0.005$, 8 of 12 sequences, $p = 0.043$). Most of the association is therefore shared with
 other mice that saw the same stimuli, which points to stimulus history and to choice tendencies common to mice. A31
-re-tests mouse specificity with up to 80 donors per pair drawn from 298 Brain-Wide-Map sessions outside the pool.
+re-tested mouse specificity with donors drawn from 298 further Brain-Wide-Map sessions on the same sequences.
 
 A31 repeated the test with the centred score, whose null mean is zero for any number of donors, and with donors drawn
 from every Brain-Wide-Map session on the same sequences (median 79 donors per pair). By the pre-specified rule a
@@ -320,20 +320,38 @@ sequences, $p = 0.0007$); the pseudo-corrected median fell by 23\% (0.023 to 0.0
 
 \paragraph{Video-derived movement and arousal (A26).} Adding left-camera motion energy, pupil diameter, licking and
 signed wheel velocity (385 pairs with every covariate available) left $J_0$ above its pseudo-sessions ($+0.065$, 10 of
-12 sequences, $p = 0.013$) but halved its pseudo-corrected median (0.021 to 0.010; Figure~\ref{fig:history}a). The
-reduction was similar in sessions whose video passed IBL's quality control. The adjusted association still failed the
-swap null. A26's missing-data rule counted a pupil file as available if it existed, which dropped 49 pairs whose
-pupil files were almost empty; A30 repairs this.
+12 sequences, $p = 0.013$) but halved its pseudo-corrected median (0.021 to 0.010; Figure~\ref{fig:history}a); the
+mean rank score fell by about 30\% (0.093 to 0.065). The reduction was similar in sessions whose video passed IBL's
+quality control. The adjusted association still failed the swap null. A26's missing-data rule counted a pupil file as
+available if it existed, which dropped 49 pairs whose pupil files were almost empty. The motion-energy covariate is a
+single scalar, whereas many dimensions of facial movement explain neural variance \citep{stringer2019,musall2019}, and
+pre-stimulus wheel speed is near zero by design (the task requires a quiescent period), so ``halved by movement'' is a
+lower bound on what movement could explain.
 
-\pending{A30 (pose from DeepLabCut, squared and lagged movement covariates; does the remaining half survive, and is it
-further reduced?). No result note exists at the time of writing.}
+\paragraph{A fuller movement model (A30).} A30 added DeepLabCut pose (paw and nose speeds, tongue visibility, paw and
+nose positions), squares of every standardised covariate, and previous-trial values. The pre-specified full version
+was numerically invalid: the squared covariates, fitted in-fold and applied to contiguous held-out folds, extrapolated,
+giving $|J_0|$ above 5 nats per trial in 53 of 456 pairs, so its readings are not used. A post hoc version without the
+squares, otherwise identical, was numerically healthy. Pose and lagged terms added nothing beyond A26: on the primary
+sample (sessions with every core covariate usable: 275 pairs, 58 mice) the rank was $+0.038$ ($p = 0.080$) with A26's
+covariates and $+0.043$ ($p = 0.074$) with the fuller linear model, and on all 456 pairs $+0.043$ ($p = 0.044$) and
+$+0.048$ ($p = 0.036$). On this pose-complete sample the movement-adjusted association is not significant in either
+version, although A26's own primary sample (larger, without the pose requirement) gave $p = 0.013$. Raw held-out gains
+fell as covariates were added (32\% to 14\% of pairs positive), as expected from fitting about 60 nuisance columns to
+400 to 900 trials. The nonlinear part of the question is unanswered, and A30 adds no material evidence beyond A26.
 
 \paragraph{A shared slow state (A27, A34).} A gate simulated choices with a slow AR(1) state added to the choice bias,
 and the same state added to rotated activity, with no history representation. Real mice show no slow choice bias beyond
 their fitted behaviour model (variance ratio of a 64-trial signed-error memory 0.99), whereas every simulated state
-added 1.5 to 5.8 times as much. At the state nearest to the real choices, $J_0$ rejected in at most 0.6\% of
-resamples; it rejected often only for states that gave the mice 3 to 6 times the slow choice bias real mice show (A27).
-So a stationary slow state of this kind, at strengths consistent with the choices, does not produce $J_0$. A34 extended
+added 1.5 to 5.8 times as much, so no simulated state fell within the pre-specified plausibility window (ratios 1.0 to
+1.5; the nearest was 1.54). At that nearest state, $J_0$ rejected in at most 0.6\% of resamples for activity amplitudes
+of 0.1 or less, but in 10.8\% at amplitude 0.2; it rejected often only for states that gave the mice 3 to 6 times the
+slow choice bias real mice show (A27). The plausibility measure also favours this conclusion: it compares real choices
+with simulations from a behaviour model fitted to those same choices, whose long choice memories can absorb some slow
+drift, while the simulated states are added on top. And the grid never paired a small effect on choices with a large
+effect on activity, which is what an arousal-like state might do. So the gate shows only that the simulated stationary
+states, all stronger in their choice effects than the real data allow, rarely produced $J_0$ at small activity
+effects. A34 extended
 the gate to nonstationary bias states (a session-long ramp, a step at a random point) and to states acting on lapses
 rather than on bias. At A23's 20\,min detrend none of them produced $J_0$ rejections (at most 0.03 of resamples), even
 at strengths several times anything in the real choices: ramps are removed by the detrend, and lapses are unsigned
@@ -373,9 +391,12 @@ what slow drift, not choice history, would produce; with many more donors (A31) 
 \end{figure}
 
 \paragraph{Reading.} The association survives wheel and reaction-time adjustment, survives at about half its size the
-video-based adjustment, and is not produced by the stationary, trending or lapse-acting slow states that were simulated,
-at the analysis's detrend setting. It is not specific to the
-mouse's own choices by the pre-specified test, and the drift sweep cannot speak to it. Which part of the removed half
+video-based adjustment (weakly, and not significantly on the pose-complete sample of A30), and was not produced by the
+implausibly strong stationary, trending or lapse-acting slow states that were simulated, at the analysis's 20\,min
+detrend. Slow biased engagement states of the kind described in IBL mice \citep{ashwood2022}, which last tens to
+hundreds of trials and fall within the band that the 20\,min detrend leaves in, were not tested directly. The
+association is not specific to the mouse's own choices by the pre-specified test, and the drift sweep cannot speak to
+it. Which part of the removed half
 was confound and which was history expressed through movement cannot be decided from these data.
 
 % -----------------------------------------------------------------------------------------------------
@@ -393,11 +414,21 @@ details are in Appendix~\ref{app:sessionmode}.
 
 \paragraph{What it is not, or not only.} The mode survives refitting on units whose firing rate is stable across the
 session (elapsed-time $R^2$ 0.77 against 0.83 in the same sessions) and on sorting-free multi-unit activity in
-50\,$\mu$m depth channels (0.74; the multi-unit mode matches the unit mode with correlation 0.96). It is not explained by
-IBL's probe-motion estimate or pupil diameter beyond the shared time trend (session-permutation tests, $p \ge 0.14$),
-nor by engagement, satiety, reaction time or accuracy ($p \ge 0.12$, signs inconsistent across sessions). It is shared
-with neighbouring areas on the same probes in its raw form (match 0.94), but its detrended fluctuations are not
-(corrected 0.006, $p = 0.48$). Which units carry it is not reproducible across halves of a session.
+50\,$\mu$m depth channels (0.74; the multi-unit mode matches the unit mode with correlation 0.96). It was not detectably
+related to IBL's probe-motion estimate or pupil diameter beyond the shared time trend (session-permutation tests,
+$p \ge 0.14$), nor to engagement, satiety, reaction time or accuracy ($p \ge 0.12$, signs inconsistent across sessions;
+one fluctuating-engagement subset gave $p = 0.049$); these correlation tests have unknown power for ramp-shaped series.
+It is shared with neighbouring areas on the same probes in its raw form (match 0.94), but its detrended fluctuations are
+not (corrected 0.006, $p = 0.48$); a test across separate probes in the sessions that have two was not run. Which units
+carry it is not reproducible across halves of a session.
+
+\paragraph{Amplitude and spike detection (A14).} If the mode came from spikes being lost as amplitudes fall below the
+detection threshold, rate and amplitude fluctuations should be positively coupled beyond the trend. They were coupled
+with the opposite sign (mean $-1.54$, $p = 0.99$; $-1.32$ for isolated spikes), the signature of adaptation or bursting
+rather than detection loss; removing each unit's amplitude-linked rate change left the mode largely intact
+(elapsed-time $R^2$ 0.80 and 0.78 for the maximal and slow-maximal corrections); and amplitude change was not
+concentrated early in the session (index $-0.12$, $p = 0.75$; if anything later), which is not what settling after
+insertion would predict.
 
 \paragraph{It lives disproportionately in amplitude-unstable units (A13, A25).} Units whose spike amplitude shrinks
 carry more of the mode (A13, $p = 0.029$). In the 5 sessions with at least 20 units stable in both rate and amplitude,
@@ -409,15 +440,15 @@ physiological reasons, so this leans towards, but does not establish, a recordin
 reproduce in the original spike sorting (A33, below).
 
 \paragraph{It stops drifting after the task (A32), but had mostly stopped before (A44).} In 14 sessions with a
-spontaneous period recorded 1 to 2\,min after the task (5 to 10\,min long), the mode's slope at rest was $-0.003$ task
+spontaneous period recorded after the task (starting a median 1.2\,min after it, range 0.7 to 13.3\,min; 5 to 10\,min long), the mode's slope at rest was $-0.003$ task
 SDs per minute (positive in 3 of 14), against $+0.045$ over the whole task; the per-unit pattern of the task trend did not
 continue (median unit consistency $-0.05$, positive in 5 of 14), and an elapsed-time decoder trained on the task did not
 carry over (Figure~\ref{fig:spont}). By the pre-specified rule the mode ``does not continue outside the task'', and its
-level at rest matched its level at the end of the task. This was first read as the mode stopping \emph{because} the task
+level at rest was close to its level at the end of the task (a descriptive comparison that the A32 specification had said would not be made, because activity levels differ between task and rest). This was first read as the mode stopping \emph{because} the task
 stopped, which would argue against a recording process that proceeds independently of behaviour. A follow-up (A44)
 does not support that reading. Fitting a two-segment line around the task's end, the breakpoint fell a median 6.75\,min
-\emph{before} the end of the task (within $\pm2$\,min of the end in 0 of 14 sessions; five at the search limit of
-$-10$\,min), with slopes of 0.035 before and about 0 after it; the slope over the last 10\,min of the task was 0.008.
+\emph{before} the end of the task (within $\pm2$\,min of the end in 0 of 14 sessions; three at the search limit of
+$-10$\,min and two near it), with slopes of 0.035 before and about 0 after it; the slope over the last 10\,min of the task was 0.008.
 Within the task, the mode advanced with time (per-minute drift positive in 14 of 14 sessions, $p = 6\times10^{-5}$) rather
 than with the number of trials (positive in 8 of 14, $p = 0.40$), and window-to-window movement did not track it (median
 correlation $-0.01$). Against within-task pseudo-boundaries with a cross-fitted slow direction, the real boundary showed a
@@ -451,8 +482,10 @@ small additional flattening (12 of 14 sessions below the median, $p = 0.006$), s
 
 \paragraph{Competing explanations, after A44.} The pattern is a decelerating, time-driven process that is largely
 saturated by the end of the session, with at most a small change at the task boundary. Recording settling after probe
-insertion, which is typically fastest early and slows, fits it; so do saturating neural processes such as satiety or
-fatigue. Task-driven learning would be expected to advance with trials rather than with time, which A44 does not find,
+insertion, which is typically fastest early and slows, fits its time course, although A14 found no early concentration
+of amplitude change and a rate-amplitude coupling of the wrong sign for detection loss; saturating neural processes
+such as satiety or fatigue also fit, and A14's negative coupling offers a physiological route by which
+amplitude-unstable units could carry a neural rate ramp. Task-driven learning would be expected to advance with trials rather than with time, which A44 does not find,
 though trial count and time are nearly collinear except for changes of pace. A44 removes the argument against a
 recording cause that A32 had seemed to supply.
 
@@ -470,8 +503,10 @@ amplitude classification depends on each sorting's units, the two tests are not 
 
 \paragraph{Where this leaves the mode.} The mode is robust to sorting version and to sorting altogether (multi-unit
 activity); it advances with time, decelerates during the session and has largely stopped by the end of the task; it is
-not explained by the measured covariates; and the evidence that it lives in amplitude-unstable units, which had leaned
-towards a recording contribution, is weaker than it looked. Recording settling after insertion and saturating neural
-processes (satiety, fatigue) both fit; the origin of the mode remains open. For the methodological argument this
+not detectably related to the measured covariates; and the evidence that it lives in amplitude-unstable units, which
+had leaned towards a recording contribution, is weaker than it looked (A33), while A14 argues against detection loss
+and early settling. Recording change and saturating neural processes (satiety, fatigue) both remain possible; the
+origin of the mode remains open. Cheap discriminating checks that were not run include a cross-probe test of detrended
+fluctuations in sessions with two MOs probes, and IBL's motion-registration depth trajectories. For the methodological argument this
 uncertainty does not matter: whatever its origin, the mode is the competitor that takes the predictive subspaces. For a
 neuroscience reading of the long-horizon subspaces it matters a great deal.

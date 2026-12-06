@@ -60,7 +60,8 @@ in 97\% of cells for RRR, 99\% for CCA and 91\% for PCA at orthogonal loadings a
 89\% at cosine 0.5 and $T = 5{,}000$; by the pre-specified rule it ``predicts finite-sample recovery'' for every
 method. Most cells, however, lie far from the boundary, which flatters agreement. Among cells whose predicted log
 margin was within $\pm 1$, agreement was 0.67 ($T = 20{,}000$) and 0.33 ($T = 5{,}000$) for RRR (9 cells), 0.97 and 0.91
-for CCA (33 cells), and 0.17 and 0 for PCA (12 cells, mostly exact ties at ratio 1). Where the nuisance was more
+for CCA (33 cells), and 0.17 and 0 for PCA (12 cells, mostly exact ties at ratio 1), with orthogonal loadings; at cosine
+0.5 the near-boundary agreement for RRR was 0.44 and 0.22. Where the nuisance was more
 persistent than the relevant latent (every cell here), RRR and CCA never recovered the relevant latent below a variance
 ratio of 1, and lost it at long horizons even at ratio 3.2 (RRR at horizon 60 kept it only when its time constant was
 80). CCA recovered fewer cells than RRR (12\% against 18\%). This is what \eqref{eq:mu-rrr}--\eqref{eq:mu-cca}
@@ -94,7 +95,10 @@ latent of its persistence against a nuisance of the slow mode's.
 \label{sec:full-study}
 
 The full study asks each question of Section~\ref{sec:framework} in turn. Its parts, and what would count as an answer,
-were specified before any of them ran (supplementary searches and regularities found afterwards are labelled post hoc).
+were specified after the A35 pilot's results and before any of their own runs. Several components were decided after
+some output had been seen and are post hoc: the tenfold rerun of gate G1, the widened A38 search, the A41
+planted-direction reference and fast code path, the A42 matched-history comparison, the A43 reduction from 20 to 10
+draws (and leave-one-out on 5 of 10 environments), and the A37 threshold regularity.
 
 \paragraph{Population recovery-boundary maps (A36).} Where, across variance ratio, persistence, horizon, rank, noise, dimension,
 number of nuisances and ridge, does each objective's exact population optimum recover the relevant latent, and where
@@ -177,11 +181,13 @@ predictable direction. Apparent recovery at small $N$ can therefore be an effect
 the objective, which is worth remembering whenever recordings are detrended or analysed in segments
 (Sections~\ref{sec:horizons} and~\ref{sec:movement}). Second, the pre-specified comparison between raw and effective
 sample size was not estimable in its primary case (nothing was recovered), and where it was estimable raw $N$ predicted
-recovery better than the effective sample size of the latent (deviance 174 against 449). In hindsight the test was
+recovery better than the effective sample size of the latent in case 3 (deviance 174 against 449), while case 4
+favoured the effective sample size by 6\% (through the window effect above). In hindsight the test was
 ill-posed: what governs estimation is the effective sample size of the noise (equal to $N$ for white noise), not of the
 latent. A post hoc regularity fitted across ten settings describes the results: median recovery crossed 0.5 at
-$N^\ast \approx 2p/\mu_z$, with $\mu_z$ the latent's population eigenvalue (constant 1.7 to 2.1 across $p$ of 20 to 200,
-time constants 5 to 80 and ranks 2 and 4; 0.96 with strong ridge). A slower latent has fewer effective samples but a
+$N^\ast \approx 2p/\mu_z$, with $\mu_z$ the latent's population eigenvalue: the constant was 1.7 to 2.1 across $p$ of 20
+to 200, time constants 5 to 80 and ranks 2 and 4 at ratios 0.01 to 0.1, but 3.30 and 3.03 at ratio 0.67 (ranks 2 and
+4, where the small-$N$ window effect intervenes) and 0.96 with strong ridge. A slower latent has fewer effective samples but a
 larger eigenvalue at a given horizon, so it is learned sooner. This is consistent with known spiked random-matrix
 results and is not new. In the rectangular spiked model \citep{benaych2012}, with whitened noise entries of variance
 $\tau^2/N$ and $\tau^2 = \sigma_\varepsilon^4/(\sigma_\varepsilon^2+\lambda)$, the estimated direction is detectable above
@@ -217,19 +223,22 @@ non-orthogonal loadings, finite samples) produce any advantage at matched capaci
 orthogonal and random loadings; finite-sample check at $N = 20{,}000$).} No advantage at matched capacity: in none of
 the 1{,}600 conditions did any multi-horizon objective (uniform over $\{1,4,16,64\}$, uniform over $\{1,\dots,128\}$,
 inverse-predictable-variance weights, or separate rank-$k/4$ subspaces) recover the relevant latent when no single
-horizon of its set did, and the finite-sample check agreed (0 of 144 conditions). The reverse was common (152 to 213
-conditions of 800, by method). Multi-horizon boundaries lay at or above the best single horizon's, as the weighted-mean
+horizon of its set did, and the finite-sample check agreed (0 of 144 conditions). The reverse was common (152, 157 and 176 of 1{,}600 conditions for the three joint multi-horizon objectives, 213 of
+800 for separate subspaces). Multi-horizon boundaries lay at or above the best single horizon's, as the weighted-mean
 argument requires, by up to 0.33 $\log_{10}$ units with uniform weights and 0.78 with inverse-variance weights. The
 clearest case of a multi-horizon objective \emph{accumulating} predictable nuisance came with a fast nuisance (time
 constant 3): a single long horizon, at which that nuisance has no predictable variance left, recovered the latent at
-every ratio down to $10^{-6}$, while every multi-horizon sum needed a ratio of $10^{-0.85}$ to $10^{-0.4}$ because the
+every ratio down to $10^{-6}$ for relevant time constants of 20 and above (down to $10^{-4.2}$ at time constant 5),
+while every multi-horizon sum needed a ratio of $10^{-0.85}$ to $10^{-0.4}$ because the
 fast nuisance's large short-horizon eigenvalue entered the sum. The multi-nuisance phenomenon of
-Section~\ref{sec:variants} exists but is narrow: a supplementary search, widened after the specified grid had been seen and therefore exploratory, found it in 84 of 181{,}170 combinations, all with a relevant latent
+Section~\ref{sec:variants} exists but is narrow: a first, pre-declared demonstration search found no case, and a
+supplementary search, widened after that output had been seen and therefore post hoc, found it in 84 of 181{,}170
+combinations, all with a relevant latent
 nearly as fast as the fast nuisance, a winning margin under the sum of at most 18\%, and in each case beaten by a single
 intermediate horizon. Matched separate subspaces were the worst matched method, because with orthogonal loadings the
 four rank-1 subspaces collapse onto the same slowest-nuisance direction. No matched method predicted best at both short
 and long horizons. Long single horizons were estimation-limited at $N = 20{,}000$ (the learned encoder matched the
-optimum's status in 79\% of fits at $h = 64$ against 97 to 98\% for short and multi-horizon objectives), consistent with
+optimum's status in 79\% of fits at $h = 64$ and 92\% at $h = 16$, against 97 to 98\% for short and multi-horizon objectives), consistent with
 the A37 threshold, since eigenvalues shrink with $\rho^{2h}$.
 
 \paragraph{Beyond independent orthogonal latents (A39).} Non-orthogonal loadings, correlated innovations, coupled
@@ -382,7 +391,8 @@ $\log_{10}$ units against 0.0 to 0.25 in training): the common-direction objecti
 the training environments that a new environment did not share. All of this is coherent averaging of covariance
 matrices, a known consequence, quantified here. For the recordings, neurons are not aligned across sessions, so
 cross-session pooling would need an alignment step, and the 60-degree case shows what misalignment costs even when the
-latent is truly shared. Ten draws per configuration and a grid resolution of 0.21 $\log_{10}$ units limit precision.
+latent is truly shared. Ten draws per configuration (reduced from 20, and leave-one-out on 5 of 10 environments, after a
+smoke test had been seen) and a grid resolution of 0.21 $\log_{10}$ units limit precision.
 
 \emph{Result (A42; pilot; $p = 30$, $T = 20{,}000$, variance ratio 0.05, linear-Gaussian and square-root-Poisson data,
 bottleneck $k = 1$ or 2, four network types and three initialisations, one fixed training recipe without regularisation
@@ -394,6 +404,8 @@ MLP-encoder network predicted the test data worse than RRR: the networks fitted 
 informative observation is that a network with a linear encoder and a nonlinear head matched RRR's training loss to
 within 0.03\% yet recovered the relevant latent in none of 3 seeds (0.25, 0.08 and 0.00): when a latent's contribution to
 the loss is tiny, a solution at essentially optimal loss need not contain it, so matching the objective value does not
-imply matching the representation. In a secondary comparison added after the pilot, a linear predictor on five lags of history recovered the latent (relative recovery
-above 1, because history adds information), whereas the history MLP stayed at chance. These results concern one
+imply matching the representation. In a secondary comparison added after the pilot's output had been seen, a linear predictor on five lags of history
+recovered the latent (relative recovery 2.11 on linear data, above 1 because history adds information; 0.89 on Poisson
+data), whereas the history MLP stayed at chance. The observation that equal loss need not mean equal representation has
+precedents in self-supervised learning \citep{tschannen2020}. These results concern one
 untuned recipe on one data seed, not nonlinear predictive learning in general.
