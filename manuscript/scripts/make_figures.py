@@ -273,7 +273,48 @@ def fig_a35():
     print("wrote mfig_a35.pdf")
 
 
+def fig_a44():
+    fw, fs = REPO / "results" / "a44" / "windows.csv", REPO / "results" / "a44" / "sessions.csv"
+    if not (fw.exists() and fs.exists()):
+        print("skip a44"); return
+    w = pd.read_csv(fw)
+    s = pd.read_csv(fs)
+    fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.4), constrained_layout=True, gridspec_kw={"width_ratios": [1.6, 1]})
+    ax = axs[0]
+    w = w[w.t_min_from_task_end >= -30]
+    for eid, g in w.groupby("eid"):
+        g = g.sort_values("t_min_from_task_end")
+        y = g.mode_sd - g[(g.phase == "task") & (g.t_min_from_task_end > -2)].mode_sd.mean()
+        ax.plot(g.t_min_from_task_end, y, color=GREY, lw=0.5, alpha=0.6)
+    w = w.copy()
+    w["tb"] = np.round(w.t_min_from_task_end)
+    w["y"] = w.mode_sd - w.groupby("eid").apply(
+        lambda g: g[(g.phase == "task") & (g.t_min_from_task_end > -2)].mode_sd.mean()).reindex(w.eid).values
+    med = w.groupby(["phase", "tb"]).y.median().reset_index()
+    for ph, col in (("task", BLUE), ("spont", ORANGE)):
+        m = med[med.phase == ph]
+        if len(m):
+            ax.plot(m.tb, m.y, color=col, lw=2, label="task" if ph == "task" else "spontaneous (after gap)")
+    ax.axvline(0, color=DARK, lw=0.6, ls="--")
+    ax.set_xlim(-30, 15); ax.set_ylim(-2.5, 1.5)
+    ax.set_xlabel("time from task end (min)"); ax.set_ylabel("slow mode (task SD), end of task = 0")
+    ax.set_title("Slow mode around the end of the task")
+    ax.legend(loc="lower right")
+    panel(ax, "a")
+    ax = axs[1]
+    bp = s.breakpoint_min.values
+    ax.hist(bp, bins=np.arange(-10.5, 11, 1), color=BLUE, edgecolor="white")
+    ax.axvspan(-2, 2, color=GREY, alpha=0.2, lw=0)
+    ax.axvline(np.median(bp), color=ORANGE, lw=1.5)
+    ax.set_xlabel("fitted breakpoint (min from task end)"); ax.set_ylabel("sessions")
+    ax.set_title(f"Breakpoints (median {np.median(bp):.2f} min)")
+    panel(ax, "b")
+    fig.savefig(OUT / "mfig_a44.pdf"); plt.close(fig)
+    print("wrote mfig_a44.pdf")
+
+
 if __name__ == "__main__":
+    fig_a44()
     fig_theory()
     fig_budget()
     fig_history()
