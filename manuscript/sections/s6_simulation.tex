@@ -174,7 +174,23 @@ Supervision by labels of the relevant latent acted as a threshold: label weights
 at most 0.07, a weight of 1 recovered the latent at every ratio, and at finite $N$ regressing the latent on activity
 from the labelled points alone did as well as or better than the combined objective. All of these are known
 consequences of partial covariance, prewhitening, differencing and supervised reduced-rank regression; the
-contribution is their quantification in one model.
+contribution is their quantification in one model (Figure~\ref{fig:a40}).
+
+\begin{figure}[t]
+  \centering
+  \maybefig{mfig_a40.pdf}{width=\linewidth}{2.3in}
+  \caption{\textbf{Nuisance-aware and alternative objectives (A40; one configuration, simulation only).}
+  \textbf{a}, population boundary ($\log_{10}$ variance ratio needed for rank-1 recovery; lower is better) when inputs
+  and targets are residualised on a same-time proxy of the nuisance (solid) or only the input is conditioned on it
+  (dashed), against proxy quality, for three levels of contamination of the proxy by the relevant latent; points at
+  the floor are recovered at every ratio on the grid, which with contamination reflects leakage of the relevant
+  latent through the proxy. Dotted: unadjusted RRR (CCA 0.32, innovations 0.07; Table~\ref{tab:a40}).
+  \textbf{b}, finite-sample recovery of the learned rank-1 encoder ($N = 20{,}000$, 20 seeds; median and 10--90\%) for
+  RRR, innovations, first differences (whose population optimum recovers the latent at all three ratios), RRR with a
+  label term on 10\% of time points, and regression on the labelled points alone. Source:
+  \texttt{results\_sim/a40/}.}
+  \label{fig:a40}
+\end{figure}
 
 \begin{table}[t]
   \caption{A40: population boundary variance ratio ($\log_{10}$, relevant over nuisance; lower is better) for one

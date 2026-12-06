@@ -313,7 +313,58 @@ def fig_a44():
     print("wrote mfig_a44.pdf")
 
 
+def fig_a40():
+    fb, ff = REPO / "results_sim" / "a40" / "boundaries.csv", REPO / "results_sim" / "a40" / "summary_finite.csv"
+    if not (fb.exists() and ff.exists()):
+        print("skip a40"); return
+    b = pd.read_csv(fb)
+    f = pd.read_csv(ff)
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.5), constrained_layout=True)
+    ax = axs[0]
+    floor = -4.3
+    for meth, ls, lab in (("resid", "-", "residualised on proxy"), ("cond", "--", "conditional (input only)")):
+        for cont, col in ((0.0, BLUE), (0.2, AQUA), (0.5, ORANGE)):
+            g = b[(b.method == meth) & (b.contamination == cont)].sort_values("quality")
+            if not len(g):
+                continue
+            y = g.boundary_log10.replace(-np.inf, floor).clip(lower=floor)
+            ax.plot(g.quality, y, ls=ls, color=col, marker="o", ms=3,
+                    label=f"{lab}, contamination {cont}" if meth == "resid" or cont == 0.0 else None)
+    v = b[(b.method == "rrr")].boundary_log10.iloc[0]
+    ax.axhline(v, color=GREY, lw=0.7, ls=":")
+    ax.text(0.62, v + 0.12, "unadjusted RRR", fontsize=6, color=GREY)
+    ax.axhline(floor, color=DARK, lw=0.5)
+    ax.text(0.45, floor + 0.12, "recovered at every ratio (grid floor)", fontsize=5.5, color=DARK)
+    ax.set_xlabel("proxy quality: corr(proxy, nuisance)")
+    ax.set_ylabel("boundary, log10 variance ratio")
+    ax.set_title("Population boundary with a nuisance proxy")
+    ax.legend(fontsize=5.3, loc="lower left", bbox_to_anchor=(0.0, 0.08))
+    panel(ax, "a")
+    ax = axs[1]
+    series = [("rrr", None, "RRR", GREY), ("innov", None, "innovations", AQUA), ("diff", None, "differences", ORANGE),
+              ("mt_g1.0", 0.1, "RRR + labels (10%)", BLUE), ("oracle_labelled_ridge", 0.1, "labels only (10%)", DARK)]
+    ratios = [0.01, 0.1, 1.0]
+    for j, (m, lf, lab, col) in enumerate(series):
+        g = f[(f.method == m)]
+        if lf is not None:
+            g = g[np.isclose(g.label_frac.astype(float), lf)]
+        g = g.set_index("ratio").reindex(ratios)
+        x = np.arange(3) + (j - 2) * 0.13
+        ax.errorbar(x, g.rec_z_median, yerr=[g.rec_z_median - g.rec_z_q10, g.rec_z_q90 - g.rec_z_median],
+                    fmt="o", color=col, ms=3.5, lw=1, capsize=0, label=lab)
+    ax.set_xticks(range(3)); ax.set_xticklabels([str(r) for r in ratios])
+    ax.set_xlabel("variance ratio (relevant / nuisance)")
+    ax.set_ylabel("normalised recovery (median, 10-90%)")
+    ax.set_ylim(-0.03, 1.05)
+    ax.set_title("Finite samples, N = 20,000, 20 seeds")
+    ax.legend(fontsize=5.5, loc="upper left")
+    panel(ax, "b")
+    fig.savefig(OUT / "mfig_a40.pdf"); plt.close(fig)
+    print("wrote mfig_a40.pdf")
+
+
 if __name__ == "__main__":
+    fig_a40()
     fig_a44()
     fig_theory()
     fig_budget()
