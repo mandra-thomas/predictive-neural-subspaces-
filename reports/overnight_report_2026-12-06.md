@@ -262,7 +262,43 @@ which agrees with A41's planting result. Claim 4 remains a heuristic, not a pred
 
 ### A30: a fuller movement model
 
-PENDING (starts after A29 stage 2).
+**What was asked.** A26 showed that about half of the history association survives adjustment for video-based
+movement and arousal: motion energy, pupil, licks and wheel. Does the rest survive richer movement covariates?
+
+The pre-specified "full" set adds three kinds of terms, about 64 columns in all:
+
+- pose from DeepLabCut: paw and nose speeds, paw and nose positions, and tongue visibility;
+- the previous trial's movement;
+- the square of every covariate.
+
+**What went wrong.** The full version broke numerically. Its J0 is beyond ±5 nats per trial in 53 of 456 pairs, with
+values down to −26,000. The unadjusted and A26 versions on the same trials have none.
+
+A diagnostic on the six worst pairs found the cause: the squared terms. Heavy-tailed squared covariates are fitted
+by least squares on training folds and extrapolate wildly on contiguous held-out folds. Removing only the squares
+brings every value back into the normal range.
+
+The pre-specified full-version readings ("does not survive", "further reduced") are therefore invalid, and I have
+not interpreted them. The record keeps them unchanged. I then specified and ran a post hoc version with the same
+covariates minus the squares, recorded before running (commit `d681d4b`).
+
+**Findings (post hoc no-squares version).** "Rank" is J0's rank against pseudo-sessions, averaged over the 12
+sequences:
+
+| Sample | Unadjusted | A26 covariates | Full, no squares |
+|---|---|---|---|
+| Pose-complete sessions (275 pairs, 58 mice) | rank +0.079, p 0.023 | +0.038, p 0.080 | +0.043, p 0.074 |
+| All pairs (456, 74 mice) | +0.065, p 0.016 | +0.043, p 0.044 | +0.048, p 0.036 |
+
+**Interpretation.**
+
+- *Pose and lagged movement add nothing beyond A26.* All the reduction happens when A26's covariates are added.
+- *On the pose-complete sessions the adjusted association is not significant,* already with A26's covariates (A26's
+  own result was on a larger, different set of sessions).
+- *The nonlinear part of the question is unanswered.* It needs a regularised or winsorised nuisance model, specified
+  in advance.
+- *So A30 provides no materially new evidence beyond A26.* It neither explains the remaining association nor
+  strengthens it.
 
 ## 3. The simulation study (A35 to A43)
 
