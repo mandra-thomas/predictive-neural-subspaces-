@@ -3,6 +3,8 @@
   --stage run      per qualifying original MOs session: the stable subset, all units, and N_DRAWS random subsets of the
                    same size from all units, rate-stable units, and not-both-stable units. Writes
                    results/a25/{eid}.csv (one row per subset); finished sessions are skipped.
+  --stage extra    A25 addendum: amplitude-stable-only and rate-stable-only subsets, and random subsets of the strict
+                   size from amplitude-stable units -> results/a25/extra_{eid}.csv
   --stage analyse  per session and overall comparison -> results/a25/summary.json, prints it.
 """
 import argparse
@@ -62,8 +64,30 @@ def stage_run(cfg, n_jobs):
     log_run(cfg, "50_stability_A25 run", f"{len(session_jobs(cfg))} sessions")
 
 
+def stage_extra(cfg, n_jobs):
+    """A25 addendum (AMENDMENTS.md, specifications of 5 December): amplitude-stable-only and rate-stable-only subsets,
+    and N_DRAWS random subsets of the strict subset's size drawn from amplitude-stable units only."""
+    from joblib import Parallel, delayed
+    for eid, subject in session_jobs(cfg):
+        f = OUT / f"extra_{eid}.csv"
+        if f.exists():
+            continue
+        u = pd.read_csv(ROOT / "results" / "a13" / f"units_{eid}.csv")
+        both = (u.rate_stable & u.amp_stable).to_numpy()
+        amp, rate = u.amp_stable.to_numpy(), u.rate_stable.to_numpy()
+        n = int(both.sum())
+        rng = np.random.default_rng(session_seed(eid, cfg["seed"], "a25_extra_draws"))
+        tasks = [("amp_only_all", np.flatnonzero(amp), 0), ("rate_only_all", np.flatnonzero(rate), 0)]
+        tasks += [("amp_stable", idx, i) for i, idx in enumerate(draws(np.flatnonzero(amp), n, N_DRAWS, rng))]
+        rows = Parallel(n_jobs=n_jobs)(delayed(one)(eid, subject, k, idx, i, cfg) for k, idx, i in tasks)
+        pd.DataFrame(rows).assign(amp_pool_size=int(amp.sum()), strict_size=n).to_csv(f, index=False)
+        print(eid, len(rows), "extra subsets", flush=True)
+    log_run(cfg, "50_stability_A25 extra", f"{len(session_jobs(cfg))} sessions")
+
+
 def stage_analyse(cfg):
-    df = pd.concat([pd.read_csv(f) for f in sorted(OUT.glob("*.csv"))], ignore_index=True)
+    df = pd.concat([pd.read_csv(f) for f in sorted(OUT.glob("*.csv")) if not f.name.startswith("extra_")],
+                   ignore_index=True)
     out = {"n_sessions": int(df.eid.nunique()), "n_draws": N_DRAWS, "sessions": {}, "overall": {}}
     for col in ("rrr_60", "pca"):
         gaps, below5 = {}, 0
@@ -87,6 +111,28 @@ def stage_analyse(cfg):
                                "sessions_stable_below_5th_percentile": below5,
                                "sign_test_p_one_sided": float(0.5 ** len(g) * sum(
                                    __import__("math").comb(len(g), k) for k in range(int((g < 0).sum()), len(g) + 1)))}
+    ex = sorted(OUT.glob("extra_*.csv"))
+    if ex:
+        out["addendum"] = {}
+        for fe in ex:
+            e = pd.read_csv(fe)
+            eid = e.eid.iloc[0]
+            base = df[df.eid == eid]
+            r = {"amp_pool_size": int(e.amp_pool_size.iloc[0]), "strict_size": int(e.strict_size.iloc[0]),
+                 "amp_draws_are_random": bool(e.amp_pool_size.iloc[0] > e.strict_size.iloc[0])}
+            for col in ("rrr_60", "pca"):
+                st = float(base[base.kind == "stable"][col].iloc[0])
+                x = e[e.kind == "amp_stable"][col]
+                allx = base[base.kind == "all"][col]
+                r[col] = {"stable": st, "full": float(base[base.kind == "full"][col].iloc[0]),
+                          "amp_only_all": float(e[e.kind == "amp_only_all"][col].iloc[0]),
+                          "rate_only_all": float(e[e.kind == "rate_only_all"][col].iloc[0]),
+                          "amp_stable_draws_median": float(x.median()), "amp_stable_draws_q05": float(x.quantile(0.05)),
+                          "amp_stable_draws_q95": float(x.quantile(0.95)),
+                          "amp_draws_median_percentile_in_all_draws": float((allx < x.median()).mean())}
+            r["n_units_amp_only"] = int(e[e.kind == "amp_only_all"].n_units.iloc[0])
+            r["n_units_rate_only"] = int(e[e.kind == "rate_only_all"].n_units.iloc[0])
+            out["addendum"][eid] = r
     (OUT / "summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
     log_run(cfg, "50_stability_A25 analyse", json.dumps({c: out["overall"][c]["median_gap"] for c in ("rrr_60", "pca")}))
@@ -94,11 +140,12 @@ def stage_analyse(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stage", required=True, choices=["run", "analyse"])
+    ap.add_argument("--stage", required=True, choices=["run", "extra", "analyse"])
     ap.add_argument("--n-jobs", type=int, default=6)
     args = ap.parse_args()
     cfg = load_config()
-    stage_run(cfg, args.n_jobs) if args.stage == "run" else stage_analyse(cfg)
+    {"run": lambda: stage_run(cfg, args.n_jobs), "extra": lambda: stage_extra(cfg, args.n_jobs),
+     "analyse": lambda: stage_analyse(cfg)}[args.stage]()
 
 
 if __name__ == "__main__":
