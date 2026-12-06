@@ -1406,3 +1406,20 @@ nonlinear features that predict the training data and carry less of the linear n
   specified. These results are about this recipe, not about nonlinear predictive learning in general.
 - p = 30; T = 20,000.
 - Normalisation by the x_t ceiling credits history models with extra information.
+
+## A41 addendum (2026-12-06 ~08:10; after the computational-neuroscience review of the manuscript, from `results_sim/a41/plant_summary.csv`)
+
+Two qualifications of the A41 result note. They come from the review and were checked against the summary table.
+
+- *The planted-direction reference has a null false-positive rate of 10.4%* (share 0, "share_all" 0.104), against
+  6% for the 30 s subspace. It remains far above that rate from 0.05% planted share (0.60), so the conclusion that
+  the decoder and null are adequate for a prior-sized signal stands. But the reference is privileged and was added
+  after the pilot, as the amendments record.
+- *A41 does not isolate temporal prediction.* At every planted share, the 30 s subspace, the 0.5 s subspace and PCA
+  detect the plant at similar rates. For example, at 1% the share of plants exceeding the null is 0.73, 0.67 and 0.60.
+  - So the result says that a prior-sized latent is below what any of these subspaces detects in these recordings.
+  - It does not say that the horizon-specific (temporal-prediction) allocation explains the P2 null, as opposed to
+    variance ranking in general.
+  - Because the 30 s and 0.5 s subspaces score alike at large shares too, P2's horizon contrast might have been null
+    even for a strong prior.
+  - The consistency rule's reading ("consistent") concerns only the size comparison and is unchanged.
