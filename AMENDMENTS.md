@@ -3200,10 +3200,10 @@ above).
 **What ran.** The original pykilosort output (revision 2024-03-12) was fetched for every MOs probe of the 16
 sessions. Every probe passed the check of one metrics row per cluster
 (`data/meta/sort0_inventory.csv`). One session (DY_014, ee8b36de) has 0 sort-0 good units in MOs above the rate
-floor, so 15 sessions are analysed. Sort 0 has fewer good units: a median of 37 against 50 per session, range 21 to
+floor, so 15 sessions are analysed. Sort 0 has fewer good units: a median of 37 against 49 per session, range 21 to
 123. Outputs: `results/a33/` (`sessions.csv`, `draws.csv`, `summary.json`).
 
-The run took 2.6 h under machine overload (one session per 20 to 80 min at its worst). Nothing was changed in it.
+The run took 2.6 h (05:07 to 07:45), slowed by machine overload. Nothing was changed in it.
 
 **1. The mode (pre-specified reading: "the mode reproduces in the original sorting").**
 - The correlation between the two sortings' slow-mode time courses (30 s windows) has a median of 0.976 (range 0.82
