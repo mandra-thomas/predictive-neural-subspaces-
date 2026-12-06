@@ -3039,3 +3039,62 @@ empty*: no condition was plausible, so the rule never had a qualifying case.
   across conditions are not independent replicates. Non-monotone values like this can come from a single realisation.
   It is recorded, not interpreted.
 - *Limitation:* A34 has no history plants, so its power is A27's (0.84 to 0.89 at 20 min).
+
+## A31 result note (2026-12-06 ~07:10; after `59_swap_A31.py --stage run` and `--stage analyse`)
+
+**What ran.** All 456 pairs, 0 errors (`results_a31/`: `summary.json`, `donors_per_sequence.json`, one JSON per
+pair in `sessions/`).
+- *Donors per pair:* median 79, range 2 to 91. 0 donors were skipped for mismatched sides; 271 donor-pair
+  combinations were skipped for having fewer than 200 common trials.
+- *By sequence:* 8 sequences have a median of 21 to 91 donors per pair. The other 4 have 2 to 6 sessions in the
+  whole Brain-Wide Map, so their pairs have 2 to 6 donors.
+- *Versions:* the A26-adjusted version covers 385 pairs from 70 mice (A26 primary sessions).
+
+| Version | Centred score, mean over 12 sequences (sequences > 0) | Sign-flip p | Mice > 0 of n (Wilcoxon p) | Rank score p |
+|---|---|---|---|---|
+| 20 min detrend (A23; primary) | -0.001 (8) | 0.51 | 45 of 74 (0.053) | 0.83 |
+| No detrend | +0.030 (7) | 0.099 | 34 of 74 (0.82) | 0.97 |
+| A26 covariates | -0.015 (8) | 0.62 | 38 of 70 (0.52) | 0.95 |
+
+**Reading by the pre-specified rule: "not detected".** The primary p is 0.51.
+
+**Descriptive and post hoc (not pre-specified).**
+- The pre-specified test weights the 12 sequences equally. So the 4 sequences with 2 to 6 donors carry a third of
+  the weight. A31 cannot fix those 4: the Brain-Wide Map holds no further mice on them. At 20 min, 3 of the 4 are
+  negative (-0.13, -0.11, -0.35; one +0.17).
+- Restricted to the 8 sequences with many donors:
+
+  | Version | Mean centred score | Sequences > 0 | Exact one-sided sign-flip p |
+  |---|---|---|---|
+  | 20 min detrend | +0.053 | 7 of 8 | 0.008 |
+  | A26 covariates | +0.017 | 7 of 8 | 0.016 |
+  | No detrend | -0.004 | 3 of 8 | 0.59 |
+
+- This restriction is the one used in the A24 post hoc check (+0.034, p 0.023, pool donors only), and the targets
+  are the same 74 mice. So this is that observation repeated with 3 to 4 times more donors per pair, not an
+  independent replication.
+- The size is small. A centred score of +0.05 means the mouse's own choices fit its activity better than about 55%
+  of other mice's choices on the same stimuli.
+- *The direction contradicts A28's descriptive reading.* A28, with pool donors only, found the centred score
+  significant only without detrend (+0.055, p 0.015). With many donors, the no-detrend score is not significant in
+  either the 12 or the 8 sequences, and the 8-sequence pattern appears with detrend instead.
+  - Without detrend, the 4 few-donor sequences are positive (+0.06, +0.11, +0.03, +0.19) and the 8 many-donor
+    sequences mixed. A28's no-detrend result may therefore have rested partly on the few-donor sequences, though
+    this was not tested directly.
+
+**Does A31 resolve the donor-count problem of A24?**
+- *For the statistic, yes.* The centred score has mean zero under exchangeability whatever the number of donors.
+  Across pairs it is unrelated to donor count (correlation 0.03).
+- *For the design, only partly.* 8 of 12 sequences now have many donors. The other 4 cannot be given more, and the
+  pre-specified equal-weight test leaves them a third of the weight.
+
+**Interpretation.**
+- The pre-specified test detects no mouse-specific component.
+- A small one, about 5 percentage points above exchangeability, is consistent with the many-donor sequences after
+  detrend. It survives A26's movement covariates at a third of the size. It is not established, because the
+  restriction is post hoc and was chosen in A24.
+- If it were real it would still not be history-specific: a mouse's own slow state would also be mouse-specific
+  (A27). At the 20 min detrend, A34's simulated states produced centred-swap rejections in at most 3% of resamples,
+  but none of them was at a plausible strength, so that is not a bound on real slow states.
+- Claim 8c in `CLAIMS.md` stays "not supported by the pre-specified test", now with many donors. The post hoc lean
+  is recorded, now with the detrended direction.
