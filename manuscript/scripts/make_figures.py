@@ -363,7 +363,49 @@ def fig_a40():
     print("wrote mfig_a40.pdf")
 
 
+def fig_a36():
+    f = REPO / "results_sim" / "a36" / "cells.csv.gz"
+    if not f.exists():
+        print("skip a36"); return
+    d = pd.read_csv(f)
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.5), constrained_layout=True)
+    ax = axs[0]
+    ref = d[(d.design == "nd1_c0") & (d.k == 1) & (d.p == 20) & (d.noise == 1) & (d.lam_frac == 0.01)]
+    top = 4.6
+    for tz, col in ((5, AQUA), (20, BLUE), (320, ORANGE)):
+        for meth, ls in (("rrr", "-"), ("cca", ":")):
+            g = ref[(ref.method == meth) & (ref.tau_z == tz)].sort_values("h")
+            y = g.exact_log10_boundary.replace(np.inf, top).clip(upper=top)
+            ax.plot(g.h, y, ls=ls, color=col, marker="o", ms=2.5,
+                    label=f"{meth.upper()}, $\\tau_z$ {tz}")
+    ax.axhline(top, color=DARK, lw=0.5)
+    ax.text(1.05, top - 0.35, "never recovered", fontsize=6)
+    ax.axhline(0, color=GREY, lw=0.6, ls="--")
+    ax.set_xscale("log", base=2)
+    ax.set_xlabel("horizon $h$ (steps)"); ax.set_ylabel("exact boundary, log10 variance ratio")
+    ax.set_title("Population phase boundary (exact)")
+    ax.legend(ncol=2, fontsize=5.5, loc="center left")
+    panel(ax, "a")
+    ax = axs[1]
+    nt = d[(~d.trivial_k_ge_K) & np.isfinite(d.exact_log10_boundary) & np.isfinite(d.rule_log10_boundary)
+           & (d.method == "rrr")]
+    orth = nt.design.isin(["nd1_c0", "nd3_orth"])
+    bins = np.linspace(-1.2, 0.6, 37)
+    ax.hist(nt[~orth].diff_exact_minus_rule.clip(-1.2, 0.6), bins=bins, color=BLUE, alpha=0.8,
+            label=f"non-orthogonal loadings (n={int((~orth).sum())})")
+    ax.hist(nt[orth].diff_exact_minus_rule.clip(-1.2, 0.6), bins=bins, color=ORANGE, alpha=0.8,
+            label=f"orthogonal (n={int(orth.sum())}; all 0)")
+    ax.set_yscale("log")
+    ax.set_xlabel("exact minus rule boundary (log10 units)"); ax.set_ylabel("cells (RRR)")
+    ax.set_title("Rule vs exact solution")
+    ax.legend(fontsize=6, loc="upper left")
+    panel(ax, "b")
+    fig.savefig(OUT / "mfig_a36.pdf"); plt.close(fig)
+    print("wrote mfig_a36.pdf")
+
+
 if __name__ == "__main__":
+    fig_a36()
     fig_a40()
     fig_a44()
     fig_theory()

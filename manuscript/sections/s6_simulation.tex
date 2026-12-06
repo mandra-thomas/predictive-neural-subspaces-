@@ -101,7 +101,43 @@ does the rule of Proposition~\ref{prop:eig} disagree with the exact solution? Di
 non-orthogonal loadings or mixed eigenvectors at rank above 1; disagreement in the orthogonal case would indicate an
 error in the derivation.
 
-\pending{A36. No result note at the time of writing.}
+\emph{Result (A36; 10{,}800 cells per method, exact).} With orthogonal loadings the rule of
+Proposition~\ref{prop:eig}, with noise and ridge included, matched the exact boundary in every cell for RRR, CCA and PCA
+(largest difference 0 for RRR and CCA, $6\times10^{-5}$ for PCA), including rank 2 with three nuisances: ranking the
+latent eigenvalues is exact for $k > 1$ as long as the loadings are orthogonal, because every covariance is then
+diagonal in the loading basis. All disagreement came from non-orthogonal loadings (median absolute difference 0.09
+$\log_{10}$ units for RRR, 95th percentile 0.29, maximum 1.13), and it had a systematic sign: the exact boundary was
+\emph{below} the rule's in 88\% of finite non-orthogonal RRR cells, so overlapping loadings make recovery easier than
+the rule predicts, by about 0.1 to 0.3 $\log_{10}$ units at cosine 0.5. The mechanism, checked with the exact
+eigenvectors, is that the objective's eigenvectors mix the relevant and nuisance directions, so recovery rises smoothly
+over 1 to 2 $\log_{10}$ units rather than stepping, and at the rule's boundary it is already about 0.7. The A35 form of
+the rule (unit noise, no ridge) was off by more than 0.1 in several hundred orthogonal cells, all at noise or ridge
+levels other than A35's own, so its omissions do not explain A35's weaker agreement near the boundary; A35's
+non-orthogonal loadings and finite-sample estimation (A37) remain as explanations. In the reference phase diagram (one
+nuisance with time constant 500, rank 1, $p = 20$, unit noise) the RRR boundary for a relevant time constant of 20 rose
+from a ratio of $10^{0.03}$ at $h = 1$ to $10^{0.55}$ at $h = 16$ and $10^{2.45}$ at $h = 64$, and the latent was never
+recovered at $h = 128$; CCA's boundaries were higher and its never-recovered region larger, because its eigenvalue is
+bounded by $\rho_z^h$ however large the latent's variance (Table~\ref{tab:ranking}). Across the whole grid, no method
+recovered the relevant latent in the population below a variance ratio of about 0.14, for any rank that did not
+already include every latent. For comparison, the recorded prior's share of variance is roughly a hundredth of the slow
+component's (0.2\% against 22.6\%). Two caveats: where boundaries fall at ratios at which the relevant latent dominates
+the variance (39\% of non-trivial RRR boundaries at $p = 20$), random subspaces already reach 0.5, so the boundary marks
+where the objective begins to prefer the latent rather than recovery beyond chance; and a class of 143 cells with strong
+ridge showed incidental ``recovery'' of a dominant, unpredictable latent that was indistinguishable from chance
+(Figure~\ref{fig:a36}).
+
+\begin{figure}[t]
+  \centering
+  \maybefig{mfig_a36.pdf}{width=\linewidth}{2.3in}
+  \caption{\textbf{Exact population phase boundaries (A36; simulation only).} \textbf{a}, reference slice (one nuisance
+  with time constant 500, orthogonal loadings, rank 1, $p = 20$, unit noise, $\lambda_{\mathrm{frac}} = 0.01$): the
+  variance ratio at which the exact optimum's normalised recovery of the relevant latent crosses 0.5, against horizon,
+  for RRR (solid) and CCA (dotted) and three relevant time constants; points on the top line are never recovered.
+  Compare the analytic Figure~\ref{fig:theory}b. \textbf{b}, exact minus rule boundary over all non-trivial finite RRR
+  cells: zero in every orthogonal cell, mostly negative (recovery easier than the rule predicts) with non-orthogonal
+  loadings. Source: \texttt{results\_sim/a36/cells.csv.gz}.}
+  \label{fig:a36}
+\end{figure}
 
 \paragraph{Finite-sample versus objective-level failure (A37).} Four cases were fixed by their population behaviour
 before running: the population recovers the latent but estimation may fail; the population ignores it; rank 1 fails
