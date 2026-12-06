@@ -2399,3 +2399,20 @@ subspace (PCA in brackets):
 in rate or amplitude, beyond what fewer units would explain. That is consistent with a recording-related contribution.
 It does not establish one: amplitude-unstable units can carry genuine slow signals. This is 4 informative sessions
 from 4 mice, and the pre-specified rule did not reach either clean reading.
+
+## A29 stage-1 result note (2026-12-05; after `55_budget_A29.py`)
+
+Two code fixes were made on the first run, before any output existed. Each rank's own frozen penalty is used, and
+the 4 sessions with 40 or fewer units, which have no rank-10 fit, are skipped at d = 10. The 176 cells are 16
+sessions x 4 lags x d in {3, 5, 10}, less those 4 sessions at d = 10 (`results/a29/stage1.csv`, `stage1.json`).
+- The predicted margin is positive in 36 cells.
+- The Spearman correlation between margin and observed corrected prior score is 0.12 (95% session-bootstrap interval
+  -0.21 to 0.46); with each session's mean removed, 0.10 (-0.15 to 0.34).
+- Subspaces with a positive margin beat the matched random subspace on the prior in 56% of cells, against 45% with a
+  negative margin.
+
+**Reading: inconclusive.** The interval includes zero, so the rule's "predicts" is not met, and its upper end is
+above 0.3, so "not predictive" is not met either. With 16 sessions and prior scores this noisy, the existing results
+cannot test the budget heuristic. Stage 2 is permitted by the rule but is deferred: the author's instructions put the
+A24 to A28 runs first, and stage 2 needs new fits. A sharper version would use a target with more variance than the
+prior (the 4-trial stimulus memory), as stage 2 specifies.

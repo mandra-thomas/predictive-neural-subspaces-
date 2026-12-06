@@ -1,0 +1,18 @@
+{
+ "n_cells": 176,
+ "n_sessions": 16,
+ "cells_margin_positive": 36,
+ "spearman": 0.12381025753907111,
+ "spearman_ci": [
+  -0.20934561599278767,
+  0.4604542167502854
+ ],
+ "spearman_within_session": 0.10463570327977109,
+ "spearman_within_session_ci": [
+  -0.145353458057459,
+  0.34278509297506443
+ ],
+ "share_beats_random_margin_pos": 0.5555555555555556,
+ "share_beats_random_margin_neg": 0.45,
+ "median_V_pct_of_units": 0.08236688925085625
+}

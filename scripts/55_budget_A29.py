@@ -25,7 +25,7 @@ DS = (3, 5, 10)
 def session_budget(eid, rng):
     d = load_npz(ROOT / "data" / "interim" / f"{eid}.npz")
     metas = {dd: json.loads(p.read_text()) for dd in DS
-             if (p := ROOT / "results" / "subspaces" / f"{eid}_d{dd}.json").exists()}
+             if (p := ROOT / "results" / "subspaces" / f"{eid}_d{dd}.json").exists() and "alpha" in json.loads(p.read_text())}
     counts = np.asarray(d["counts"], float)
     valid = np.asarray(d["valid"], bool)
     edges = d["edges"]
@@ -103,8 +103,8 @@ def main():
     df = bud.merge(pd.DataFrame(obs), on=["eid", "lag", "d"])
     df.to_csv(OUT / "stage1.csv", index=False)
     rho_all = lambda b: spearmanr(b.margin, b.observed).statistic
-    dem = lambda b: spearmanr(b.margin - b.groupby("eid").margin.transform("mean"),
-                              b.observed - b.groupby("eid").observed.transform("mean")).statistic
+    dem = lambda b: spearmanr(b.margin - b.groupby("eid")["margin"].transform("mean"),
+                              b.observed - b.groupby("eid")["observed"].transform("mean")).statistic
     pos, neg = df[df.margin > 0], df[df.margin <= 0]
     out = {"n_cells": int(len(df)), "n_sessions": int(df.eid.nunique()), "cells_margin_positive": int(len(pos)),
            "spearman": float(rho_all(df)), "spearman_ci": boot_ci(rho_all, df, rng),
