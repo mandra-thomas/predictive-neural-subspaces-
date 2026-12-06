@@ -373,7 +373,7 @@ def _forest_rows():
         r("+ wheel speed, previous RT (A24)", a24["control"]["J0_control"]["rank"]),
         r("+ video movement, pupil, licks (A26, 385 pairs)", a26["adj"]["rank_pseudo"],
           ref=a26["unadj"]["rank_pseudo"]["sequence_mean"]),
-        r("+ pose, lagged movement (A30, post hoc)", a30["full"]["rank_pseudo"],
+        r("+ pose, lagged movement (A30, post hoc; all 456 pairs)", a30["full"]["rank_pseudo"],
           ref=a30["unadj"]["rank_pseudo"]["sequence_mean"]),
         r("Own vs other mice's choices (A24 swap)", a24["swap"]["rank"]),
     ]
@@ -406,7 +406,8 @@ def _forest(ax, rows, xlim, xlabel, sep_before=None, sep_text=None):
         ax.plot(row["mean"], yy, "o", color=INK, ms=4, zorder=4)
         if row["ref"] is not None:
             ax.plot(row["ref"], yy, "o", mfc="white", mec=INK2, ms=3.6, mew=0.8, zorder=4)
-        ax.text(0.0, yy + 0.24, row["label"], transform=trans, fontsize=7, va="bottom", ha="left", color=INK)
+        ax.text(0.0, yy + 0.24, row["label"], transform=trans, fontsize=7, va="bottom", ha="left", color=INK,
+                zorder=6, bbox=dict(fc="white", ec="none", pad=0.3))
         p = row["p"]
         ptxt = f"p = {p:.2g}" if p >= 0.01 else f"p = {p:.1g}"
         ax.text(1.03, yy, f"{row['npos']}/{row['nseq']}, {ptxt}", transform=trans, fontsize=7,
@@ -680,9 +681,9 @@ def fig5():
     s = pd.read_csv(ROOT / "results_sim" / "a37" / "summary.csv")
     base = (s.kind == "base") & (s.centering == "pooled") & (s.m == 1) & (s.lam_frac == 0.001) & (s.p == 60) \
         & (s.tau_z == 20)
-    cases = [("c1", "case 1: ratio 0.01, rank 2", BLUE, "-", "o"),
-             ("c3r2", "case 3: ratio 0.05, rank 2", BLUE, (0, (3, 1.5)), "s"),
-             ("c2", "case 2: ratio 0.1, rank 1", PCA_GREY, (0, (1, 1)), "^")]
+    cases = [("c1", "case 1 (0.01, rank 2)", BLUE, "-", "o"),
+             ("c3r2", "case 3 (0.05, rank 2)", BLUE, (0, (3, 1.5)), "s"),
+             ("c2", "case 2 (0.1, rank 1)", PCA_GREY, (0, (1, 1)), "^")]
     ax.axhline(1.0, color=ORANGE, lw=1.0, ls=(0, (4, 2)), zorder=1)
     ax.text(250, 1.015, "population optimum, cases 1 and 3", fontsize=7, color=INK, va="bottom")
     ch = s[base & (s.case == "c1")].chance_q95_z.iloc[0]
@@ -706,7 +707,7 @@ def fig5():
     ax.set_xlabel("samples N (one trajectory)")
     ax.set_ylabel("recovery of the relevant latent")
     ax.set_title("Finite samples (A37)", loc="left")
-    ax.legend(loc="center left", fontsize=7, bbox_to_anchor=(0.0, 0.62), handlelength=2.0, labelspacing=0.3)
+    ax.legend(loc="upper left", fontsize=7, bbox_to_anchor=(0.0, 0.88), handlelength=1.6, labelspacing=0.25, frameon=False)
 
     # (c) A38 multi-horizon vs best single horizon at matched rank
     ax = axs[2]
@@ -802,7 +803,7 @@ def figS1():
     ax.axvspan(-2, 2, color=BAND, lw=0, zorder=0)
     ax.axvline(bp, color=INK, lw=0.8, ls=(0, (3, 1.5)))
     ax.axvline(-10, color="black", lw=0.8, ls=(0, (1, 1.5)))
-    ax.text(-10.3, 4.6, "search\nlimit", fontsize=7, ha="right", va="top", color=INK)
+    ax.text(-10.7, 4.6, "search\nlimit", fontsize=7, ha="right", va="top", color=INK)
     ax.text(bp + 0.3, 4.6, "median", fontsize=7, ha="left", va="top", color=INK)
     ax.text(0, 3.6, "±2 min", fontsize=7, ha="center", va="top", color=INK)
     ax.set_xlim(-15, 6)
@@ -833,7 +834,7 @@ def figS1():
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("correlation of slow-mode time courses")
-    ax.set_title("Original vs re-sorted spikes (A33)", loc="left")
+    ax.set_title("Original vs 2024 sorting (A33)", loc="left")
     ax_c = ax
     note("figS1", f"c: {len(c)} sessions (1 without usable original-sorting units); median {mc:.4f} "
                   f"(summary {j33['median_slow_mode_corr']:.4f}); >= 0.9 in {int((c >= 0.9).sum())}/{len(c)}; min {c.min():.3f}")
@@ -846,7 +847,14 @@ def figS1():
     ax.plot(x, s32.task_slope_whole, "o", color=BLUE, ms=4, mec="white", mew=0.4, zorder=3, label="whole task")
     ax.plot(x, s32.slope, "o", mfc="white", mec=BLUE, ms=4, mew=0.9, zorder=3, label="spontaneous, after task")
     null_line(ax, 0.0)
-    ax.set_xticks(x, s32.subject, rotation=60, ha="right", fontsize=6.5)
+    labs = list(s32.subject)
+    dup = {m for m in labs if labs.count(m) > 1}
+    seen = {}
+    for i, m in enumerate(labs):
+        if m in dup:
+            seen[m] = seen.get(m, 0) + 1
+            labs[i] = f"{m} ({seen[m]})"
+    ax.set_xticks(x, labs, rotation=60, ha="right", fontsize=6.5)
     ax.set_xlim(-0.6, len(s32) - 0.4)
     ax.set_ylabel("slope (task SD/min)")
     ax.set_title("Slope during the task and at rest (A32)", loc="left")

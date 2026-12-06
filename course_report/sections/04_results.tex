@@ -4,7 +4,7 @@
 \begin{figure}[t]
   \centering
   \maybefig{fig1_design.pdf}{width=0.9\linewidth}{2.0in}
-  \caption{\textbf{Design and timescales.} \textbf{a}, A rank-5 encoder $W$ is fitted by reduced-rank regression of
+  \caption{\textbf{Design and timescales.} \textbf{a}, A rank-5 encoder ($W$, a basis of the encoder subspace) is fitted by reduced-rank regression of
   activity $\Delta$ ahead on current MOs activity, and the encoder subspace is evaluated by linear decoders of the block
   prior, the current stimulus side and elapsed time, with prior and side scores corrected by pseudo-session nulls.
   \textbf{b}, The task's timescales on one axis (medians as bars; sessions or blocks as dots). \textbf{c}, Share of the
@@ -62,11 +62,11 @@ remains open (Supplement~\ref{app:sessionmode}).
 
 \begin{figure}[t]
   \centering
-  \maybefig{fig2_horizons.pdf}{width=\linewidth}{2.0in}
+  \maybefig{fig2_horizons.pdf}{width=0.86\linewidth}{2.0in}
   \caption{\textbf{Registered study across horizons} (rank 5; 16 sessions, 13 mice). \textbf{a}, Split-half principal
   angles within and across horizons; dotted line, covariance-matched chance (P1). \textbf{b}, Pseudo-session-corrected
-  prior $R^2$ by horizon, with PCA and random subspaces; dashed line, the full population with the same decoder
-  (session median 0.108; post hoc) (P2). \textbf{c}, Corrected current-side AUC (P3). \textbf{d}, Elapsed-time $R^2$.
+  prior $R^2$ by horizon, with PCA and random subspaces (P2); dashed line, the full population with the same decoder
+  (session median 0.108, post hoc; the mouse mean, 0.159, is inflated by one session). \textbf{c}, Corrected current-side AUC (P3). \textbf{d}, Elapsed-time $R^2$.
   Grey lines, individual mice; markers, mean over mice with 95\% bootstrap intervals.}
   \label{fig:horizons}
 \end{figure}
@@ -80,7 +80,7 @@ failed. The corrected change in prior $R^2$ from the 0.5\,s to the 30\,s subspac
 $\holm = 0.89$), and in the trial-locked residuals the bootstrap interval lay below zero ($-0.154$ to $-0.038$): the 30\,s
 subspace carried less prior than the 0.5\,s subspace. Subspace prior scores were near the noise floor (0.054 at 0.5\,s,
 $-0.046$ at 30\,s and 0.013 for PCA; mouse means), against 0.159 for the full population with the same decoder (mouse
-mean, post hoc; Figure~\ref{fig:horizons}b). The test had little power: resampling the recorded spread over mice, power
+mean, post hoc; Figure~\ref{fig:horizons}b shows the session median, 0.108). The test had little power: resampling the recorded spread over mice, power
 stayed below 80\% for true rises up to 0.20 (69\% at 0.20; post hoc). P2 was non-significant in every registered and
 post hoc variant (ranks 3 and 10, residuals, detrended activity), and no horizon up to 4\,min selected the prior
 (Supplement~\ref{app:registered}).
@@ -107,10 +107,10 @@ with $\tau$ from 1 to 64 trials leave about 10\% of its variance unexplained (Fi
 calculation over 15 block tasks of the same kind, with other block probabilities and lengths, gave 2\% to 11\%. The
 property that would distinguish a belief from a fixed filter that happens to equal the Bayes filter for this block
 structure, an effective memory length that adapts to the block statistics, cannot be identified within a single task,
-and pre-specified tests targeting the residual 10\% had power of 0.00 to 0.36. Stimulus memory can also produce the
+and pre-specified tests targeting the residual 10\% had power of 0.00 to 0.36. Stimulus memory can also produce much of the
 recorded prior score: in a calibrated simulation with no prior (post hoc), a one-trial stimulus memory matched to the
 recordings' previous-side decodability gave a median corrected prior score of 0.059 to 0.075, 55 to 69\% of the
-recordings' median of 0.108. The confirmatory gate made the same point at the pool's scale.
+recordings' session median with the registered decoder, 0.108. The confirmatory gate made the same point at the pool's scale.
 
 Relative to pseudo-sessions, pool pre-stimulus activity carries recent history: memories of past stimuli peaked at four
 trials (median corrected $R^2$ 0.021, positive in 59 of 74 mice) and memories of the mouse's own choices at two trials
@@ -120,7 +120,8 @@ that an action-kernel model of past choices fits choices better than the Bayes-o
 
 A pre-specified joint model of choices and activity selected, for each session, the scalar history latent that best
 predicted the mouse's choices among 352 candidate update rules, and measured how well it predicted held-out
-pre-stimulus activity. Relative to pseudo-session latents, the choice-selected latent was favoured: its rank score was
+pre-stimulus activity. Relative to pseudo-session latents, the choice-selected latent was favoured: its rank score (its held-out gain's rank
+among 100 pseudo-session latents, centred at zero) was
 $+0.097$ (95\% interval 0.061 to 0.132; 11 of 12 sequences; $\holm = 0.002$ over the model's three pre-specified
 contrasts, uncorrected across analyses; Figure~\ref{fig:ident}b). Relative to a model without any latent, it did not
 improve held-out prediction in most pairs: its gain was positive in only 38\% of pairs (median $-0.014$ nats per trial;
@@ -134,9 +135,9 @@ Supplement~\ref{app:history}).
 
 The association is largely shared across mice. Replacing a mouse's choices with those of other mice on the same
 stimulus sequence gives a null with realistic choice statistics, and two pre-specified tests of this kind found no
-mouse-specific component; the second used an unbiased score and a median of 79 donors per pair ($-0.001$, $p = 0.51$). A
+mouse-specific component; the second used a score whose null mean is zero for any number of donors, and a median of 79 donors per pair ($-0.001$, $p = 0.51$). A
 post hoc restriction to the 8 sequences with many donors gave $+0.053$ ($p = 0.008$) with drift removal but $-0.004$
-without it, and repeats an earlier observation on the same mice. Finally, semi-synthetic gates replaced the choices with
+without it, and is not independent of an earlier post hoc check on the same mice. Finally, semi-synthetic gates replaced the choices with
 choices from slow behavioural states that carry no history. At the analysis's drift removal, a stationary bias state
 produced the association only when it gave the mice three to six times the slow choice bias real mice show, and
 trending, stepped and lapse states did not produce it; without drift removal, a bias step produced it in every
@@ -151,9 +152,12 @@ strength were not tested and are not excluded.
   the block probability; grey lines, other block lengths; vertical line, the IBL task. \textbf{b}, Null-relative history
   association: rank score of the choice-selected latent against pseudo-session latents under successive movement
   controls, and the two swap tests of mouse specificity (rank score above, centred score on its own axis below); mean
-  over 12 stimulus sequences with 95\% interval, sequences positive and sign-flip $p$. Identifiers refer to
-  Supplement~\ref{app:map}. \textbf{c}, The choice-selected latent's raw held-out log-likelihood gain over a model with
-  no latent, across session--region pairs.}
+  over 12 stimulus sequences with 95\% interval, sequences positive and uncorrected sign-flip $p$; open circles, the same
+  pairs without the adjustment. The pose row uses all 456 pairs; on that analysis's pre-specified pose-complete sample
+  the result is $+0.043$, $p = 0.074$ (Supplement~\ref{app:history}). Identifiers refer to Supplement~\ref{app:map}.
+  \textbf{c}, The choice-selected latent's raw held-out log-likelihood gain over a model with no latent, across
+  session--region pairs; dotted outline, the median gain of the pseudo-session latents; dashed line, the median real
+  gain.}
   \label{fig:ident}
 \end{figure}
 
@@ -165,8 +169,9 @@ they compete with the recordings' own drift, noise and task structure, and reran
 (pre-specified, exploratory). At planted share zero, 6\% of plants exceeded the null's 95th percentile. The 30\,s
 subspace detected the plant in 0, 0, 1, 6, 11 and 15 of 16 sessions at shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%
 (Figure~\ref{fig:sens}a); a majority of sessions detected it from 1\%, which is 1.55\% in the variance units used to
-measure the real prior. The real prior's share is a median of 0.19\%, about eight times smaller on that scale and about
-five times on the planted-share axis, and it was positive in only 9 of 16 sessions. Plants of the prior's size were
+measure the real prior, about eight times the real prior's median of 0.19\% (itself positive in only 9 of 16 sessions).
+Interpolating between tested shares, half of the sessions would detect a plant of about 1.0\% in those units, about five
+times the prior. Plants of the prior's size were
 detected at a rate consistent with the null.
 
 This insensitivity is not specific to temporal prediction. The 0.5\,s subspace and PCA detected plants about as often
@@ -201,8 +206,8 @@ predictor, which is consistent with the simulation results below on how far the 
 
 \begin{figure}[t]
   \centering
-  \maybefig{fig4_sensitivity.pdf}{width=\linewidth}{2.1in}
-  \caption{\textbf{Empirical sensitivity} (exploratory). \textbf{a}, Fraction of the 16 registered sessions detecting a
+  \maybefig{fig4_sensitivity.pdf}{width=0.92\linewidth}{2.1in}
+  \caption{\textbf{Empirical sensitivity} (exploratory; identifiers refer to Supplement~\ref{app:map}). \textbf{a}, Fraction of the 16 registered sessions detecting a
   planted prior-like latent against its planted share of activity variance, for the 30\,s and 0.5\,s RRR subspaces, PCA
   and the privileged planted direction (dotted line, its null false-positive rate per plant). Grey band, the recorded prior's
   share converted to the planted-share axis. \textbf{b}, Rank at which the prior (left) or a four-trial stimulus memory
@@ -217,8 +222,8 @@ predictor, which is consistent with the simulation results below on how far the 
 The simulations separate three questions: whether the rule describes the population optimum, whether the optimum
 recovers the relevant latent, and whether a finite-sample estimate reaches the optimum (specifications in
 Supplement~\ref{app:sims}). With independent latents and orthogonal loadings, the method-specific versions of the rule
-for RRR, CCA and PCA matched the exact population boundary in every such cell of the grid (4{,}320 per method, at ranks
-1 to 4 and with up to three nuisances). This follows from the algebra and serves as a check. With overlapping loadings,
+for RRR, CCA and PCA matched the exact population boundary in every such cell of the grid (4{,}320 per method, half of them
+trivial because the rank covers every latent; ranks 1, 2 and 4; one or three nuisances). This follows from the algebra and serves as a check. With overlapping loadings,
 the exact boundary was lower than the rule's in 83 to 88\% of cells, typically by about 0.09 $\log_{10}$ units of the
 variance ratio and by up to 1.1 (RRR) and 1.7 (CCA) units, because the leading encoder direction mixes in part of the
 relevant latent before the eigenvalues cross, so recovery rises gradually (Figure~\ref{fig:sim}a); a follow-up audit
@@ -233,7 +238,7 @@ the rule too optimistic by up to 2.3 units, and with correlated latents recovery
 Finite samples add a separate limit (Figure~\ref{fig:sim}b). In one designated case the population encoder recovered
 the latent at rank 2 but estimated encoders did not, even with 200{,}000 samples (median recovery 0.075; 0 of 200 fits).
 Where a crossing occurred within the sample sizes tested, median recovery crossed 0.5 near $N \approx c\,p/\mu_z$, with
-$\mu_z$ the latent's eigenvalue in $G_h$ and $c$ between about 1 and 3.3 (post hoc); thresholds of this kind are
+$\mu_z$ the relevant latent's eigenvalue in $G_h$ and $c$ between about 1 and 3.3 (post hoc); thresholds of this kind are
 predicted by spiked random-matrix models \citep{baik2005,benaych2012} and are not a new result.
 
 Other modifications did not rescue a weak latent. In the pre-specified grid, summing objectives over horizons never
@@ -252,10 +257,11 @@ strength for planted latents was one grid step better, but the session-level com
   \centering
   \maybefig{fig5_simulation.pdf}{width=\linewidth}{1.8in}
   \caption{\textbf{Simulation: rule, population optimum and finite samples} (linear dynamical systems, exact
-  covariances). \textbf{a}, Exact population boundary minus the rule's boundary, against the rule's boundary, for
+  covariances; identifiers refer to Supplement~\ref{app:map}). \textbf{a}, Exact population boundary minus the rule's boundary, against the rule's boundary, for
   orthogonal and overlapping loadings (RRR; grid cells with rank below the number of latents and finite boundaries; negative values mean the latent is recovered
   earlier than the rule predicts). \textbf{b}, Recovery of the relevant latent against sample size for three designated
-  cases; in cases 1 and 3 the population optimum recovers it. \textbf{c}, Excess of the multi-horizon boundary over the
+  cases (variance ratio and rank in brackets; median over 20 seeds with interquartile band; dotted line, chance); in
+  cases 1 and 3 the population optimum recovers it. \textbf{c}, Excess of the multi-horizon boundary over the
   best single horizon at matched rank, for three horizon weightings (zero or above: never better).}
   \label{fig:sim}
 \end{figure}

@@ -21,7 +21,7 @@ components decided after seeing output are marked and treated as post hoc.
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}p{0.9cm}p{5.4cm}p{7.0cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
 \caption{Simulation analyses.}\label{tab:sims}\\
 \toprule
 ID & Design & Main result \\
@@ -54,6 +54,6 @@ A43 & Pooling across 2--10 environments with their own nuisances; loading misali
   \label{fig:ruleerrors}
 \end{figure}
 
-\paragraph{Scope.} The phenomena in Table~\ref{tab:sims} follow from the covariance structure and are consistent with
+\paragraph{Scope.} Figure~\ref{fig:ruleerrors} shows the rule's errors by departure. The phenomena in Table~\ref{tab:sims} follow from the covariance structure and are consistent with
 established results on reduced-rank regression, subspace identification, whitening, differencing and supervised
 dimensionality reduction. Their value here is as a map for interpreting the empirical null, not as new theory.

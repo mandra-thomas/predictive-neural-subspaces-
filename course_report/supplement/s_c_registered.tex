@@ -34,7 +34,7 @@ every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99 and 0.
 six-trial stimulus-memory condition), so by the pre-set rule the decoder with the lowest worst case was used and H1 and
 H3 were capped at ``inconclusive''. Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
 decoder bugs were found and fixed and the whole analysis was rerun. The rerun changed the gate's false-positive rates
-and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result. Two further qualifications: the gate's power
+and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result (Figure~\ref{fig:a21}). Two further qualifications: the gate's power
 was 0.64 for H1 and 0.07 for H3, so H3 was unpowered even without the cap; and the selected decoder had an unfixed
 numerical fragility (an in-fold detrend that extrapolates at session ends) that produced extreme corrected scores in 3
 pool pairs, to which the rank-based tests are robust.
@@ -50,7 +50,7 @@ pool pairs, to which the rank-based tests are robust.
     & \multicolumn{2}{c}{Confirmatory run} & \multicolumn{2}{c}{Post hoc rerun} \\
     Hypothesis & median slope (mice) & $\holm$ & median slope (mice) & $\holm$ \\
     \midrule
-    H1: prior rises (persistence-ranked objective) & $+0.0002$ (38/74) & 0.91 (capped) & $-0.0037$ (24/74) & 1.0 \\
+    H1: prior rises (CCA objective) & $+0.0002$ (38/74) & 0.91 (capped) & $-0.0037$ (24/74) & 1.0 \\
     H2: current side falls & $-0.0005$ (52/74) & 0.002 & $-0.0006$ (55/74) & 0.0008 \\
     H3: prior slope larger than under RRR & $-0.0001$ (36/74) & 0.91 (capped) & $-0.0019$ (30/74) & 1.0 \\
     \bottomrule
@@ -61,7 +61,8 @@ pool pairs, to which the rank-based tests are robust.
   \centering
   \maybefig{figS2_a21_confirmatory.pdf}{width=\linewidth}{1.8in}
   \caption{\textbf{Confirmatory replication, confirmatory run} (74 mice). Per-mouse corrected slopes per doubling of the
-  horizon under the CCA objective, sorted; line and band, median with interval. \textbf{a}, Block prior (H1; capped at
+  horizon under the CCA objective, sorted; line and band, median with bootstrap 95\% interval of the median; triangles at the edge, mice beyond the
+  plotted range. \textbf{a}, Block prior (H1; capped at
   inconclusive by the gate). \textbf{b}, Current stimulus side (H2).}
   \label{fig:a21}
 \end{figure}

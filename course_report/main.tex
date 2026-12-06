@@ -17,6 +17,8 @@
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{placeins}
 \usepackage{caption}
 \usepackage{subcaption}
 \captionsetup{font=small,labelfont=bf}
@@ -65,22 +67,34 @@
 \input{sections/04_results}
 \input{sections/05_discussion}
 
+{\small
+\setlength{\bibsep}{2pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
+}
 
 \clearpage
 \appendix
 \begin{center}
   {\Large\bfseries Supplementary material}
 \end{center}
+\FloatBarrier
 \input{supplement/s_a_map}
+\FloatBarrier
 \input{supplement/s_b_derivations}
+\FloatBarrier
 \input{supplement/s_c_registered}
+\FloatBarrier
 \input{supplement/s_d_history}
+\FloatBarrier
 \input{supplement/s_e_sensitivity}
+\FloatBarrier
 \input{supplement/s_f_simulations}
+\FloatBarrier
 \input{supplement/s_g_session_mode}
+\FloatBarrier
 \input{supplement/s_i_followups}
+\FloatBarrier
 \input{supplement/s_h_record}
 
 \end{document}
