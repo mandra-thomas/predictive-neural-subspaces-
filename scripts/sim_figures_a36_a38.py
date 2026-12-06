@@ -324,6 +324,7 @@ def a38():
     show = ["single_h1", "single_h4", "single_h16", "single_h64", "multi_uniform_4", "multi_uniform_log",
             "multi_invvar_4"]
     for design in ("orth", "random"):
+        labelled = set()
         fig, axes = plt.subplots(2, 4, figsize=(15, 6.5), sharey=True)
         for r, nuis in enumerate(("three", "two")):
             for c, k in enumerate((1, 2, 4, 8)):
@@ -339,7 +340,8 @@ def a38():
                                                "multi_invvar_4": S3, "separate_k4": S4,
                                                "separate_rankk_UNMATCHED": "#ee7fac"}[meth]
                     ax.plot(np.arange(len(q)) + (i - 4) * 0.04, y, "-" if not single else ":", marker="o", ms=3,
-                            color=col, lw=1.2 if single else 1.8, label=meth if (r == 0 and c == 0) else None)
+                            color=col, lw=1.2 if single else 1.8, label=meth if meth not in labelled else None)
+                    labelled.add(meth)
                 ax.set_xticks(range(4), [f"{t:g}" for t in sorted(b.tau_z.unique())])
                 ax.set_xlabel("relevant time constant")
                 ax.set_title(f"{nuis} nuisances, k = {k}")

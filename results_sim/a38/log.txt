@@ -1,0 +1,14 @@
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done  13 out of  16 | elapsed:  6.6min remaining:  1.5min
+[Parallel(n_jobs=4)]: Done  16 out of  16 | elapsed:  7.0min finished
+pop done 430.4
+demo {"params": {"tau_fast": 1.0, "var_fast": 2.0, "tau_slow": 500.0, "var_slow": 0.25, "tau_z": 4.0, "var_z": 0.707945784384138, "sum_margin": 1.1799958230068446, "single_margin_best": 0.9860843085285015}, "n_hits": 84, "rec_single_h1": [4.1906845447769927e-35, 1.0, 3.7177449388208053e-31], "rec_single_h4": [3.039091915088327e-32, 8.438660565152515e-32, 1.0], "rec_single_h16": [7.2625878351419e-33, 3.2200240812786783e-32, 1.0], "rec_single_h64": [7.2625878351419e-33, 4.6778464107345526e-33, 1.0], "rec_multi_uniform_4": [1.0, 2.3739468108460715e-34, 4.333503823316272e-32], "rec_multi_invvar_4": [3.039091915088327e-32, 3.2200240812786783e-32, 1.0], "rec_multi_uniform_log": [3.039091915088327e-32, 1.1402823317512709e-30, 1.0], "rec_single_all_log_h": {"1": 4.1906845447769927e-35, "2": 1.0, "4": 3.039091915088327e-32, "8": 3.039091915088327e-32, "16": 7.2625878351419e-33, "32": 7.2625878351419e-33, "64": 7.2625878351419e-33, "128": 7.2625878351419e-33}, "rule_eigs_by_h": {"1": [0.17787378465267537, 0.18038395207617702, 0.049758630118702], "4": [0.03968900605575878, 0.0004471271138445038, 0.04916509489104913], "16": [9.837921015043635e-05, 1.6879650131581992e-14, 0.04686091308553053], "64": [3.713947546778052e-15, 3.4284133531786876e-56, 0.038674633433280106]}, "exact_phenomenon": true}
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done  10 tasks      | elapsed:   16.0s
+[Parallel(n_jobs=4)]: Done  64 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=4)]: Done 154 tasks      | elapsed:  3.8min
+[Parallel(n_jobs=4)]: Done 280 tasks      | elapsed:  6.3min
+[Parallel(n_jobs=4)]: Done 442 tasks      | elapsed:  9.7min
+[Parallel(n_jobs=4)]: Done 640 tasks      | elapsed: 14.7min
+[Parallel(n_jobs=4)]: Done 720 out of 720 | elapsed: 16.4min finished
+finite done 1646.2

@@ -1001,7 +1001,7 @@ class (incidental "recovery" of a dominant, unpredictable latent under strong ri
 fixed draw per (p, design), so the size of their effect is one realisation. The 0.5 threshold on a smooth recovery
 curve makes the non-orthogonal boundary partly a matter of definition (the transition is 1 to 2 log10 units wide).
 
-## A37 result note (2026-12-06, 05:35; after the full A37 sweep)
+## A37 result note (2026-12-06, 05:30; after the full A37 sweep)
 
 **What was run.** `scripts/65_a37_learning.py` on gated core c9fbd77 (gates passed), after a pilot (development
 seeds 10,000 and 10,001, 3 sample sizes, 6 models; checked: n_pairs, chance, in-sample inflation, recovery of a
@@ -1091,3 +1091,90 @@ the nuisance time constant; N_eff of the relevant latent is a worse predictor th
 
 **Limitations.** One base model (orthogonal loadings, one nuisance); RRR only; "recovered" uses the population metric
 of the learned encoder; the threshold regularity is fitted post hoc across 10 settings and not derived.
+
+**2026-12-06 05:55 (A38 implementation decisions made after some A38 output had been seen).**
+- Demonstration search grid widened. The first search for the "medium latent wins only under the sum" phenomenon
+  (fast time constants 2, 3, 5; relevant 10 to 80; nuisance variances up to 8) found no case. Reasoning after that
+  run showed why: with single exponential decays, the relevant latent must decay almost as fast as the fast
+  nuisance. The grid was widened (fast 1 to 5, fast variance up to 32, relevant 2.5 to 80 with fast < relevant < slow,
+  61 relevant variances; 181,170 combinations). Both searches are reported. This is a supplementary demonstration
+  outside the specified grid and does not enter the specified reading.
+- Degeneracy check of the separate-subspace methods, added after seeing that the unmatched reference "recovers" z
+  at every ratio with random loadings. The z-carrying direction of the concatenated encoder was checked by dropping
+  directions whose singular value is below 1e-2 of the largest (a check computed for four conditions and reported in
+  the note, not applied to the stored tables).
+
+## A38 result note (2026-12-06, 05:55; after the full A38 run)
+
+**What was run.** `scripts/66_a38_multihorizon.py` (core c9fbd77, gates passed; population pilot on one chunk
+first). Population, exact: nuisance sets "three" (time constants 20, 200, 2,000, variance 2/3 each) and "two" (3 and
+1,000, variance 1 each); relevant time constant 5, 20, 80, 300; 25 variance ratios from 1e-4 to 10; k = 1, 2, 4, 8;
+orthogonal (primary) and random Gaussian (secondary) loadings; 1,600 conditions. Methods at matched dimension k:
+single RRR at h = 1, 4, 16, 64 (and every h in {1, 2, ..., 128} for the "no single horizon of the set" check),
+multi-horizon uniform over {1, 4, 16, 64}, uniform over {1, 2, ..., 128}, inverse predictable variance over
+{1, 4, 16, 64}, separate rank-k/4 subspaces (k = 4, 8); the unmatched 4k-dimensional reference. Boundaries by the
+A36 search. Finite-sample spot check: N = 20,000 in one trajectory, seeds 0 to 9, orthogonal loadings, every third
+ratio, k = 1 and 2 (144 conditions, 1,440 fits per method). Results in `results_sim/a38/` (`population.csv`,
+`boundaries.csv`, `finite_sample.csv`, `table_a38_method_summary.csv`, `demo_search_hits.csv`,
+`demo_and_normalisation.json`, figures `fig_a38_*.png`). Population 7 min, finite-sample part 20 min, 4 workers.
+
+**Reading: "no advantage at matched capacity".** In 0 of the 1,600 population conditions does a matched-capacity
+multi-horizon method (any of the four) recover the relevant latent while no single horizon of the same rank (in the
+method's own horizon set) does. The reverse is common: a single horizon recovers z and the multi-horizon method does
+not in 152 conditions (uniform {1, 4, 16, 64}), 157 (uniform log), 176 (inverse variance) and 213 of 800 (separate
+rank-k/4). The finite-sample check agrees: in 0 of 144 conditions does a multi-horizon method recover z in at least
+half of the seeds while every single horizon recovers it in fewer than half.
+
+**Boundaries** (`fig_a38_boundaries_*.png`). Every multi-horizon boundary lies at or above the best single-horizon
+boundary, as the analytic baseline (a weighted mean of single-horizon eigenvalue ratios) requires. With three
+nuisances, orthogonal, k = 1, uniform {1, 4, 16, 64} is worse than the best single horizon by 0.33, 0.20, 0.09 and
+0.03 log10 units for relevant time constants 5, 20, 80, 300; inverse-variance weighting (which upweights long
+horizons) is worse still (0.78, 0.37, 0.14, 0.04). The clearest case of multi-horizon learning *accumulating
+predictable nuisance* is the two-nuisance set at k = 2: a single long horizon (h = 64) recovers z at every ratio down
+to 1e-6 because the fast (time constant 3) nuisance has no predictable variance left there, while every multi-horizon
+sum needs a ratio of 10^-0.4 to 10^-0.85, because the fast nuisance's large short-horizon eigenvalue enters the sum.
+Random loadings give the same picture (differences of a few hundredths).
+
+**The predicted multi-horizon phenomenon.** In the specified grid it occurs in 0 conditions, as derived before the
+run (equal-variance nuisances are ranked identically at every horizon). In the supplementary search it exists but is
+narrow: 84 of 181,170 parameter combinations (rule, orthogonal), all with the relevant time constant between 2.5 and 5
+and a fast nuisance of time constant 1 to 3, and with a winning margin under the sum of at most 18% (median 4%). The
+largest-margin example was verified exactly (fast nuisance time constant 1, variance 2; slow 500, variance 0.25;
+relevant time constant 4, variance 0.71): z is the rank-1 RRR solution under the uniform {1, 4, 16, 64} sum (normalised
+recovery 1.0) and at none of h = 1, 4, 16, 64 (the fast nuisance wins at h = 1, the slow one at 4, 16, 64), but it is
+not the solution under inverse-variance weights or the log-spaced set, and the single horizon h = 2 recovers it on its
+own. So the phenomenon is real but depends on the horizon set, needs a relevant latent nearly as fast as the fast
+nuisance, and is beaten by choosing a single intermediate horizon.
+
+**Target-variance normalisation equals uniform weighting.** Verified: G with each horizon divided by tr C_out(h),
+multiplied by tr C(0), differs from the uniform G by at most 2e-16, and the encoders coincide; under stationarity it
+is a constant rescaling, reported here rather than run as a method.
+
+**Capacity.** Matched-capacity separate subspaces are the worst matched method: with orthogonal loadings the four
+rank-1 RRR subspaces are the same direction (the slowest nuisance) at every horizon, so a 4-dimensional encoder has
+effective rank 1.17 on average and recovers z in 28.5% of conditions against 100% for every joint method at k = 4
+(where k >= K makes recovery trivial). The unmatched 4k reference recovers z in 28.5% (k = 1) and 65% (k = 2) of
+orthogonal conditions against at most 57% for any single matched method; with random loadings it "recovers" z in
+100% of conditions at every ratio, but this is a population artifact: the z-carrying direction of the concatenated
+encoder has a singular value about 2e-4 of the largest (four nearly collinear directions spanning the low-dimensional
+signal space), and dropping directions below 1e-2 of the largest leaves z recovery at 0.011 (three nuisances) and
+0.001 (two). In the finite-sample check the unmatched reference recovers z in 33% (k = 1) and 38% (k = 2) of fits,
+against 31% and 35% for the best single horizon.
+
+**Predictive performance** (orthogonal, averaged over conditions). The uniform sum is a compromise: at k = 1 it
+captures 0.558 of the predictable variance at h = 1 and 0.699 at h = 16, against 0.564 and 0.680 for single h = 1 and
+0.516 and 0.732 for single h = 16; no matched method is best at both horizons.
+
+**Finite sample.** The recovered/not-recovered status of the learned encoder at N = 20,000 matches the population
+optimum's in 97 to 98% of fits for multi-horizon methods and for h = 1 and 4, but in 92% for h = 16 and 79% for h = 64:
+long-horizon objectives are estimation-limited at this N (at k = 2, h = 64's population optimum recovers z in 57% of
+conditions and the learned encoder in 19%), consistent with A37's threshold N* of about 2p / lambda_z, since the
+eigenvalues shrink with rho^(2h).
+
+**Expected versus surprising.** Expected: no matched-capacity gain with a single nuisance or equal-variance nuisance
+sets. Not anticipated before the run: how fragile the multi-horizon phenomenon is (it requires a narrow and
+horizon-set-specific configuration), that matched separate subspaces collapse onto one direction, and that multi-horizon
+sums can be much worse than one well-chosen long horizon when a fast nuisance dominates short horizons.
+
+**Limitations.** Two nuisance sets with equal variances, as specified; independent AR(1) latents; RRR-type objectives
+only; the finite-sample check uses orthogonal loadings and a subset of ratios.
