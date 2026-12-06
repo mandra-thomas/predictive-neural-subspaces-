@@ -2460,3 +2460,40 @@ reaction time; pre-specified reading: J0 survives).**
 - *The wording of A23 must now say:* null-relative association with a choice-history latent, largely shared across
   mice on the same stimulus sequence, not specific to the mouse's own choices by the pre-specified test, and not
   explained by wheel movement.
+
+## A25 addendum result note (2026-12-05; after `50_stability_A25.py --stage extra` and `--stage analyse`)
+
+Elapsed-time R² from the 30 s subspace (PCA in brackets), per session:
+
+| Session | Strict subset (n) | All amplitude-stable units (n) | All rate-stable units (n) | All units | 40 draws of strict size from amplitude-stable units: median (5th to 95th pct) | Draws of strict size from all units: median |
+|---|---|---|---|---|---|---|
+| 0f77ca5d | 0.771 (21) | 0.834 (35) | 0.952 (42) | 0.961 | 0.741 (0.683 to 0.772) | 0.872 |
+| 8207abc6 | 0.528 (20) | 0.532 (21) | 0.878 (48) | 0.895 | 0.528 (0.463 to 0.536)* | 0.718 |
+| aad23144 | 0.395 (29) | 0.395 (29) | 0.650 (50) | 0.680 | 0.395 (no random draws: pool = strict size) | 0.537 |
+| dfbe628d | 0.391 (20) | 0.508 (25) | 0.704 (39) | 0.745 | 0.435 (0.348 to 0.524) | 0.526 |
+| ee8b36de | 0.381 (39) | 0.381 (39) | 0.388 (44) | 0.388 | 0.381 (no random draws) | 0.383 |
+
+\* The amplitude-stable pool has 21 units and the strict size is 20, so these draws are nearly the same subset.
+
+PCA follows the same pattern. Amplitude-stable draws, 30 s / PCA: 0f77ca5d 0.741 / 0.702; 8207abc6 0.528 / 0.351;
+dfbe628d 0.435 / 0.410.
+
+**Readings by the pre-specified rules.**
+- *Amplitude instability carries the mode* (amplitude-stable subsets below the matched all-unit draws' 5th percentile
+  in at least 4 of 5 sessions): 3 of 5 (0f77ca5d, 8207abc6, aad23144). dfbe628d is within the range, and ee8b36de is
+  uninformative. Not met, so the reading is **mixed**.
+- *Rate selection removes slow dynamics* (rate-stable subsets worse, amplitude-stable not): **not supported**. All
+  rate-stable units decode elapsed time nearly as well as all units (differences -0.04 to -0.01), and amplitude-stable
+  units are the ones that lose it.
+
+**Descriptive.** The strict "stable in both" subset is essentially the amplitude-stable subset: in 3 of 5 sessions
+nearly every amplitude-stable unit is also rate-stable. Amplitude-stable units decode elapsed time worse than random
+units even when there are more of them (0f77ca5d: 35 amplitude-stable units 0.834, against 21 random units 0.872;
+dfbe628d: 25 units 0.508 against 20 random units 0.526; 8207abc6: 21 units 0.532 against 0.718).
+
+**Interpretation, with its limits.** Across A25 and its addendum, the session-time mode lives disproportionately in
+units whose spike amplitude drifts. That points towards a recording contribution (electrode drift or sorting changes
+alter both a unit's amplitude and its apparent rate), and away from a mode carried evenly by stable neurons. It is
+not decisive. A neuron's spike amplitude can change for physiological reasons, an amplitude-unstable unit can still
+carry a genuine slow signal, and the evidence is 4 informative sessions. The formal readings are "mixed", because the
+4-of-5 rule was not reached.
