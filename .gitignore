@@ -30,3 +30,6 @@ data_pool/
 
 # A23 gate per-candidate profiles (34 MB; rebuilt by 46_gate_A23.py --stage library; not read by any script)
 results_a23_gate/profiles/
+
+# the course report keeps its figures in the repository
+!course_report/figures/

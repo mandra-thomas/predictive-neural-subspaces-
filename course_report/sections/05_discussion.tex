@@ -1,0 +1,71 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The study set out to test whether long-horizon predictive subspaces of MOs activity isolate the block prior. The
+registered answer was no, and the confirmatory test on new mice was inconclusive. The rest of the work shows that this
+negative result is uninformative about the hypothesis, and why. The reasons fall into five distinct kinds of
+limitation, which are easily conflated and lead to different remedies.
+
+\paragraph{Observational identifiability.} Whether the variable of interest can be distinguished from other variables
+in principle, given the task. In the IBL task the ideal prior is, to within about 10\% of its variance, a linear
+function of recent stimuli, and the property that would mark it as a belief cannot be identified within one block
+structure. No objective, predictive or supervised, can attribute a decoded prior-like signal to a block belief rather
+than a short stimulus or choice memory in these data. Separating them needs a different design, such as the same
+animals under different block statistics, where a belief must change its effective memory length and a fixed memory
+need not.
+
+\paragraph{Objective-level recoverability.} Whether the population optimum of the chosen objective retains the
+variable. Under the ranking rule, a weak latent's eigenvalue is quadratic in its variance, and a slow, high-variance
+nuisance outranks it at every horizon; lengthening the horizon helps only if the variable is more persistent than the
+nuisance, which the prior is not. The simulations show that the rule is a reliable guide only for independent,
+orthogonally loaded latents. Real activity departs from that case, and the departures can move recovery in either
+direction by orders of magnitude, so the rule should be treated as a heuristic, as our failed attempt to use it as a
+predictor (A29) confirms.
+
+\paragraph{Finite-sample estimation.} Whether the estimate reaches the optimum. Even when the objective ranks a latent
+highly enough, its estimated eigenvector carries no information about the latent below a threshold set by the
+eigenvalue, the number of units and the number of samples. By an illustrative calculation with the simulations' post
+hoc threshold, a latent of the prior's approximate size in a session of about 50 units would be near or below it even
+if the objective ranked it first. The registered null is therefore overdetermined: capacity competition and estimation
+could each account for it, and the data isolate neither.
+
+\paragraph{Available temporal information.} Whether the representation has access to the information that defines
+the variable. An instantaneous encoder reads one 0.5\,s bin of activity. A variable that is integrated over trials may
+be better recovered from a window of past activity, as the simulation pilot suggests; the registered design did not
+allow this.
+
+\paragraph{Downstream computational usefulness.} Whether a recovered variable is the one the animal uses. Even a
+perfectly recovered prior-like direction would show only that activity tracks a function of past stimuli. The
+behavioural analyses suggest that the mice rely on short memories rather than on the ideal prior, so the
+computationally relevant variable may not be the ideal prior at all.
+
+\paragraph{Limitations.} The registered sample is 13 mice in one region, with only 5 distinct stimulus sequences, so
+the mice are not independent replicates for the prior. The dataset was analysed many times by one analyst, with each
+follow-up chosen after earlier results were known; only the registered study and A21 are protected from this, and the
+exploratory $p$-values are uncorrected. The sensitivity analysis used random loadings, and its privileged reference
+was added after a pilot. The simulations are linear-Gaussian. The registered fuller movement model was numerically
+invalid and its question, whether nonlinear movement terms explain the residual history association, remains open.
+The origin of the session-time mode is unresolved, so we do not know how much of the competing variance is neural.
+
+\paragraph{Future directions.} Several established methods address parts of the problem and could be tested on the same
+data. Past--future objectives such as canonical variate analysis and subspace identification use windows of past
+activity and would test whether added temporal information changes recovery. Behaviour-prioritised methods such as
+PSID \citep{sani2021} trade unsupervised discovery for guaranteed attention to a measured variable, and are the right
+tool when the variable is known. A stronger sensitivity analysis would plant signals along realistic loadings, such as
+the real prior's estimated loading or directions aligned with the drift, and would test sensitivity to a horizon
+\emph{difference} as well as to absolute recovery. Controls for previous-trial events and engagement states, and a
+comparison of the session-time mode across simultaneously recorded probes, would address the remaining empirical
+questions. None of these was completed for this report.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Predictive reduced-rank subspaces of mouse MOs activity change with the prediction horizon, mainly by losing
+information about the current stimulus at long horizons, and they are dominated at every horizon by a slow mode
+tracking session time. They did not show a preferential long-horizon representation of the block prior. That null
+result does not show the prior is absent: in this task the prior is weakly identifiable from short memories, it lies
+far below what any of the tested five-dimensional summaries detects in these recordings, and the simple ranking that
+motivated the design describes predictive subspaces only in an idealised case. For studies that use predictive or other
+unsupervised representations to look for cognitive variables, the practical lesson is to establish, with planted
+signals in the real data and with task-level identifiability calculations, that a variable of the hypothesised size
+could have been found before treating its absence as evidence.

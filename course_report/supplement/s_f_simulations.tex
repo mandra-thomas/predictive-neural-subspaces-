@@ -1,0 +1,49 @@
+\section{Simulation specifications and results}
+\label{app:sims}
+
+\paragraph{Model and metrics.} Every simulation uses a linear dynamical system $\bs_{t+1} = A\bs_t + \bm\eta_t$,
+$\bx_t = L\bs_t + \bm\varepsilon_t$, with one latent designated relevant and one or more nuisances. Unless stated
+otherwise $A$ is diagonal with entries $e^{-1/\tau_i}$, innovations are scaled so each latent has its stated variance,
+loadings have unit norm and the noise is white. Population covariances are exact: the latent covariance solves the
+discrete Lyapunov equation, and $C(h) = L\Sigma_s(A^h)^\top L^\top$ for $h \ge 1$. Each method returns an encoder: RRR
+and CCA at horizon $h$ as in Proposition~\ref{prop:rrr} (CCA whitened on both sides), PCA, multi-horizon sums
+$\sum_h w_h G_h$, and nuisance-aware variants. Normalised recovery is the population $R^2$ of the relevant latent from
+the encoder output divided by its $R^2$ from all of $\bx$; chance is computed for random subspaces of the same
+dimension, and ``recovered'' means normalised recovery of at least 0.5 and above the chance 95th percentile. Finite-sample
+versions evaluate the learned encoder on independent test trajectories. Four validation gates were run before any
+sweep: exact against Monte Carlo covariances, numerical eigenvalues against the rule (worst relative error
+$10^{-11}$), recovery from simulated covariances (maximum error 0.003), and chance levels. One covariance check first
+failed (4.1\% error against a 3\% limit, at a lag where the Monte Carlo standard error was itself 2.35\%) and passed with
+ten times the data; the original failure is kept in the record.
+
+\paragraph{Designs.} Table~\ref{tab:sims} summarises the simulation analyses. All were written down before they ran;
+components decided after seeing output are marked and treated as post hoc.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.9cm}p{5.4cm}p{7.0cm}@{}}
+\caption{Simulation analyses.}\label{tab:sims}\\
+\toprule
+ID & Design & Main result \\
+\midrule
+\endfirsthead
+\toprule
+ID & Design & Main result \\
+\midrule
+\endhead
+A35 & Pilot: rule against finite-sample recovery, orthogonal loadings, 20{,}000 steps & Rule predicts recovery away from the boundary; errors near it trace to overlapping loadings and finite samples \\
+A36 & Exact boundary on a factorial grid: relevant time constant 2--320 steps; horizon 1--128; rank 1, 2, 4; one or three nuisances; noise 0.25--4; $p$ = 20 or 100; three ridge levels; loading cosine 0 or 0.5; RRR, CCA, PCA & Rule exact for orthogonal loadings in every cell; with overlap the exact boundary is lower in 83--88\% of cells (median 0.087, maximum 1.13 $\log_{10}$ units for RRR, 1.71 for CCA); recovery becomes gradual. CCA recovers fewer cells than RRR \\
+A37 & Finite samples: $p = 60$, one nuisance (time constant 500, variance 2), relevant time constant 20, horizon 4; four designated cases; $N$ from 250 to 200{,}000 in 1 to 64 trajectories & Case 1 (population recovers at rank 2, variance ratio 0.01): estimation fails throughout (median 0.075 at 200{,}000). Cases 2--4 behave as expected. Removing each short trajectory's mean absorbs the slow nuisance and changes the estimand. Crossing near $N \approx 2p/\lambda_z$ (post hoc) \\
+A38 & Multi-horizon objectives at matched rank against the best single horizon; population and finite samples & Never better (0 of 1{,}600 population and 0 of 144 finite-sample conditions); worse in 152--213. A weighted-sum advantage exists but is rare (84 of 181{,}170 configurations in a search widened post hoc; margins at most 18\%) \\
+A39 & Nineteen departures from the base model: correlated and coupled latents, nonstationarity, drifting loadings & Independent orthogonal latents obey the rule even when nonstationary (windowed moments). New phenomena: high normalised recovery at negligible absolute $R^2$; non-monotone recovery; inherited predictability; recovery through a downstream observable (rule pessimistic by more than 2 units); a rotating nuisance loading occupies two dimensions (rule optimistic by up to 2.3 units) \\
+A40 & Nuisance-aware and alternative objectives: partial whitening, PCA first, innovations, differencing, residualising on a nuisance proxy, supervision & No unsupervised variant helps in a way that survives finite samples (differencing lowers the population boundary by 2.8 units but fails at 20{,}000 samples). Proxy residualising helps in proportion to proxy quality; a proxy containing the latent leaks it. Labels help only when their weight is comparable to the nuisance eigenvalue \\
+A41 & Part 1: recordings' nuisance structure; part 2: planting (Supplement~\ref{app:sensitivity}) & Slow share 20--51\%; slow mode spectral slope about $-0.8$ (long memory); prior median 0.19\% \\
+A42 & Pilot: small networks predicting activity 4 steps ahead, linear-Gaussian or square-root Poisson data, rank 1 or 2, 3 initialisations & No network recovered the weak latent; a linear-encoder network matched RRR's loss within 0.03\% without it. A linear five-step history model recovered it (post hoc reading) \\
+A43 & Pooling across 2--10 environments with their own nuisances; loading misalignment 0--60$^\circ$ & Pooling lowers the boundary (by 0.81 $\log_{10}$ units at 10 environments with a shared readout); holds at 30$^\circ$; at 60$^\circ$ encoders fail on held-out environments \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Scope.} The phenomena in Table~\ref{tab:sims} follow from the covariance structure and are consistent with
+established results on reduced-rank regression, subspace identification, whitening, differencing and supervised
+dimensionality reduction. Their value here is as a map for interpreting the empirical null, not as new theory.

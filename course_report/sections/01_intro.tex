@@ -1,0 +1,53 @@
+\section{Introduction}
+\label{sec:intro}
+
+Many methods for finding structure in neural population activity are, at bottom, prediction problems. Reduced-rank
+regression finds the few directions of activity that best predict activity elsewhere or later
+\citep{izenman1975,semedo2019}; subspace system identification recovers latent states from the covariance between
+past and future \citep{akaike1975,larimore1990,vanoverschee1996}; slow feature analysis and the past--future
+information bottleneck keep the components of a signal that carry information about its future
+\citep{wiskott2002,bialek2001,creutzig2009}; and contrastive predictive coding learns representations by predicting
+future observations \citep{vandenoord2018}. A natural hypothesis follows. If the prediction horizon is varied, the
+directions that remain predictable should change: short horizons should favour fast sensory and motor signals, and
+long horizons should favour slowly varying internal variables. A long-horizon predictive subspace would then be an
+unsupervised probe for cognitive variables that unfold over many seconds, such as a belief about which context is in
+force.
+
+The hypothesis rests on an assumption that is easy to overlook. A predictive objective is indifferent to why a
+direction is predictable. It ranks directions by how much future variance they explain, so a slow, high-variance
+signal of no computational interest, such as electrode drift, arousal or a session-long trend in excitability,
+competes for the same few dimensions as the variable of interest and can win. That predictability and relevance
+differ is well established: it is why subspace identification algorithms differ in their weightings, why
+high-variance principal components can discard the direction relevant to a response \citep{jolliffe1982}, and why
+preferential subspace identification uses behaviour to prioritise the latent states it extracts \citep{sani2021}.
+What is less clear in practice is how much this matters for a concrete neuroscience question, and what can be
+concluded when a predictive representation fails to show the variable a theory says should be there.
+
+The International Brain Laboratory (IBL) decision task \citep{ibl2021task} offers a setting in which this question
+can be asked of real data with a well-defined target. Mice report the side of a visual grating, and the probability
+that the grating appears on the left alternates between 0.2 and 0.8 in uncued blocks lasting tens of trials. The
+Bayes-optimal observer's estimate of the current block, the \emph{block prior}, is a slowly varying latent variable
+computed from the task alone, and a prior-like signal has been decoded from many brain regions \citep{findling2025}.
+If long-horizon prediction isolates slow cognitive variables, this is the variable it should find.
+
+We report a study that began as a test of that hypothesis and became an investigation of why the test could not
+answer it. The original study was pre-registered: in mouse secondary motor cortex (MOs), it compared predictive
+subspaces fitted at horizons of 0.5 to 30\,s on their geometry (P1), their block-prior content (P2) and their
+current-stimulus content (P3). Two of the three predictions held, and the central one failed. A redesigned
+confirmatory test on 74 further mice was inconclusive for the prior. The methodological account developed in the rest
+of this paper was not the original hypothesis. It emerged from a series of follow-up analyses that asked whether the
+failure was informative, and we label each by its status: registered, confirmatory, pre-specified but exploratory, or
+post hoc.
+
+The work supports five contributions, none of which is the general observation that predictive relevance differs
+from behavioural relevance. First, it reports the registered and confirmatory outcomes as they stand, including the
+inconclusive test of the main hypothesis. Second, it shows that the decoded block prior in this task is weakly
+identifiable: most of its variance is a short memory of recent stimuli, and a history signal in pre-stimulus activity
+is an association relative to null histories rather than an improvement in held-out prediction. Third, by planting
+prior-like signals of known size into the recordings and rerunning the registered pipeline, it measures the test's
+absolute sensitivity, and finds the real prior far below it for every subspace tested, so the sensitivity problem is
+not specific to temporal prediction. Fourth, it uses the exact population solution of predictive reduced-rank
+regression, together with simulations, to separate where a simple per-latent ranking describes which latents a
+predictive subspace retains from where it fails, including a failed attempt to turn that ranking into a quantitative
+predictor for the recordings. Fifth, it draws the practical conclusion that a null result from a predictive
+representation should be accompanied by evidence of recovery sensitivity and identifiability.

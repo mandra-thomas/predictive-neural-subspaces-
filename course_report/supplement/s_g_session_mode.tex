@@ -1,0 +1,36 @@
+\section{The session-time mode}
+\label{app:sessionmode}
+
+The leading direction of the 30\,s subspace correlates with elapsed time at a median of 0.96 across sessions. Earlier
+pilots showed that it survives refitting on units with stable firing rates and on multi-unit activity without spike
+sorting, that no recorded covariate (probe motion, pupil, engagement) explains it, and that it is shared with
+neighbouring regions in raw but not detrended activity. A pre-specified analysis (A25) found that units whose spike
+amplitude shrinks over the session carry it disproportionately, which suggested a recording contribution; its readings
+were ``mixed''.
+
+Three later analyses changed this picture (Figure~\ref{fig:mode}). In 14 sessions with 5 to 10 minutes of post-task
+spontaneous activity (A32), the mode did not continue: its slope was positive in only 3 of 14 sessions (median $-0.003$
+SD per minute, against $+0.045$ over the task), and the units' slopes at rest did not resemble their task slopes. A
+post hoc follow-up (A44), designed after A32's result, found that the mode had already decelerated before the task
+ended: a two-piece fit placed its breakpoint a median of 6.75\,min before the end of the task and within 2\,min of it in
+none of the 14 sessions, and the real end of the task was not special relative to pseudo-boundaries placed at random
+task times. Regressed jointly on elapsed time and trial number, the time term was positive in 14 of 14 sessions
+($p = 6\times10^{-5}$) and the trial term in 8 of 14 ($p = 0.40$). Motion energy did not track the mode. In the
+original (pre-2024) spike sorting (A33), the mode reproduced (median correlation 0.976 between sortings, at least 0.9 in
+14 of 15 sessions), but the amplitude finding did not: the amplitude-stable subset decoded elapsed time worse than
+random subsets in only 3 of 5 informative sessions ($p = 0.5$), reversing in the largest session.
+
+The mode is therefore robust to sorting, follows elapsed time rather than task events, decelerates within the task and
+is not concentrated in amplitude-drifting units by a test that holds across sortings. These properties fit a recording
+that settles over time and a slow neural process equally well. A drift-corrected re-sort from raw data, units tracked
+across days, or a comparison across simultaneously recorded probes would discriminate between them.
+
+\begin{figure}[h]
+  \centering
+  \maybefig{figS1_session_mode.pdf}{width=\linewidth}{2.0in}
+  \caption{\textbf{The session-time mode} (exploratory). \textbf{a}, The mode's time course with a two-piece fit,
+  showing the breakpoint before the end of the task (A44). \textbf{b}, Correlation of the mode between the 2024 and
+  original spike sortings across sessions (A33). \textbf{c}, The mode's slope during post-task spontaneous activity
+  against its slope during the task (A32).}
+  \label{fig:mode}
+\end{figure}

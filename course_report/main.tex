@@ -1,0 +1,85 @@
+\documentclass{article}
+
+% NeurIPS 2026 style in preprint mode. This is a course project report, not a NeurIPS submission; the footer is
+% overridden below.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+
+\hypersetup{pdfauthor={Gunnar Andra-Thomas},
+  pdftitle={Prediction Horizons and the Limits of Recovering a Weak Cognitive Variable from Neural Population Activity},
+  colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\makeatletter
+\renewcommand{\@noticestring}{CSE 8803 (Fall 2026), final project report}
+\makeatother
+
+\graphicspath{{figures/}}
+% Include a figure, or a framed notice if the file is missing (lets the source compile before figures exist).
+\newcommand{\maybefig}[3]{%
+  \IfFileExists{figures/#1}{\includegraphics[#2]{#1}}{%
+    \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\small Figure file \texttt{\detokenize{#1}} not available.}}}}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\holm}{p_{\mathrm{Holm}}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bs}{\boldsymbol{s}}
+\newcommand{\bl}{\boldsymbol{\ell}}
+\newcommand{\Cl}{C_\lambda}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+
+\title{Prediction Horizons and the Limits of Recovering a Weak Cognitive Variable from Neural Population Activity}
+
+\author{%
+  Gunnar Andra-Thomas\\
+  Georgia Institute of Technology
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_methods}
+\input{sections/04_results}
+\input{sections/05_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\begin{center}
+  {\Large\bfseries Supplementary material}
+\end{center}
+\input{supplement/s_a_map}
+\input{supplement/s_b_derivations}
+\input{supplement/s_c_registered}
+\input{supplement/s_d_history}
+\input{supplement/s_e_sensitivity}
+\input{supplement/s_f_simulations}
+\input{supplement/s_g_session_mode}
+\input{supplement/s_h_record}
+
+\end{document}

@@ -1,0 +1,54 @@
+\section{Registered study and confirmatory replication: further details}
+\label{app:registered}
+
+\paragraph{Preprocessing.} Units were z-scored with a floor of 0.218 on the standard deviation, the standard deviation
+of the square-root count of a Poisson unit at the 0.1\,Hz inclusion rate. The registered floor of $10^{-3}$ was a bug
+(deviation D10): a unit silent in a training fold but active in its test fold could dominate held-out variance. The fix
+changed the chosen penalty in 2 of 16 sessions at rank 5 and moved some sensitivity-analysis $p$-values; no primary
+reading changed, and P2 remained far from significance in every variant. The ridge penalty was chosen from 13
+log-spaced values by five contiguous folds separated by 10-bin embargoes, maximising the held-out rank-$d$ $R^2$ averaged
+over horizons so that the penalty could not differ between horizons; it was 0.1 in 9 of 16 sessions.
+
+\paragraph{P1 in detail.} Mean principal angles between subspaces fitted on session halves were $58.9^\circ$ within the
+0.5\,s horizon, $68.0^\circ$ within 30\,s and $71.6^\circ$ across horizons, against $67.9^\circ$ for covariance-matched
+random subspaces. P1 used an intersection--union test: the cross-horizon angle had to exceed both floors.
+
+\paragraph{Power of P2.} Resampling the recorded spread of mouse-level P2 values and adding a true rise, a one-sided
+Wilcoxon test first reached 80\% power at a rise of 0.19 when the values were centred at their mean (a centring under
+which the test rejects 16\% of the time with no rise), and had 69\% power at 0.20 when centred at their median. Both
+exceed the full population's own corrected prior score (median 0.108).
+
+\paragraph{Horizons beyond 30\,s.} Post hoc, horizons of 60\,s, 2\,min and 4\,min were fitted on raw data and on two
+detrended copies (quadratic and cosine detrending removing periods of 20\,min or more). A rule written in advance would
+have read ``band selection'' if the 60\,s subspace beat both the 0.5\,s subspace and PCA on the prior; all six tests
+failed. In the cosine-detrended copy, prior content was flat at 0.03 to 0.05 from 0.5\,s to 4\,min, close to PCA,
+including at horizons where the prior itself is unpredictable, which suggests the small prior signal was incidental
+rather than selected; in the quadratic copy it was near or below zero throughout.
+
+\paragraph{A21: the confirmatory run and the post hoc rerun.} A21 was specified before any outcome, on the pool. Its
+gate simulated 384 sessions copying each recorded session's task, unit count and firing rates, with Poisson activity
+generated from a log-rate model with calibrated prior, stimulus memory, low-rank drift, task-event responses and
+shared noise. The gate required each decoder's false-positive rate for a rising prior to stay below a fixed limit in
+every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99 and 0.89 for the four decoders, all in the
+six-trial stimulus-memory condition), so by the pre-set rule the decoder with the lowest worst case was used and H1 and
+H3 were capped at ``inconclusive''. Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
+decoder bugs were found and fixed and the whole analysis was rerun. The rerun changed the gate's false-positive rates
+and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result.
+
+\begin{table}[h]
+  \caption{A21 on the pool (74 mice, 12 stimulus sequences; slopes of corrected scores per doubling of the horizon;
+  Holm-corrected over three hypotheses; in brackets, mice with the predicted sign). The rerun is post hoc. Its H1 sign depends on the decoder: with the fixed
+  version of the originally selected decoder the H1 slope is $-0.0004$ (34 of 74).}
+  \label{tab:a21}
+  \centering\footnotesize
+  \begin{tabular}{p{4.6cm}cccc}
+    \toprule
+    & \multicolumn{2}{c}{Confirmatory run} & \multicolumn{2}{c}{Post hoc rerun} \\
+    Hypothesis & median slope (mice) & $\holm$ & median slope (mice) & $\holm$ \\
+    \midrule
+    H1: prior rises (persistence-ranked objective) & $+0.0002$ (38/74) & 0.91 (capped) & $-0.0037$ (24/74) & 1.0 \\
+    H2: current side falls & $-0.0005$ (52/74) & 0.002 & $-0.0006$ (55/74) & 0.0008 \\
+    H3: prior slope larger than under RRR & $-0.0001$ (36/74) & 0.91 (capped) & $-0.0019$ (30/74) & 1.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

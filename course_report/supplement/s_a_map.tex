@@ -1,0 +1,53 @@
+\section{Analyses reported, their status and their identifiers}
+\label{app:map}
+
+The project record numbers analyses chronologically (P1--P3 for the registered predictions, A1--A44 for amendments and
+follow-ups). The record itself (\texttt{AMENDMENTS.md} and \texttt{METHODS\_STUDY.md} in the repository) contains every
+specification, gate, result note and correction, timestamped by commit; the comprehensive technical report on branch
+\texttt{manuscript-rewrite} discusses each in full. Table~\ref{tab:map} lists those that this report uses. Statuses:
+\emph{Registered}, fixed before the data were analysed; \emph{Confirmatory}, fixed before any outcome on data no earlier
+analysis had touched; \emph{Pre-specified}, written down before its own outcome but run on data already analysed
+(exploratory); \emph{Post hoc}, designed after related or its own results were known. A dagger marks pre-specified
+analyses with a component decided after some of their own output had been seen; that component is reported as post hoc
+in the text.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{1.3cm}p{4.5cm}p{1.6cm}p{4.5cm}p{0.9cm}@{}}
+\caption{Analyses used in this report.}\label{tab:map}\\
+\toprule
+ID & Question & Status & Outcome & Where \\
+\midrule
+\endfirsthead
+\toprule
+ID & Question & Status & Outcome & Where \\
+\midrule
+\endhead
+P1 & Do 0.5\,s and 30\,s subspaces differ beyond split-half variability? & Registered & Passed ($\holm = 0.0026$); mostly a reproducibility difference & \S\ref{sec:res-horizons} \\
+P2 & Does prior content rise from 0.5 to 30\,s? & Registered & Failed ($\holm = 0.89$); low power & \S\ref{sec:res-prior} \\
+P3 & Does current-side content fall? & Registered & Passed ($\holm = 0.0061$); fails at rank 3 & \S\ref{sec:res-horizons} \\
+A1 & Is the prior decodable from the full population (gate)? & Registered & Passed (median 0.064; Fisher $p = 1.2\times10^{-5}$) & \S\ref{sec:res-prior} \\
+A11 & Same tests on trial-locked residuals & Registered & Same readings & Tab.~\ref{tab:primary} \\
+D10 & Bug fix: z-score floor & Bug fix & No primary reading changed & \ref{app:registered} \\
+A12--A16 & Pilots on the session-time mode; detrended refits & Pilot / post hoc & Mode survives stable and multi-unit activity; P2 null persists after detrending & \ref{app:sessionmode} \\
+A17 & Prior timescales and variance shares; horizons to 4\,min & Post hoc & Prior memory about 1\,min; 0.2\% of variance; no horizon selects the prior & \S\ref{sec:res-prior} \\
+A18, A20 & Calibrated simulation of prior, drift and stimulus memory; P2 power & Post hoc & Drift removes a recorded-size prior; memory mimics prior; 80\% power only at about 0.19 & \S\ref{sec:res-prior}, \ref{sec:res-ident} \\
+A21 & Redesigned horizon test, 74 new mice & Confirmatory & H2 supported; H1, H3 inconclusive (gate cap) & \S\ref{sec:res-horizons}, \ref{sec:res-prior} \\
+A22 & Which history variables does pre-stimulus activity carry? & Pre-specified$^\dagger$ & Memories decodable; belief-versus-memory tests powerless & \S\ref{sec:res-ident} \\
+A23 & Joint latent model of choices and activity ($J_0$) & Pre-specified & Null-relative association; no raw held-out gain in most pairs & \S\ref{sec:res-ident} \\
+A24 & Swap null; wheel and reaction-time control & Pre-specified$^\dagger$ & Not mouse-specific; survives wheel/RT & \S\ref{sec:res-ident} \\
+A25, A33 & Session-time mode in amplitude-stable units; in the original sorting & Pre-specified & Mode reproduces across sortings; amplitude finding does not & \S\ref{sec:res-mode} \\
+A26 & Video movement and arousal adjustment & Pre-specified & Association survives at about half size & \S\ref{sec:res-ident} \\
+A27, A34 & Can a slow behavioural state produce $J_0$? & Pre-specified & Not at the analysis's detrend; realistic strengths untested & \S\ref{sec:res-ident} \\
+A28 & Drift-removal sweep & Pre-specified & Cannot distinguish & \ref{app:history} \\
+A29 & Does the ranking rule predict recovery (stage 1) and entry rank (stage 2)? & Pre-specified$^\dagger$ & Inconclusive; neither margin predicts entry & \S\ref{sec:res-sens} \\
+A30 & Fuller movement model (pose, lags, squares) & Pre-specified$^\dagger$ & Registered version numerically invalid; post hoc no-squares version adds nothing & \S\ref{sec:res-ident} \\
+A31 & Many-donor swap null & Pre-specified$^\dagger$ & Not detected ($p = 0.51$); post hoc lean in 8 sequences & \S\ref{sec:res-ident} \\
+A32, A44 & Session-time mode after the task; breakpoint and time versus trials & Pre-specified; A44 post hoc & Stops after the task, but had decelerated before it; follows time & \S\ref{sec:res-mode} \\
+A35--A40 & Simulations: rule versus exact optimum; finite samples; multi-horizon; departures; alternative objectives & Pre-specified$^\dagger$ & See \S\ref{sec:res-sim} and Supplement~\ref{app:sims} & \S\ref{sec:res-sim} \\
+A41 & Planting prior-like latents into the recordings & Pre-specified$^\dagger$ & Real prior about 8 times below majority detection; not specific to horizon & \S\ref{sec:res-sens} \\
+A42 & Nonlinear predictive models (pilot) & Pre-specified$^\dagger$ & Networks lose the weak latent; history window recovers it (post hoc) & \S\ref{sec:res-sim} \\
+A43 & Pooling across environments & Pre-specified$^\dagger$ & Pooling helps with aligned loadings; fails at 60$^\circ$ misalignment & \ref{app:sims} \\
+\bottomrule
+\end{longtable}
+}

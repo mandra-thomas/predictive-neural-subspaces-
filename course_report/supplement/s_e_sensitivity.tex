@@ -1,0 +1,43 @@
+\section{Sensitivity and capacity analyses: further details}
+\label{app:sensitivity}
+
+\paragraph{Variance shares.} Periods of 20\,min and longer explain 22.6\% of the variance of z-scored activity and
+trial-locked responses 8.6\%, while the prior, after pseudo-session correction, explains 0.20\% of pre-stimulus window
+activity (session medians). These shares are measured differently (the slow share in-sample on all bins and not
+null-corrected; the prior's pseudo-corrected, on pre-stimulus windows), so they show an order of magnitude rather than
+a ratio within one budget.
+
+\paragraph{Planting (A41).} The planted variable was the block prior of a pseudo-session, added to each registered
+session's square-root counts along a random unit-norm loading at planted shares of 0.05\% to 10\% of activity variance,
+three plants per share and session. The registered pipeline, including the penalty selection and the decoder, was
+rerun unchanged, and the planted variable was decoded against unplanted pseudo-priors. The consistency rule was fixed
+before the run: the P2 null is ``quantitatively consistent'' with the planting if the real prior's share lies below the
+smallest planted share that the 30\,s subspace recovers in at least half of the sessions. The real prior's share was
+measured with the same variance function (median 0.19\%; 0.21\% in an earlier calculation). By that rule the reading
+is ``consistent''. Some detection begins below the majority point: 6 of 16 sessions at 0.5\%, and the 50\% crossing
+interpolates to about 0.66\%, roughly 3.5 times the prior's share on the planted axis. The 30\,s subspace's median
+corrected score at 1\% was higher than the 0.5\,s subspace's and PCA's (0.46 against 0.26 and 0.15), but its detection
+rate was not, and its angle to the planted loading plateaued near $35^\circ$ at large shares, where PCA reached
+$8^\circ$. During the run, after interim results up to the 1\% share had been seen, fitting was switched to a faster
+code path for the remaining cells (134 of 432); it was verified bitwise identical to the registered fit on one session
+and recorded as an amendment.
+
+Three qualifications limit what this shows. The plants were independent of real stimuli, choices and movements,
+whereas a real prior signal would be entangled with previous-trial responses. The loadings were random and dense; the
+simulations show that loading geometry can move recovery either way, so the direction of this bias is unknown. And no
+full-population decode of the plant was run, so the analysis does not show that a realistic full-population decoder
+would detect a prior-sized latent; the planted-direction reference shows only that the decoder can, given the
+direction.
+
+\paragraph{Variance budget (A29).} Stage 1 used existing fits (16 sessions, four horizons, ranks 3, 5 and 10; 176
+cells): the Spearman correlation between the margin and the decoded prior score was 0.12 (95\% session-bootstrap
+interval $-0.21$ to 0.46), inconclusive. In 6 of 16 sessions the pseudo-corrected prior variance was zero or negative
+and the margin was set by a numerical floor. Stage 2 refitted the 30\,s subspace at ranks 1 to 20 in every session (320
+fits) and decoded the prior and a four-trial stimulus memory, which has more variance. ``Entry'' was the first rank at
+which the score exceeded the pseudo-session 95th percentile at three consecutive ranks. For the stimulus memory the
+correlation was 0.33 ($-0.13$ to 0.76), also inconclusive; it entered in 5 of 16 sessions, and the registered margin
+predicted 5 entries that did not occur. The decodability-corrected margin overstated less (positive-margin cells fell
+from 131 to 51 for the prior) and formally met the rule for ``predicts'' for the prior (Spearman 0.35, 0.05 to 0.77),
+but all its agreements within three ranks were sessions in which neither rank was observed, so this reading is an
+artefact of censoring. The null false-positive rate of the entry criterion was not computed, so 2 entries in 16
+sessions may be near chance.

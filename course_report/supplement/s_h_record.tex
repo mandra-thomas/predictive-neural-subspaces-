@@ -1,0 +1,34 @@
+\section{Amendments, invalidated analyses and reproducibility}
+\label{app:record}
+
+\paragraph{Amendments and invalidated analyses that bear on the main text.} The project record keeps every
+specification unchanged and adds dated corrections rather than editing earlier entries. The following affect claims
+in this report.
+(i) The registered fuller movement model (A30) is numerically invalid and is not interpreted; its no-squares version
+is post hoc (Supplement~\ref{app:history}).
+(ii) A21's decoders had two bugs, found after the confirmatory run; the rerun is post hoc and the confirmatory run is
+reported as the result (Supplement~\ref{app:registered}).
+(iii) The registered z-score floor was a bug (D10); its fix changed no primary reading.
+(iv) A29's pre-specified margin omitted the decodability factor; the corrected margin is post hoc
+(Supplement~\ref{app:derivations}).
+(v) In A41, the planted-direction reference was added after a pilot and has a 10.4\% null false-positive rate, and a
+faster, verified-identical fitting path was adopted after interim results (Supplement~\ref{app:sensitivity}).
+(vi) In the simulations, the finite-sample crossing regularity was found post hoc and its constant spans about 1 to
+3.3 across settings; one analysis compared its pooling gains with an expectation that does not hold at its parameters,
+and that comparison is withdrawn while the measured gains stand; and an apparent lower limit on recovery in the main
+grid is a property of the grid, not a general floor.
+(vii) A search in the multi-horizon analysis was widened after a narrower search found nothing.
+
+\paragraph{Data and code.} All data are public IBL Brain-Wide Map recordings \citep{ibl2025bwm}, accessed through the
+IBL data interface. The code, the full project record (\texttt{AMENDMENTS.md}, \texttt{METHODS\_STUDY.md},
+\texttt{CLAIMS.md}), every result file used here, the comprehensive technical report and the scripts that build this
+report's figures from saved results are in the project repository (branch \texttt{redesign-a21}; the comprehensive
+report is on branch \texttt{manuscript-rewrite}). Analyses were run locally and on the Georgia Tech PACE ICE cluster.
+Every number in this report is taken from a saved result file, listed in \texttt{course\_report/figures/MANIFEST.md}
+and in the claims register (\texttt{CLAIMS.md}).
+
+\paragraph{Use of AI tools.} An AI coding agent (Claude Code, Anthropic) was used extensively in this project, under the
+author's direction: to implement the analysis code and tests, run the analyses, search the literature, maintain the
+project record, draft figures and text, and review code, analyses and drafts. Those reviews were performed by separate
+instances of the same model; they caught errors but are not independent human review. The author is responsible for
+the content of this report.
