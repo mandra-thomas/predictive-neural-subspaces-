@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 | Section 5.1 |
 | A30 (pending), A31 | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (A36 to A41 and A43 done; A42 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
+| A36 to A43 (all done) | Section 6.4 (A41 also Section 5.1), Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -109,7 +109,7 @@ Interpretation:
   single horizon with one nuisance; pooling is coherent averaging).
 - A40 and A39 rest on one base configuration each (k = 1 or 2, p = 60, unit noise); generality across configurations is
   not established.
-- That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; A42 is a pilot.
+- That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; the A42 pilot (one untuned recipe, one data seed) found networks lost a weak latent that RRR recovered, which cannot be generalised.
 - That the session-time mode is a recording artifact, or neural: unresolved (A25 leans recording; A32 and A44 fit both;
   A33 pending).
 - That the J0 association reflects the animal's own history: not established (fails the pre-specified swap null in A24 and, with many donors, in A31;
@@ -125,7 +125,7 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | (A31 incorporated about 07:05) | 5.2, Appendix D |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A42 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (methods study complete; A42 incorporated about 07:45) | 6.4, 7, 8 |
 | (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25; A43 about 07:30) | 5.1, 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
@@ -190,7 +190,7 @@ As a neuroscience paper, the most defensible contribution is cautionary and meth
 how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
 
 **(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
-Potentially the stronger paper, but not yet established: its core content (A36 to A43) is mostly in (A36 to A41 and A43; A42 pending)
+Potentially the stronger paper, but not yet established: its core content (A36 to A43) is now in (A36 to A43)
 , and much of the linear theory is classical. It would become viable if the simulation study yields
 non-obvious, robust findings beyond the eigenvalue rule, and if positioning against PSID/DPAD, SFA/DCA and the RL
 distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge (A41 is now done and supports the capacity account on real data).
@@ -206,7 +206,7 @@ N = 20,000 (A40); and overlapping loadings making recovery easier than the rule 
 consequences of known theory (partial covariance, prewhitening, spiked-model detection, high-pass filtering), so their
 value would be as a systematic, quantitative map for neuroscientists rather than as new theory. This makes (ii) more
 plausible than it was at 04:20 (and A41 now supplies the bridge to real data), but the generality across
-configurations and the nonlinear pilot (A42) are still missing, and the literature check (especially subspace identification, spiked models for
+configurations is untested (the nonlinear pilot A42 found no benefit of expressivity with one untuned recipe), and the literature check (especially subspace identification, spiked models for
 cross-covariance/CCA, and the PSID/DPAD line) has not been done.
 
 **(iii) Two manuscripts, if the methodological work becomes an independent contribution.** Reasonable only if (ii)
@@ -222,7 +222,7 @@ new positive neuroscience finding. A31 has now reported "not detected" for a mou
 A33 (if the mode does not reproduce in the original sorting, that points to the recording). It would not make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
 likely outcome.
 
-**Overall:** today, (i) is the honest fit; (ii)/(iii) have become more plausible with A36 to A41 and A43 (summarised above) but depend on generality across configurations, on A42, and on a literature check
+**Overall:** today, (i) is the honest fit; (ii)/(iii) have become more plausible with A36 to A41 and A43 (summarised above) but depend on generality across configurations (each part used one or a few base configurations) and on a literature check
 of the PSID/DPAD and SFA/DCA lines; (iv) is unlikely given what is pending.
 
 ## (h) Problems and doubts found in the underlying analyses and records

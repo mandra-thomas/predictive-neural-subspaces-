@@ -2,8 +2,8 @@
 \section{Controlled investigation of predictive latent recovery}
 \label{sec:simulation}
 
-\noindent\textsc{[Provisional: most results of this section are pending; the structure below was fixed before they
-were seen and will be filled as result notes appear.]}
+\noindent\textsc{[Provisional: all parts of the study had result notes by 07:45 on 6 December and are summarised here as
+reported; each rests on one or a few base configurations, and the section has not yet been condensed.]}
 
 The empirical sections show that, in one dataset, a variance-ranked predictive objective did not isolate a weak task
 variable, and Section~\ref{sec:framework} explains why it would not under an idealised model. Whether this is a
@@ -93,7 +93,7 @@ latent of its persistence against a nuisance of the slow mode's.
 \label{sec:full-study}
 
 The full study asks each question of Section~\ref{sec:framework} in turn. Its parts, and what would count as an answer,
-were specified before any of them ran; results are pending unless stated.
+were specified before any of them ran (supplementary searches and regularities found afterwards are labelled post hoc).
 
 \paragraph{Population phase diagrams (A36).} Where, across variance ratio, persistence, horizon, rank, noise, dimension,
 number of nuisances and ridge, does each objective's exact population optimum recover the relevant latent, and where
@@ -355,4 +355,16 @@ matrices, a known consequence, quantified here. For the recordings, neurons are 
 cross-session pooling would need an alignment step, and the 60-degree case shows what misalignment costs even when the
 latent is truly shared. Ten draws per configuration and a grid resolution of 0.21 $\log_{10}$ units limit precision.
 
-\pending{A42 (nonlinear pilot). No result note at the time of writing.}
+\emph{Result (A42; pilot; $p = 30$, $T = 20{,}000$, variance ratio 0.05, linear-Gaussian and square-root-Poisson data,
+bottleneck $k = 1$ or 2, four network types and three initialisations, one fixed training recipe without regularisation
+or early stopping).} By the pre-specified reading, expressivity did not help: no network recovered the relevant latent
+in any cell or seed. In the only single-time condition in which RRR recovered it (linear data, $k = 2$, normalised
+recovery 0.68), every network failed in all three seeds (at most 0.25), and a nonlinear probe did not rescue it. No
+network was flagged by the optimisation check, since all reached a training loss at or below RRR's, but every
+MLP-encoder network predicted the test data worse than RRR: the networks fitted noise in the training set. The most
+informative observation is that a network with a linear encoder and a nonlinear head matched RRR's training loss to
+within 0.03\% yet contained the relevant latent's direction in at most 1 of 3 seeds: when a latent's contribution to
+the loss is tiny, a solution at essentially optimal loss need not contain it, so matching the objective value does not
+imply matching the representation. In a secondary comparison added after the pilot, a linear predictor on five lags of history recovered the latent (relative recovery
+above 1, because history adds information), whereas the history MLP stayed at chance. These results concern one
+untuned recipe on one data seed, not nonlinear predictive learning in general.
