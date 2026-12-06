@@ -1,0 +1,184 @@
+{
+ "attrib_summary": [
+  {
+   "family": "both",
+   "method": "cca",
+   "n": 108,
+   "n_disagree": 18,
+   "median_diff": -0.5230468750000004,
+   "min_diff": -1.3082031250000001,
+   "max_diff": -0.33056640625,
+   "n_nonmonotone": 19,
+   "n_orth_restores": 8,
+   "n_decor_restores": 0,
+   "median_abs_minus_exact": -0.6113281249999998
+  },
+  {
+   "family": "both",
+   "method": "rrr",
+   "n": 108,
+   "n_disagree": 37,
+   "median_diff": -0.2518554687499997,
+   "min_diff": -0.7027343749999998,
+   "max_diff": -0.09833984375000027,
+   "n_nonmonotone": 44,
+   "n_orth_restores": 21,
+   "n_decor_restores": 17,
+   "median_abs_minus_exact": -0.8837890625000001
+  },
+  {
+   "family": "correlated",
+   "method": "cca",
+   "n": 324,
+   "n_disagree": 46,
+   "median_diff": -0.06992187500000034,
+   "min_diff": -0.65693359375,
+   "max_diff": -0.005078124999999989,
+   "n_nonmonotone": 132,
+   "n_orth_restores": 0,
+   "n_decor_restores": 46,
+   "median_abs_minus_exact": -0.21601562499999993
+  },
+  {
+   "family": "correlated",
+   "method": "rrr",
+   "n": 324,
+   "n_disagree": 52,
+   "median_diff": -0.05078125000000003,
+   "min_diff": -0.46787109374999986,
+   "max_diff": -0.003417968749999778,
+   "n_nonmonotone": 212,
+   "n_orth_restores": 0,
+   "n_decor_restores": 52,
+   "median_abs_minus_exact": -0.18325195312499942
+  },
+  {
+   "family": "overlap",
+   "method": "cca",
+   "n": 324,
+   "n_disagree": 104,
+   "median_diff": -0.19794921874999977,
+   "min_diff": -1.3648437500000004,
+   "max_diff": -0.00888671875000005,
+   "n_nonmonotone": 0,
+   "n_orth_restores": 104,
+   "n_decor_restores": 0,
+   "median_abs_minus_exact": -0.2670898437499998
+  },
+  {
+   "family": "overlap",
+   "method": "rrr",
+   "n": 324,
+   "n_disagree": 108,
+   "median_diff": -0.09555664062499966,
+   "min_diff": -1.11396484375,
+   "max_diff": -0.004492187500000133,
+   "n_nonmonotone": 0,
+   "n_orth_restores": 108,
+   "n_decor_restores": 0,
+   "median_abs_minus_exact": -0.2796386718749998
+  }
+ ],
+ "labels": [
+  {
+   "family": "both",
+   "method": "cca",
+   "agree": 2980,
+   "heuristic_pessimistic": 246,
+   "inherited_via_nuisance": 1938,
+   "metric_artefact": 1424
+  },
+  {
+   "family": "both",
+   "method": "rrr",
+   "agree": 3006,
+   "heuristic_pessimistic": 284,
+   "inherited_via_nuisance": 1874,
+   "metric_artefact": 1424
+  },
+  {
+   "family": "correlated",
+   "method": "cca",
+   "agree": 11870,
+   "heuristic_pessimistic": 638,
+   "inherited_via_nuisance": 2940,
+   "metric_artefact": 4316
+  },
+  {
+   "family": "correlated",
+   "method": "rrr",
+   "agree": 11892,
+   "heuristic_pessimistic": 616,
+   "inherited_via_nuisance": 2940,
+   "metric_artefact": 4316
+  },
+  {
+   "family": "overlap",
+   "method": "cca",
+   "agree": 18969,
+   "heuristic_pessimistic": 277,
+   "inherited_via_nuisance": 426,
+   "metric_artefact": 92
+  },
+  {
+   "family": "overlap",
+   "method": "rrr",
+   "agree": 19187,
+   "heuristic_pessimistic": 256,
+   "inherited_via_nuisance": 229,
+   "metric_artefact": 92
+  }
+ ],
+ "finite_at_8000": {
+  "n_models": 12,
+  "n_median_recovered": 12
+ },
+ "multi": {
+  "narrow": {
+   "verified": true,
+   "multi_margin": 0.050420168067226934,
+   "single_margins": {
+    "h1": 0.05263157894736814,
+    "h2": 0.9666666666666683
+   },
+   "rec_single_h1": [
+    1.9588990660739443e-28,
+    0.9999999999999999,
+    1.0531607153620927e-30
+   ],
+   "rec_single_h2": [
+    4.9542223035456514e-33,
+    1.86710380737753e-31,
+    1.0
+   ],
+   "rec_multi": [
+    0.9999999999999998,
+    6.581714726914592e-30,
+    7.271810741388971e-31
+   ]
+  },
+  "wide": {
+   "verified": true,
+   "multi_margin": 0.3986013986013994,
+   "single_margins": {
+    "h1": 0.05263157894736836,
+    "h2": 0.08888888888888657
+   },
+   "rec_single_h1": [
+    2.321905550648697e-29,
+    1.0,
+    4.928527915999039e-32
+   ],
+   "rec_single_h2": [
+    2.1293815819488545e-31,
+    1.51829256103343e-33,
+    1.0000000000000002
+   ],
+   "rec_multi": [
+    1.0000000000000002,
+    2.8164682098771134e-32,
+    3.317299336922451e-33
+   ]
+  }
+ }
+}
