@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
 | A30 (pending), A31 | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (A36 to A41 done; A42, A43 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
+| A36 to A43 (A36 to A41 and A43 done; A42 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -104,7 +104,7 @@ Interpretation:
 - That whitening, multi-horizon, nuisance adjustment or multiple environments help: A40 (one configuration) found no
   unsupervised gain that survives N = 20,000 and large gains only with privileged information; multi-horizon gave no
   matched-capacity advantage in 1,600 conditions (A38);
-  environments (A43) pending. The draft states analytic constraints for these (multi-horizon cannot beat the best
+  environments helped only with aligned loadings and failed on held-out environments when misaligned (A43). The draft also states analytic constraints (multi-horizon cannot beat the best
   single horizon with one nuisance; pooling is coherent averaging).
 - A40 and A39 rest on one base configuration each (k = 1 or 2, p = 60, unit noise); generality across configurations is
   not established.
@@ -124,8 +124,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | (A31 incorporated about 07:05) | 5.2, Appendix D |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
-| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25) | 5.1, 6.4, 7, 8 |
+| A42 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25; A43 about 07:30) | 5.1, 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).

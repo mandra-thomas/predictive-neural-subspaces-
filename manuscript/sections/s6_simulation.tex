@@ -338,4 +338,21 @@ orthogonal nuisance directions this is coherent averaging (Section~\ref{sec:vari
 survives non-orthogonal nuisance and misaligned loadings. No IBL analysis is planned for A43, because neurons are not
 aligned across sessions and within-session ``environments'' share the drift.
 
-\pending{A42 and A43. No result notes at the time of writing.}
+\emph{Result (A43; 180 configurations with 2, 5 or 10 environments, relevant-loading rotations of 0, 30 or 60
+degrees, with and without environment-specific random-walk drift; $k = 1$, $h = 4$; population, windowed for drift).}
+With aligned loadings, pooling helped roughly as coherent averaging predicts: for RRR, whose eigenvalue scales with the
+square of the latent's variance, an $E$-fold gain in the shared eigenvalue moves the boundary by $-0.5\log_{10}E$
+($-0.15$, $-0.35$ and $-0.50$ $\log_{10}$ units at $E = 2$, 5 and 10). Normalised pooling and the common-direction
+objective came close ($-0.10$, $-0.25$, $-0.39$); the plain sum of objective matrices gained much less ($-0.22$ at
+$E = 10$), because whitening by the average input covariance under-whitens each environment's own nuisance; and one
+shared prediction head gained more ($-0.81$), because averaging cross-covariances shrinks each environment's nuisance
+term by $1/E$ in amplitude. How much pooling helps thus depends strongly on the form of pooling. Random-walk drift
+changed little. With loadings rotated by 30 degrees between environments most of the gain survived, but at 60 degrees
+the training gains nearly vanished and \emph{held-out environments failed} (median held-out boundary 0.2 to 0.85
+$\log_{10}$ units against 0.0 to 0.25 in training): the common-direction objective latched onto a direction shared by
+the training environments that a new environment did not share. All of this is coherent averaging of covariance
+matrices, a known consequence, quantified here. For the recordings, neurons are not aligned across sessions, so
+cross-session pooling would need an alignment step, and the 60-degree case shows what misalignment costs even when the
+latent is truly shared. Ten draws per configuration and a grid resolution of 0.21 $\log_{10}$ units limit precision.
+
+\pending{A42 (nonlinear pilot). No result note at the time of writing.}
