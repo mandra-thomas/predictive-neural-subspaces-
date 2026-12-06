@@ -63,7 +63,9 @@ the simulations of Section~\ref{sec:res-sim} test how far it extends.
 \label{sec:registered}
 
 RRR was fitted at horizons of 0.5, 2, 8 and 30\,s with rank $d = 5$; one ridge penalty per session was chosen by five
-contiguous cross-validation folds separated by 10-bin gaps, shared across horizons. Baselines were the top five
+contiguous cross-validation folds, shared across horizons. A validation pair had both its input and its target bin
+inside the fold's block, and a training pair had neither within 10 bins of it, so no bin served in both at any horizon
+(Supplement~\ref{app:registered}). The subspaces used for decoding were then refitted on the whole session. Baselines were the top five
 principal components and covariance-matched random subspaces \citep{elsayed2016}. For each subspace, the block prior
 was decoded from projected activity 0.6 to 0.1\,s before stimulus onset by cross-validated ridge regression
 (out-of-fold $R^2$), and the current stimulus side from the 0.5\,s after onset by logistic regression (area under the

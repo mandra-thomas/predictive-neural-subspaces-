@@ -11,12 +11,12 @@ a ratio within one budget.
 session's square-root counts along a random unit-norm loading at planted shares of 0.05\% to 10\% of activity variance,
 three plants per share and session. The registered pipeline, including the penalty selection and the decoder, was
 rerun unchanged, and the planted variable was decoded against unplanted pseudo-priors. The consistency rule was fixed
-before the run: the P2 null is ``quantitatively consistent'' with the planting if the real prior's share lies below the
-smallest planted share that the 30\,s subspace recovers in at least half of the sessions. The real prior's share was
+before the run: the P2 null is ``quantitatively consistent'' with the planting if the prior-associated variance lies below the
+smallest planted share that the 30\,s subspace recovers in at least half of the sessions. The prior-associated variance was
 measured with the same variance function (median 0.19\%; 0.21\% in an earlier calculation). By that rule the reading
 is ``consistent''. Some detection begins below the majority point: 6 of 16 sessions at 0.5\%, and the 50\% crossing
-interpolates to about 0.66\% planted share (about 1.0\% in budget units), roughly five times the prior's share in like
-units. Measured with the budget function, the prior's share was positive in only 9 of 16 sessions (range $-1.07\%$ to
+interpolates to about 0.66\% planted share (about 1.0\% in budget units), roughly five times the prior-associated variance in
+like units. Measured with the budget function, the prior-associated variance was positive in only 9 of 16 sessions (range $-1.07\%$ to
 $3.19\%$). The 30\,s subspace's median
 corrected score at 1\% was higher than the 0.5\,s subspace's and PCA's (0.46 against 0.26 and 0.15), but its detection
 rate was not, and its angle to the planted loading plateaued near $35^\circ$ at large shares, where PCA reached
@@ -28,7 +28,7 @@ Three qualifications limit what this shows. The plants were independent of real 
 whereas a real prior signal would be entangled with previous-trial responses. The loadings were random and dense; the
 simulations show that loading geometry can move recovery either way, so the direction of this bias is unknown. And no
 full-population decode of the plant was run, so the analysis does not show that a realistic full-population decoder
-would detect a prior-sized latent; the planted-direction reference shows only that the decoder can, given the
+would detect a latent of the estimated prior-associated size; the planted-direction reference shows only that the decoder can, given the
 direction.
 
 \paragraph{Variance budget (A29).} Stage 1 used existing fits (16 sessions, four horizons, ranks 3, 5 and 10; 176

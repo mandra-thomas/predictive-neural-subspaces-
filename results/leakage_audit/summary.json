@@ -1,0 +1,15 @@
+{
+ "n_sessions": 16,
+ "lags_bins": [
+  1,
+  4,
+  16,
+  60
+ ],
+ "n_folds_checked": 320,
+ "n_folds": 5,
+ "embargo_bins": 10,
+ "max_shared_bins": 0,
+ "min_train_to_block_bins": 11,
+ "max_straddling_train_pairs": 0
+}

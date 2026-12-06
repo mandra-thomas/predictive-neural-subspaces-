@@ -161,38 +161,47 @@ strength were not tested and are not excluded.
   \label{fig:ident}
 \end{figure}
 
-\subsection{A prior-sized signal is not detected}
+\subsection{The registered pipeline is insensitive to prior-like signals of the estimated size}
 \label{sec:res-sens}
 
-To ask whether P2 could have detected the prior, we planted prior-like latents of known size into the recordings, where
+To ask what P2 could have detected, we planted artificial prior-like latents of known size into the recordings, where
 they compete with the recordings' own drift, noise and task structure, and reran the registered pipeline
-(pre-specified, exploratory). At planted share zero, 6\% of plants exceeded the null's 95th percentile. The 30\,s
-subspace detected the plant in 0, 0, 1, 6, 11 and 15 of 16 sessions at shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\%
-(Figure~\ref{fig:sens}a); a majority of sessions detected it from 1\%, which is 1.55\% in the variance units used to
-measure the real prior, about eight times the real prior's median of 0.19\% (itself positive in only 9 of 16 sessions).
+(pre-specified, exploratory). The comparison point is the \emph{prior-associated variance}: the share of activity
+variance associated with the ideal-observer prior (summed squared correlations of units with the prior, corrected by
+pseudo-sessions), a median of 0.19\% (positive in only
+9 of 16 sessions). This is an estimate of how strongly activity tracks the ideal prior, including any part due to
+stimulus memory; it is not the strength of an explicitly represented belief, which is unknown. At planted share zero,
+6\% of plants exceeded the null's 95th percentile. The 30\,s subspace detected the plant in 0, 0, 1, 6, 11 and 15 of 16
+sessions at shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\% (Figure~\ref{fig:sens}a); a majority of sessions detected it from
+1\%, which is 1.55\% in the variance units used for the prior-associated variance, about eight times its median.
 Interpolating between tested shares, half of the sessions would detect a plant of about 1.0\% in those units, about five
-times the prior. Plants of the prior's size were
-detected at a rate consistent with the null.
+times. Plants of the estimated size were detected at a rate consistent with the null. These results establish
+sensitivity to artificial prior-like signals under the stated assumptions (independent of the task, dense random
+loadings, the registered decoder); a represented prior with a different strength or structure could be more or less
+detectable.
 
 This insensitivity is not specific to temporal prediction. The 0.5\,s subspace and PCA detected plants about as often
 (73\%, 67\% and 60\% of plants above the null at a 1\% share for the 30\,s subspace, 0.5\,s subspace and PCA), although
-the 30\,s subspace's median corrected score was higher (0.46 against 0.26 and 0.15). Decoding along the exact planted direction, a privileged
-reference that no real analysis has, detected the latent from 0.05\%, so the decoder, window and null are adequate and
-the loss happens in the subspace; this reference was added after a pilot and has a 10.4\% false-positive rate under the
-null.
+the 30\,s subspace's median corrected score was higher (0.46 against 0.26 and 0.15). Decoding along the exact planted
+direction, a privileged reference that no real analysis has, detected the latent from 0.05\%. This much greater
+sensitivity indicates that the information is lost mainly in the low-dimensional subspace rather than in the decoder or
+window. It is not an unqualified validation of the decoder, window and null, however: the reference was added after a
+pilot, and its per-plant false-positive rate under the null was 10.4\% (5 of 48 plants), above the nominal 5\%.
 
 Two follow-ups, specified and run on the day this report was completed (pre-specified, exploratory;
-Supplement~\ref{app:followups}), address the main limitations of this planting. Planting along the real prior's own
-loading, estimated on the other half of each session, gave the same reading: the prior's share lay about four times
-below the 30\,s subspace's recovery strength for that loading, which leans towards the drift (median absolute cosine
-0.35 with the slow mode, against about 0.14 for random directions). And the registered P2 contrast itself was sensitive
-to a horizon difference of a planted signal: a slow prior-like latent at a planted share of 0.5\%, several times the
-prior's, gave a positive P2 across mice (median 0.26, 10 of 13 mice, $p = 0.002$), and P2 distinguished it from a
-matched latent with the temporal structure destroyed, partly because the 30\,s subspace lost the fast latent. The
-horizon test was therefore not insensitive by construction; the prior lay below its reach. In these half-session
-follow-ups the 30\,s subspace was one grid step more sensitive than the 0.5\,s subspace for most loading types, unlike in
-the full-session planting, but it also had a higher null exceedance rate (0.104 against 0.042), and the reason for the
-difference was not tested.
+Supplement~\ref{app:followups}), relax two of these assumptions. In half-sessions, plants along the real prior's own
+loading, estimated on the other half (a loading that leans towards the drift: median absolute cosine 0.35 with the slow
+mode, against about 0.14 for random directions), gave the same pre-specified reading, ``consistent'': the 30\,s
+subspace's recovery strength for that loading was 0.83\% in variance-budget units, about 4.4 times the prior-associated
+variance in the same units. In full sessions, with the main planting's random loadings, the registered P2 contrast
+was significantly positive for a slow prior-like latent at a planted share of 0.5\% (about 3.5 to 4 times the
+prior-associated variance on the planted-share scale; pre-specified reading: ``detects a planted horizon advantage''):
+median P2 0.26, 10 of 13 mice, $p = 0.002$; and, by its pre-specified discrimination rule, it distinguished that latent from a matched latent with its temporal structure destroyed, partly because the 30\,s subspace
+lost the fast latent. Our interpretation is that the horizon test was not insensitive by construction, but that signals
+of the estimated prior-associated size lay below the shares at which its sensitivity was shown. In the half-session
+follow-ups the 30\,s subspace was also one grid step more sensitive than the 0.5\,s subspace for six of seven loading
+types, unlike in the full-session planting, but it had a higher null exceedance rate (0.104 against 0.042), and the
+reason for the difference was not tested.
 
 Could the ranking rule predict, session by session, where the prior enters the subspace? A pre-specified rank sweep
 refitted the 30\,s subspace at every rank from 1 to 20 and recorded the first rank at which the decoded prior exceeded
@@ -238,8 +247,11 @@ the rule too optimistic by up to 2.3 units, and with correlated latents recovery
 Finite samples add a separate limit (Figure~\ref{fig:sim}b). In one designated case the population encoder recovered
 the latent at rank 2 but estimated encoders did not, even with 200{,}000 samples (median recovery 0.075; 0 of 200 fits).
 Where a crossing occurred within the sample sizes tested, median recovery crossed 0.5 near $N \approx c\,p/\mu_z$, with
-$\mu_z$ the relevant latent's eigenvalue in $G_h$ and $c$ between about 1 and 3.3 (post hoc); thresholds of this kind are
-predicted by spiked random-matrix models \citep{baik2005,benaych2012} and are not a new result.
+$\mu_z$ the relevant latent's eigenvalue in $G_h$ and $c$ between about 1 and 3.3 (an empirical, post hoc regularity).
+Spiked random-matrix models predict detection thresholds of a related form for sample covariances
+\citep{baik2005,benaych2012}, which makes the regularity plausible, but those results do not cover ridge-whitened lagged
+objectives with temporally dependent samples, so the scaling is an analogy rather than a derived result
+(Supplement~\ref{app:derivations}).
 
 Other modifications did not rescue a weak latent. In the pre-specified grid, summing objectives over horizons never
 recovered it where the best single horizon of the same rank failed (0 of 1{,}600 population conditions;
@@ -248,9 +260,8 @@ its boundary the relevant latent has more variance than the nuisance: whitening 
 nuisance's persistence advantage. Large gains required privileged information (a good measurement of the nuisance, or
 labels of the latent), and a nuisance measurement that partly contains the latent recovers it spuriously. In a small
 pilot, a linear model given a five-step history window recovered a latent that instantaneous models missed (a post hoc
-reading). On the recordings, a follow-up gave a history-window encoder a 2.5\,s window of past activity: its recovery
-strength for planted latents was one grid step better, but the session-level comparison was inconclusive
-(7 sessions better, 3 worse, $p = 0.20$), and it did not change the reading for the real prior
+reading). On the recordings, a same-day follow-up with a 2.5\,s history window gave an inconclusive primary comparison
+(7 sessions better, 3 worse, $p = 0.20$) and did not change the reading for the real prior
 (Supplement~\ref{app:followups}).
 
 \begin{figure}[t]

@@ -1394,7 +1394,7 @@ Neither changes the registered reading.
 
 **What was done.** All 465 pre-listed pairs were downloaded and checked. Nine were excluded by the pre-set inclusion
 rule, each having 17 to 19 units after the firing-rate filter against a minimum of 20, and none failed to download.
-The confirmatory analysis therefore covers 456 pairs from 162 sessions, 74 mice, 118 regions and 12 stimulus
+The confirmatory analysis therefore covers 456 pairs from 161 sessions (corrected 6 December from 162, the pre-listed census; the nine excluded pairs remove one session, 193fe7a8, whose only listed pair was SPA), 74 mice, 118 regions and 12 stimulus
 sequences. It was run once, after every pair was accounted for, with decoder D1 as the gate required.
 
 **Primary results.**

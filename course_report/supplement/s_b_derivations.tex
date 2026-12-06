@@ -51,10 +51,17 @@ $R^2_\lambda$ and so overstates the signal by $\log(1/R^2_\lambda)$, a median of
 margin $m^* = m + \log R^2_\lambda$ was specified post hoc, before its outputs were read. Both forms assume the signal
 does not mix with other components, which the simulations show is a strong assumption.
 
-\paragraph{Finite-sample threshold.} In spiked random-matrix models, the leading sample eigenvalue separates from
-the noise only above a threshold that grows with the ratio of dimension to sample size, $p/N$ \citep{baik2005}, and
-below it the leading sample eigenvector carries no information about the signal \citep{benaych2012}; sample canonical
-correlations show an analogous threshold \citep{bao2019}. The simulations found, post hoc, that median recovery crossed 0.5 near $N \approx c\,p/\mu_z$, with
-$\mu_z$ the latent's eigenvalue in $G_h$ ($c$ ranged from about 1 to 3.3 across settings,
-and about 2 in the weak-latent settings with the default ridge). This is the kind of threshold these models predict, but we did not derive it for ridge-whitened lagged
-objectives with temporally dependent data, and we make no claim about its exact form.
+\paragraph{Finite-sample threshold: what the cited results do and do not justify.} For $N$ independent samples of a
+$p$-dimensional vector whose covariance is the identity plus one spike of strength $\ell$ (in noise units), the leading
+sample eigenvalue separates from the noise bulk, and the leading sample eigenvector carries information about the spike,
+only if $\ell > \sqrt{p/N}$ asymptotically (\citealp{baik2005} for complex data; \citealp{paul2007,benaych2012} for
+real data and eigenvectors), that is, only if $N > p/\ell^2$. Sample canonical
+correlations have an analogous threshold \citep{bao2019}. Under the orthogonal model, a weak latent's eigenvalue in
+$G_h$ is $\mu_z \approx \sigma_z^4 \rho_z^{2h}/(\sigma_\varepsilon^2 + \lambda)$, which for small ridge and unit noise variance
+is $\ell^2\rho_z^{2h}$ with $\ell = \sigma_z^2/\sigma_\varepsilon^2$; a threshold $N \propto p/\mu_z$ therefore has the same
+form as the spiked-covariance threshold with the spike discounted by its persistence. This is an analogy, not a
+derivation: the cited results concern sample covariance matrices of independent samples, whereas the RRR encoder is
+estimated from ridge-whitened lagged cross-covariances of temporally dependent samples, for which we know of no
+established threshold. The simulations' crossing near $N \approx c\,p/\mu_z$ ($c$ from about 1 to 3.3 across settings,
+about 2 in the weak-latent settings with the default ridge) is therefore an empirical, post hoc regularity whose form is
+consistent with, but not implied by, these results.

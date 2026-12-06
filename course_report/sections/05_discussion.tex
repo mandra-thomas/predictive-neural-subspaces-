@@ -21,8 +21,9 @@ itself rule out a long-horizon gain at rank 5. Whether at least five components 
 not established for these recordings, and the rule's failures in the simulations, together with the failed rank-sweep
 predictor, caution against computing it from the data. The empirical case instead rests on the planting, which uses the
 recordings' own nuisance structure. Finite samples add a further limit: by an illustrative calculation under the
-orthogonal model, a latent with the prior's approximate eigenvalue (about 0.005) in a session of about 50 units would
-need on the order of $10^4$ to $3\times10^4$ samples to be recovered, against about 8{,}000 bins in a median session, and
+orthogonal model, a latent with the eigenvalue implied by the prior-associated variance (about 0.005) in a session of about 50 units would
+need on the order of $10^4$ to $3\times10^4$ samples to be recovered by the simulations' empirical
+regularity (a heuristic, not a derived threshold), against about 8{,}000 bins in a median session, and
 temporally correlated noise would raise that requirement. The null may therefore be overdetermined (have more than one sufficient cause), but no simulation
 reproduced the recorded P2 pattern, and the data isolate neither cause.
 
@@ -36,24 +37,19 @@ the same standard. The simulations are linear-Gaussian. Whether nonlinear moveme
 remains open, because the pre-specified fuller movement model was numerically invalid. The origin of the session-time
 mode is unresolved, so we do not know how much of the competing variance is neural.
 
-\paragraph{Future directions.} Established methods address parts of the problem and could be tested on the same data,
-none of them completed for this report. The registered encoder reads a single 0.5\,s bin, whereas a variable integrated
-over trials may be better recovered from a window of past activity, as the simulation pilot suggests; past--future
-objectives such as canonical variate analysis would test whether added temporal information changes recovery. Behaviour-prioritised methods such as
-PSID \citep{sani2021} trade unsupervised discovery for attention to a measured variable. The sensitivity analyses
-could be extended with finer planted shares near the prior's size, full-session planting along realistic loadings, and
-preferential subspace identification with a refit for every null. Controls for
-previous-trial events and engagement states, and a comparison of the session-time mode across simultaneously recorded
-probes, would address the remaining empirical questions.
+\paragraph{Future directions.} Beyond the exploratory history-window comparison reported above, natural next steps are
+past--future objectives with longer windows, behaviour-prioritised methods such as PSID \citep{sani2021}, finer planted
+shares near the estimated prior-associated variance, and controls for previous-trial events, engagement states and
+cross-probe consistency of the session-time mode; none of these was completed for this report.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 Predictive reduced-rank subspaces of mouse MOs activity change with the prediction horizon, mainly by losing information
 about the current stimulus, and at every horizon they track a slow mode of session time. They did not show a
-preferential long-horizon representation of the block prior. That result does not show the prior is absent: a
-prior-sized signal lies several times below what any of the tested five-dimensional summaries
-detects in these recordings, the prior is weakly identifiable from short memories, and the ranking rule that motivated
+preferential long-horizon representation of the block prior. That result does not show the prior is absent: artificial prior-like signals of the size estimated for the
+prior-associated variance lie several times below what any of the tested five-dimensional summaries detects in these
+recordings, the prior is weakly identifiable from short memories, and the ranking rule that motivated
 the design describes predictive subspaces only in an idealised case. Before the absence of a hypothesised variable in a
 predictive or other unsupervised representation is treated as evidence, planted signals in the real data should show
 that a variable of that size could have been found.

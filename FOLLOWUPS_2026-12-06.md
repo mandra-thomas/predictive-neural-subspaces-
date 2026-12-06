@@ -635,3 +635,11 @@ project's rule failures in the covariance structure.
 
 Not run, as specified. Each item is deferred for the reason given in its specification (data not on PACE, a
 validated GLM-HMM, a two-probe census and download, or a matching rule still to be decided).
+
+## Correction (2026-12-06, evening; added by the coordinating session after a review of the course report)
+
+The FU-A and FU-B result notes say the real prior is "about 2.5 times" smaller than a 0.5% planted share. That compares
+a raw planted share with the prior-associated variance in budget units, which mixes scales (the same error the
+METHODS_STUDY reproducibility addendum flags for A41). On the planted-share scale the prior-associated variance is about
+0.125% to 0.140% (course_report/figures/MANIFEST.md), so 0.5% is about 3.5 to 4 times it. No reading changes. The
+notes above are left as written.
