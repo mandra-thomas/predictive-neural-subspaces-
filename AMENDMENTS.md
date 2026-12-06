@@ -59,6 +59,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
 | A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note `b6a7767` after the gate, before the pool run; result note after the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
 | A24 | 2026-12-05, after the A23 outcome and two outside reviews, before any A24 outcome | exploratory | Robustness of A23 (A24) | `pns.a24`, `49_robust_A23.py` |
+| A25 | 2026-12-05, before any A25 outcome | exploratory | Session-time mode (A25) | `pns.a25`, `50_stability_A25.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -2062,3 +2063,32 @@ survive this check". With two checks there is no correction, and both are explor
   uncontrolled.
 
 **Rules.** The run covers every included pool pair once. Results go to `results_a24/`.
+
+## A25: matched-unit-count control for the strict stable-unit subset (written 2026-12-05, before any A25 outcome; exploratory)
+
+**Why.** "Where the session-time mode stands" in `RESULTS.md` names one main unresolved challenge. In the 5 original
+MOs sessions that keep at least 20 units stable in both firing rate (A12 rule) and spike amplitude (A13: absolute
+Spearman correlation of amplitude with time below 0.5), elapsed-time decoding from the 30 s subspace falls from 0.73
+to 0.49, and from PCA from 0.68 to 0.43. Fewer units, or the mode living in unstable units, would both produce that
+drop. The outside assessment of 5 December put this control first.
+
+**Design** (`pns.a25`, `scripts/50_stability_A25.py`; original MOs data, `data/interim/`; unit flags from
+`results/a13/units_*.csv`). In each of the 5 sessions (n stable units = 20, 39, 29, 20, 21), the following are put
+through the registered pipeline unchanged (`fit_session`, d = 5, then the registered elapsed-time decoder):
+- the stable subset (this reproduces A13: 0.771 and 0.731 in session 0f77ca5d, as stored in `results_ampstable/`);
+- all units;
+- 40 random subsets of exactly the stable subset's size, drawn from each of three pools: all units, rate-stable
+  units only (which isolates amplitude stability among rate-stable units), and units not stable in both. The last
+  pool is used only where it has enough units (3 of 5 sessions).
+
+The measures are elapsed-time R² from the 30 s RRR subspace and from PCA.
+
+**Readings** (fixed now; 5 sessions, so descriptive with an exact one-sided sign test):
+- *Unit count explains the drop* if the stable subset lies within the central 90% of the matched all-unit draws in
+  at least 4 of 5 sessions, and the median gap (stable minus the draws' median) is above -0.05.
+- *Stability matters* if the stable subset lies below the draws' 5th percentile in at least 4 of 5 sessions. In that
+  case the mode lives disproportionately in units whose rate or amplitude changes.
+- *Mixed* otherwise.
+
+The rate-stable and unstable pools say which kind of instability carries the mode if stability matters. Results go
+to `results/a25/`.
