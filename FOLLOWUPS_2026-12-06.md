@@ -931,3 +931,36 @@ FU-PSID: validation job 7596484 passed every pre-specified check (`results_fu/ps
 - V3: held-out R² for an unrelated target ranged from −0.18 to 0.007.
 
 The real-data result notes follow once the session jobs (7596487) and FU-D1 (7596488) finish.
+
+### FU-D1 result note (2026-12-06, after job 7596488; summary computed with `--stage analyse` in a short job)
+
+**What ran.** All 456 pool pairs (161 sessions, 74 mice, 12 sequences), 0 errors, 0 skipped. A median of 99.8% of the
+A23 trials were kept on the version-common trial set, and no previous-trial column was dropped. The 4 array tasks took
+27 to 34 s each. Per-pair outputs: `results_fu/d1/sessions.tar.gz`.
+
+**Results (sequence-level rank of J0 against pseudo-sessions: mean over 12 sequences, sequences positive, one-sided
+exact sign-flip p).**
+
+| Version | Sequence mean | Positive sequences | p | Mice positive (of 74) | Mouse-median corrected J0 |
+|---|---|---|---|---|---|
+| Unadjusted | +0.084 | 10 | 0.0024 | 48 | 0.017 |
+| Previous-trial events | +0.071 | 10 | 0.011 | 47 | 0.009 |
+| A26 movement and arousal | +0.066 | 10 | 0.0076 | 47 | 0.009 |
+| A26 + previous-trial events | +0.092 | 10 | 0.0027 | 49 | 0.009 |
+
+**Primary reading (rule 1): "the association survives adjustment for previous-trial events"** (p = 0.011). The
+adjusted rank keeps 85% of the unadjusted sequence mean.
+
+**Secondary (rule 2).** With A26's covariates as well, it also survives (p = 0.0027). Its sequence mean (+0.092) is
+slightly larger than with A26 alone (+0.066). The mouse-median corrected J0 roughly halves under any adjustment (0.017
+to 0.009), as in A26.
+
+**Post hoc remark.** The unadjusted rank here (+0.084) differs from A30's all-pairs unadjusted value (+0.065) and from
+A23's original (+0.097), because each analysis is computed on its own version-common trial set. The comparisons above
+are within this run, on identical trials.
+
+**What this means (by the interpretation fixed in advance).** Regressing out the previous trial's stimulus, choice and
+feedback (which removes the one-trial component of the choice-history latent by construction) leaves most of the
+null-relative association. It is therefore carried by history older than one trial, or by more than a linear response
+to last-trial events. A pure carry-over of last-trial sensory or motor responses does not account for it. This does
+not make the association mouse-specific (claim 8c) or mechanistic, and it does not exclude slow states (claim 8d).
