@@ -460,10 +460,22 @@ This is the simulation result most directly about the neuroscience.
 - *The real prior is far below that.* Its median is 0.19% to 0.21%, a factor of 5 to 8 below. A planted latent of
   the prior's size is detected at the null rate (0 to 1 of 16 sessions).
 - *Decoded from its own planted direction,* the same latent is detected in 15 to 16 of 16 sessions. So the decoder,
-  the pre-stimulus window and the null are adequate, and the subspace is the bottleneck.
-- *The 30 s subspace has no consistent advantage* over PCA or the 0.5 s subspace for this slow latent.
-- *The pre-specified consistency rule reads "consistent".* The P2 null is quantitatively what a prior-sized latent
-  would produce under the recordings' own nuisance structure.
+  the pre-stimulus window and the null are adequate for a signal of this size. The loss happens in the subspace.
+  - This reference is privileged: a real analysis never knows the direction.
+  - It was added after the pilot.
+  - Its own false-positive rate under the null is 10.4%, which was not in the original note (see the A41 addendum in
+    `METHODS_STUDY.md`).
+  - It is still far above that rate from 0.05% planted share.
+- *The 30 s subspace has no consistent advantage* over PCA or the 0.5 s subspace for this slow latent. At 1% planted
+  share the three detect it in 73%, 67% and 60% of plants.
+- *The pre-specified consistency rule reads "consistent":* the real prior is far smaller than what the registered
+  subspace detects.
+- *What A41 does not show (the computational-neuroscience review's point, which I checked).*
+  - It does not show that the horizon-specific, temporal-prediction allocation explains the P2 null, as opposed to
+    variance ranking in general: PCA and the 0.5 s subspace miss a prior-sized latent just as often.
+  - Because the 30 s and 0.5 s subspaces detect strong plants alike, P2's horizon contrast might have been null even
+    for a strong prior.
+  - The accurate statement is that the prior is below what any of these subspaces detects in these recordings.
 
 **Caveats.**
 
@@ -523,9 +535,10 @@ not aligned across sessions.
 - *Whitening.* CCA does not rescue a weak latent from a persistent nuisance; it is worse than RRR (A35, A36, A40).
 - *Privileged information.* Large gains come only from it: a good nuisance proxy, or labels (A40).
 - *Pooling environments.* It helps as coherent averaging predicts when loadings are aligned (A43).
-- *The P2 null is quantitatively what the recordings predict.* A prior-sized latent planted into real activity is
-  found by the registered 30 s subspace at the null rate. The real prior is 5 to 8 times below the recovery strength
-  (A41). This was the variance budget's qualitative claim; A41 gives it a number.
+- *The prior is too small to be found.* A prior-sized latent planted into real activity is found by the registered
+  30 s subspace at the null rate, and the real prior is 5 to 8 times below the recovery strength (A41). This was the
+  variance budget's qualitative claim, and A41 gives it a number. But PCA and the 0.5 s subspace do no better, so
+  temporal prediction specifically is not isolated as the cause.
 - *Slow states.* Nonstationary or lapse-acting slow states do not produce the history association at A23's detrend
   (A34).
 
@@ -639,9 +652,12 @@ logic as the impossibility of unsupervised disentanglement. I did not verify the
 
 **Defensible as a contribution in a neuroscience paper:**
 
-- *A quantitative account of why the registered P2 test failed* (A41). It uses the recordings' own nuisance structure
-  and planting through the registered pipeline. This is a "recoverability certificate" for the null, a framing the
-  separate review also identified. Its weakness is random loadings for the plants.
+- *A quantitative account of the P2 null's size side* (A41). Planting through the registered pipeline shows that the
+  prior is far below what the recordings let any of the tested subspaces detect. This is a "recoverability
+  certificate" for the null, a framing the separate review also identified. Its weaknesses:
+  - random loadings for the plants;
+  - a privileged reference with a 10% false-positive rate;
+  - no separation of temporal prediction from variance ranking.
 - *A careful negative.* The history association is null-relative, largely shared across mice, partly
   movement-related, and not explained by tested slow states.
 - *The session-time mode's description.* It is time-driven, decelerates, and stops before the end of the task.
@@ -705,7 +721,8 @@ These are my recommendations. The decisions are yours, as you asked.
 the first or fourth of your four directions. Three findings carry it:
 
 - the registered test failed;
-- A41 shows quantitatively why, from the recordings themselves;
+- A41 shows from the recordings themselves that the prior is far below what any of the tested subspaces detects,
+  though not that temporal prediction specifically is to blame;
 - the history and session-mode findings are characterised carefully, including their nulls.
 
 The methodological material belongs in it as an explanatory framework and a set of cautions, without novelty claims:
