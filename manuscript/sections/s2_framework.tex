@@ -151,10 +151,16 @@ The post hoc ``variance budget'' used to explain the P2 null (Section~\ref{sec:c
 the prior's predictable variance, with the fifth eigenvalue of the empirical objective. That is the strong-latent
 limit of \eqref{eq:mu-rrr}. Under the orthogonal model the exact contribution is smaller by the reliability factor
 $V_\pi / (V_\pi + \sigma_\perp^2 + \lambda)$, where $\sigma_\perp^2$ is the non-prior variance along the prior's
-direction. For a variance $V_\pi$ of order $0.1$ (summed over z-scored units) and $\sigma_\perp^2 + \lambda$ of order
-1, that is roughly an order of magnitude. The heuristic was therefore generous to the prior; correcting it strengthens
+direction. For a general loading, an isolated rank-one signal $y_t \bm a$ with lag-$h$ autocorrelation $\rho$
+contributes $\rho^2 \lVert \bm a\rVert^2 (\bm a^\top \Cl^{-1} \bm a)$ to the spectrum of $G_h$; under \eqref{eq:orth},
+$\bm a = \sqrt{V}\,\bm\ell$ and $\bm a^\top \Cl^{-1}\bm a = V/(V+\sigma_\varepsilon^2+\lambda)$. A margin built from
+$\rho^2 V$ alone is therefore optimistic by $\log(1/\bm a^\top \Cl^{-1}\bm a)$, which in the recordings was about 2.5
+nats for the prior and for a four-trial stimulus memory (A29 stage 2). For a variance $V_\pi$ of order $0.1$ (summed
+over z-scored units) and $\sigma_\perp^2 + \lambda$ of order 1, the factor is roughly an order of magnitude. The heuristic was therefore generous to the prior; correcting it strengthens
 the conclusion that the prior was not eligible. Real activity violates \eqref{eq:orth}, so this is a statement about
-the model, not a measured quantity.
+the model, not a measured quantity; on the recordings, a margin corrected by the general-loading form of this factor
+placed the few observed entries of task signals into the subspace too late (Section~\ref{sec:capacity}), so neither form
+predicts entry quantitatively.
 \end{remark}
 
 \subsection{When does a weak latent enter or leave the subspace?}

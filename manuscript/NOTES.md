@@ -46,7 +46,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A23 | Section 5.2, Appendix D |
 | A24 (swap, wheel/RT), A26, A27, A28, A34 | Sections 5.2 and 5.3, Appendix D |
 | A25 and addendum, A32, A44, A33 (pending) | Section 5.4, Appendix E |
-| A29 stage 1, stage 2 (pending) | Section 5.1 |
+| A29 stage 1, stage 2 | Section 5.1 |
 | A30 (pending), A31 | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
 | A36 to A43 (A36 to A41 and A43 done; A42 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
@@ -95,7 +95,8 @@ Interpretation:
   represented, nor that capacity competition rather than absence is the actual cause. Caveats: random loadings (the real
   prior's loading may align differently with drift), 16 sessions, exploratory, and the fit was switched to a faster
   (verified bitwise-identical) code path after interim results up to 1% had been seen (recorded as an amendment). The rank-dependent quantitative form
-  (A29 stage 1 inconclusive, stage 2 pending) is not yet tested.
+  was not supported: A29 stage 1 and stage 2 were inconclusive, and neither the registered nor the decodability-corrected
+  margin predicts the entry rank (the prior enters the 30 s subspace in only 2 of 16 sessions up to rank 20).
 - That the eigenvalue rule describes recovery beyond two orthogonal latents: A39 shows it is exact for independent
   orthogonal latents (also nonstationary ones) and fails in characteristic ways for correlated, coupled and rotating
   structure; A36 shows it is exact with orthogonal loadings at any rank, noise and ridge, and conservative (recovery
@@ -120,7 +121,7 @@ Interpretation:
 
 | Analysis | Section(s) waiting |
 |---|---|
-| A29 stage 2 (rank sweep 1 to 20) | 5.1 (pending box), Appendix A row |
+| (A29 stage 2 incorporated about 07:40) | 5.1 |
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | (A31 incorporated about 07:05) | 5.2, Appendix D |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
@@ -216,7 +217,7 @@ also forces deciding which paper owns the mathematical framework (probably the m
 citing it).
 
 **(iv) A revised neuroscience-centred manuscript, if outstanding empirical analyses reveal a substantial new result.**
-The pending empirical analyses (A29 stage 2, A30, A33) are mostly controls; none is designed to produce a
+The pending empirical analyses (A30, A33) are mostly controls; none is designed to produce a
 new positive neuroscience finding. A31 has now reported "not detected" for a mouse-specific component (with only a small post hoc lean), so the remaining candidate is
 A33 (if the mode does not reproduce in the original sorting, that points to the recording). It would not make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
 likely outcome.
@@ -238,7 +239,7 @@ None of these was fixed in analysis code; they are reported for the author.
 3. **Budget heuristic.** The budget used for P2 and A29 is the strong-latent limit of the RRR eigenvalue; the exact
    orthogonal-model eigenvalue has an extra reliability factor (signal over signal-plus-noise-plus-ridge along the
    latent's direction), roughly 0.1 for the prior. A29 stage 2's margin uses the same heuristic, so its predicted entry
-   ranks will be optimistic for weak targets.
+   ranks were optimistic (8 false prior entries; overstated by about 2.5 nats); adding the factor overcorrected.
 4. **A34 plausibility.** For lapse states the rule used the easy-error ratio (all far outside the window), but their
    signed-error ratios (1.16 to 1.56 in `results_a34_gate/rates.csv`) are partly inside the 1.0 to 1.5 window. The
    verdict is unchanged under the rule as written, but a reader could ask why the signed ratio was not used.
@@ -255,7 +256,7 @@ None of these was fixed in analysis code; they are reported for the author.
    Sections 5.3 and 5.2.
 10. **Reliability factor, found independently.** The methods-theory review (`research/predictive_relevance/`, §4.3)
    independently identified the same missing factor in the A29 margin (the decodability term a^T C_lambda^-1 a, at
-   most 1). AMENDMENTS.md now specifies a post hoc corrected-margin secondary for A29 stage 2; its result is pending.
+   most 1). AMENDMENTS.md now specifies a post hoc corrected-margin secondary for A29 stage 2; its result: it removed some false entries but placed the two real prior entries 7 and 10 ranks too late, so neither margin is a quantitative predictor.
    Remark 1 of the manuscript states the orthogonal-model version of this factor.
 11. **A41 code path.** The fit was switched to a faster code path after interim results up to the 1% share had been
    seen; verified bitwise identical, recorded as an amendment. Mentioned in Section 5.1.

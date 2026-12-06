@@ -66,8 +66,24 @@ was zero or negative, so their margins were set by a numerical floor and the mar
 sign of $V$; and the margin uses the strong-latent form of the eigenvalue (Remark~\ref{rem:budget}). Stage 2 sweeps the
 rank from 1 to 20 at the 30\,s horizon and adds the four-trial stimulus memory, whose variance is larger.
 
-\pending{A29 stage 2 (rank sweep 1 to 20 at 30\,s, prior and 4-trial stimulus memory; predicted versus observed entry
-rank), and a post hoc secondary, specified before any stage-2 output was read, that adds the decodability factor $a^\top C_\lambda^{-1} a$ (the general-loading form of the reliability factor of Remark~\ref{rem:budget}) to the margin. No result note exists at the time of writing.}
+Stage 2 refitted the registered pipeline at ranks 1 to 20 (16 sessions, 320 fits) and decoded the prior and a
+four-trial stimulus memory from the 30\,s subspace. ``Entry'' was the first rank at which the real score exceeded the
+pseudo-session 95th percentile at three consecutive ranks. By the pre-specified rules both readings were
+\emph{inconclusive}: the Spearman correlation between predicted and observed entry rank was 0.21 ($-0.08$ to 0.56) for
+the prior and 0.33 ($-0.13$ to 0.76) for the stimulus memory. Descriptively, the prior entered by rank 20 in only 2 of
+16 sessions and the stimulus memory in 5; the null false-positive rate of this entry criterion was not computed, so 2
+of 16 may be near chance. The registered margin predicted entry in 10 of 16 sessions for each target, including every
+observed entry, and placed observed entries within 1 to 5 ranks, but it also predicted entries that did not happen (8
+sessions for the prior, 5 for the memory). A post hoc secondary, specified before any stage-2 output was read, added
+the decodability factor $a^\top \Cl^{-1} a$ (the general-loading form of the reliability factor of
+Remark~\ref{rem:budget}; median 0.065 for the prior and 0.081 for the memory, so the registered margin overstated by
+about 2.5 to 2.7 nats). The corrected margin removed some false entries but placed the real ones 3 to 15 ranks too late
+and missed one; its formally positive correlation for the prior (0.35, 0.05 to 0.77) rested entirely on sessions in
+which both ranks were censored. Neither form of the margin is a good quantitative predictor of where a signal enters.
+One possible reason, not tested, is that the isolated-signal formula ignores the signal's overlap with other components,
+which the simulations show can make recovery easier than the rule predicts (A36, A39). What the sweep does show is
+consistent with A41: in these recordings the prior enters the 30\,s subspace in at most 2 of 16 sessions even at rank
+20. The variance budget remains a heuristic, not a quantitative predictor of entry rank.
 
 \begin{figure}[t]
   \centering
@@ -119,7 +135,7 @@ planting analysis agree that the registered lagged-RRR subspaces would not have 
 in the presence of the recordings' own slow structure, whether or not the prior is represented. That is a statement
 about the estimator on these data. The planting is the strongest of these lines of evidence because it uses the real
 nuisance; it is exploratory, uses random loadings, and does not show that the brain represents the prior, only that the
-registered test would not have found a latent of its size along a random loading if it were there. The rank-dependent form of the account (A29 stage 2) is pending.
+registered test would not have found a latent of its size along a random loading if it were there. The rank-dependent quantitative form of the account was not supported: neither form of the budget margin predicted the entry rank (A29 stage 2).
 
 % -----------------------------------------------------------------------------------------------------
 \subsection{Identifiability of behavioural history and cognitive variables}

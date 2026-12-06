@@ -164,4 +164,17 @@ for e_ in range(E):
 top = np.linalg.eigh(G)[1][:, -1]
 check("pooled objective: shared direction eigenvalue E*mu_r beats per-environment nuisance mu_n", abs(top @ Lr[:, 0]) > 0.999)
 
+# ---------------------------------------------------------------- isolated rank-one signal with non-isotropic white noise
+# (Remark 1): eigenvalue rho^{2h} ||a||^2 (a^T C_lambda^{-1} a)
+p3 = 15
+a = rng.standard_normal(p3) * 0.2
+Rn = np.diag(rng.uniform(0.3, 2.0, p3))
+rho1, h, lam3 = 0.9, 3, 0.05
+C0n = np.outer(a, a) + Rn
+Chn = rho1 ** h * np.outer(a, a)
+Gn = Chn.T @ np.linalg.solve(C0n + lam3 * np.eye(p3), Chn)
+top = np.linalg.eigvalsh(Gn)[-1]
+pred = rho1 ** (2 * h) * (a @ a) * (a @ np.linalg.solve(C0n + lam3 * np.eye(p3), a))
+check("isolated-signal eigenvalue rho^2h ||a||^2 a^T C_l^-1 a (non-isotropic noise)", np.isclose(top, pred, rtol=1e-10))
+
 print("\nALL PASS" if ok else "\nSOME CHECKS FAILED")
