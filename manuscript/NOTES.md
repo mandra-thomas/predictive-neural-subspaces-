@@ -153,6 +153,23 @@ population vs finite-sample curves, objective comparison).
 - **IBL literature:** Findling et al. 2025 decode the prior brain-wide with pseudo-session nulls; the present results do
   not contradict theirs (the full population carries a prior-like signal here too) and add that, in this task, the
   decoded prior is not separable from short stimulus/choice memories.
+- **Added after reading the methods-theory review's reading list (`research/predictive_relevance/READING_LIST.md`,
+  used only as leads; novelty framing not adopted).** Verified against Crossref and now cited in Section 2.7: Jolliffe
+  1982 (variance-ranked components can discard the response-relevant direction); Van Overschee and De Moor 1995 (the
+  subspace-identification algorithms differ by weighting, which matters under order reduction); Husic and Noe 2019
+  (slow processes in TICA-type objectives mask coordinates of interest; deflation); Lam and Yao 2012 (factor models from
+  sums of lagged autocovariances). Bao et al. 2019 (spiked CCA phase transition) is cited next to Baik et al. 2005 for
+  the finite-sample threshold. Not yet verified or cited, but flagged by the review as the closest formal precedents
+  and worth reading before any novelty claim: Misra et al. 2024 and Efroni et al. 2022 (RL: action-free observation data
+  cannot identify decision-relevant factors; self-prediction keeps the most persistent directions); Xue et al. 2023 and
+  Robinson et al. 2021 (contrastive learning: a linear encoder learns a feature only if its variance is among the top
+  ones; lower self-supervised loss can mean worse downstream error); Chechik et al. 2005 Theorem 3.1 (the CCA entry
+  rule as a Gaussian-IB corollary; already cited); Johansen 1988 and Bykhovskaya and Gorin (cointegration as
+  reduced-rank regression with nonstationary components, relevant to random-walk nuisance); Paul 2007 and
+  Benaych-Georges and Nadakuditi 2011 (eigenvector overlap above the detection threshold, relevant to A37's post hoc
+  N* regularity). If these say what the review reports, much of the methodological content is already established in
+  other fields, and a methods paper's contribution would be the systematic neuroscience-facing map and the empirical
+  case, not new theory.
 
 ## (g) Assessment of four possible manuscript directions
 
