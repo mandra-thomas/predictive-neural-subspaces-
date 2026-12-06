@@ -44,12 +44,12 @@ $5{,}000$ (9 cells), CCA 0.97 and 0.91 (33), PCA 0.17 and 0 (12, mostly exact ti
 The protocol is summarised in Section~\ref{sec:full-study}; the full specification, with expected and alternative
 outcomes and implementation decisions recorded before each run, is in \texttt{METHODS\_STUDY.md}. Gates passed before
 the sweeps: analytic against Monte Carlo covariances (diagonal 2.0\%, coupled 2.2\%, correlated noise 4.1\% at $10^6$
-samples, a failure of the 3\% criterion at 1 to 2 standard errors, then 0.54\% with ten times the data; both kept);
+samples, a failure of the 3\% criterion at 1 to 2 standard errors, then 0.54\% with ten times the data in a diagnostic added after that failure; G1 therefore passed only through the added diagnostic, and both runs are recorded);
 eigenvalue rule against numerical eigenvalues (maximum relative error $10^{-11}$ over 2{,}592 cells, excluding 162
 eigenvalues below double-precision resolution, which motivated an exact reduction to the span of the loadings); the
 simulation code's RRR encoder against \texttt{pns.rrr} (identical span); and Monte Carlo against exact recovery
 (errors $\le 0.003$). Random-subspace chance exceeds 0.5 in 119 of 414 tabulated settings (small $p$, high variance),
 so chance is computed per cell.
 
-\pending{Results of A36 to A43 will be added here, with figures (phase diagrams, population versus finite-sample
-curves, objective comparisons), as their result notes appear.}
+\pending{A36 to A40 are reported in Section~\ref{sec:full-study} with their figures; A41 (calibrated planting), A42 (nonlinear pilot)
+and A43 (environments) have no result notes at the time of writing.}

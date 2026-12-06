@@ -15,9 +15,12 @@ association between pre-stimulus activity and a slow choice-history variable doe
 largely shared across mice that saw the same stimuli, and is roughly halved by movement adjustment. For a
 linear-Gaussian latent model we write the population RRR solution and show, as an elementary consequence of classical
 theory, that each independent latent is ranked by its predictable variance times its reliability, so a weak latent's
-eligibility scales with the square of its variance and longer horizons favour the more persistent competitor. A pilot
-simulation confirms that this rule predicts finite-sample recovery away from the decision boundary; a broader study is
-in progress. The evidence supports a narrow conclusion: a temporal prediction objective allocates capacity by
+eligibility scales with the square of its variance and longer horizons favour the more persistent competitor. In
+simulations of linear-Gaussian latent models, the rule matched the exact population solution whenever loadings were
+orthogonal; with more data the learned representation converged to the population optimum even when that optimum
+excluded the relevant latent; whitening, multi-horizon prediction and other unsupervised modifications gave no gain
+that survived finite samples, whereas a near-perfect nuisance measurement or labels did (further parts of this study
+are in progress). The evidence supports a narrow conclusion: a temporal prediction objective allocates capacity by
 predictable variance, not by relevance to the animal's computation, and here that allocation suffices to explain the
 null, which therefore says little about whether a block belief is represented.
 \end{abstract}

@@ -40,7 +40,7 @@ at least 0.5 and above the 95th percentile of random $k$-dimensional subspaces (
 depends on signal-to-noise and geometry, not only on $p$ and $k$). Finite-sample versions report the population metric of
 the learned encoder, recovery on independent test trajectories, and the distance to the population optimum. Gates
 checked the analytic covariances against Monte Carlo (one correlated-noise model failed the 3\% criterion at
-$10^6$ samples with an error of 1 to 2 standard errors and passed at ten times the data; both results are kept), the
+$10^6$ samples, with an error of 1 to 2 standard errors; it passed only through a diagnostic rerun with ten times the data, a diagnostic added after the first run had failed; both results are recorded), the
 eigenvalue rule against numerical eigenvalues (relative error $10^{-11}$), the simulation code's RRR encoder against
 the empirical pipeline's (identical span), and Monte Carlo against exact recovery (error $\le 0.003$).
 
@@ -206,7 +206,7 @@ clearest case of a multi-horizon objective \emph{accumulating} predictable nuisa
 constant 3): a single long horizon, at which that nuisance has no predictable variance left, recovered the latent at
 every ratio down to $10^{-6}$, while every multi-horizon sum needed a ratio of $10^{-0.85}$ to $10^{-0.4}$ because the
 fast nuisance's large short-horizon eigenvalue entered the sum. The multi-nuisance phenomenon of
-Section~\ref{sec:variants} exists but is narrow: 84 of 181{,}170 searched combinations, all with a relevant latent
+Section~\ref{sec:variants} exists but is narrow: a supplementary search, widened after the specified grid had been seen and therefore exploratory, found it in 84 of 181{,}170 combinations, all with a relevant latent
 nearly as fast as the fast nuisance, a winning margin under the sum of at most 18\%, and in each case beaten by a single
 intermediate horizon. Matched separate subspaces were the worst matched method, because with orthogonal loadings the
 four rank-1 subspaces collapse onto the same slowest-nuisance direction. No matched method predicted best at both short
