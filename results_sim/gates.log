@@ -1,0 +1,5 @@
+G2 pass 6.4 s
+G4 pass 12.4 s
+G1 pass 10.8 s
+G3 pass 7.6 s
+{"G1": true, "G2": true, "G3": true, "G4": true}

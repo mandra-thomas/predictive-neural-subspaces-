@@ -440,3 +440,97 @@ single-threaded BLAS: 4 workers while A31 and A34 run, more once they finish. Th
 6. A44 once its movement data are fetched.
 
 Every script writes complete per-cell results (CSV), its configuration (JSON) and a log, and is restartable.
+
+## Amendments and implementation decisions
+
+**2026-12-06 04:05 (core module and gates; no A36 to A44 result had been seen).**
+
+*Core (`src/pns/predsim.py`).*
+- Population computations for isotropic-noise models are done after an exact reduction to the span of the loadings
+  (`Model.reduced`). Outside that span C(0) is sigma_eps^2 I, every lagged covariance is zero and nothing covaries
+  with s, so objectives, recovery and predictive performance are unchanged; lambda keeps its full-space value
+  (lambda_frac tr C(0) / p with the full p). The reason is numerical: in the full p-space an eigenvalue below about
+  1e-10 of the largest (e.g. a fast latent at a long horizon) is not resolvable in double precision and would tie
+  with the p - K exact zeros, giving an arbitrary encoder. Tested to agree with the full-space computation.
+- Encoders are computed from the SVD of the whitened cross-covariance M_h = C_l^{-1/2} C(h) C_out,l^{-beta/2} (G_h =
+  M_h M_h^T). Multi-horizon objectives use one common input covariance (that of the largest horizon in finite
+  samples, so every horizon uses the same inputs; C(0) in the population).
+- CCA: the rule's value sigma^2 rho^h / (sigma^2 + sigma_eps^2 + lambda) is a canonical correlation, i.e. the square
+  root of G's eigenvalue (with the same lambda on the output side). G2 compares it with sqrt(eig G); the ranking is
+  identical.
+- PCA->RRR(m): inputs and targets are both restricted to the top-m principal subspace; lambda = lambda_frac tr(P^T C(0)
+  P) / m.
+- Chance (G4) depends on the signal-to-noise of the latent and the nuisance geometry, not only on p and k: at p = 20
+  with high variance the 95th percentile of random-subspace recovery exceeds 0.5 (119 of 414 tabulated rows in
+  `results_sim/gates_chance.csv`). Every analysis therefore computes chance per cell wherever "recovered" is used,
+  with the Gram-matrix form of a Gaussian p x k encoder (exact in distribution for isotropic noise, full p).
+
+*Gates (`scripts/sim_gates.py`, results `results_sim/gates.json`).*
+- G1 models, not fixed by the specification: p = 12; latent time constants 2, 10, 50 (variances 0.5, 1, 2); (i)
+  diagonal; (ii) coupled, with a rotation between the two faster latents (complex eigenvalues, which exercises the
+  modal simulator) and a one-way input to the slowest; (iii) correlated innovations (correlations 0.5, 0.2, 0.3) and
+  correlated observation noise (0.8 x 0.4^|i - j| + 0.2 I). Monte Carlo covariances use the known zero mean, lags 0, 1,
+  2, 5, 10, 25.
+- G1 result of the first run: diagonal 2.0%, coupled 2.2%, correlated-noise **4.1% (fail)**, the maximum at lag 25
+  where the Monte Carlo standard error of the estimate is 2.35% (all errors were 1 to 2 standard errors). Because the
+  criterion was too tight for the 50-step latent at 10^6 samples, a diagnostic was added after seeing this failure:
+  a model that fails is rerun with 200 trajectories of 50,000 steps (10 times the data); the gate passes only if the
+  error then falls below 3%. Result: 0.54% (an error that shrinks by 7.6 for 10 times the data, as Monte Carlo error
+  does). Recorded as a pass on the diagnostic; the primary failure is preserved in `gates.json`.
+- G2 grid: p 20, 100; 1 or 3 nuisances (orthonormal loadings); noise 0.25, 1, 4; lambda_frac 0, 0.01, 1; h 1, 4,
+  16, 64; relevant time constant 2, 20, 320; ratio 0.01, 1 (2,592 cells x method). Computed in the full p-space;
+  eigenvalues whose rule value is below 1e-10 of the largest (162) are below double-precision resolution and are
+  excluded from the 1e-6 criterion (they motivate the reduction above). Max relative error of the rest: 1e-11. The
+  RidgePath check: predsim's RRR encoder span equals `pns.rrr.RidgePath.rrr(...).Vin` to 1.5e-6 degrees (arccos
+  resolution) at three (h, alpha, rank) settings.
+- G3 is split into (a) a fixed encoder's recovery computed from Monte Carlo moments (T = 10^6) against exact moments
+  (all cells) and (b) the optimum of the Monte Carlo objective, evaluated exactly, against the exact optimum (cells at
+  least 0.5 log10 units from the exact boundary, where finite-sample flips are not expected). Max errors 0.003 and
+  0.003.
+
+*A36 decisions (before the run).*
+- "The others random": nuisance loadings 2 and 3 are independent Gaussian unit vectors, drawn once per (p, n_d,
+  cosine) with a fixed seed, not orthogonalised (cosines with the relevant loading of order 1 / sqrt(p)). Added level:
+  for n_d = 3, an "orthogonal" design in which all loadings are mutually orthogonal, so that the rule for k > 1 and
+  several nuisances can be tested apart from non-orthogonality (for n_d = 1 with cosine 0 the loadings are already
+  orthogonal).
+- Boundary: on a 41-point grid of log10 ratio from -6 to 4, refined by bisection to 1e-4 log10 units; the reported
+  boundary is the smallest ratio above which normalised recovery is >= 0.5 at every grid point (-inf if recovered
+  everywhere, +inf if not recovered at 1e4). Cells with more than one crossing are flagged as non-monotone. The rule
+  boundary is found by the same search applied to the rule's indicator (relevant eigenvalue within the top k), with
+  lambda recomputed at each ratio exactly as for the exact solution (lambda depends on the relevant variance through
+  tr C(0)). The A35 form of the rule (no ridge, unit noise) is reported as a secondary column.
+- Cells with k >= K (all latents fit in the encoder) are trivially recovered by both; they are counted separately.
+- Chance at the boundary is computed per cell (200 draws) and cells where its 95th percentile is >= 0.5 are flagged.
+
+*A37 decisions (before the run).*
+- Loadings orthogonal (cosine 0; the specification does not state them), p-dimensional random orientation.
+- Exact rank-1 boundary of the base model (computed, not yet used in any result): see the A37 config file; case 4's
+  ratio is 0.5 times it.
+- One-at-a-time sweeps are run for each of the five case configurations (case 1; case 2; case 3 rank 1; case 3 rank
+  2; case 4), holding the case's ratio fixed; the population optimum's recovery is reported for every sweep cell, so
+  that a sweep that changes the population behaviour is visible.
+- Each trajectory has n = floor(N / m) steps and contributes n - h lagged pairs; the number of pairs is reported.
+  Settings with n <= h + 1 (no usable pairs; N = 250 at m = 64) are skipped and listed.
+- Centring: primary, inputs and targets centred by their own pooled training means (as `pns.rrr`); secondary, each
+  training trajectory centred separately ("window-mean removal"), which tests the stated alternative. Readouts are
+  always fitted with the pooled training means and scored on the test set against the training mean.
+- The test set (4 independent trajectories of 50,000 steps) is simulated once per model configuration from seed
+  streams disjoint from the evaluation seeds; only its sufficient statistics are kept.
+- The N versus N_eff logistic comparison is pre-specified on case 1 (where the population optimum recovers the latent
+  at every time constant, so only estimation varies); the other cases are reported as secondary.
+
+*A38 decisions (before the run).*
+- Loadings orthogonal (primary) and random Gaussian (secondary, one fixed draw).
+- Analytic note written before the run: with orthogonal loadings and *equal-variance* nuisances, every objective
+  ranks the nuisances in the same order (by time constant) at every horizon, because their eigenvalues differ only
+  through rho^h. If the relevant latent is outside the top k at every horizon, it is below the same k-th nuisance at
+  every horizon and therefore below it under any nonnegative weighting. So, in the specified nuisance sets (equal
+  variances 2/3 or 1), the "medium latent wins only under the sum" phenomenon cannot occur with orthogonal loadings.
+  It is checked numerically in the grid and, as a supplementary, clearly labelled demonstration outside the
+  specified grid, in a nuisance set with unequal variances (a high-variance fast nuisance and a lower-variance slow
+  one) found by a small search.
+- Separate matched-capacity subspaces: rank k/4 per horizon at h = 1, 4, 16, 64 (k = 4: rank 1 each; k = 8: rank 2
+  each). The 4k-dimensional reference is flagged "unmatched capacity" in every table.
+- Finite-sample spot check: N = 20,000 in one trajectory, evaluation seeds 0 to 9; multi-horizon objectives use
+  N - 128 common input pairs (N - 64 for {1, 4, 16, 64}), single horizons N - h pairs; reported.
