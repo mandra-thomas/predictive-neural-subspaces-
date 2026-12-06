@@ -9,8 +9,6 @@ committed with it. The notes, not this summary, are the record:
 
 Where this report interprets a result, it says so.
 
-<!-- SECTION STATUS: drafted 06:45 with A32, A34, A35, A36 to A41 and A44 final; A29 stage 2, A30, A31, A33, A42, A43
-pending. -->
 
 ## 1. What was done, and in what order
 
@@ -325,8 +323,9 @@ ratio above which z is recovered.
     the eigenvalues cross, so recovery rises gradually rather than switching. Going from 0.1 to 0.9 takes a median
     1.9 log10 units of the ratio, against exactly 0 in orthogonal cells.
   - At the rule's predicted boundary, exact recovery is already about 0.7.
-- *No recovery below a variance ratio of about 0.14* in the population, by any method, unless the rank covers every
-  latent. The boundary rises with horizon and falls with z's own time constant.
+- *In the A36 grid, no recovery below a variance ratio of about 0.14* in the population, by any method, unless the
+  rank covers every latent. The mathematical-ML review notes that this is a property of the grid, not a general
+  floor; A38 has counterexamples. The boundary rises with horizon and falls with z's own time constant.
 - *Whitening does not help.* CCA recovers fewer cells than RRR (A35: 12% against 18%). It removes the nuisance's
   variance advantage but not its persistence advantage.
 - *A35's poor agreement near the boundary has a full explanation.* A35's rule form omitted ridge and noise, but at
@@ -368,8 +367,16 @@ objective-level question)? Does the learned encoder reach the optimum (a finite-
 
   where $\lambda_z$ is z's eigenvalue in the whitened objective. The product $N^*\lambda_z/p$ stays between 1.7 and
   2.1 across 10 settings. This behaves like a spiked random-matrix detection threshold, and it explains why N_eff
-  orders the cases wrongly: a slower latent has fewer effective samples but a larger eigenvalue. It is fitted post
-  hoc, not derived.
+  orders the cases wrongly: a slower latent has fewer effective samples but a larger eigenvalue. It was fitted post
+  hoc.
+  - The mathematical-ML review points out that it follows from known spiked random-matrix results (for example
+    Benaych-Georges and Nadakuditi 2012), so it is not new.
+  - 2p/λ_z is the 50%-recovery point; the detection threshold is about p/λ_z.
+  - On the reviewer's estimate for the real prior (eigenvalue about 0.005, p about 50, N about 8,000), the prior
+    would be below the single-session detection threshold even if the objective ranked it first. That is the
+    reviewer's calculation, not a computation of mine.
+- *Case 4 needs a caveat* (from the same review). Its fall in recovery with N reflects window length and centring,
+  that is, a change of estimand: with 64 jointly centred windows, recovery is already 0.01 at N = 1,000.
 - *In-sample recovery is badly inflated when estimation is poor.* In case 1 at N = 1,000, in-sample recovery is 0.43,
   population recovery 0.02 and held-out recovery −0.57.
 
@@ -407,8 +414,10 @@ nonstationarity, and others. Each was compared with the rule at the exact or win
 - *Independent latents with orthogonal loadings obey the rule exactly, even when nonstationary,* once windowed
   variances are used. This covers intermittent relevance, a switching time constant and a random-walk nuisance.
 - Six phenomena are absent from the independent model:
-  1. *recovery without identifiability.* Normalised recovery is high while z is almost not linearly present in the
-     data at all (absolute R² below 0.05). This is a limit of the normalised metric.
+  1. *high normalised recovery at negligible absolute R²* (the note's "recovery without identifiability"; the
+     mathematical-ML review rightly says the name misuses the paper's own definition). Normalised recovery is high
+     while z is almost not linearly present in the data at all (absolute R² below 0.05). This is a limit of the
+     normalised metric, and it also inflates part of A36's finding that overlapping loadings help.
   2. *non-monotone recovery in the variance ratio.* With correlated latents, z is recovered when weak and when strong,
      and lost in between.
   3. *inherited predictability.* A z driven by a slow nuisance is recovered because it mostly is the nuisance.
@@ -457,8 +466,9 @@ This is the simulation result most directly about the neuroscience.
 
 - *Recovery strength.* The registered 30 s subspace detects a planted latent in at least half the sessions from about
   1% planted share. In the units of the variance budget, that is a median of 1.55%.
-- *The real prior is far below that.* Its median is 0.19% to 0.21%, a factor of 5 to 8 below. A planted latent of
-  the prior's size is detected at the null rate (0 to 1 of 16 sessions).
+- *The real prior is far below that.* Its median is 0.19% to 0.21%, a factor of 5 to 8 below majority detection.
+  Some detection starts earlier: 6 of 16 sessions at 0.5% planted share, about 2.5 times the prior's share. A planted
+  latent of the prior's own size is detected at the null rate (0 to 1 of 16 sessions).
 - *Decoded from its own planted direction,* the same latent is detected in 15 to 16 of 16 sessions. So the decoder,
   the pre-stimulus window and the null are adequate for a signal of this size. The loss happens in the subspace.
   - This reference is privileged: a real analysis never knows the direction.
@@ -513,7 +523,7 @@ nuisance, does pooling help, and when does misalignment of the loadings break it
 
 **Findings.**
 
-- *Pooling helps roughly as coherent averaging predicts.* At 10 environments the boundary falls by 0.81 log10 units
+- *Pooling helps.* At 10 environments the boundary falls by 0.81 log10 units
   with a shared readout, and by 0.39 to 0.40 with normalised pooling or a common-direction objective. With
   environment-specific readouts the gain is only 0.22: the pooled whitening under-whitens each environment's own
   nuisance.
@@ -522,7 +532,10 @@ nuisance, does pooling help, and when does misalignment of the loadings break it
   0.0 to 0.25 for the training environments.
 - *Random-walk drift changes little.*
 
-This is a known consequence of averaging covariance matrices. Its relevance to IBL is the caution that neurons are
+The mathematical-ML review notes that the A43 note's −0.5 log10 E expectation assumes a weak latent, which does
+not hold at these boundaries; it derives about −0.2, −0.5 and −0.7 at E = 2, 5 and 10. The simulated pooled methods
+also whiten with the average covariance, so they are not the analysed objective. The magnitudes stand; the comparison
+with theory does not. This is a known consequence of averaging covariance matrices. Its relevance to IBL is the caution that neurons are
 not aligned across sessions.
 
 ## 4. Expected, surprising and unresolved
@@ -534,7 +547,9 @@ not aligned across sessions.
   This is guaranteed by the block structure.
 - *Whitening.* CCA does not rescue a weak latent from a persistent nuisance; it is worse than RRR (A35, A36, A40).
 - *Privileged information.* Large gains come only from it: a good nuisance proxy, or labels (A40).
-- *Pooling environments.* It helps as coherent averaging predicts when loadings are aligned (A43).
+- *Pooling environments.* It helps when loadings are aligned (A43). The note's comparison with a −0.5 log10 E
+  expectation is not valid, because that expectation assumes a weak latent and the simulated methods are not the
+  analysed objective (mathematical-ML review).
 - *The prior is too small to be found.* A prior-sized latent planted into real activity is found by the registered
   30 s subspace at the null rate, and the real prior is 5 to 8 times below the recovery strength (A41). This was the
   variance budget's qualitative claim, and A41 gives it a number. But PCA and the 0.5 s subspace do no better, so
@@ -547,7 +562,7 @@ not aligned across sessions.
 - *Overlapping loadings move the boundary.* The exact boundary is lower than the rule's in most non-orthogonal cells,
   and recovery becomes gradual (A36). At the rule's predicted boundary, recovery is already about 0.7.
 - *Correlated or coupled latents break the rule in qualitatively new ways* (A39):
-  - recovery without identifiability;
+  - high normalised recovery at negligible absolute R²;
   - recovery that is non-monotone in the variance ratio;
   - inherited predictability;
   - recovery through a downstream observable;
@@ -664,8 +679,9 @@ logic as the impossibility of unsupervised disentanglement. I did not verify the
 
 **Speculative; would need new work:**
 
-- *A finite-sample theory* for ridge-whitened lagged objectives with dependent latents. The A37 regularity hints at a
-  spiked-model threshold, but no derivation exists.
+- *A finite-sample theory* for ridge-whitened lagged objectives with dependent latents. The A37 regularity matches
+  known spiked-model results for the independent case. The open part, according to the separate review, is
+  temporally dependent data with ridge whitening.
 - *Recovery under non-ergodic nuisances* (random-walk or long-memory drift, drifting loadings). The separate review
   rates this the best balance of novelty and tractability, and notes that a random walk's windowed variance never
   concentrates.
