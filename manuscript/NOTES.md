@@ -203,19 +203,29 @@ Potentially the stronger paper, but not yet established: its core content (A36 t
 non-obvious, robust findings beyond the eigenvalue rule, and if positioning against PSID/DPAD, SFA/DCA and the RL
 distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge (A41 is now done and supports the capacity account on real data).
 
-*Update after A36, A37, A39 and A40 (about 05:45).* Several results now go beyond restating the rule, all in single
-base configurations and all simulation-only: recovery that falls with more data just below the boundary (A37);
-estimation failure at ratio 0.01 even when the population optimum recovers the latent, with a post hoc threshold of
-about 2p divided by the latent's eigenvalue that resembles a spiked random-matrix detection threshold (A37, fitted
-post hoc, not derived); window-mean removal acting as a high-pass filter that changes which latent is optimal (A37);
-"recovery without identifiability" when normalised recovery is high but the absolute information is negligible (A39);
-contaminated nuisance proxies acting as labels (A40); differencing that helps in the population and fails at
-N = 20,000 (A40); and overlapping loadings making recovery easier than the rule predicts (A36). Most are recognisable
-consequences of known theory (partial covariance, prewhitening, spiked-model detection, high-pass filtering), so their
-value would be as a systematic, quantitative map for neuroscientists rather than as new theory. This makes (ii) more
-plausible than it was at 04:20 (and A41 now supplies the bridge to real data), but the generality across
-configurations is untested (the nonlinear pilot A42 found no benefit of expressivity with one untuned recipe), and the literature check (especially subspace identification, spiked models for
-cross-covariance/CCA, and the PSID/DPAD line) has not been done.
+*Update after the methods study and the three reviews (revised about 08:15).* After the reviews, the list of results
+that go beyond restating the rule is shorter than it looked at 05:45, and all are simulation-only, in one or a few base
+configurations:
+- estimation failure at small variance ratios even when the population optimum includes the latent (A37). The post hoc
+  threshold sample size (about twice the number of units divided by the latent's eigenvalue, scaled by a noise-and-ridge
+  factor) is a consequence of the rectangular spiked model (Benaych-Georges and Nadakuditi 2012), not a new
+  regularity; it is removed from the "beyond" list;
+- window-mean removal acting as a high-pass filter that changes the estimand (A37); the apparent "recovery falls with
+  more data" in case 4 is this window effect, not a separate phenomenon;
+- high normalised recovery at negligible absolute explained variance ("recovery by proxy", A39), which is a property of the metric;
+  renamed from "recovery without identifiability";
+- contaminated nuisance proxies acting as labels (A40), and differencing that helps in the population but fails at
+  N = 20,000 (A40);
+- overlapping loadings making normalised recovery easier than the rule predicts (A36), partly through the metric.
+All are recognisable consequences of known theory (partial covariance, prewhitening, spiked-model detection, high-pass
+filtering, order-reduction bias in subspace identification), so their value would be as a systematic, quantitative
+map for neuroscientists rather than as new theory. A41 supplies a bridge to real data, but it does not separate
+temporal prediction from variance ranking (PCA behaves alike), and its adequacy reference was added post hoc. The
+mathematical-ML reviewer showed that the rank-1 horizon corollary had been over-generalised (now restricted, with the
+rank-k statement) and that the A43 yardstick was mis-derived (now corrected). The neuroscience reviewer judged that
+only framing (i) is supported today. My own reading after the reviews: (ii) is less plausible than it looked at 05:45,
+because its distinctive content is mostly established elsewhere; (i), narrowed as the reviews recommend, is the
+honest fit.
 
 **(iii) Two manuscripts, if the methodological work becomes an independent contribution.** Reasonable only if (ii)
 materialises. The empirical paper would then be shorter (registered study, A21, the history association with its
@@ -263,8 +273,62 @@ None of these was fixed in analysis code; they are reported for the author.
    detrend instead). A28's no-detrend result may have rested on the few-donor sequences. The manuscript now says so in
    Sections 5.3 and 5.2.
 10. **Reliability factor, found independently.** The methods-theory review (`research/predictive_relevance/`, §4.3)
-   independently identified the same missing factor in the A29 margin (the decodability term a^T C_lambda^-1 a, at
+   independently identified the same missing factor in the A29 margin (the decodability term, the quadratic form of the loading with the inverse ridge-regularised covariance, at
    most 1). AMENDMENTS.md now specifies a post hoc corrected-margin secondary for A29 stage 2; its result: it removed some false entries but placed the two real prior entries 7 and 10 ranks too late, so neither margin is a quantitative predictor.
    Remark 1 of the manuscript states the orthogonal-model version of this factor.
 11. **A41 code path.** The fit was switched to a faster code path after interim results up to the 1% share had been
-   seen; verified bitwise identical, recorded as an amendment. Mentioned in Section 5.1.
+   seen; verified bitwise identical on one session only (134 of 432 cells used it), recorded as an amendment. Stated in
+   Section 5.1.
+12. **Record inconsistencies found by the reproducibility review** (not fixed here; they are in the analysis record):
+   the G1 diagnostic is called "pre-declared" in one commit message, the A36 note and a script docstring, but the
+   amendment says it was added after the failure; several note headers give times later than their commits (A44,
+   A29 corrected-margin specification, `NOVELTY_AUDIT.md`); `CLAIMS.md` is stale on claims 4, 5, 8c and 8d; the A37
+   note's "every sweep setting" claim for the threshold range is contradicted by its own table (constants 3.30, 3.03,
+   0.96); the A43 note's drift comparison does not reproduce from its committed boundaries (still "changed little").
+13. **Figures.** Twelve figures (`rfig_*`, `fig5_*`) are reproduced unchanged from the archived report and were built by
+   its own script; `make_figures.py` reads the main checkout's working tree, not a pinned commit. Stated in the
+   manuscript's code-availability paragraph.
+
+## (i) Responses to the three overnight reviews (snapshot ada6c1b), and open points for the author
+
+**Fixed** (by review item). Neuroscience review: A1 (abstract, intro, Section 5.1, Section 8 and conclusion reworded;
+PCA and the 0.5 s subspace fail equally in A41; P2 contrast uninformative even for strong plants; A18 non-reproduction
+of the recorded sign pattern added), A2 (planted-direction reference labelled post hoc with its 10.4% null; random
+loadings; no full-population decode), A3 (stale status text), A4 (A14 added to Section 5.4), A5 (A27 rewritten), A6
+(two orders of magnitude "under the respective measurements"; 9 of 16 positive; illustrative calculation compared with
+the fifth eigenvalue; withdrawn bound cited), A7 (A21 scope, effect size, confirmatory numbers first), A8 (A29 stage 2
+entry claim softened), A9 (appendix A23 wording), A10 (original sorting named by revision; A32 timing and level
+comparison; Remark 1 numbers; A37 sentence; grid-specific bound; timescale conversions), B1 in part (quiescence and
+one-dimensional video noted; "halved" called a lower bound), B5 (Findling et al. credited), B7 (detrend disagreement),
+B8 ("Established" removed), B9 (simulations test the theory's own model), B10 ("not detected", "not detectably
+related", engagement subset p = 0.049). Mathematical-ML review: 1 (rank-k horizon statement and counterexample), 2
+(A43 yardstick corrected; average whitening disclosed), 3 (abstract condition), 4 (A37 window effect), 5 (spiked-model
+framing, Benaych-Georges and Nadakuditi 2012 cited after Crossref check), 6 (overdetermined null, reviewer-derived
+and labelled), 7 (expected windowed covariance and random-walk non-concentration), 8 and 17 (metric caveat, renamed
+"recovery by proxy"), 9 (A36 floor qualified), 10 (planting: 6 of 16 at 0.5%), 11 (new Appendix B example with
+margin, verified), 12 (Remark 1 conditions and numbers), 13 and 14 (stale and inaccurate statements), 15 (novelty
+sentence: elementary, none claimed; Lam and Yao), 16 (boundary terminology), 18 (pooling vs invariance). Reproducibility
+review: C1, M1 to M8, m1 to m4, m5, m7, m8, m9 (except as below), m10 (code-availability sentence; panel c now read
+from the summary), m13 (notice reworded), m14 (SFA/DCA not run).
+
+**Not fixed, with reasons.**
+- Neuroscience B1 (previous-trial event regressors), B2 (GLM-HMM bias-state covariates), B3 (cross-probe test, motion
+  registration trajectories), B4 (sequence-level versions of the prior gate and P3; running A41 in other regions), the
+  A2 suggestion of a full-population decode and of drift-aligned or sparse plants, and the mathematical-ML suggestion
+  of per-window recovery distributions and a "unique recovery" metric: all need new computation, which this task
+  excluded; they are listed as open analyses and some are mentioned in the text as not done.
+- Neuroscience B6 (CEBRA, Morcos and Harvey, Akrami, Hwang, Urai, Lak, Hennig, Williams, Windolf, Varol, Gallego,
+  Degenhart) and the reproducibility review's m12 (Misra, Efroni, Xue, Robinson, Paul): not cited because I could not
+  verify them in the time available; they are recorded here as leads. Tschannen et al. 2020 (already verified) is now
+  cited at the A42 observation.
+- Neuroscience B3's point on representational-drift citations: the introduction still cites Rule et al. 2019 and Sadeh
+  and Clopath 2022 under within-session change; a one-line separation of across-day drift from within-session
+  nonstationarity is left for the author.
+- Reproducibility m11 (record inconsistencies) is listed in (h) above; the analysis record was not to be modified.
+
+**Open judgement points for the author** (recorded, not acted on): whether "cortical" in the title should change, since
+the pool analyses are brain-wide and the strongest prior regions are subcortical; previous-trial carry-over in the
+pre-stimulus window as an alternative for the history decoding; GLM-HMM biased engagement states as an untested
+alternative for J0; a cross-probe test of the session-time mode; sequence-level tests for the prior gate and P3; how
+far to credit Findling et al. 2025 and CEBRA in the framing; and the neuroscience reviewer's view that only framing (i)
+is supported (I agree after the reviews; see (g)).

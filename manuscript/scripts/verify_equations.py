@@ -177,4 +177,38 @@ top = np.linalg.eigvalsh(Gn)[-1]
 pred = rho1 ** (2 * h) * (a @ a) * (a @ np.linalg.solve(C0n + lam3 * np.eye(p3), a))
 check("isolated-signal eigenvalue rho^2h ||a||^2 a^T C_l^-1 a (non-isotropic noise)", np.isclose(top, pred, rtol=1e-10))
 
+# ---------------------------------------------------------------- rank-k horizon statement (Section 2.4): rank-2 counterexample
+def topk(lat, h, k):
+    e = {n: eig(v, t, h) for n, (v, t) in lat.items()}
+    return set(sorted(e, key=e.get)[::-1][:k])
+
+
+lat = {"fast": (3.0, 3), "slow": (2.0, 1000), "rel": (0.5, 20)}
+check("rank-2: relevant excluded at h<=4", all("rel" not in topk(lat, h, 2) for h in (1, 2, 4)))
+check("rank-2: relevant included at h>=8 although slow nuisance is more persistent",
+      all("rel" in topk(lat, h, 2) for h in (8, 16, 32, 64)))
+
+# ---------------------------------------------------------------- Appendix B multi-horizon example with a margin
+lat = {"fast": (2.0, 1), "slow": (0.25, 500), "rel": (0.71, 4)}
+hs = (1, 4, 16, 64)
+second_everywhere = all(sorted({n: eig(v, t, h) for n, (v, t) in lat.items()}.items(),
+                               key=lambda kv: -kv[1])[1][0] == "rel" for h in hs)
+sums = {n: sum(eig(v, t, h) for h in hs) for n, (v, t) in lat.items()}
+check("App. B example: relevant second at each of {1,4,16,64}", second_everywhere)
+check("App. B example: relevant first in the uniform sum by >15%", sums["rel"] > 1.15 * max(sums["slow"], sums["fast"]))
+print("  sums:", {k: round(v, 3) for k, v in sums.items()})
+check("App. B example: h=2 alone recovers the relevant latent", "rel" in topk(lat, 2, 1))
+
+# ---------------------------------------------------------------- pooled-environment elasticity (Section 2.5)
+sr, s_ = 3.0, 1.0
+eps = 2 - sr / (sr + s_)
+mu0 = (sr) ** 2 / (sr + s_)
+target = 5 * mu0           # an E=5-fold gain must be matched by a smaller variance: solve mu(v) = mu0 / 5
+v = sr
+for _ in range(200):
+    v = v * (mu0 / 5 / ((v ** 2) / (v + s_))) ** (1 / eps)
+shift = np.log10(v / sr)
+print(f"  elasticity {eps:.3f}; exact shift for E=5 at variance 3: {shift:.3f} (weak-latent yardstick {-0.5*np.log10(5):.3f})")
+check("pooled shift with correct elasticity is larger in magnitude than the weak-latent yardstick", shift < -0.5 * np.log10(5))
+
 print("\nALL PASS" if ok else "\nSOME CHECKS FAILED")
