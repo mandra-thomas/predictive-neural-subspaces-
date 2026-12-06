@@ -1289,3 +1289,64 @@ plus white residual noise.
 - The fast path for 134 cells (verified identical).
 - Session counts are coarse (steps of 1 in 16).
 - The synthetic part is deliberately simple. It is reported as a range check, not as a calibration.
+
+## A43 result note (2026-12-06 ~07:35; after `71_a43_envs.py`; population exact, windowed for drift)
+
+**What ran.** E = 2, 5 or 10 environments x relevant-loading rotation 0, 30 or 60 degrees x without or with
+environment-specific random-walk drift x 10 environment draws (seeds 0 to 9) = 180 configurations. Each was run on
+the 25-point ratio grid, with five methods, evaluated on the training environments and with leave-one-out held-out
+environments (the first 5 when E = 10). Outputs in `results_sim/a43/`:
+- `grid.csv`, `boundaries.csv`;
+- `summary_boundaries.csv`: medians and quartiles over the 10 draws;
+- `fig_a43_boundaries.png`.
+Every boundary is finite: z is never recovered at a ratio of 1e-4 and always at 10.
+
+**Readings (median boundary, log10 ratio, training environments, no drift; within-environment RRR about 0.1 to
+0.18).** Paired median gains over within-environment RRR (same draw), in log10 ratio units, at E = 2, 5 and 10 with
+aligned loadings:
+
+| Method | E = 2 | E = 5 | E = 10 |
+| --- | --- | --- | --- |
+| pooled (sum of G, environment-specific heads) | -0.02 | -0.06 | -0.22 |
+| pooled_norm | -0.10 | -0.25 | -0.39 |
+| common direction | -0.10 | -0.26 | -0.40 |
+| pooled_data (one shared head) | -0.23 | -0.52 | -0.81 |
+
+**Against the analytic expectation.** The expectation was that the pooled relevant eigenvalue grows like E while
+each nuisance's stays fixed. For RRR, where the eigenvalue scales with Var(z)^2, that predicts a boundary shift of
+-0.5 log10 E: -0.15, -0.35 and -0.50 log10 units at E = 2, 5 and 10.
+- pooled_norm and the common-direction objective come close (-0.10, -0.25, -0.39).
+- The plain sum of G gains much less (-0.22 at E = 10). The pooled input whitening uses the average input
+  covariance, in which each environment's own nuisance has only 1/E of its variance. Each environment-specific
+  nuisance is therefore under-whitened and its eigenvalue inflated, which offsets most of the coherent gain.
+- The shared-head version gains more than expected (-0.81 at E = 10). The averaged cross-covariance keeps z's part
+  coherent and shrinks each environment's nuisance part by 1/E in amplitude (1/E^2 in G).
+- All of this is coherent averaging of covariance matrices, a known consequence and not a new effect.
+- Random-walk drift changes little (for example E = 10, shared head: -0.70 with drift against -0.69 without).
+
+**Misaligned loadings.**
+- At 30 degrees most of the gain survives (shared head -0.66 at E = 10), and held-out environments match the
+  training ones.
+- At 60 degrees the training-environment gains shrink to -0.05 to -0.14 for the shared head, and **held-out
+  environments fail**. The median held-out boundary is 0.2 to 0.85 log10 units, against 0.0 to 0.25 for training
+  environments. With rotated loadings, the encoder learned on the other environments does not read z in a new one,
+  and within-environment encoders transferred to another environment fail most (0.84 at E = 10).
+- The common-direction objective at E = 10 and 60 degrees is as poor on held-out environments (0.82) as transferred
+  within-environment encoders. It latches onto a direction shared by the training environments' rotated loadings
+  that the held-out environment does not share.
+
+**Expected or surprising.**
+- Expected: pooling helps in proportion to log E when coordinates are aligned, and the gain disappears when
+  loadings are misaligned.
+- Not anticipated, though explicable:
+  - how strongly the result depends on the pooling form (environment-specific heads gain about a quarter of what a
+    shared head gains);
+  - that the shared head beats the -0.5 log10 E expectation.
+- For IBL the specification's point stands: neurons are not aligned across sessions. The 60-degree case shows what
+  misalignment costs on held-out data even when the latent is shared.
+
+**Limitations.**
+- 10 draws, not 20; held-out over the first 5 environments when E = 10.
+- k = 1, h = 4 only; random, not orthogonalised, nuisance loadings.
+- Boundaries are interpolated on a grid with 0.21 log10 resolution, so median gains below about 0.1 are not
+  resolved.

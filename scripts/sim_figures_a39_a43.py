@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -222,6 +223,7 @@ def a43():
                 ax.plot(ss.E + (mi - 2) * 0.08, fin(ss.heldout_median), marker="x", color=SERIES[mi], lw=1, ls="--")
             ax.set_xscale("log")
             ax.set_xticks([2, 5, 10], ["2", "5", "10"])
+            ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
             ax.set_title(f"rotation {rot} deg, {'with' if dr else 'no'} drift", fontsize=8.5)
             if j == 0:
                 ax.set_ylabel("median boundary log10 ratio\n(solid: training envs; dashed: held out)")
