@@ -3133,3 +3133,64 @@ secondary, added because of a critique of the predictor, not because of any stag
 
 **Script.** `scripts/73_a29s2_corrected.py` writes `results/a29/stage2_corrected.csv` and
 `stage2_corrected.json`. It reads stage 2's per-rank files and does no refitting.
+
+## A29 stage 2 result note (2026-12-06 ~07:45; after `57_budget_A29_stage2.py --stage run` and `--stage analyse`, then the post hoc `73_a29s2_corrected.py`)
+
+**What ran.** All 16 sessions × ranks 1 to 20: 320 fits, 0 errors. Outputs:
+- registered: `results/a29/stage2/` (one JSON per session and rank), `stage2.csv`, `stage2.json`;
+- post hoc secondary: `stage2_corrected.csv`, `stage2_corrected.json`.
+
+The run used single-threaded BLAS and lowered scheduling priority, to leave room for A33.
+
+**Readings by the pre-specified rules: "inconclusive" for both targets.**
+
+| Target | Spearman (d*, d_obs) | 95% bootstrap interval | Within 3 ranks | d* censored | d_obs censored |
+|---|---|---|---|---|---|
+| Prior | 0.21 | -0.08 to 0.56 | 0.50 | 6 | 14 |
+| 4-trial stimulus memory | 0.33 | -0.13 to 0.76 | 0.56 | 6 | 11 |
+
+(d* is the predicted entry rank; d_obs is the observed entry rank; "censored" means no entry by rank 20.)
+
+**Descriptive: what the margin gets right and wrong.** "Entry" means the real score exceeds the pseudo 95th
+percentile at three consecutive ranks.
+
+- The prior enters in only 2 of 16 sessions by rank 20; the stimulus memory in 5 of 16.
+- The registered margin predicts entry in 10 of 16 sessions for each target. Every observed entry is among them (no
+  misses).
+- Where entry happens, the registered margin's rank is close. The errors (d* - d_obs) are -1 and +1 for the prior,
+  and -2, +1, +2, +4 and +5 for the stimulus memory.
+- But it predicts entry in 8 prior sessions (5 stimulus-memory sessions) where none happens.
+- The registered margin is therefore optimistic about *whether* a signal enters and roughly right about *where* when
+  it does.
+- The "within 3 ranks" criterion counts sessions where both d* and d_obs are censored at 21: 6 of the 8 such
+  sessions for the prior. The rule did not anticipate how strongly double censoring would drive it.
+
+**Post hoc secondary: decodability-corrected margin** (specified before these outputs were read; see the entry
+above).
+
+- The median pseudo-corrected $R^2_\lambda$ is 0.065 (prior) and 0.081 (stimulus memory). The registered margin
+  overstates by a median 2.7 and 2.5 nats.
+- Positive-margin cells fall from 131 to 51 (prior) and from 148 to 60 (stimulus memory).
+- *Prior:* Spearman 0.35 (0.05 to 0.77), within 3 in 0.63. *Formally this meets "the budget predicts the entry
+  rank".* That reading is not supported on inspection:
+  - all 10 within-3 agreements are sessions where both d* and d_obs are censored;
+  - in the 2 sessions where the prior enters, the corrected d* is 7 and 10 ranks too late.
+  - The corrected margin predicts entry in 6 sessions (false positives fall from 8 to 4) but misplaces both real
+    entries.
+- *Stimulus memory:* "inconclusive" (Spearman 0.37, -0.17 to 0.80). Where it enters, the corrected d* is 3 to 15
+  ranks too late, and one entry (at rank 6) is missed.
+
+**Interpretation.**
+- *Neither form of the margin is a good predictor.* The registered margin locates entry well where entry happens but
+  predicts many entries that do not happen. The corrected margin removes some false entries but places the real ones
+  far too late.
+- One explanation fits both failures. The correction's decodability term is the single-bin $R^2$ from instantaneous
+  activity. The decoder, however, uses the pre-stimulus window and the fitted subspace. The true weight of a signal in
+  the objective is also altered by its overlap with other components, which the isolated-signal formula ignores (the
+  A36 and A39 mixing results). This is a hypothesis, not tested.
+- The registered reading "inconclusive" stands.
+- *What can be said:* in these recordings, with ranks up to 20, the prior enters the 30 s subspace in at most 2 of
+  16 sessions. That agrees with A41's planting result: a prior-sized latent is recovered at the null rate.
+- The observed-entry criterion has its own false-positive rate under the null, which was not computed. So 2 of 16
+  sessions may be at or near chance.
+- Claim 4 in `CLAIMS.md` remains a heuristic, not a quantitative predictor of the entry rank.
