@@ -1,0 +1,186 @@
+# Notes on the provisional manuscript (6 December 2026)
+
+These notes accompany `manuscript/main.pdf` (source `manuscript/main.tex`, sections in `manuscript/sections/`,
+appendices in `manuscript/appendices/`). They are for discussion with the author; nothing here is a decision.
+
+## (a) The provisional central thesis, in brief
+
+The study set out to test whether long prediction horizons make lagged reduced-rank regression (RRR) subspaces of
+mouse MOs activity carry the Bayes-optimal block prior. They did not. The draft's provisional reading is that this
+failure is mainly informative about the *objective and the design*, not about the brain.
+
+A temporal-prediction objective allocates its capacity by its own statistics. For linear RRR, each latent direction is
+ranked by its eigenvalue, which under an idealised model (independent AR(1) latents, orthogonal loadings, isotropic
+noise) is predictable variance times reliability:
+
+$$\mu_i(h) = \sigma_i^2\rho_i^{2h}\cdot\frac{\sigma_i^2}{\sigma_i^2+\sigma_\varepsilon^2+\lambda}.$$
+
+Here $\sigma_i^2$ is the latent's variance, $\rho_i$ its one-step autocorrelation, $h$ the horizon,
+$\sigma_\varepsilon^2$ the noise variance and $\lambda$ the ridge penalty. A weak latent is therefore disadvantaged
+quadratically in its variance, and lengthening the horizon favours whichever competitor is more persistent. Nothing in
+this ranking refers to relevance for the animal's computation. Two further points complete the provisional thesis:
+- In the recordings the prior is about 0.2% of activity variance and forgets itself in about a minute, while a
+  session-scale mode carries over 20% of the variance and changes over tens of minutes. On this account no horizon
+  could have isolated the prior, whether or not it is represented.
+- Separately, the prior is not identifiable as a block belief in this task: about 90% of its variance is a linear
+  memory of the last few stimuli, and the property that would make it a belief (an effective memory that adapts to block
+  statistics) cannot be tested with one block structure.
+
+The organising distinctions are identifiability vs recoverability, and population recoverability vs finite-sample
+learnability vs downstream usefulness. The thesis "predictive relevance is not computational relevance" is presented as
+a hypothesis supported, for linear RRR, by classical theory plus a pilot simulation, and as an explanation of the
+empirical failure; it is explicitly *not* presented as the original hypothesis or as an established general claim.
+
+## (b) Mapping of analysis identifiers to the manuscript
+
+The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
+
+| IDs | Where |
+|---|---|
+| P1, P2, P3, A1 (gate), A2 to A11, D1 to D10 | Section 4 (outcomes), Section 3 (methods), Appendix C (details), Appendix G (deviations) |
+| A12 to A16 (session-mode pilots, detrend refits) | Section 5.4, Section 4 (detrended P2), Appendix E |
+| A17 (timescales, variance shares, long horizons) | Section 5.1, Section 4 |
+| A18 A (calibrated simulation), A18 B (latent model), A19, A20 | Sections 5.1 and 5.2, Appendix F |
+| A21 (confirmatory, 74 mice), notes 13 and 14 | Section 4.3, Appendix D |
+| A22, note 15 | Section 5.2, Appendix D |
+| A23 | Section 5.2, Appendix D |
+| A24 (swap, wheel/RT), A26, A27, A28, A34 | Sections 5.2 and 5.3, Appendix D |
+| A25 and addendum, A32, A44, A33 (pending) | Section 5.4, Appendix E |
+| A29 stage 1, stage 2 (pending) | Section 5.1 |
+| A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
+| A35 | Section 6.3, Appendix F |
+| A36 to A43 (pending) | Section 6.4, Appendix F |
+| Notes 1 to 12 | Appendix G |
+
+## (c) Major structural and interpretive changes relative to the archived report
+
+Structure:
+- Chronological order (registered results, then post hoc A17 to A20, then appendices per analysis) replaced by an
+  argument: framework (Section 2), setting (3), horizon results (4), four competing explanations of the failure (5),
+  controlled simulation (6), implications (7), discussion (8). The history is kept in appendices C to G, largely
+  verbatim from the archive with cross-references updated, and an ID map (Appendix A).
+- New mathematical framework (Section 2, Appendix B): population ridge-RRR solution; per-latent eigenvalues for RRR,
+  ridge-whitened CCA and PCA; entry and exit conditions in horizon (critical horizon) and rank (closed-form boundary
+  variance); multi-horizon and pooled-environment objectives; a formal separation of weak from structural
+  non-identifiability. All checked numerically (`scripts/verify_equations.py`).
+- Literature positioning: the classical sources of each result are stated (Anderson 1951, Izenman 1975, Reinsel and
+  Velu 1998, Velu et al. 1986, Hotelling 1936, Box and Tiao 1977, Akaike 1975, subspace identification, Gaussian IB,
+  SFA, DCA, time-lagged ICA), with no novelty claimed for them.
+- New figures built from result files and closed forms: analytic eigenvalue rule (labelled hypothetical), A29 stage 1
+  budget scatter, consolidated J0 controls (A23, A24, A26, A28 with control power), A32 rest vs task, A35 recovery
+  grid. Reused: registered content figure, task-kernel and simulation figures, A21/A22/A23 figures in appendices.
+
+Interpretation:
+- The A32 reading ("the mode stops because the task stops", arguing against recording causes) is replaced by the A44
+  reading: the mode decelerates minutes before the task ends and advances with time, not trials; a decelerating
+  time-driven process fits, recording settling and saturating neural processes alike.
+- A22's tests are no longer called "confirmatory" anywhere (the archived appendix used that word for its pre-specified
+  tests on an already-analysed pool).
+- The variance-budget heuristic is identified as the strong-latent limit of the exact eigenvalue; the exact form adds a
+  reliability factor that makes the prior's eligibility worse by roughly an order of magnitude (stated as a model
+  property, not measured).
+- The swap-corrected J0 is reported on matched summaries (mouse medians: 0.0007 vs 0.023, about 3%), correcting the
+  archived "about a fifth" (which compared a sequence mean with a mouse median).
+- A34 (new): no slow state of the tested kinds produces J0 at the analysis's detrend; its formal verdict is empty
+  because no simulated state was as weak as the real choices allow.
+- The P2 failure is framed as low diagnostic value of the test (capacity and identifiability), carefully separated
+  from evidence about whether a belief is represented.
+
+## (d) Claims that remain provisional or unsupported
+
+- That capacity competition *caused* the P2 null in the recordings: supported by theory, the budget and a calibrated
+  simulation, but the quantitative test on the recordings was inconclusive (A29 stage 1), stage 2 is pending, and the
+  simulation matched recordings about as well without any prior. A41 (planting in real sessions) is the most direct
+  pending test.
+- That the eigenvalue rule describes recovery beyond two orthogonal latents: pilot only (A35); A36 to A40 pending.
+  Near the decision boundary RRR agreement was 0.67 / 0.33 (T = 20k / 5k).
+- That whitening, multi-horizon, nuisance adjustment or multiple environments help: not established; pending. The draft
+  states analytic constraints only (multi-horizon cannot beat the best single horizon with one nuisance; pooling is
+  coherent averaging).
+- That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; A42 is a pilot.
+- That the session-time mode is a recording artifact, or neural: unresolved (A25 leans recording; A32 and A44 fit both;
+  A33 pending).
+- That the J0 association reflects the animal's own history: not established (fails pre-specified swap null; A31
+  pending); that it is not movement: partly (halved by A26; A30 pending); mechanism: unsupported.
+- Belief vs memory: not decidable with this design (structural non-identifiability).
+- The reliability-factor point about the budget heuristic: a model statement; real activity is not orthogonal/isotropic.
+
+## (e) Pending computational results and the sections awaiting them
+
+| Analysis | Section(s) waiting |
+|---|---|
+| A29 stage 2 (rank sweep 1 to 20) | 5.1 (pending box), Appendix A row |
+| A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
+| A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
+| A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
+| A36 to A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+
+When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
+population vs finite-sample curves, objective comparison).
+
+## (f) Preliminary assessment of the relation to existing literature
+
+- **Classical and not new:** the population RRR solution and eigenvector characterisation (Anderson 1951; Izenman 1975;
+  Reinsel and Velu 1998; reduced-rank autoregression, Velu, Reinsel and Wichern 1986); ridge RRR (Mukherjee and Zhu
+  2011); CCA and past-future canonical analysis (Hotelling 1936; Box and Tiao 1977; Akaike 1975; CVA and subspace
+  identification); that most predictable components of nonstationary series are slowly wandering ones (Box and Tiao);
+  whitening as the remedy for variance dominance (CCA, SFA, time-lagged ICA, DCA, Gaussian information bottleneck);
+  coherent averaging across environments; random-walk drift producing apparent structure in PCA (Antognini and
+  Sohl-Dickstein 2018; Shinn 2023); the leakage of stimulus history into decoded priors (implicit in Findling et al.
+  2025, since the prior is a function of past stimuli); pseudo-session nulls (Harris 2020).
+- **Possibly useful, not claimed as novel:** the explicit reliability-weighted form of the per-latent eigenvalue and
+  the observation that a weak latent's eligibility scales with the square of its variance under RRR (linear under
+  CCA); the critical-horizon formula as a statement that horizons select by persistence relative to competitors. These
+  are elementary; their value is in making a neuroscience design failure quantitative. A literature search should
+  check whether they are stated in the subspace-identification or slow-feature literature before any claim is made.
+- **Adjacent literatures the methodological thesis must engage:** behaviourally relevant latent modelling
+  (preferential subspace identification, Sani et al. 2021; DPAD, Sani et al. 2024; TNDM, Hurwitz et al. 2021),
+  which already argues that unsupervised latent models can miss behaviourally relevant dynamics and proposes
+  prioritised objectives; task-informed world models and denoised MDPs (Fu et al. 2021; Wang et al. 2022; Zhang et al.
+  2021), which make the "predicting observations captures distractors" point empirically in RL; identifiability in
+  representation learning (Hyvarinen and Morioka 2017; Locatello et al. 2019); invariant prediction (Peters et al.
+  2016; Arjovsky et al. 2019). The overlap with the PSID/DPAD line is the most important for positioning: a
+  methodological paper would need to say clearly what it adds beyond "use behaviour to prioritise", e.g. a
+  quantitative account of when unsupervised prediction fails and how design choices move the boundary.
+- **IBL literature:** Findling et al. 2025 decode the prior brain-wide with pseudo-session nulls; the present results do
+  not contradict theirs (the full population carries a prior-like signal here too) and add that, in this task, the
+  decoded prior is not separable from short stimulus/choice memories.
+
+## (g) Assessment of four possible manuscript directions
+
+The final choice is the author's; this is a reasoned assessment against the evidence as of this morning.
+
+**(i) Empirical neuroscience investigation, with a mathematical explanation of its methodological limitations.**
+This is what the current draft most closely is, and the evidence supports it best today. Its strengths: a registered
+study with a clear negative primary result and two positive secondary results (one replicated on 74 fresh mice);
+extensive, honestly reported controls; a mathematical account that explains the failure with classical tools. Its
+weaknesses: the main hypothesis failed; the positive history finding is an association that is shared across mice and
+halved by movement; the session-scale mode's origin is unresolved; and the dataset has been analysed very many times.
+As a neuroscience paper, the most defensible contribution is cautionary and methodological (how such tests fail and
+how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
+
+**(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
+Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is pending, and much of the linear
+theory is classical. It would become viable if the simulation study yields non-obvious, robust findings beyond the
+eigenvalue rule (for example: where the rule fails for coupled or nonstationary latents; finite-sample regimes where
+recovery falls with more data; quantitative boundaries for nuisance adjustment with contaminated proxies; whether
+nonlinear models change the picture), and if positioning against PSID/DPAD, SFA/DCA and the RL distractor literature
+shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge.
+
+**(iii) Two manuscripts, if the methodological work becomes an independent contribution.** Reasonable only if (ii)
+materialises. The empirical paper would then be shorter (registered study, A21, the history association with its
+controls, the session-mode characterisation, and the budget/identifiability explanation), and the methods paper would
+not depend on the IBL data. Risk: the empirical paper on its own is mostly negative and may be hard to place; splitting
+also forces deciding which paper owns the mathematical framework (probably the methods paper, with the empirical paper
+citing it).
+
+**(iv) A revised neuroscience-centred manuscript, if outstanding empirical analyses reveal a substantial new result.**
+The pending empirical analyses (A29 stage 2, A30, A31, A33, A41) are mostly controls; none is designed to produce a
+new positive neuroscience finding. The candidates that could change the picture are A31 (if a mouse-specific
+component is detected with many donors, the history association becomes more interesting, though still not
+mechanistic) and A33 (if the mode does not reproduce in the original sorting, that points to the recording). Neither
+would make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
+likely outcome.
+
+**Overall:** today, (i) is the honest fit; (ii)/(iii) depend entirely on what A36 to A43 show and on a literature check
+of the PSID/DPAD and SFA/DCA lines; (iv) is unlikely given what is pending.
