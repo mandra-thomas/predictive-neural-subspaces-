@@ -1,0 +1,6 @@
+c9fbd77
+Core module src/pns/predsim.py, tests/test_predsim.py and gates (scripts/sim_gates.py -> results_sim/gates.json: G1-G4 pass) committed in c9fbd77 on branch redesign-a21 (2026-12-06 04:08 EST).
+Notes for A39-A43: use Model.reduced() for isotropic-noise population work (exact; lam kept at full-space value);
+models with extra channels (proxy/labels) use Model.with_extra(...) and PopMoments(model, aug=True) in full space;
+chance_recovery is model-specific (compute per cell); coupled_model rescales latents to the stated marginal variances
+(check stability: two-way couplings with slow latents can make A unstable, Model raises ValueError).
