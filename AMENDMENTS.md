@@ -2416,3 +2416,47 @@ above 0.3, so "not predictive" is not met either. With 16 sessions and prior sco
 cannot test the budget heuristic. Stage 2 is permitted by the rule but is deferred: the author's instructions put the
 A24 to A28 runs first, and stage 2 needs new fits. A sharper version would use a target with more variance than the
 prior (the 4-trial stimulus memory), as stage 2 specifies.
+
+## A24 result note (2026-12-05; after `49_robust_A23.py --stage run` and `--stage analyse`)
+
+**What ran.** All 456 pairs, 0 errors. The run was restarted once, with more workers (8 to 14), after A25 freed the
+cores. Finished pairs were skipped and the analysis was unchanged. Without the covariates, J0 reproduces A23's J0 in
+every pair (largest absolute difference 9e-15). Outputs: `results_a24/` (`summary.json`, `swap_pairs.csv`).
+
+**1. Session-swap null (pre-specified reading: J0 does not survive).**
+- *Donors:* median 26 per pair. Four sequences have only 2 or 3 sessions, so their pairs have 1 or 2 donors.
+- *Rank score:* sequence mean -0.083 (95% interval -0.158 to -0.017), 3 of 12 sequences positive, one-sided
+  sign-flip p = 0.98; 35 of 74 mice positive.
+- *Swap-corrected J0* (real minus median donor, secondary): +0.005 nats per trial, 8 of 12 sequences, p = 0.043.
+  That is about a fifth of A23's pseudo-corrected effect (+0.023).
+
+**A flaw in the pre-specified swap statistic, found when reading the output.** The rank score 0.5 - (1 + donors at
+or above) / (1 + donors) was taken from A22/A23, where 100 pseudo-sessions make its null mean, -0.5 / (donors + 1),
+negligible. With 1 or 2 donors that bias is -0.25 or -0.17, so the pre-specified test is biased towards not
+rejecting. The reading above stands as specified. A post hoc check (not pre-specified) uses a centred score,
+(donors below - donors above) / (2 donors), with null mean 0:
+- all 12 sequences: +0.009 (95% interval -0.048 to +0.061), 7 of 12 positive, p = 0.37;
+- the 8 sequences with at least 9 donors: +0.034 (+0.008 to +0.066), 6 of 8 positive, p = 0.023. The pre-specified
+  rank on the same sequences is -0.011, p = 0.75.
+- In the median pair the mouse's own J0 exceeds 54% of its donors; it exceeds all of them in 4.6% of pairs.
+
+**2. Movement and arousal control (wheel speed before the stimulus and in the 2 s before that, previous log
+reaction time; pre-specified reading: J0 survives).**
+- *Controlled J0 rank:* +0.088 (11 of 12 sequences, p = 0.0007; 49 of 74 mice), against +0.097 uncontrolled.
+- *Pseudo-corrected median:* 0.018 against 0.023, 23% lower.
+- *Raw J0:* positive in 34% of pairs (median -0.018), against 38% (-0.014) uncontrolled.
+
+**3. Raw gains.**
+- *J0:* positive in 38% of pairs (median -0.014).
+- *Activity-selected latent against no latent:* positive in 27% (median -0.080). With the control, 24% (-0.094).
+
+**Interpretation, by the rules fixed in the A24 entry.**
+- *Swap null:* J0 fails it. So the A23 association cannot be attributed to the mouse's own choice history. Most of it
+  is reproduced by other mice's choices on the same stimulus sequence. That shared part includes stimulus history
+  (decodable in A22) and choice tendencies common to mice. A small mouse-specific part appears only in the post hoc,
+  bias-corrected check restricted to sequences with many donors. It is suggestive, not established.
+- *Wheel and reaction-time control:* J0 survives it, so wheel movement and reaction-time state do not account for
+  it. Video-based movement and arousal are A26.
+- *The wording of A23 must now say:* null-relative association with a choice-history latent, largely shared across
+  mice on the same stimulus sequence, not specific to the mouse's own choices by the pre-specified test, and not
+  explained by wheel movement.
