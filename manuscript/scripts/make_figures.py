@@ -404,12 +404,48 @@ def fig_a36():
     print("wrote mfig_a36.pdf")
 
 
+def fig_a37():
+    f = REPO / "results_sim" / "a37" / "summary.csv"
+    if not f.exists():
+        print("skip a37"); return
+    s = pd.read_csv(f)
+    b = s[(s.kind == "base") & (s.centering == "pooled") & (s.m == 1)]
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.5), constrained_layout=True)
+    ax = axs[0]
+    cases = [("c1", "ratio 0.01, rank 2 (optimum recovers)", BLUE, "-"),
+             ("c3r2", "ratio 0.05, rank 2 (optimum recovers)", AQUA, "-"),
+             ("c3r1", "ratio 0.05, rank 1 (optimum ignores)", AQUA, ":"),
+             ("c4", "ratio 0.67, rank 1 (just below boundary)", ORANGE, "-"),
+             ("c2", "ratio 0.1, rank 1 (optimum ignores)", GREY, ":")]
+    for c, lab, col, ls in cases:
+        g = b[b.case == c].sort_values("N")
+        ax.plot(g.N, g.pop_rec_z_median, ls=ls, color=col, marker="o", ms=2.5, label=lab)
+        ax.fill_between(g.N, g.pop_rec_z_q25, g.pop_rec_z_q75, color=col, alpha=0.15, lw=0)
+    ax.set_xscale("log"); ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("samples $N$ (one trajectory)"); ax.set_ylabel("recovery of learned encoder")
+    ax.set_title("Learning curves (A37)")
+    ax.legend(fontsize=5.3, loc="upper left")
+    panel(ax, "a")
+    ax = axs[1]
+    c4 = s[(s.case == "c4") & (s.kind == "base")]
+    for (cen, m), col, ls in (((("pooled", 1)), DARK, "-"), (("pooled", 64), GREY, "-"),
+                              (("per_traj", 4), BLUE, "--"), (("per_traj", 64), ORANGE, "--")):
+        g = c4[(c4.centering == cen) & (c4.m == m)].sort_values("N")
+        if len(g):
+            ax.plot(g.N, g.pop_rec_z_median, ls=ls, color=col, marker="o", ms=2.5,
+                    label=f"{m} trajector{'y' if m == 1 else 'ies'}, {'joint' if cen == 'pooled' else 'per-trajectory'} centring")
+    ax.set_xscale("log"); ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("total samples $N$"); ax.set_ylabel("recovery of learned encoder")
+    ax.set_title("Just below the boundary: centring")
+    ax.legend(fontsize=5.3, loc="center right", bbox_to_anchor=(1.0, 0.45))
+    panel(ax, "b")
+    fig.savefig(OUT / "mfig_a37.pdf"); plt.close(fig)
+    print("wrote mfig_a37.pdf")
+
+
+ALL = ["theory", "budget", "history", "spont", "a35", "a36", "a37", "a40", "a44"]
+
 if __name__ == "__main__":
-    fig_a36()
-    fig_a40()
-    fig_a44()
-    fig_theory()
-    fig_budget()
-    fig_history()
-    fig_spont()
-    fig_a35()
+    import sys
+    for name in (sys.argv[1:] or ALL):
+        globals()["fig_" + name]()

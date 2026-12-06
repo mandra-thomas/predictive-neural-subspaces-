@@ -145,7 +145,50 @@ and rank 2 recovers; and the latent lies just below the population boundary, whe
 \emph{fall} with sample size as the estimate converges to an optimum that excludes it. The study also compares raw
 sample size with the effective sample size $N(1-\rho^2)/(1+\rho^2)$ as predictors of recovery.
 
-\pending{A37. No result note at the time of writing.}
+\emph{Result (A37; $p = 60$, one nuisance with time constant 500 and variance 2, relevant time constant 20, $h = 4$, RRR,
+exact rank-1 boundary at a ratio of 1.343; $N$ from 250 to 200{,}000 in 1 to 64 trajectories, 20 seeds).} The cases
+whose population optimum excludes the latent behaved as the optimum dictates: recovery stayed near zero and fell with
+$N$ (ratio 0.1, rank 1), and in the case just below the boundary (ratio 0.67, rank 1) recovery \emph{fell} with sample
+size, from 0.48 to 0.59 at $N \le 1{,}000$ to 0 at 200{,}000, while the learned encoder converged to the nuisance-only
+optimum. More data made the representation worse for the relevant latent, because the estimate converged to an
+objective that ignores it. Where the optimum includes the latent, estimation decided the outcome. At ratio 0.05 with
+rank 2, recovery rose from 0.04 at $N = 5{,}000$ to 0.50 at 20{,}000 and 0.95 at 200{,}000; at ratio 0.01 with rank 2 it
+was still 0.075 at $N = 200{,}000$ (0 of 200 fits recovered), although the population optimum recovers the latent
+exactly. The learned subspace found the nuisance early and its second direction stayed noise. This is failure mode (2)
+over the entire range of sample sizes tested.
+
+Two further findings bear on the empirical analyses. First, the number of trajectories mattered only through
+centring: removing each window's mean is a high-pass filter that changes the objective being estimated. For the latent
+just below the boundary, a single trajectory of 1{,}000 steps (twice the nuisance's time constant) gave a median
+recovery of 0.59, far above chance (95th percentile 0.14), against 0.01 for 64 short trajectories centred jointly; and
+per-trajectory centring of many short windows recovered it almost perfectly,
+because mean removal absorbs much of a nuisance slower than the window, leaving the faster latent as the most
+predictable direction. Apparent recovery at small $N$ can therefore be an effect of the analysis window rather than of
+the objective, which is worth remembering whenever recordings are detrended or analysed in segments
+(Sections~\ref{sec:horizons} and~\ref{sec:movement}). Second, the pre-specified comparison between raw and effective
+sample size was not estimable in its primary case (nothing was recovered), and where it was estimable raw $N$ predicted
+recovery better than the effective sample size of the latent (deviance 174 against 449). A post hoc regularity fitted
+across ten settings describes the results better: the median recovery crossed 0.5 at $N^\ast \approx 2p/\mu_z$, with
+$\mu_z$ the latent's population eigenvalue (constant 1.7 to 2.1 across $p$ of 20 to 200, time constants 5 to 80 and ranks
+2 and 4). A slower latent has fewer effective samples but a larger eigenvalue at a given horizon, so it is learned
+sooner. This is the behaviour expected of a spiked random-matrix detection threshold, at which a signal eigenvalue must
+clear a noise bulk of scale $p/N$ \citep{baik2005}; it is an empirical regularity here, not a derivation. As an
+illustration only: if it carried over to a session of about 50 units, a prior with the eigenvalue of the illustrative
+calculation in Section~\ref{sec:capacity} ($\mu \approx 0.005$) would need of the order of $2\times10^4$ bins to be
+estimated even if the objective ranked it first, while a registered session has about 8{,}000 task bins of 0.5\,s
+(Figure~\ref{fig:a37}).
+
+\begin{figure}[t]
+  \centering
+  \maybefig{mfig_a37.pdf}{width=\linewidth}{2.3in}
+  \caption{\textbf{Population optimum versus finite samples (A37; simulation only).} \textbf{a}, population recovery of
+  the learned RRR encoder (median and interquartile range over 20 seeds; one trajectory, joint centring) against
+  sample size for the four designated cases; the exact optimum recovers the latent in the solid blue and green cases and
+  ignores it in the others. \textbf{b}, the case just below the boundary: recovery at small $N$ depends on how
+  trajectories are centred, because removing each window's mean removes much of a nuisance slower than the window.
+  Source: \texttt{results\_sim/a37/summary.csv}.}
+  \label{fig:a37}
+\end{figure}
 
 \paragraph{Multi-horizon objectives (A38).} By Section~\ref{sec:variants}, with one nuisance a multi-horizon objective
 cannot beat the best single horizon, and with equal-variance orthogonal nuisances it cannot rank a latent first that is
