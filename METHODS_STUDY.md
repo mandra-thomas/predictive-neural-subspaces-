@@ -591,3 +591,313 @@ session-time mode towards something tied to doing the task" should be read with 
 - The breakpoint search window (±10 min) truncates earlier breakpoints.
 - The cross-fitted direction is estimated on 60% of the task.
 - None of this distinguishes neural from recording causes.
+
+**2026-12-06 04:40 (A39 to A43 implementation decisions; second agent).** Written after the A39 and A40 runs and
+A41 part 1. The decisions were made before those runs except where marked "after the pilot". A39 and A40
+pilots and full runs had been seen. Of A41 parts 2 and 3, A42 and A43, nothing had been seen except the items
+marked "seen".
+
+*Shared code.*
+- New module `src/pns/predsim_ext.py`; `src/pns/predsim.py` is unchanged; tests in `tests/test_predsim_ext.py`.
+- `MomentSet` is a generic moments object in loading-span coordinates. Lambda keeps its full-space value, the
+  out-of-span noise is padded, and it works with predsim's encoder functions. It also provides:
+  - exact Gram-form chance for arbitrary moments;
+  - exact expected mean-removed window autocovariances of AR(1) and random-walk processes, checked against Monte
+    Carlo in the tests;
+  - the common-direction optimiser (L-BFGS on the scale-invariant objective from random starts);
+  - small numpy MLPs with manual backprop and Adam, with gradients checked numerically.
+- No bug was found in `predsim.py`.
+
+*A39 (`scripts/67_a39_beyond.py`).*
+- **Base model** (not stated in the specification): p = 60, noise 1, lambda_frac 1e-3 (as A37 and A38), z with
+  time constant 20, d with time constant 500 and variance 2.
+  - A fast nuisance f (time constant 3, variance 1, loading orthogonal to all others) is added, because with z and
+    d alone every rank-2 encoder spans both latents and k = 2 would be trivial.
+  - Variance ratio = Var(z) / (Var(d) + Var(f)) = Var(z) / 3. Grid: 25 points from 1e-4 to 10.
+  - Boundary search on [-4, 1]: 26-point grid, then bisection to 1e-3.
+- **Case c** (coupling): the coupling is set in the unit-variance parametrisation (Q = diag(1 - a^2)), and then all
+  latents are rescaled to the stated variances.
+  - d driving z with coupling 0.02, 0.05 or 0.1 makes 14%, 50% or 80% of Var(z) d-driven (corr(z, d) 0.37, 0.70,
+    0.88).
+  - z driving d makes 79%, 96% or 99% of Var(d) z-driven. Because d integrates z over 500 steps, corr(z, d) is
+    only 0.17 to 0.19.
+- **Case d**: w has time constant 50. kappa is set so that z's share of Var(w) is 0.5 or 0.9 (corr(z, w) 0.37 and
+  0.49). d and f are as in the base model. *After the pilot:* Var(w) was set to 3 instead of 2, because Var(w) =
+  Var(d) ties the PCA eigenvalues.
+- **Nonstationary cases** (e to h): 200 windows of 20,000 steps (Monte Carlo seed 0), means removed per window.
+  - The expected white-noise term (noise variance x I at lag 0, zero at lags) is added exactly, ignoring its O(1/T)
+    window-mean correction.
+  - Covariances between independent processes are set to their exact value, zero. Otherwise their Monte Carlo
+    error, which scales with sqrt(Var(z)), would dominate z's own variance at small ratios.
+  - (e) Two-state Markov on/off switching, stationary on fraction 0.3, mean on-block 500.
+  - (f) Deterministic 5,000-step blocks, random phase, Var(d) = 2 in both regimes.
+  - (g) The loading angle rises linearly from 0 to 90 degrees over the window.
+  - (h) The step variance is set so that the exact expected window variance is 2.
+- **Rule inputs**: the windowed variance and lag-h autocorrelation of each process as it enters x (for e, on/off
+  times z; for g, d). Lambda is recomputed at each ratio.
+- *After the pilot* (5 cells): the R^2 of z from all of x (the ceiling of normalised recovery) was added to every
+  grid row. Cosine 0.9 gave normalised recovery >= 0.5 at every ratio, and the absolute scale is needed to read that.
+
+*A40 (`scripts/68_a40_nuisance.py`).*
+- **Model**: p = 60, orthogonal loadings (one fixed orientation), lambda_frac 1e-3, Var(q) = 1. Three quality x
+  contamination cells are infeasible, because quality^2 + contamination^2 >= 1 (0.9 & 0.5, 0.99 & 0.2, 0.99 & 0.5),
+  and are skipped.
+- **Method definitions**:
+  - innovations: the input is replaced and the target x_{t+h} is kept;
+  - differences: taken at both ends;
+  - residualised: same-time regression on q at both ends, evaluated on the residualised x_t, i.e. as weights on
+    [x; q];
+  - conditional: input and target both residualised on q_t (the partial cross-covariance given the proxy at the
+    input time).
+  - Lambda for transformed inputs uses their own full-space trace.
+- **Finite-sample label check**:
+  - N = 20,000 in one trajectory, evaluation seeds 0 to 19, ratios 0.01, 0.1 and 1, labels at a random 1% or 10% of
+    time points;
+  - Cov(x, z) is estimated from the labelled points, and G_h from all points;
+  - a labelled-points-only ridge regression of z on x is added as a reference ("oracle_labelled_ridge").
+- *After the pilot* (3 proxy cells, 2 development seeds), two additions:
+  - a finite-sample spot check of innovations and differences (same data, population recovery of the learned
+    encoder);
+  - the raw R^2 of z, because a contaminated proxy gave normalised recovery far above 1.
+- *After the first full run*: the estimand "recovery at ratios 0.01, 0.1 and 1" is computed exactly at those
+  ratios (`at_ratios.csv`), since the 25-point grid does not contain them. Nothing else was changed, and the
+  rerun reproduced the grid.
+
+*A41 (`scripts/69_a41_calibrated.py`).*
+- **V** is the budget function of `scripts/57` (budget_parts vshare: the sum over units of the squared correlation
+  of the z-scored unit with the trial-mapped target, pseudo-corrected with 40 pseudo-priors), reported as V / p, a
+  share of the total z-scored variance.
+  - Recomputed with the same function, the real prior's median over the 16 sessions is 0.189%. RESULTS.md quotes
+    0.21%, an outside review's computation of the same quantity with other pseudo draws.
+  - The consistency rule is applied with both values.
+- **Like with like**: the recovery strength (a planted share of the total sqrt-count variance) is also expressed in
+  budget-V units. That is the median V / p of the planted latent at that share, measured with the same function and
+  40 nulls as the real prior. Primary comparison: real median V against the recovery strength in V units.
+- **A session "exceeds" at a share** if at least 2 of its 3 plants score above the null 95th percentile (the
+  share of all 48 plants is also reported). The recovery strength is the smallest share at which at least 8 of the
+  16 sessions exceed.
+- **Plants**:
+  - The same 3 plants (pseudo-prior and random loading, seeds session_seed(eid, rep, "a41_plant")) are used at
+    every share, i.e. common random numbers across shares.
+  - Share 0 is added as a null calibration: the same 3 plant latents decoded from the unplanted registered fit.
+  - Amplitude: a^2 Var(y over valid bins) = share x the sum over units of Var(sqrt counts over valid bins).
+  - y is centred by its valid-bin mean. Bins after the last stimulus onset take the last trial's value.
+  - The raw (not residualised) registered pipeline is used. The fit seed is fixed per session across shares.
+- *After the pilot* (seen: 2 sessions at share 0 and one session-plant at share 1%), a privileged reference was
+  added: decoding from the planted direction itself ("oracle_dir"). At 1% the 30 s subspace was within 30 degrees
+  of the planted loading, but the planted latent's decoded R^2 was far below the null (-1.35 against a null median
+  of -0.25). The reference separates decoder failure from subspace failure. No rule changed.
+- **Part 1 definitions**:
+  - 30 s slow share: the variance of 30 s window means of the z-scored activity over the total;
+  - slow mode: the first column of the d = 5 30 s input basis, with bin-level autocorrelation at 0.5 s to 10 min;
+  - spectral slope: Welch, 20-min segments, log-log slope over 1/600 to 0.1 Hz.
+  - The slow mode's e-folding time exceeds 20 min in 15 of 16 sessions. So the time constant used in part 3 is the
+    AR(1) fit between 30 s and 10 min, -1140 / ln(acf(1200 bins) / acf(60 bins)), which removes the instantaneous
+    drop from the fast part of the projection. This was decided after part 1 and before any part 2 or 3 result.
+- **Part 3**:
+  - Units are z-scored (each of unit variance): one slow AR(1) nuisance with the drawn share of total variance, or
+    (mixture) half AR(1) and half a random walk scaled to the same expected window variance; white residual noise.
+  - Trials have a constant number of bins (bins per trial drawn), and the prior is constant within a trial. The
+    pre-stimulus feature is the bin just before each trial start.
+  - RRR at lag 60 with d = 5 and lambda_frac = a session alpha drawn log-uniformly (RidgePath convention, equal to
+    predsim's lambda_frac).
+  - The same ridge decoder, contiguous folds and 50 pseudo-priors as in part 2.
+  - The learned subspace's population recovery is computed from exact lag-0 moments. Evaluation seeds 0 to 19 for
+    each nuisance model.
+
+*A42 (`scripts/70_a42_nonlinear.py`).*
+- The softplus is the expected count per 0.1 s bin (mean about 1.3 counts, i.e. about 13 Hz).
+- Inputs and targets are z-scored with training statistics.
+- Ridge 1e-3 for the RRR baselines.
+- The MLP probe has 32 tanh units, 60 epochs, learning rate 3e-3.
+- Chance: 200 random k-dimensional projections, linear probe.
+- A network is flagged as an optimisation failure if its final training MSE exceeds the same-k RRR training MSE by
+  more than 0.1%.
+- Data seed 0, initialisation seeds 0 to 2.
+
+*A43 (`scripts/71_a43_envs.py`).*
+- Ratio = Var(z) / 2.5 (the mean nuisance variance).
+- "Pooled RRR (sum of the environments' G)" is implemented with one pooled input whitening: G = sum_e M_e M_e^T,
+  M_e = C_l^{-1/2} C_e(h), i.e. a shared encoder with environment-specific linear heads. RRR on concatenated data
+  (a shared head) is added as a secondary method.
+- The common-direction objective uses the same pooled whitening.
+- In the drift variant, every latent's moments are the exact expected window moments (T = 20,000).
+- **Compute** (decided after a smoke test of one draw at ratio 0.1, seen: every method below 0.25 recovery at E = 10
+  and E = 2): 10 environment draws (seeds 0 to 9) instead of 20, and for E = 10 the leave-one-out uses the first
+  5 environments.
+- The boundary is interpolated on the 25-point grid (resolution 0.21 log10 units), not bisected, because the
+  common-direction fits are costly.
+
+## A39 result note (2026-12-06 ~04:45; after `67_a39_beyond.py`; population, exact or windowed)
+
+**What ran.** 19 case levels x 3 methods x horizons (h = 1, 4, 16; PCA once) x k = 1, 2: 266 cells. Each was
+evaluated on the 25-point ratio grid (6,650 rows, `results_sim/a39/grid.csv`, recovery of every latent, the rule's
+indicator, chance and the absolute ceiling R^2 of z) and given an exact and a rule boundary
+(`boundaries.csv`). Summary per case: `summary_cases.csv`. Figures: `fig_a39_exact_vs_rule.png` and
+`fig_a39_curves.png` (scripts/sim_figures_a39_a43.py).
+
+**Diagnostics.**
+- In the base model the exact and rule eigenvalues agree to printing precision.
+- Orthogonal, independent levels (cosine 0, correlation 0) reproduce the rule exactly in all 14 cells.
+- Normalised recovery >= 0.5 was below the chance 95th percentile at only 7 of 6,650 grid points (case d).
+
+**Rule failures** (exact and rule disagree): 105 of 266 cells have boundaries that differ by more than 0.1 log10
+units or in finiteness. At the grid level, 2,071 of 6,650 points disagree. Almost all of these (2,030) are
+"exact recovers, rule does not", and in 803 of them the absolute R^2 of z from all of x is below 0.05. By case:
+- **e, f, h (intermittent relevance, switching time constant, random-walk nuisance): no failure.** The difference
+  is 0 in all 42 cells. The rule holds for independent latents with orthogonal loadings whatever their
+  nonstationarity, once windowed variances and autocorrelations are used. This follows from the block-diagonal
+  covariance and is not a discovery.
+  - Intermittency acts only through the effective variance: the boundary rises by 0.51 log10 units (RRR, h = 4,
+    k = 1), which is log10(1 / 0.3).
+  - Intermittency also caps the ceiling R^2 of z at 0.28, because z is invisible when off.
+- **a (non-orthogonal loadings).**
+  - Cosine 0.3: within 0.09 everywhere.
+  - Cosine 0.6: 13 of 14 cells differ. Mixed eigenvectors make recovery gradual. The boundary moves down by about
+    0.15 at k = 1 and up by 0.2 to 0.3 at k = 2.
+  - Cosine 0.9: every cell is "recovered" at every ratio. This is a property of normalised recovery: with nearly
+    parallel loadings, the nuisance direction carries most of the (tiny) linearly available information about z.
+    At 170 of the 235 disagreeing points the absolute ceiling R^2 is below 0.05.
+- **b (correlated innovations) and c, z driving d.** The upper boundary stays within 0.1 of the rule (except two
+  k = 2, h = 16 cells), but recovery is **non-monotone** in 11 of 14 cells:
+  - "recovered" at ratios below about 10^-2.5 (correlation 0.3) or 10^-1.8 (0.6), through z's correlation with d,
+    where z's absolute ceiling R^2 is below 0.05;
+  - lost at intermediate ratios;
+  - recovered again above the rule's boundary.
+- **c, d driving z.**
+  - Coupling 0.02 (14% of Var(z) d-driven): 9 of 14 boundaries are lower by a median 0.18.
+  - Coupling 0.05 and 0.1 (50% and 80% d-driven): z is recovered at every ratio by every method, PCA included, with
+    a high absolute ceiling (above 0.5). z is recovered because it largely *is* the slow nuisance.
+- **d (z drives a high-variance observed latent w).**
+  - z's share of Var(w) 0.5: 11 of 14 boundaries differ (median -0.21, up to -0.80); 13 of 14 are non-monotone.
+  - Share 0.9: z is recovered at every ratio in all 14 cells, including PCA. The rule, which uses z's own variance,
+    predicts failure below a ratio of about 1. The exact solution recovers z through w, which carries z's past
+    (corr(z, w) 0.49).
+- **g (rotating nuisance loading).** 6 of 14 cells fail in the opposite direction ("rule yes, exact no" at 24 of 26
+  disagreeing points). The worst is RRR or CCA at h = 16, k = 2: exact boundary -0.54 against the rule's -2.58, a
+  failure of 2.3 log10 units.
+  - Mechanism: over the window a rotating loading spreads one nuisance over two directions, each slow. The windowed
+    covariance has two nuisance eigenvalues, so the second encoder dimension goes to the nuisance instead of z.
+
+**Objective failures** (the exact optimum does not recover z). Below each exact boundary the failure is the
+ordinary one that the rule also predicts. Failures *beyond* the rule (exact no, rule yes) are rare, 41 grid points:
+- 24 in g (a nonstationary loading consumes encoder dimensions);
+- 9 in a (cosine 0.3 and 0.6, k = 2);
+- the rest single points at the edges of the non-monotone dips.
+In the correlated cases (b, c, d), the intermediate-ratio dip is also an objective failure: the exact optimum loses
+z where both the weak-z and the strong-z regimes recover it.
+
+**Phenomena absent from the independent AR(1) setting**, each with the case that shows it:
+1. *Recovery without identifiability* (a cosine 0.9; b; c z->d). Normalised recovery >= 0.5 while z's absolute R^2
+   from all of x is below 0.05: capturing the nuisance captures most of what is linearly knowable about z. This is a
+   limit of normalised recovery as a metric, not a success of the objective.
+2. *Non-monotone recovery in the variance ratio* (b; c; d share 0.5): recovered when z is weak or strong, lost in
+   between.
+3. *Inherited predictability* (c, d driving z, coupling >= 0.05): a relevant latent driven by a slow nuisance is
+   recovered at every ratio with a high absolute R^2, because it is mostly the nuisance.
+4. *Recovery through a downstream observable* (d): a low-variance z that drives a high-variance latent is recovered
+   via that latent, by PCA as well. The rule from z's own variance is pessimistic by more than 2 log10 units at
+   share 0.9.
+5. *Dimension inflation by a nonstationary loading* (g): one rotating nuisance occupies two encoder dimensions.
+6. *Mixed eigenvectors* (a cosine 0.6): gradual transitions, and boundary shifts of -0.15 at k = 1 and +0.2 to +0.3
+   at k = 2.
+
+**Expected or surprising.** Expected: no rule failure for independent orthogonal latents in e, f and h. Phenomena 3
+and 4 are also expected consequences of the covariance structure. Surprising in size: phenomena 1 and 2 dominate the
+disagreement count. Most "rule failures" are cases where the rule says "not recovered" and the normalised metric
+says "recovered", often at an absolute R^2 that is negligible. The one strong case of the rule being too optimistic
+is the rotating loading.
+
+**Limitations.**
+- One base model (p = 60, noise 1); a single fast nuisance.
+- Monte Carlo windowed moments (200 windows) for e to h.
+- Rule inputs for nonstationary cases were chosen as the processes' contributions to x.
+- "Recovered" is normalised recovery >= 0.5. Cases 1 and 2 show it must be read with the absolute ceiling R^2,
+  which is in `grid.csv`.
+
+## A40 result note (2026-12-06 ~04:45; after `68_a40_nuisance.py`; population exact, plus finite-sample checks)
+
+**What ran.** One nuisance (time constant 500, variance 2), z with time constant 20, h = 4, k = 1, p = 60, noise 1,
+lambda_frac 1e-3, orthogonal loadings. 15 feasible proxy cells, 25-point ratio grid. Outputs in
+`results_sim/a40/`:
+- boundaries per method and proxy cell: `boundaries.csv`;
+- recovery of z and d at ratios 0.01, 0.1 and 1: `at_ratios.csv`, `summary_*_at_ratios.csv`;
+- `grid.csv`;
+- finite-sample label supervision and unsupervised spot check (N = 20,000, seeds 0 to 19): `finite_mt.csv`,
+  `summary_finite.csv`;
+- figures `fig_a40_proxy_boundaries.png` and `fig_a40_finite.png`.
+Diagnostic: exact RRR eigenvalues equal the rule's.
+
+**Unsupervised methods (population boundary, log10 ratio).**
+
+| Method | Boundary |
+| --- | --- |
+| RRR | 0.128 |
+| PCA -> RRR | 0.128 |
+| Partial whitening (0.5) | 0.179 |
+| CCA | 0.322 |
+| Innovations input | 0.070 |
+| First differences | -2.714 |
+
+The variants of the same objective (whitening, PCA restriction) do not help; CCA is worse. Innovations help by
+0.06. Differencing moves the population boundary down by 2.8 log10 units, because it suppresses the slow nuisance
+(its differences have variance of order (1 - rho_d)) far more than the faster z.
+
+At finite N the advantage of differences vanishes:
+- With differences the learned encoder recovers z in 0 of 20 seeds at ratios 0.01, 0.1 and 1 (median recovery
+  0.006, 0.010, 0.018), although the population optimum recovers z at all three.
+- The differenced lagged covariances of z are of order 1e-3 to 1e-2, below the sampling noise of the differenced
+  white noise at N = 20,000 (about 2 / sqrt(N) per entry).
+- Innovations reach >= 0.5 in 6 of 20 seeds at ratio 1, and plain RRR in 3 of 20. Both are near their population
+  boundaries (0.07, 0.13).
+
+"Innovations and differences favour fast latents at a cost in noise" is therefore supported. The cost in noise is
+decisive: the population gain of differencing does not survive 20,000 samples.
+
+**Proxy methods (privileged: they require a nuisance measurement).**
+- *Uncontaminated proxy: residualisation helps in proportion to quality*, steeply only near quality 1. Residualised
+  boundaries by proxy quality:
+
+  | Proxy quality corr(q, d) | 0 | 0.3 | 0.5 | 0.7 | 0.9 | 0.99 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Residualised RRR boundary | 0.128 | 0.022 | -0.184 | -0.558 | -1.413 | -3.327 |
+
+  The conditional (partial-given-q_t) version gains less at every quality: -0.623 at 0.9 and -1.616 at 0.99. It
+  removes the nuisance only at the input time.
+- *Contamination removes part of z at high ratios, as expected.* At ratio 10, z's recovery falls from 1.0
+  (uncontaminated) to 0.95 to 0.96 (contamination 0.2) and to 0.67 to 0.74 (0.5).
+- *Contamination also turns the proxy into a noisy label.* This is the larger effect, not stated in the
+  specification.
+  - At low ratios, the residualised features carry z information through q itself: normalised recovery 6.45 at
+    ratio 0.01 for quality 0.7 and contamination 0.5, and absolute R^2 0.12 at ratio 1e-4, where x alone carries
+    none.
+  - Boundaries become -inf (recovered at every ratio) for quality 0.7 with contamination 0.5, and for quality 0.9
+    with contamination 0.2.
+  - This is label leakage through the proxy, not recovery from x. It would look like success in an analysis that
+    adjusts for a contaminated movement measure.
+
+**Label supervision (privileged).**
+- *Population.* The effect of the label weight gamma is a threshold, not graded. gamma = 0.01 and 0.1 move the
+  boundary by only 0.007 and 0.07, while gamma = 1 recovers z at every ratio. The label term must be comparable to
+  the trace-normalised nuisance eigenvalue, which is about 1 here.
+- *Finite sample (gamma = 1).*
+  - With 10% labels, median recovery 0.26, 0.75 and 0.97 at ratios 0.01, 0.1 and 1 (>= 0.5 in 0, 19 and 20 of 20
+    seeds). With 1% labels, 0.04, 0.34 and 0.81.
+  - Regressing z on x from the labelled points alone does as well or better: 0.38, 0.86 and 0.985 with 10%; 0.06,
+    0.36 and 0.82 with 1%. In this regime the predictive term adds nothing to the labels.
+  - gamma = 0.01 and 0.1 stay at RRR's level (median recovery 0.00 to 0.09).
+- "Small amounts of supervision move the boundary down by orders of magnitude" holds in the population for
+  gamma = 1 only. At finite N it holds for 10% labels at ratio >= 0.1, and the labels alone suffice.
+
+**Privileged against unsupervised.**
+- No unsupervised method moves the boundary by more than 0.06 log10 units in a way that survives finite samples.
+- Every large gain needs privileged information: a proxy of quality >= 0.7 (privileged), or labels with gamma ~ 1.
+- Contaminated proxies "help" partly by supplying z.
+- These are known consequences of partial covariance, prewhitening and differencing, and of supervised reduced-rank
+  regression. No novelty is claimed.
+
+**Limitations.**
+- One configuration (k = 1, h = 4, one slow nuisance, orthogonal loadings).
+- The proxy is a same-time linear measurement.
+- Finite-sample checks only at N = 20,000 in one trajectory.
+- The ratio grid stops at 1e-4 (a -inf boundary means recovered down to 1e-4).

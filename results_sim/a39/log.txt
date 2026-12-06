@@ -1,0 +1,8 @@
+04:19:43 check base exact eigs [1.31171044e+00 3.47234871e-02 5.85119780e-04] rule [1.31171044e+00 3.47234871e-02 5.85119780e-04]
+04:19:43 check case d: variances [0.03 3.   2.   1.  ], A[w,z] = 0.3514
+04:19:43 19 tasks; pilot=False
+04:20:11 windowed moments e_intermittent done (28 s)
+04:20:41 windowed moments f_switching_tau done (58 s)
+04:20:59 windowed moments g_rotating_loading done (76 s)
+04:21:17 windowed moments h_random_walk done (94 s)
+04:22:29 done (166 s): 6650 grid rows, 266 boundary cells
