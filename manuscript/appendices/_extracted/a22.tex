@@ -1,0 +1,165 @@
+\subsection{Which history kernel does pre-stimulus activity carry? (A22, post hoc, prospectively documented)}
+\label{app:a22}
+
+A21 could not separate a block belief from a memory of recent stimuli. A22 asks directly which function of the trial
+history the pre-stimulus population follows. Its design was committed before any A22 outcome on pool data
+(\texttt{AMENDMENTS.md}, A22, commit \texttt{d013db5}). Its simulation gate, and a revision of its test that the gate
+forced, were committed before the pool run (\texttt{c22b23d}). Its results are in the A22 result note, and one later
+power check is in note 15. Outputs are in \texttt{results\_a22\_\{gate,dev,pool\}/}. The pool had been analysed by
+A21 before A22 was specified, so A22's pre-specified tests are exploratory, not an independent confirmation.
+
+\paragraph{Why the question is hard in this task.} Write the side of trial $k$ as $s_k = +1$ (left) or $-1$ (right).
+An exponential memory of past sides with time constant $\tau$ trials is
+\begin{equation}
+  m^{(\tau)}_k = e^{-1/\tau}\, m^{(\tau)}_{k-1} + \bigl(1 - e^{-1/\tau}\bigr)\, s_{k-1}, \qquad m^{(\tau)}_1 = 0 .
+  \label{eq:expmem}
+\end{equation}
+In the IBL task the ideal observer's prior $\pi_k$ correlates 0.93 with $m^{(4)}_k$ (median over pool sessions). A
+linear combination of seven such memories, with $\tau = 1, 2, 4, \dots, 64$, leaves only about 10\% of its variance
+(Figure~\ref{fig:taskkernel}a). The reason is that each trial is strong evidence: the stimulus is on the favoured
+side with probability 0.8, so the ideal observer updates within two or three trials. A block belief and a short
+memory of past sides therefore make the same prediction for about nine tenths of the prior's variance. A task-only
+calculation (note 15; Figure~\ref{fig:taskkernel}b,c) shows this is not special to IBL's settings. Across 15 block
+tasks of the same kind, with the favoured side's probability from 0.55 to 0.9 and block lengths from 10--50 to
+40--200 trials, the share no memory explains stays between 2\% and 11\%. What changes is the best single memory's
+time constant, from 1.5 to 20 trials. The robust signature of a block belief is therefore that the effective memory
+\emph{adapts} to the task's statistics. That cannot be tested with one block structure.
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_task_kernel.pdf}{width=\linewidth}{4cm}
+  \caption{The ideal prior is close to a short memory of past sides (task only; no neural data). (a) One simulated
+  IBL session: the ideal prior and a 4-trial exponential memory of past sides, z-scored; grey marks left-favoured
+  blocks. (b) Share of the ideal prior's variance left after regressing it on seven memories ($\tau = 1$ to 64
+  trials), for 15 block tasks: the favoured side's probability on the horizontal axis and three block-length laws.
+  Median and interquartile range over 200 sessions of 600 trials; the dotted line marks IBL. (c) The time constant of
+  the single memory most correlated with the prior. Built by \texttt{scripts/44\_task\_identifiability.py}.}
+  \label{fig:taskkernel}
+\end{figure}
+
+\paragraph{Design.} Each of the 456 A21 pool pairs is decoded from the whole recorded population. There is no
+subspace. Features are the square-root spike counts from 0.6 to 0.1\,s before stimulus onset, z-scored and clipped at
+4 standard deviations. The decoder is ridge regression with 20 contiguous chunks in five folds, a three-trial embargo,
+slow-trend removal inside each training fold, and a penalty chosen for each target by inner cross-validation.
+
+The targets are the following.
+\begin{itemize}
+  \item \emph{The ideal prior.}
+  \item \emph{A behaviour prior.} This is the history term of a logistic choice model fitted to each session's choices
+  alone. The model has one weight per signed contrast plus memories of past sides and of past choices, with time
+  constants chosen by cross-validated likelihood.
+  \item \emph{Memories} \eqref{eq:expmem} of past sides and of past choices, at seven time constants from 1 to 64.
+  \item \emph{Four residual targets}, each built so that two accounts predict different things:
+  \begin{itemize}
+    \item K1: the ideal prior beyond all fourteen memories, the part only a Bayesian block belief carries;
+    \item K2: the 4-trial choice memory beyond all stimulus memories;
+    \item K3: the 4-trial stimulus memory beyond all choice memories;
+    \item K4: the 32-trial stimulus memory beyond memories of 8 trials or fewer.
+  \end{itemize}
+\end{itemize}
+K5 is the difference between the decoding scores of the behaviour prior and the ideal prior. Every target is scored
+against 100 pseudo-sessions, whose choices are simulated from the fitted behaviour model.
+
+\paragraph{Simulation gate.} Each pair's real activity was rotated in trial order by at least 100 trials. This keeps
+its drift and noise but destroys its alignment with the task. Known signals were then planted at two amplitudes: a
+two-trial or a 32-trial stimulus memory, an 8-trial choice memory, the ideal prior, or the behaviour prior.
+Table~\ref{tab:a22gate} gives rejection rates over 1{,}000 resampled datasets of 74 mice.
+
+The originally specified test (corrected $R^2$, mouse means, Wilcoxon over mice) turned out to be miscalibrated. The corrected
+$R^2$ has a long negative tail, so the one-sided tests almost never reject. The 74 mice also ran only 12 stimulus
+sequences, and mice that share a sequence share its quirks, so K5 rejected in 74\% of null datasets. A revised test
+was fixed before the pool run: a rank score per pair (0.5 minus the pseudo-session $p$-value), averaged within mice
+and then within sequences, with an exact sign-flip test over the 12 sequences. It is calibrated, but only K5 is
+powered. Even the strong plant of the ideal prior, whose decoded score was about seven times the real one, left K1 at
+zero.
+
+\begin{table}[H]
+  \caption{A22 gate: largest false-positive rate over the conditions where each effect is absent, and power at the
+  pre-specified ``realistic'' amplitude (0.045), for the originally specified and the revised test. A test is eligible if the
+  former is at most 0.10 and powered if the latter is at least 0.80. Over the full gate, the realistic amplitude
+  produced planted signals about two to three times the size decoded from the pool (note 15).}
+  \label{tab:a22gate}
+  \centering\small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{As specified (mouse-level)} & \multicolumn{2}{c}{Revised (sequence-level)} \\
+    Test & false positives & power & false positives & power \\
+    \midrule
+    K1 Bayesian beyond memories & 0.00 & 0.00 & 0.04 & 0.01 \\
+    K2 choices beyond stimuli & 0.00 & 0.00 & 0.02 & 0.06 \\
+    K3 stimuli beyond choices & 0.00 & 0.13 & 0.05 & 0.36 \\
+    K4 beyond 8 trials & 0.00 & 0.00 & 0.00 & 0.00 \\
+    K5 behaviour minus ideal prior & 0.74 & 1.00 & 0.09 & 0.99 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Pre-specified results (exploratory).} All 456 pairs were analysed (Table~\ref{tab:a22res}). Under both versions, K1 to
+K4 are inconclusive, because the gate showed they cannot detect effects of realistic size. K5 is not supported.
+No difference was detected between how well activity follows the mouse's fitted prior and the ideal prior. A
+supplementary gate after the pool run (note 15) found that the pre-specified ``realistic'' amplitude had planted signals
+about twice the pool's size. At smaller amplitudes the planted signals were smaller than the pool's. K5's power at
+the pool's own size therefore lies between 0.54 and 0.99 and was not pinned down. So the K5 result is ``not
+detected'' rather than evidence of no difference.
+
+\begin{table}[H]
+  \caption{A22 pool (456 pairs, 74 mice, 12 sequences). As specified: median over mice of the corrected
+  $R^2$ and the number of mice in the predicted direction. Revised: sequences in the predicted direction and
+  Holm-corrected $p$.}
+  \label{tab:a22res}
+  \centering\small
+  \begin{tabular}{lccl}
+    \toprule
+    Test & As specified & Revised & Reading \\
+    \midrule
+    K1 Bayesian beyond memories & $-0.0046$, 21 of 74 & 6 of 12, 0.93 & inconclusive (underpowered) \\
+    K2 choices beyond stimuli & $-0.0008$, 33 of 74 & 6 of 12, 0.93 & inconclusive (underpowered) \\
+    K3 stimuli beyond choices & $-0.0001$, 36 of 74 & 9 of 12, 0.93 & inconclusive (underpowered) \\
+    K4 beyond 8 trials & $+0.0003$, 38 of 74 & 7 of 12, 0.62 & inconclusive (underpowered) \\
+    K5 behaviour minus ideal & $+0.0019$, 44 of 74 & 7 of 12, 0.93 & not supported (power 0.54--0.99) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Secondary results.} These are descriptive (Figure~\ref{fig:a22}).
+
+\emph{Timescale.} Memories of past sides and of past choices are both decodable at every time constant up to 32
+trials (mouse-level $p \le 0.003$). Stimulus memory peaks at 4 trials (median corrected $R^2$ 0.021, positive in 59
+of 74 mice). Choice memory peaks at 2 trials (0.024, 62 of 74). Both fall to about a third by 16 to 32 trials. The
+ideal prior (0.015, 57 of 74) and the behaviour prior (0.018, 63 of 74) are decodable too. The strongest regions
+with at least nine pairs are the midbrain reticular nucleus, the superior colliculus (motor layers) and the
+gigantocellular reticular nucleus.
+
+\emph{Behaviour.} The mice do not use the ideal prior. In 160 of 161 sessions their choices are better predicted by
+memories of past sides and of their own past choices (median 0.023 nats per trial). Choice memory alone beats
+stimulus memory alone in 88\% of sessions, with time constants mostly between 2 and 8 trials. Across mice, the
+neural and behavioural time constants are unrelated (Spearman 0.07, $p = 0.57$; both medians 4 trials).
+
+\emph{After block switches.} The decoded readout moves towards the new block more slowly than the ideal prior. Over
+the 30 trials after a switch, its average trajectory correlates 0.94 with a 16-trial stimulus memory, 0.91 with a
+4-trial choice memory, 0.90 with the behaviour prior and 0.71 with the ideal prior (Figure~\ref{fig:a22}c). Per pair
+this is noisy: the median pair has 12 switches.
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_a22_kernel.pdf}{width=\linewidth}{4cm}
+  \caption{A22 pool (456 pairs, 74 mice). (a) Corrected $R^2$ of memories of past sides and of past
+  choices against their time constant. Each line is the median over mice of each mouse's mean over its pairs; the band
+  is the interquartile range over mice. Reference lines mark the ideal and behaviour priors. (b) The four residual
+  targets, one dot per mouse, with medians. (c) Trajectories aligned to block switches. Each is signed towards the
+  new block, averaged over switches and pairs, and rescaled so that 0 is the mean over the 10 trials before the
+  switch and 1 the mean over trials 20 to 30 after it. This shows the speed of the update, not its size, which is
+  far smaller for the neural readout. Built by \texttt{scripts/43\_figures\_A22.py}.}
+  \label{fig:a22}
+\end{figure}
+
+\paragraph{Reading.} Pre-stimulus activity across many regions carries a real, widespread history signal. It spans
+the last two to four trials, the same effective timescale as the ideal prior and as the mice's own choice history.
+These data cannot say whether that signal is a Bayesian block belief or a linear memory, or whether it is a memory of
+stimuli or of the mouse's own choices. The gate showed this holds even when the answer is planted at two to three times
+the recorded size. In this task the accounts differ only in about a tenth of the prior's variance, and that tenth is below what
+these recordings resolve. Better models of the same data can use that tenth more efficiently but cannot enlarge it.
+Separating the accounts robustly would need the same animals under different block statistics, where a block belief
+predicts that the effective memory changes and a fixed memory predicts that it does not.
+
+

@@ -1,0 +1,61 @@
+% =====================================================================================================
+\section{Derivations}
+\label{app:derivations}
+
+All statements below are checked numerically by \texttt{manuscript/scripts/verify\_equations.py} (eigenvalues to
+relative error below $10^{-10}$; the project's own sample ridge-RRR readout converges to the population readout, with
+principal cosines above 0.9999 at $3\times10^5$ samples).
+
+\paragraph{Proposition~\ref{prop:rrr}.} Under stationarity $\E\lVert \bm x_{t+h}\rVert^2 = \tr C(0)$, $\E[\bm x_t
+\bm x_{t+h}^\top] = C(h)$ and $\E\lVert B^\top \bm x_t \rVert^2 = \tr(B^\top C(0) B)$, so the objective
+\eqref{eq:rrr-obj} is
+\[
+  J(B) = \tr C(0) - 2 \tr\big(B^\top C(h)\big) + \tr\big(B^\top \Cl B\big) .
+\]
+Substitute $D = \Cl^{1/2} B$ and $M = \Cl^{-1/2} C(h)$: $J = \tr C(0) - \lVert M \rVert_F^2 + \lVert D - M
+\rVert_F^2$. The rank of $D$ equals that of $B$, so by the Eckart--Young theorem the best rank-$k$ $D$ is the truncated
+singular value decomposition $M V_k V_k^\top$, where $V_k$ holds the top right singular vectors of $M$, that is the
+top eigenvectors of $M^\top M = C(h)^\top \Cl^{-1} C(h) = G_h$. The minimum is $\tr C(0) - \sum_{i\le k} \sigma_i(M)^2 =
+\tr C(0) - \sum_{i \le k} \mu_i$, and $B_k = \Cl^{-1/2} M V_k V_k^\top = \Cl^{-1} C(h) V_k V_k^\top$. Its column span is
+$\Cl^{-1} C(h) V_k = \Cl^{-1/2} M V_k = \Cl^{-1/2} U_k S_k$, with $U_k$ the top left singular vectors of $M$, i.e. the
+top eigenvectors of $M M^\top = \Cl^{-1/2} C(h) C(h)^\top \Cl^{-1/2}$. For $\lambda = 0$ this is the classical result
+\citep{izenman1975,reinsel1998}; the ridge version is the reduced-rank ridge regression of \citet{mukherjee2011}, written
+as reduced-rank regression on the augmented data $[X; \sqrt{n\lambda} I]$, $[Y; 0]$.
+
+\paragraph{The sample version used in the pipeline.} \texttt{pns.rrr.RidgePath.rrr} computes $\hat B_R = (X^\top X +
+\lambda' I)^{-1} X^\top Y$ with $\lambda' = \alpha \tr(X^\top X)/p$ ($= n\lambda$ in the population notation) and the
+eigenvectors of $\hat G = \hat B_R^\top X^\top X \hat B_R + \lambda' \hat B_R^\top \hat B_R = \hat B_R^\top (X^\top X
++ \lambda' I) \hat B_R = Y^\top X (X^\top X + \lambda' I)^{-1} X^\top Y$, which is $n$ times the sample analogue of
+$G_h$. Its readout basis $\orth(\hat B_R V_d)$ is the sample analogue of $\Cl^{-1} C(h) V_k$.
+
+\paragraph{Proposition~\ref{prop:eig}.} Under \eqref{eq:orth}, $C(h) = \sum_i \sigma_i^2 \rho_i^h \bm\ell_i
+\bm\ell_i^\top$ is symmetric for $h \ge 1$ and $\Cl \bm\ell_i = (\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)
+\bm\ell_i$, so $\Cl^{-1} \bm\ell_i = \bm\ell_i / (\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ and
+$G_h \bm\ell_i = C(h) \Cl^{-1} C(h) \bm\ell_i = \sigma_i^4 \rho_i^{2h} / (\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)
+\, \bm\ell_i$. Every vector orthogonal to all loadings is annihilated by $C(h)$. The same argument gives
+$\Cl^{-1/2} C(h) \Cl^{-1/2} \bm\ell_i = \kappa_i \bm\ell_i$ and $C(0)\bm\ell_i = (\sigma_i^2 + \sigma_\varepsilon^2)
+\bm\ell_i$. For recovery, the $R^2$ of $s_i$ from $\bm\ell_i^\top \bm x$ is $\sigma_i^2/(\sigma_i^2 +
+\sigma_\varepsilon^2)$, which equals its $R^2$ from all of $\bm x$ ($\sigma_i^4 \bm\ell_i^\top C(0)^{-1} \bm\ell_i /
+\sigma_i^2$); projections on other loadings or on noise directions are independent of $s_i$. Hence normalised
+recovery is 1 if $\bm\ell_i$ is in the encoder and 0 if the encoder is orthogonal to it.
+
+\paragraph{Corollaries~\ref{cor:horizon} and~\ref{cor:boundary}.} The ratio \eqref{eq:ratio} follows from
+\eqref{eq:mu-rrr} with $(\rho_r/\rho_n)^{2h} = \exp[-2h(1/\tau_r - 1/\tau_n)]$. Its logarithm is linear in $h$ with
+slope $-2(1/\tau_r - 1/\tau_n)$, which gives \eqref{eq:hstar}. For the boundary, $\mu_r = \mu_n$ reads $\rho_r^{2h}
+\sigma_r^4 - \mu_n \sigma_r^2 - \mu_n s = 0$, a quadratic in $\sigma_r^2$ whose positive root is \eqref{eq:boundary}.
+
+\paragraph{Multi-horizon objectives.} Under \eqref{eq:orth} the matrices $\Cl^{-1/2} C(h) C(h)^\top \Cl^{-1/2}$ share
+the eigenvectors $\bm\ell_i$ for every $h$, so $\sum_h w_h G_h$ has eigenvalues $\sum_h w_h \mu_i(h)$. With one
+nuisance, $\sum_h w_h \mu_r(h) / \sum_h w_h \mu_n(h) = \sum_h \omega_h \big(\mu_r(h)/\mu_n(h)\big)$ with $\omega_h =
+w_h \mu_n(h) / \sum_{h'} w_{h'} \mu_n(h')$, a weighted mean of single-horizon ratios. With equal-variance nuisances,
+$\mu_{n_j}(h)$ depends on $j$ only through $\rho_{n_j}^{2h}$, so the nuisances are ranked by time constant at every
+horizon; if the relevant latent is below the $k$th nuisance at every horizon it is below it under any nonnegative
+weighting. With unequal nuisances the ordering can change between horizons. The numerical check found a case for
+horizons $\{1,2,4,8\}$ (fast nuisance variance 0.28 with time constant 3; slow nuisance 0.12 with time constant 1000;
+relevant 0.15 with time constant 20; noise 1), in which the relevant latent is second at each horizon but first in the
+sum; no case was found on the same variance grid for $\{1,4,16,64\}$ or $\{1,2,\dots,128\}$.
+
+\paragraph{Pooled environments.} If environment $e$ has objective matrix $\mu_r \bm\ell_r \bm\ell_r^\top + \mu_n
+\bm u_e \bm u_e^\top$ with orthonormal $\{\bm\ell_r, \bm u_1, \dots, \bm u_E\}$, the sum over $e$ is $E \mu_r
+\bm\ell_r\bm\ell_r^\top + \mu_n \sum_e \bm u_e \bm u_e^\top$, whose top eigenvector is $\bm\ell_r$ if and only if
+$E\mu_r > \mu_n$.

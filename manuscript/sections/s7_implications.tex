@@ -1,0 +1,54 @@
+% =====================================================================================================
+\section{Implications}
+\label{sec:implications}
+
+\noindent\textsc{[Provisional: this section states hypotheses that the evidence so far motivates; it will be revised
+once the simulation study is complete.]}
+
+\paragraph{What a temporal-prediction objective is incentivised to find.} The linear analysis says precisely what lagged
+RRR rewards: predictable variance weighted by reliability \eqref{eq:mu-rrr}. Nothing in that quantity refers to whether
+a latent matters for the animal's computation. A belief that changes every minute and explains a fraction of a percent of
+activity variance competes, under this objective, with a mode that changes over tens of minutes and explains a fifth of
+it, and on the account of Section~\ref{sec:framework} loses at every horizon. The registered study therefore tested two hypotheses at once, that the brain carries a
+slow belief in this region and that a variance-ranked predictive objective would select it, and the second could fail
+irrespective of the first. This is the sense in which predictive relevance is not computational relevance: an objective
+allocates capacity by its own statistics, and a weak but behaviourally important latent can be passed over in favour of
+stronger predictable variables, including nuisance. Lengthening the horizon changes which signals dominate (by relative
+persistence, Corollary~\ref{cor:horizon}) without making the representation more computationally meaningful.
+
+\paragraph{Can predictive learning find computational structure without further assumptions?} On the evidence here, a
+linear predictive objective recovers a designated latent only under conditions on its variance, persistence and
+reliability relative to every competitor, and on the rank. These conditions involve quantities the experimenter does not
+know in advance, which is why the registered design failed. The remedies that the framework suggests each import an
+assumption: whitening assumes that variance is not informative; nuisance adjustment assumes a measured proxy that is
+not contaminated by the relevant latent; pooling across environments assumes that the relevant structure is shared and
+the nuisance is not, and that observation coordinates are aligned; supervision assumes the relevant variable is known.
+Which of these help, and by how much, is the subject of the pending simulation study; we do not assume that any of them
+does. The corresponding hypotheses for nonlinear self-supervised learning, contrastive predictive coding
+\citep{vandenoord2018} and world models \citep{ha2018}, are that the same competition operates whenever the loss is a
+sum over predicted dimensions or an information measure dominated by high-information nuisance. Studies of model-based
+reinforcement learning with visual distractors report, empirically, that world models trained to predict observations
+do not prioritise task-relevant features and can spend capacity on predictable but task-irrelevant structure
+\citep{fu2021,wang2022}, and representations that ignore such distractors have been obtained by adding task signals
+such as reward or bisimulation metrics \citep{zhang2021}; the information-maximisation view of
+representation learning has also been questioned on the grounds that what is learned depends on inductive biases more
+than on the objective \citep{tschannen2020}. Linear RRR does not establish anything about the limits of such networks.
+A42 is a small pilot of this question.
+
+\paragraph{Temporal abstraction and state abstraction.} The question whether predicting the future yields a
+representation suitable for control has a theory of its own: predictive state representations represent state by
+predictions of future observations \citep{littman2002}, and the state-abstraction literature distinguishes abstractions
+that preserve the model from those that preserve only what matters for value or policy \citep{li2006}. The present
+results are a concrete instance of the gap between the two: a representation that is optimal for predicting the
+observations need not retain a variable that matters for the animal's choices, when that variable is a small part of
+the observations.
+
+\paragraph{Implications for neuroscience experiments.} Three follow directly. First, a hypothesis that an unsupervised
+objective will isolate a cognitive variable should be accompanied by a budget for that variable: its variance,
+reliability and persistence relative to the strongest competing signals, which can be estimated before the test
+(Section~\ref{sec:capacity}). Second, decoding a normatively defined variable such as a Bayesian prior does not identify
+the computation if the variable is nearly a function of simpler ones in the task design; the design must make the
+candidate computations diverge, for example by changing block statistics within animals so that a belief's effective
+memory must change (Section~\ref{sec:identifiability}). Third, slow session-scale structure in acute recordings needs
+to be characterised, and ideally attributed, before slow cognitive variables are sought with predictive objectives;
+otherwise the slowest predictable signal will be whatever the recording supplies.

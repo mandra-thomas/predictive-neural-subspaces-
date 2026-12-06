@@ -1,0 +1,127 @@
+Spike counts $n_{tu}$ of unit $u$ in 0.5\,s bin $t$ of the task epoch were square-root transformed (to stabilise
+Poisson variance) and z-scored with a floor on the standard deviation,
+\begin{equation}
+  z_{tu} = \frac{\sqrt{n_{tu}} - \mu_u}{\max(\hat\sigma_u,\, 0.218)} ,
+  \label{eq:z}
+\end{equation}
+where 0.218 is the standard deviation of $\sqrt{N}$ for a Poisson count from a unit firing at the 0.1\,Hz inclusion
+threshold. (The floor was $10^{-3}$ in the first run; that let a unit silent in one fold dominate another, and the fix
+is a disclosed post hoc bug fix, Appendix~\ref{app:chronology}.) The population vector in bin $t$ is $\bm z_t \in \RR^p$. Trial-aligned windows
+of spike counts, transformed the same way, are written $\bm w_k \in \RR^p$.
+
+\subsubsection{The block prior}
+\label{app:prior}
+
+The block prior is the probability, before trial $k$'s stimulus appears, that it will be on the left, computed by an
+ideal observer that knows the block-generating process and has seen the sides $c_1,\dots,c_{k-1}$. It is the forward
+filter of a hidden Markov model, implemented as a tested port of IBL's \texttt{optimal\_Bayesian}
+\citep{findling2025}.
+
+\emph{Hidden state.} On trial $k$ the state is $s_k = (\ell_k, \beta_k)$, where $\ell_k \in \{1, \dots, 100\}$ counts
+the trials the current block has lasted and $\beta_k \in \{0.2, 0.5, 0.8\}$ is its left probability.
+
+\emph{Hazard.} The observer assumes block lengths follow the truncated exponential
+$q(\ell) = e^{-\ell/60}\,\mathbf 1[20 \le \ell \le 100]$, so the probability that a block that has lasted $\ell$
+trials ends now is
+\begin{equation}
+  h(\ell) = \max_{m \le \ell} \frac{q(m)}{\sum_{n \ge m} q(n)} ,
+  \label{eq:hazard}
+\end{equation}
+zero below 20 trials and equal to 1 at 100 (the running maximum makes it non-decreasing).
+
+\emph{Transitions.} With probability $h(\ell)$ the block switches, resetting the counter to 1; on a switch
+$0.2 \to 0.8$, $0.8 \to 0.2$, and the unbiased block becomes 0.2 or 0.8 with probability $\tfrac12$ each. Otherwise
+$\ell$ increases by one and $\beta$ is unchanged:
+\begin{equation}
+  T\big((\ell,\beta),(\ell',\beta')\big) =
+  \begin{cases}
+    h(\ell)\, S(\beta,\beta') & \ell' = 1,\\
+    \big(1 - h(\ell)\big)\, \mathbf 1[\beta' = \beta] & \ell' = \ell + 1,
+  \end{cases}
+  \label{eq:transition}
+\end{equation}
+with $S(0.2,0.8) = S(0.8,0.2) = 1$ and $S(0.5,0.2) = S(0.5,0.8) = \tfrac12$.
+
+\emph{Likelihood.} $P(c_k = +1 \mid \beta) = \beta$ and $P(c_k = -1 \mid \beta) = 1 - \beta$.
+
+\emph{Recursion.} Let $\alpha_k(s) = P(s_k = s \mid c_{1:k-1})$, starting from $\alpha_1 = \delta_{(1,\,0.5)}$ (the
+session starts in the unbiased block; the observer models its end through the same hazard rather than as exactly 90
+trials). Observing $c_k$ and then predicting one trial ahead gives
+\begin{equation}
+  f_k(s) = \frac{\alpha_k(s)\, P(c_k \mid s)}{\sum_{s'} \alpha_k(s')\, P(c_k \mid s')} , \qquad
+  \alpha_{k+1}(s') = \sum_s f_k(s)\, T(s, s') , \qquad
+  \pi_k = \sum_{\ell,\beta} \alpha_k(\ell,\beta)\, \beta .
+  \label{eq:filter}
+\end{equation}
+So $\pi_k = P(c_k = +1 \mid c_{1:k-1})$ depends only on earlier stimulus sides, and every trial contributes, including
+trials later removed by the trial mask (no trials are skipped). Because it is built from past sides, the prior is tightly tied
+to the most recent ones: across sessions (medians), its correlation with $c_{k-1}$ is 0.64, and linear regressions on
+the last 1, 5 and 10 sides explain 41\%, 81\% and 86\% of its variance (\texttt{results/a19/prior\_history.json}).
+This matters for interpretation (Section~\ref{sec:decode}).
+
+\subsubsection{Decoding and the pseudo-session correction}
+\label{app:decode}
+
+For a basis $V$ (or $V = I_p$, the full population), decoder features are $\bm x_k = V^\top \bm w_k$. The prior was
+decoded from the window 0.6 to 0.1\,s before stimulus onset \citep{findling2025} by ridge regression (penalty 1, on
+standardised features) with five contiguous folds of trials, scored by pooled out-of-fold
+\begin{equation}
+  R^2 = 1 - \frac{\sum_f \sum_{k \in \mathrm{test}_f} (y_k - \hat y_k)^2}{\sum_f \sum_{k \in \mathrm{test}_f} (y_k - \bar y_{\mathrm{train}_f})^2} .
+\end{equation}
+The current side was decoded from the 0.5\,s after onset on nonzero-contrast trials by $L_2$ logistic regression
+($C = 1$), scored by area under the ROC curve (AUC). Elapsed time was decoded from every bin with 20 contiguous chunks
+assigned round-robin to five folds; because subspaces are fit on the whole session, it measures how smoothly a fitted
+representation varies with session time, not held-out prediction. A pre-specified gate decoded the prior from the
+full population with the decoder of \citet{findling2025} (Lasso, nested interleaved cross-validation).
+
+\paragraph{Pseudo-session correction.} A slowly varying target can be ``decoded'' from any slowly varying activity.
+Following \citet{harris2020} and \citet{findling2025}, each score is compared with the same decoder applied to 200
+pseudo sessions: block sequences redrawn from the task's generator, stimulus sides drawn from them, and the prior
+$\tilde\pi^{(b)}$ recomputed by \eqref{eq:filter}. The corrected score is
+\begin{equation}
+  R^2_{\mathrm c}(V) = R^2(\pi; V) - \operatorname{median}_{b=1,\dots,200} R^2\big(\tilde\pi^{(b)}; V\big) ,
+  \label{eq:corrected}
+\end{equation}
+and contrasts between horizons are corrected by the null of the same paired difference. A corrected $R^2$ of 0.05 means
+the real score exceeds the null median by 0.05 on that decoder's scale; it is not 5\% of variance explained.
+
+\paragraph{Two limitations of the correction.} First, with contiguous folds a slowly varying target is extrapolated
+across fold boundaries, so raw $R^2$ is typically negative (session means $-0.13$ to $-0.29$ for the four RRR subspaces), and
+when both terms of \eqref{eq:corrected} are strongly negative the difference has no upper bound: one session has a
+corrected full-population score of 1.59. Rank-based tests and medians are robust to this; means are not. The correction also removes the bias but not the
+noise: for a single subspace, the pseudo-session scores have a median interquartile range of 0.16 (0.5\,s) to 0.23
+(30\,s) across sessions, and over 90\% of them are below zero, so subspace-level prior scores cannot resolve
+differences much smaller than about three times the full-population prior score. A
+sensitivity analysis specified before computing (Appendix~\ref{app:a19}) shows that the registered P2 conclusion does
+not depend on that session, while the post hoc full-population reference does (mouse mean 0.159, or 0.101 without it),
+so post hoc reference values are quoted as session medians (0.108). Second, the pseudo targets come with pseudo sides, so the null removes what any block-like sequence
+would score against the activity, but not what the \emph{real} recent stimuli explain. Since $\pi_k$ is largely a
+function of $c_{k-1},\dots,c_{k-5}$, a population that merely remembers recent stimuli predicts $\pi$ better than
+$\tilde\pi^{(b)}$, which shifts $R^2_{\mathrm c}$ upward without any representation of the block. This is a known
+property of prior decoding (the ideal observer's prior is itself a function of past stimuli), and it is
+quantified for these tasks in Section~\ref{sec:identifiability}.
+
+\subsubsection{Registered hypotheses and statistics}
+\label{app:prereg-stats}
+
+Sessions were averaged within mouse and the 13 mouse values compared with one-sided Wilcoxon signed-rank tests,
+Holm-corrected over the three primary tests \citep{holm1979}. Each session was split into halves separated by a 30\,s
+gap and every horizon refit on each half; for orthonormal bases $Q_A, Q_B$ the principal angles satisfy
+$\cos\theta_j = \sigma_j(Q_A^\top Q_B)$ and $\bar\theta$ is their mean.
+\textbf{P1, geometry:} the cross-horizon angle exceeds the same-horizon split-half floor at both ends,
+\begin{equation}
+  \bar\theta(0.5\,\mathrm s, 30\,\mathrm s) - \bar\theta(0.5\,\mathrm s, 0.5\,\mathrm s) > 0
+  \quad\text{and}\quad
+  \bar\theta(0.5\,\mathrm s, 30\,\mathrm s) - \bar\theta(30\,\mathrm s, 30\,\mathrm s) > 0 ,
+\end{equation}
+an intersection-union test with $p = \max(p_{\mathrm{short}}, p_{\mathrm{long}})$, where the cross-horizon angle
+averages the two cross-half pairings.
+\textbf{P2, prior content rises with horizon:}
+\begin{equation}
+  \Delta_\pi = \big[R^2(\pi; V^{\mathrm{in}}_{30\,\mathrm s}) - R^2(\pi; V^{\mathrm{in}}_{0.5\,\mathrm s})\big]
+  - \operatorname{median}_b \big[R^2(\tilde\pi^{(b)}; V^{\mathrm{in}}_{30\,\mathrm s}) - R^2(\tilde\pi^{(b)}; V^{\mathrm{in}}_{0.5\,\mathrm s})\big] > 0 .
+  \label{eq:p2}
+\end{equation}
+\textbf{P3, current-side content falls with horizon:} the same paired-null construction applied to the AUC for $c_k$,
+$\big[\mathrm{AUC}(V^{\mathrm{in}}_{0.5\,\mathrm s}) - \mathrm{AUC}(V^{\mathrm{in}}_{30\,\mathrm s})\big] - \operatorname{median}_b[\,\cdot\,] > 0$.
+Descriptive intervals are 95\% percentile bootstraps over mice, which under-cover with 13 mice.

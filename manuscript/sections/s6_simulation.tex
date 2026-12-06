@@ -1,0 +1,153 @@
+% =====================================================================================================
+\section{Controlled investigation of predictive latent recovery}
+\label{sec:simulation}
+
+\noindent\textsc{[Provisional: most results of this section are pending; the structure below was fixed before they
+were seen and will be filled as result notes appear.]}
+
+The empirical sections show that, in one dataset, a variance-ranked predictive objective did not isolate a weak task
+variable, and Section~\ref{sec:framework} explains why it would not under an idealised model. Whether this is a
+general property of temporal-prediction objectives, and which remedies change it, is a separate question that the
+recordings cannot answer, because the relevant latent is never known there. This section asks it in simulation, where
+a latent is designated relevant and its recovery can be measured exactly. None of it is evidence about the IBL
+hypotheses. The study was specified on 6 December (A35 as a pilot; A36 to A43 in a separate record), each part before
+its own run; all of it is exploratory.
+
+\subsection{Five ways a relevant latent can fail to be found}
+\label{sec:failure-modes}
+
+The study is organised by the failure it can expose, because the five are easily confused in empirical work:
+(1) \emph{the objective does not favour the latent}: its population optimum excludes it (Proposition~\ref{prop:eig});
+(2) \emph{the population favours it but finite samples fail}: the estimate has not converged, or a weak eigenvector is
+not resolved from sampling noise; (3) \emph{the latent is recovered but the measurement does not detect it}: for example
+a contiguous-fold decoder on a slow target, or a null that absorbs the signal; (4) \emph{the latent is encoded but not
+useful downstream}: it lies in the representation in a form a given readout cannot exploit; and (5) \emph{apparent
+recovery through a correlated nuisance}: the latent's score rises because a nuisance correlated with it was recovered.
+The empirical study encountered (1) (Section~\ref{sec:capacity}), (3) (the A28 detrend sweep, the A21 decoder bugs and
+the unbounded corrected $R^2$) and (5) (stimulus memory scoring as prior, Section~\ref{sec:identifiability}).
+
+\subsection{Model and metrics}
+\label{sec:sim-metrics}
+
+All parts use the model \eqref{eq:lds} with exact population covariances \eqref{eq:lagcov}, unit-norm loadings and
+white noise unless stated otherwise. Methods are written in input space with $\Cl = C(0) + \lambda I$ and
+$\lambda = \lambda_{\mathrm{frac}} \tr C(0)/p$, matching the empirical convention. \emph{Normalised recovery} of latent
+$j$ by an encoder $W$ is the population $R^2$ of $s_j$ from $W^\top \bm x$ divided by its $R^2$ from all of $\bm x$, so
+1 means the encoder keeps everything the observations say about $s_j$. A latent counts as \emph{recovered} if this is
+at least 0.5 and above the 95th percentile of random $k$-dimensional subspaces (computed per cell, because chance
+depends on signal-to-noise and geometry, not only on $p$ and $k$). Finite-sample versions report the population metric of
+the learned encoder, recovery on independent test trajectories, and the distance to the population optimum. Gates
+checked the analytic covariances against Monte Carlo (one correlated-noise model failed the 3\% criterion at
+$10^6$ samples with an error of 1 to 2 standard errors and passed at ten times the data; both results are kept), the
+eigenvalue rule against numerical eigenvalues (relative error $10^{-11}$), the simulation code's RRR encoder against
+the empirical pipeline's (identical span), and Monte Carlo against exact recovery (error $\le 0.003$).
+
+\subsection{Pilot: the eigenvalue rule in finite samples (A35)}
+\label{sec:a35}
+
+A35 simulated $p = 60$ units carrying one relevant AR(1) latent (time constant 5, 20 or 80 steps) and one nuisance
+(time constant 500, variance 2), unit noise, relevant-to-nuisance variance ratios from 0.001 to 10, horizons 1, 4, 16
+and 60, loading cosine 0 or 0.5, and $T = 5{,}000$ or $20{,}000$ steps (10 seeds; 432 cells). Rank-1 RRR, ridge-whitened
+CCA, PCA, and RRR after regressing out a noisy proxy of the nuisance (proxy = nuisance + noise of equal variance) were
+fitted on the first half and evaluated on the second; recovery was the learned projection's population $R^2$ for the
+relevant latent over its ceiling.
+
+\paragraph{Results.} The eigenvalue rule (in the A35 form, unit noise and no ridge) agreed with finite-sample recovery
+in 97\% of cells for RRR, 99\% for CCA and 91\% for PCA at orthogonal loadings and $T = 20{,}000$, and in 94\%, 96\% and
+89\% at cosine 0.5 and $T = 5{,}000$; by the pre-specified rule it ``predicts finite-sample recovery'' for every
+method. Most cells, however, lie far from the boundary, which flatters agreement. Among cells whose predicted log
+margin was within $\pm 1$, agreement was 0.67 ($T = 20{,}000$) and 0.33 ($T = 5{,}000$) for RRR (9 cells), 0.97 and 0.91
+for CCA (33 cells), and 0.17 and 0 for PCA (12 cells, mostly exact ties at ratio 1). Where the nuisance was more
+persistent than the relevant latent (every cell here), RRR and CCA never recovered the relevant latent below a variance
+ratio of 1, and lost it at long horizons even at ratio 3.2 (RRR at horizon 60 kept it only when its time constant was
+80). CCA recovered fewer cells than RRR (12\% against 18\%). This is what \eqref{eq:mu-rrr}--\eqref{eq:mu-cca}
+predict for this grid. Relative to RRR, ridge-whitened CCA multiplies the relevant-to-nuisance ratio by
+$(\sigma_n^2/\sigma_r^2)(\rho_n/\rho_r)^h$. That factor exceeds 1 when the nuisance is both stronger and more persistent,
+so whitening always improves the standing of a latent that is weaker and less persistent, but in this grid the
+improvement never sufficed. Where the relevant latent is the stronger one the factor is usually below 1, and that is
+where RRR recovered it, so whitening lost some of those cells. Regressing out the noisy proxy raised the share
+recovered by 0.11 to 0.13 in three of four settings (0.09 in the fourth, below the pre-set 0.1), and the half-variance
+approximation used to predict its effect was conservative.
+
+\begin{figure}[t]
+  \centering
+  \maybefig{mfig_a35.pdf}{width=\linewidth}{2.2in}
+  \caption{\textbf{Pilot simulation (A35)}, orthogonal loadings, $T = 20{,}000$. Each row is a relevant time constant
+  $\tau_z$ and horizon $h$; each square a variance ratio; shading is mean normalised population recovery of the learned
+  rank-1 encoder over 10 seeds (white 0, dark blue 1). The orange tick marks where the eigenvalue rule first predicts
+  recovery. \textbf{a}, RRR; \textbf{b}, ridge-whitened CCA; \textbf{c}, RRR after regressing out a noisy nuisance
+  proxy. Source: \texttt{results/a35/cells.csv}.}
+  \label{fig:a35}
+\end{figure}
+
+\paragraph{What the pilot shows and does not show.} In a two-latent linear model the eigenvalue account is
+quantitatively right away from the boundary and coarse near it for RRR at these sample sizes; failure mode (1) explains
+almost all non-recovery, and failure mode (2) appears only near the boundary. The pilot used the A35 form of the rule
+without ridge, its proxy is one scalar of fixed quality, and its nuisance is a single stationary process. It says
+nothing directly about the recordings; at the prior's variance share none of the four objectives would recover a
+latent of its persistence against a nuisance of the slow mode's.
+
+\subsection{The full study (A36 to A43)}
+\label{sec:full-study}
+
+The full study asks each question of Section~\ref{sec:framework} in turn. Its parts, and what would count as an answer,
+were specified before any of them ran; results are pending unless stated.
+
+\paragraph{Population phase diagrams (A36).} Where, across variance ratio, persistence, horizon, rank, noise, dimension,
+number of nuisances and ridge, does each objective's exact population optimum recover the relevant latent, and where
+does the rule of Proposition~\ref{prop:eig} disagree with the exact solution? Disagreement is expected only with
+non-orthogonal loadings or mixed eigenvectors at rank above 1; disagreement in the orthogonal case would indicate an
+error in the derivation.
+
+\pending{A36. No result note at the time of writing.}
+
+\paragraph{Finite-sample versus objective-level failure (A37).} Four cases were fixed by their population behaviour
+before running: the population recovers the latent but estimation may fail; the population ignores it; rank 1 fails
+and rank 2 recovers; and the latent lies just below the population boundary, where recovery is predicted to
+\emph{fall} with sample size as the estimate converges to an optimum that excludes it. The study also compares raw
+sample size with the effective sample size $N(1-\rho^2)/(1+\rho^2)$ as predictors of recovery.
+
+\pending{A37. No result note at the time of writing.}
+
+\paragraph{Multi-horizon objectives (A38).} By Section~\ref{sec:variants}, with one nuisance a multi-horizon objective
+cannot beat the best single horizon, and with equal-variance orthogonal nuisances it cannot rank a latent first that is
+not first at some horizon; the specified grid therefore tests whether the remaining cases (unequal nuisances,
+non-orthogonal loadings, finite samples) produce any advantage at matched capacity.
+
+\pending{A38. No result note at the time of writing.}
+
+\paragraph{Beyond independent orthogonal latents (A39).} Non-orthogonal loadings, correlated innovations, coupled
+dynamics, a low-variance latent that drives a high-variance observed latent (low marginal variance but high conditional
+predictive information), intermittent relevance, and nonstationary nuisances (switching time constants, rotating
+loadings, random-walk drift). The analysis separates failures of the rule (exact solution and rule disagree) from
+failures of prediction (the exact solution does not recover the latent).
+
+\pending{A39. No result note at the time of writing.}
+
+\paragraph{Nuisance-aware and alternative objectives (A40).} Residualising on a proxy of the nuisance of varying
+quality and contamination, conditional (partial) RRR, partial whitening, PCA followed by RRR, innovations
+(prewhitened) inputs, first differences, and small amounts of supervision by the relevant variable. No novelty is
+claimed for any of these; each corresponds to an existing method (covariate adjustment, partial reduced-rank regression,
+prewhitening, differencing, supervised or multi-task RRR \citep{kobak2016}, preferential subspace identification
+\citep{sani2021,sani2024}). The question is when each helps and when adjustment also removes the relevant signal.
+
+\pending{A40. No result note at the time of writing.}
+
+\paragraph{Empirically calibrated planting (A41).} A pseudo-session prior is planted along a random loading into each
+real registered session at variance shares from 0.05\% to 10\%, and the registered pipeline is rerun unchanged. The
+pre-specified consistency rule is that the P2 null is quantitatively consistent with the planting results if the real
+prior's median variance share (0.21\%) is below the smallest share at which the 30\,s subspace recovers the planted
+latent in at least half of the sessions. This is the most direct test of Section~\ref{sec:capacity}'s account on the
+recordings themselves.
+
+\pending{A41 (parameters, planting in real activity, synthetic ranges). No result note at the time of writing.}
+
+\paragraph{Nonlinear predictive models (A42) and multiple environments (A43).} A42 asks, in a small pilot, whether a
+nonlinear encoder or predictor recovers a latent that rank-1 RRR misses, or only predicts the nuisance better; a
+network that fits worse than RRR is flagged as an optimisation failure rather than interpreted. A43 asks whether
+requiring predictive structure shared across environments recovers the latent without a nuisance measurement. With
+orthogonal nuisance directions this is coherent averaging (Section~\ref{sec:variants}); the open questions are how much
+survives non-orthogonal nuisance and misaligned loadings. No IBL analysis is planned for A43, because neurons are not
+aligned across sessions and within-session ``environments'' share the drift.
+
+\pending{A42 and A43. No result notes at the time of writing.}

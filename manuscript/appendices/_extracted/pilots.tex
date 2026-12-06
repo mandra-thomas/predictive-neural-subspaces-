@@ -1,0 +1,117 @@
+\subsection{Exploratory pilots and post hoc checks}
+\label{app:pilots}
+
+\paragraph{Procedures.} The session-time mode is the first column of the full-session 30\,s readout basis; its time
+course is the projected activity averaged in 30\,s windows, sign-aligned to increase with time. Session-permutation
+tests correlate a session's mode with other sessions' covariates aligned from task start and subtract the median
+cross-session value; ``detrended'' versions first remove a linear or quadratic trend. A12 kept units at or above
+0.1\,Hz in every fifth of the session and refit; correlated the mode with IBL's probe-motion estimate and pupil
+diameter. A13 binned all detected spikes into 50\,$\mu$m depth channels and refit; tested whether multi-unit loadings
+follow the depth-profile slope; correlated unit loadings with amplitude trends; refit on rate- and amplitude-stable
+units; and tested engagement (per-trial engaged-state probability, \citealp{iblengage}) and cumulative reward beyond a
+quadratic trend. A14 fit per-unit Poisson GLMs of window spike count on relative amplitude $\tilde a_u(t)$ with
+quadratic time nuisance terms, and refit after rescaling counts by $f_u(t)=\exp(-\beta\,\tilde a_u(t))$, clipped to
+$[0.5, 2]$. A15 reran the pipeline on the largest non-MOs area on the same probes, and tested detrended cross-area
+sharing and log reaction time and accuracy. A16 (post hoc) is described with its results below.
+
+\paragraph{Documented readings.} A12 read ``mixed or undetermined'': the mode survived the stable-unit refit, but
+neither motion nor pupil explained its session-specific shape. A13's rule output ``sorting artifact'' through its
+second branch (amplitude-stable refit not ``survives'' and the amplitude-loading test significant). The label is a
+misnomer: the most direct sorting test, the multi-unit refit, reproduced the mode, and the rule had not anticipated
+amplitude loss acting through spike detection. A14 then tested detection loss directly and read ``amplitude cannot
+account for the mode'': the coupling had the wrong sign and maximal corrections left the mode largely intact. Its
+prospectively specified conservative arm used the session-median coupling, which is negative in 15 of 16 sessions (median over mice $-1.43$), so it corrects in
+the wrong direction and is not a test of detection loss. A15 met its four pre-set criteria (described here as corroboration).
+Same-session originals for the subset refits (post hoc comparisons): stable units 0.77 vs 0.83, multi-unit 0.74 vs
+0.88, amplitude-stable 0.49 vs 0.73 (PCA 0.43 vs 0.68).
+
+\begin{table}[H]
+  \caption{Follow-up pilots (exploratory; uncorrected one-sided Wilcoxon across mice, except the rigid-shift row, a Fisher combination across sessions, and the sign-consistency entries, two-sided). ``$R^2$'': elapsed-time
+  decoding by the 30\,s subspace after refitting on the modified data (original 0.84; same-session originals in
+  Figure~\ref{fig:controls}).}
+  \label{tab:pilots}
+  \centering\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Candidate & Test & Result \\
+    \midrule
+    Unit turnover (A12) & Refit on units at or above 0.1\,Hz in every fifth of the session & $R^2$ 0.77 (13 sessions, 12 mice); flag 12/13; reads ``survives'' \\
+    Probe motion (A12) & Correlation with own vs.\ other sessions' IBL motion trace & Corrected $-0.006$ ($p=0.39$); detrended $+0.062$ ($p=0.14$) \\
+    Pupil (A12) & Same, with pupil diameter (15 sessions) & Corrected $-0.001$ ($p=0.42$); detrended $-0.004$ ($p=0.55$) \\
+    Spike sorting (A13) & Refit on sorting-free multi-unit activity in 50\,$\mu$m depth channels & $R^2$ 0.74 (15 sessions, 12 mice); match with unit-based mode 0.96 \\
+    Rigid shift (A13) & Do multi-unit loadings follow the depth-profile slope? & Mean $|\rho|$ 0.19; Fisher $p=0.25$ \\
+    Amplitude, loading (A13) & Do units whose amplitude shrinks carry the mode? & Mean Fisher $z$ 0.15, $p=0.029$ \\
+    Amplitude, stable (A13) & Refit on rate- and amplitude-stable units & $R^2$ 0.49 (5 sessions, 5 mice); ``intermediate'' \\
+    Engagement, satiety (A13) & Residual correlation beyond a quadratic trend, session-permutation null & $p=0.19$ and $p=0.12$; fluctuating-engagement subset $p=0.049$, signs inconsistent \\
+    Detection coupling (A14) & Sign of amplitude-rate coupling beyond the trend & Negative: mean $-1.54$, $p=0.99$; degree-5 trend $-1.92$; isolated spikes (post hoc) $-1.32$, $p=0.98$ \\
+    Amplitude correction (A14) & Refit after removing each unit's amplitude-linked rate (maximal arms) & $R^2$ 0.80 / 0.78 (maximal / slow-maximal, post hoc), both ``survive''; the prospectively specified conservative arm (0.85) corrects in the wrong direction ($\beta<0$) and is not a test of detection loss \\
+    Settling (A14) & Is amplitude change concentrated early? & Index $-0.12$ ($p=0.75$); if anything, later \\
+    Shared across areas (A15) & Do MOs and neighbouring-area slow modes co-fluctuate beyond a quadratic trend? & Raw match 0.94; detrended corrected 0.006, $p=0.48$ (12 mice) \\
+    Behaviour (A15) & Residual correlation with log reaction time and accuracy & $p=0.12$ and $p=0.34$; signs inconsistent \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{A16: detrend and refit (post hoc).} Each unit's square-root activity was detrended by a least-squares
+quadratic in time, or by a cosine basis with periods of at least 20 minutes, and the pipeline refit unchanged. The
+reading rule written before running gave ``not masked'' for both (Table~\ref{tab:detrend}).
+
+\begin{table}[H]
+  \caption{Detrend-and-refit (post hoc). Corrected prior $R^2$ per subspace (means over mice), P2 change from 0.5\,s
+  to 30\,s with 95\% bootstrap CI, Holm $p$ for the primary tests, and elapsed-time $R^2$. No session was drift-flagged
+  after either detrend (the drift flag marks a session whose 30\,s subspace decodes elapsed time better than both
+  PCA and the random subspace while its own prior score is not significant). In the last two rows the quadratic values come first, then the cosine values.}
+  \label{tab:detrend}
+  \centering\small
+  \begin{tabular}{lcccc}
+    \toprule
+     & \multicolumn{2}{c}{Corrected prior $R^2$} & \multicolumn{2}{c}{Elapsed-time $R^2$} \\
+    Subspace & quadratic & cosine & quadratic & cosine \\
+    \midrule
+    RRR 0.5\,s & $-0.002$ & 0.031 & $-0.12$ & $-0.10$ \\
+    RRR 2\,s   & $-0.054$ & 0.043 & -- & -- \\
+    RRR 8\,s   & $-0.003$ & 0.037 & -- & -- \\
+    RRR 30\,s  & $-0.015$ & 0.051 & $-0.30$ & $-0.22$ \\
+    PCA        & 0.006 & 0.028 & $-0.09$ & $-0.05$ \\
+    Random     & 0.006 & 0.020 & $-0.06$ & $-0.04$ \\
+    \midrule
+    P2 change [95\% CI] & \multicolumn{2}{c}{$-0.015$ [$-0.090$, 0.047] \quad $+0.020$ [$-0.025$, 0.068]} & & \\
+    $\holm$ P1 / P2 / P3 & \multicolumn{2}{c}{0.0026 / 0.58 / 0.22 \quad 0.0007 / 0.29 / 0.0061} & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{A16: same-scale prior reference (post hoc).} On the subspace decoder (ridge, contiguous folds, identical
+pseudo-sessions), the full population scores 0.159 (mouse mean; session median 0.108); the 0.5\,s subspace 0.054,
+PCA 0.013 and the 30\,s subspace $-0.046$ (mouse means). The mouse mean of the full population is inflated by one
+session (Table~\ref{tab:a19}); ratios are given there on session medians. With the Findling decoder (Lasso, interleaved nested
+cross-validation) the subspaces score 0.026 (0.5\,s), 0.038 (30\,s) and 0.019 (PCA); the 30\,s minus 0.5\,s difference
+is positive in 7 of 13 mice (median 0.001, two-sided Wilcoxon $p=0.34$), against 4 of 13 under the ridge decoder
+(median $-0.042$, $p=0.22$).
+
+\paragraph{A16: spatial reproducibility (post hoc).} The leading 30\,s direction from each session half was compared
+across halves by absolute cosine, against chance from covariance-proportional random directions (Table~\ref{tab:repro}).
+
+\begin{table}[H]
+  \caption{Reproducibility of the leading 30\,s direction across session halves (means over mice; one-sided Wilcoxon of
+  cosine minus chance). The capture row was added after the cosines were seen (descriptive).}
+  \label{tab:repro}
+  \centering\small
+  \begin{tabular}{lccc}
+    \toprule
+    Representation & Mean $|\cos|$ & Chance & $p$ (above chance) \\
+    \midrule
+    Readout (filter) weights & 0.21 & 0.15 & 0.32 \\
+    Loading weights & 0.19 & 0.15 & 0.37 \\
+    Activation pattern \citep{haufe2014} & 0.19 & 0.27 & 0.97 \\
+    Capture by the other half's 5-D subspace & 0.21 & 0.15 & 0.21 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{A16: step sessions (post hoc).} A step session has a single 30\,s window-to-window jump of at least 30\% of
+the mode's range. Only DY\_014 qualifies (80\% at 43 minutes); CSHL049's largest jump is 20\%. At the step, IBL's motion
+estimate changes by 0.13\,$\mu$m (65th percentile of that session's changes), the three units contributing most carry
+48\% of the jump, and one of them shows its largest window-to-window amplitude change of the session (100th
+percentile). Reading: artifact-consistent. An earlier exploratory check found DY\_014's readouts dominated by one
+cluster firing at about 141\,Hz, likely multi-unit.

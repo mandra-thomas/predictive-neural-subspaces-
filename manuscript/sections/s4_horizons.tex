@@ -1,0 +1,129 @@
+% =====================================================================================================
+\section{Predictive representations across horizons}
+\label{sec:horizons}
+
+\subsection{The original hypotheses, as registered}
+
+The proposal stated three predictions for MOs at rank $d=5$, tested in this order and corrected together. They are
+reproduced here as registered; later analyses did not redefine them.
+\textbf{P1 (geometry):} the 0.5\,s and 30\,s subspaces differ by more than the split-half variability of each.
+\textbf{P2 (prior):} the 30\,s subspace carries more pseudo-corrected block-prior information than the 0.5\,s subspace.
+\textbf{P3 (current side):} the 30\,s subspace carries less pseudo-corrected current-side information than the 0.5\,s
+subspace. A pre-specified gate required the prior to be decodable from the full population first. It was: with the
+decoder of \citet{findling2025} the median corrected $R^2$ over sessions was 0.064, 5 of 16 sessions were individually
+significant, and the Fisher-combined $p$ was $1.2\times 10^{-5}$. As Section~\ref{sec:identifiability} explains, this
+establishes that pre-stimulus MOs activity tracks the ideal prior better than it tracks priors of redrawn block
+sequences, not that MOs represents the block.
+
+\begin{table}[t]
+  \caption{Registered primary tests ($d=5$, 13 mice; one-sided Wilcoxon over mice, Holm over three tests). P1:
+  cross-horizon angle minus the 0.5\,s and 30\,s split-half floors (degrees); P2: corrected change in prior $R^2$,
+  30\,s minus 0.5\,s; P3: corrected drop in current-side AUC. Brackets: 95\% bootstrap over mice (under-covers with 13
+  mice; Appendix~\ref{app:registered}). Residual: after removing trial-locked responses (pre-specified sensitivity).
+  Source: \texttt{results/stats/d5/primary.csv} and the residual run.}
+  \label{tab:primary}
+  \centering\small
+  \begin{tabular}{llccc}
+    \toprule
+    Test & Data & Effect [95\% CI] & $\holm$ & Mice with predicted sign \\
+    \midrule
+    \multirow{2}{*}{P1 geometry} & raw      & $+12.7$ [10.2, 15.1] and $+3.6$ [2.2, 4.9] & 0.0026 & 11 / 13 \\
+                                 & residual & $+11.4$ [8.9, 13.9] and $+2.1$ [0.7, 3.3]  & 0.013  & 10 / 13 \\
+    \multirow{2}{*}{P2 prior}    & raw      & $-0.099$ [$-0.218$, $+0.002$] & 0.89  & 4 / 13 \\
+                                 & residual & $-0.093$ [$-0.154$, $-0.038$] & 0.996 & 3 / 13 \\
+    \multirow{2}{*}{P3 current side} & raw      & $+0.061$ [0.028, 0.094] & 0.0061 & 10 / 13 \\
+                                     & residual & $+0.063$ [0.032, 0.097] & 0.0051 & 11 / 13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Outcomes}
+
+\paragraph{P1 passed, but mostly as a reproducibility difference.} Mean principal angles between subspaces fitted on
+the two halves of a session were $58.9^\circ$ for 0.5\,s against 0.5\,s, $68.0^\circ$ for 30\,s against 30\,s and
+$71.6^\circ$ across horizons, against a covariance-matched chance level of $67.9^\circ$
+(Table~\ref{tab:primary}). The 30\,s floor sits at chance: long-horizon subspaces do not reproduce across halves of
+a session, so the cross-horizon angle exceeds the floors largely because short-horizon fits are reproducible and
+long-horizon fits are not. The test fails in the loading basis, and the 0.5\,s subspace contains 92\% of the squared
+norm of the 30\,s subspace's leading direction (the nesting index): the slow signal is shared between horizons rather
+than split off. P1 therefore does not show that the horizons produce distinct representations.
+
+\paragraph{P3 passed, and replicated: longer horizons carry less current-stimulus information.} Corrected current-side
+AUC fell from 0.218 at 0.5\,s to 0.144--0.161 at longer horizons (Figure~\ref{fig:content}b). The 0.5\,s subspace is no
+better than a random subspace (0.218) and below PCA (0.240), so long horizons lose the stimulus rather than short
+horizons specialising in it. P3 failed at $d=3$ ($\holm = 0.11$). The redesigned confirmatory test A21
+(Section~\ref{sec:a21}) supported the same direction in 74 new mice.
+
+\paragraph{P2 failed: no evidence that prior content rises with horizon.} The change was $-0.099$ (mouse mean; median
+$-0.041$), positive in 4 of 13 mice, $\holm = 0.89$. Subspace-level prior scores were near the noise floor: 0.054 at
+0.5\,s, $-0.046$ at 30\,s and 0.013 for PCA (mouse means), against a full-population score with the same decoder and
+pseudo-sessions of 0.108 (session median; Figure~\ref{fig:content}a). The test had little power. Resampling the
+recorded spread over mice, a one-sided Wilcoxon test first reached 80\% power at a true rise of 0.19 when the values
+were centred at their mean (a centring that rejects 16\% of the time with no rise), and had 69\% power at 0.20 when
+centred at their median, which is about twice the full population's own prior score (A20). P2 was non-significant in
+every pre-specified and post hoc variant: trial-locked residuals, $d=3$ and $d=10$, leave-one-mouse-out, the
+\citet{findling2025} decoder (median change $+0.001$, 7 of 13 mice), quadratic or cosine detrending of every unit
+($\holm = 0.58$ and 0.29), and subspaces refitted without each test fold (change $-0.212$, 4 of 13 mice). The upper end
+of the registered bootstrap interval ($+0.002$) depends on the bootstrap seed and on one session
+(Appendix~\ref{app:registered}).
+
+\paragraph{Every summary is dominated by elapsed session time.} Elapsed time was decodable from every five-dimensional
+summary (Figure~\ref{fig:content}c): $R^2 = 0.84$ for the 30\,s subspace, 0.82 for 0.5\,s, 0.80 for PCA and 0.64 for
+random subspaces. The leading direction of the 30\,s subspace, the \emph{session-time mode}, is close to a ramp in most
+sessions (median correlation with time 0.96). Section~\ref{sec:sessionmode} discusses what it might be.
+
+\paragraph{Horizons beyond 30\,s did not help.} Post hoc, horizons of 60\,s, 2\,min and 4\,min were fitted on the raw
+data and on two detrended copies (quadratic and cosine detrending removing periods of at least 20\,min). A rule written
+in advance would have read ``band selection'' only if the 60\,s subspace beat both the 0.5\,s subspace and PCA on the
+prior; all six tests failed (raw $p = 0.95$ and 0.85). In the raw data the prior score at 1, 2 and 4\,min was $-0.057$,
+$-0.002$ and $-0.056$, while elapsed time stayed decodable at every horizon ($R^2 \approx 0.84$). In the cosine-detrended
+copy prior content was flat at 0.03 to 0.05 from 0.5\,s to 4\,min, close to PCA, including at horizons at which almost
+none of the prior's own variance is predictable, which suggests that the small prior signal in these subspaces was
+incidental rather than selected (Appendix Table~\ref{tab:longlag}).
+
+\begin{figure}[t]
+  \centering
+  \maybefig{rfig_content.pdf}{width=\linewidth}{1.9in}
+  \caption{\textbf{Registered study: what the subspaces encode, by horizon} ($d = 5$; 13 mice). Grey: mice; colour:
+  mean over mice with 95\% bootstrap interval; PCA and covariance-matched random subspaces as baselines.
+  \textbf{a}, pseudo-session-corrected prior $R^2$; dotted, the full population on the same decoder (session median
+  0.108; post hoc). \textbf{b}, corrected current-side AUC. \textbf{c}, elapsed-time $R^2$ of the fitted
+  representations. Reproduced from the archived report (built from \texttt{results/stats/d5/}).}
+  \label{fig:content}
+\end{figure}
+
+\subsection{A redesigned confirmatory test on 74 new mice (A21)}
+\label{sec:a21}
+
+After a review argued that the registered design could not have detected the hypothesised effect, A21 asked the
+horizon question again on the pool (456 pairs, 74 mice, 119 regions, 12 stimulus sequences), with four changes fixed
+before any A21 outcome: a persistence-ranked objective added beside RRR (lagged ridge CCA on data with slow trends and
+task-event responses removed, ``O-CCA-nr''), decoders designed for slow targets, additional targets (the mean of the
+last six sides, a pure stimulus memory; and the block probability beyond what the last six sides explain), and a
+simulation gate. Outcomes were slopes of corrected scores on $\log_2$ horizon from 0.5 to 60\,s. H1 predicted a positive
+prior slope under O-CCA-nr, H2 a negative current-side slope, H3 a larger prior slope under O-CCA-nr than under RRR.
+
+The gate, run on 384 simulated sessions before any real A21 number, showed that every decoder reported a rising
+``prior'' in 87 to 99\% of datasets when the simulated activity carried only a six-trial stimulus memory and no prior.
+By the pre-set rule H1 and H3 were therefore capped at ``inconclusive'' before the real data were analysed. A post hoc
+observation from the same gate is worth noting: with a genuine prior and no drift, the O-CCA-nr slope was never
+significantly positive, so a rising slope under the persistence-ranked objective is not even what a prior produces in
+these simulations.
+
+On the pool, H2 was supported: the current side's AUC gain over a choice-only model fell with horizon (median slope
+$-0.0006$ AUC per doubling, negative in 55 of 74 mice, $\holm = 0.0008$; sequence-level interval $-0.0009$ to
+$-0.0001$). H1 and H3 were inconclusive by the cap and not in the predicted direction (selected decoder: median H1 slope
+$-0.0037$, 24 of 74 mice positive, $\holm = 1.0$). Under either objective, the prior's corrected score was about 0.01 to
+0.02 and flat from 0.5\,s to 4\,min, the six-trial stimulus memory was carried at least as well, and the block
+probability beyond recent stimuli was at zero at every horizon (Appendix Figure~\ref{fig:a21}). Two decoder bugs found
+after the confirmatory run were fixed and everything rerun; no reading changed (Appendix~\ref{app:followups}).
+
+\subsection{What the horizon study did and did not establish}
+\label{sec:horizons-summary}
+
+The original investigation established that the prediction horizon changes what lagged RRR subspaces contain in one
+direction: longer horizons carry less of the current stimulus, in the registered sample and in a confirmatory sample
+six times larger. It did not establish that long horizons preferentially recover the slow cognitive variable. The
+prior was decodable from the full population, but no horizon, under variance- or persistence-ranked objectives, in raw
+or detrended data, isolated it, and the predictive subspaces were dominated by a session-scale mode at every horizon.
+Whether this failure says anything about the brain, rather than about the test, is the subject of the next section.

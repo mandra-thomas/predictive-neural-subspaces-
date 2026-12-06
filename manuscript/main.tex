@@ -1,0 +1,109 @@
+\documentclass{article}
+
+% NeurIPS 2026 style file in preprint mode, used for layout only (this is not a NeurIPS submission).
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{longtable}
+\captionsetup{font=small,labelfont=bf}
+
+\hypersetup{pdfauthor={Gunnar Andra-Thomas},
+  pdftitle={What does a temporal prediction objective recover? (provisional draft)},
+  colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\makeatletter
+\renewcommand{\@noticestring}{Provisional draft, 6 December 2026. Not for circulation; sections marked
+\textsc{provisional} or \textsc{pending} will change.}
+\makeatother
+
+\graphicspath{{figures/}}
+\newcommand{\maybefig}[3]{%
+  \IfFileExists{figures/#1}{\includegraphics[#2]{#1}}{%
+    \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\small Figure file \texttt{#1} not yet available.}}}}
+
+% Status markers
+\newcommand{\provisional}{\textsc{[provisional]}~}
+\newcommand{\pending}[1]{\par\noindent\fbox{\parbox{0.97\linewidth}{\small\textsc{pending}: #1}}\par}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\orth}{\operatorname{orth}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\holm}{p_{\mathrm{Holm}}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\Cl}{C_{\lambda}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{What does a temporal prediction objective recover?\\
+Prediction horizon, a weak task variable and a session-scale mode\\
+in mouse cortical population activity\\
+{\normalsize (provisional title and framing)}}
+
+\author{%
+  Gunnar Andra-Thomas\\
+  Georgia Institute of Technology
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/s0_abstract}
+\input{sections/s1_intro}
+\input{sections/s2_framework}
+\input{sections/s3_methods}
+\input{sections/s4_horizons}
+\input{sections/s5_interpretation}
+\input{sections/s6_simulation}
+\input{sections/s7_implications}
+\input{sections/s8_discussion}
+\input{sections/s9_conclusion}
+
+\section*{Code and data availability}
+All recordings are from the public IBL Brain-Wide Map release \citep{ibl2025bwm} (aggregate tag
+\texttt{2024\_Q2\_IBL\_et\_al\_BWM}). Code, the dated amendment record (\texttt{AMENDMENTS.md}), the methods-study
+record (\texttt{METHODS\_STUDY.md}), the claim-to-evidence matrix (\texttt{CLAIMS.md}) and all result files are in the
+project repository. The registered analysis is tag \texttt{freeze-2026-11-23-post-talk}; post hoc analyses through
+A20 are on branch \texttt{pilot-timescale-fix}; A21 onwards on branch \texttt{redesign-a21}. The figures of this
+draft are built by \texttt{manuscript/scripts/make\_figures.py} and the equations of Section~\ref{sec:framework} are
+checked numerically by \texttt{manuscript/scripts/verify\_equations.py}.
+
+\section*{AI use}
+\textbf{[To be written by the author.]} All code reviews and audits recorded in the repository were AI-agent reviews,
+not independent human review. This draft was restructured with AI assistance from the project's own records.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendices/a_idmap}
+\input{appendices/b_derivations}
+\input{appendices/c_registered}
+\input{appendices/d_history_followups}
+\input{appendices/e_session_mode}
+\input{appendices/f_simulations}
+\input{appendices/g_chronology}
+
+\end{document}

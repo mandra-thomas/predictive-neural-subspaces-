@@ -1,0 +1,65 @@
+% =====================================================================================================
+\section{The pool analyses: A21 to A31 and A34 in detail}
+\label{app:followups}
+
+The four subsections below reproduce, with cross-references updated, the detailed accounts of A21 (confirmatory),
+A22 and A23 (pre-specified, exploratory) and A24 to A29 (exploratory) from the archived report. A34, written after the
+archive, follows. Where the archived wording called A22's tests ``confirmatory'' it has been changed to
+``pre-specified'': the pool had been analysed by A21 before A22 was written.
+
+\input{appendices/_extracted/a21}
+
+\input{appendices/_extracted/a22}
+
+\input{appendices/_extracted/a23}
+
+\input{appendices/_extracted/a24_29}
+
+\subsection{Slow-state gate with nonstationary and lapse-acting states (A34, exploratory)}
+\label{app:a34}
+
+A34 repeated A27's gate (161 pairs, rotated real activity, the session's behaviour model, activity amplitude 0.05, 0.1
+or 0.2 along a random direction) with four state families: a session-long linear ramp added to the choice logit with
+weight $b \in \{0.5, 1\}$ (\emph{ramp\_bias}); a smooth step at a uniformly random trial in the middle half of the
+session (\emph{step\_bias}); an AR(1) state with time constant 100 trials that makes the choice a coin flip with
+probability $\lambda_{\max}\Phi(u_t)$, $\lambda_{\max} \in \{0.2, 0.4\}$ (\emph{lapse\_ar}); and a lapse probability
+rising linearly to $\lambda_{\max}$ (\emph{lapse\_ramp}). Swap donors were 20 independent simulations with their own
+state. The null rejected in 0 of 1{,}000 resamples for every procedure at 20\,min. Plausibility ratios (variance of a
+64-trial signed-error memory, or of an easy-trial-error memory, relative to the stationary behaviour model) were 1.03
+and 0.62 for the real mice, against 2.4 to 7.8 (bias states) and 2.7 to 6.5 (lapse states) in simulation, so no
+condition fell in the pre-specified plausibility window and the ``cannot distinguish'' verdict is empty.
+
+\begin{table}[H]
+  \caption{A34: maximum rejection rate over activity amplitudes ($J_0$ vs pseudo-sessions / swap rank / centred swap)
+  by state and detrend setting (from the A34 result note; \texttt{results\_a34\_gate/}).}
+  \label{tab:a34}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule
+    State & 20\,min detrend (A23) & No detrend & 5\,min detrend \\
+    \midrule
+    ramp\_bias, $b$ 0.5 / 1 & 0 / 0 for all & 0.20, 0.04, 0.19 / 0.74, 0.00, 0.00 & 0 / $\le 0.01$ \\
+    step\_bias, $b$ 0.5 / 1 & 0 / $\le 0.001$ & 0.15, 0.07, 0.21 / 1.00, 0.21, 0.32 & 0.06, 0.03, 0.20 / $\le 0.03$ \\
+    lapse\_ar, $\lambda$ 0.2 / 0.4 & $\le 0.002$ & $\le 0.02$, 0.12 / $\le 0.03$, 0.16 & 0 \\
+    lapse\_ramp, $\lambda$ 0.2 / 0.4 & $\le 0.03$ & 0 / $\le 0.07$ & 0.04, 0.19, 0.58 / $\le 0.02$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+One value is unexplained and recorded without interpretation: at the 5\,min setting, lapse\_ramp with $\lambda_{\max}
+= 0.2$ rejects on the centred swap score in 0.58 of resamples, but with $\lambda_{\max} = 0.4$ in 0.02. Each condition
+rests on one simulated library per pair, so rates across conditions are not independent replicates. A34 had no planted
+history signals; its power is that of A27.
+
+\subsection{Pending pool analyses}
+\label{app:pool-pending}
+
+\pending{A30 (fuller movement model: DeepLabCut pose speeds and positions, squared covariates, previous-trial values;
+primary sample requires every core covariate on at least 90\% of trials; readings ``survives'' at $p<0.05$ and ``further
+reduced'' if the corrected median falls below half the A26-covariate value on the same trials).}
+
+\pending{A31 (many-donor swap test: up to about 80 donors per pair from 298 Brain-Wide-Map sessions outside the pool on
+the same 12 sequences; centred score with null mean zero; primary at the 20\,min detrend, secondary without detrend and
+A26-adjusted). Its donors' choices are new, but its targets are A24's, so it is not independent of the post hoc check
+that motivated it, and ``mouse-specific'' would not mean ``history-specific'' (a mouse's own slow state is also
+mouse-specific).}

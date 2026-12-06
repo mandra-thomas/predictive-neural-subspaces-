@@ -1,0 +1,55 @@
+% =====================================================================================================
+\section{Simulations: the calibrated simulation (A18, A20), sensitivity (A19) and the methods study (A35 to A43)}
+\label{app:simulations}
+
+\input{appendices/_extracted/posthoc_sim}
+
+\subsection{The A35 pilot in detail}
+\label{app:a35}
+
+\paragraph{Model and grid.} $\bm x_t = \sigma_z z_t \bm a + \sigma_d d_t \bm b + \bm\varepsilon_t$ with $p = 60$, unit
+noise, AR(1) latents of unit variance, unit-norm loadings with cosine $c \in \{0, 0.5\}$; nuisance variance 2 and time
+constant 500; relevant-to-nuisance variance ratio on 9 log-spaced steps from 0.001 to 10; relevant time constant 5,
+20 or 80; horizons 1, 4, 16, 60; $T \in \{5{,}000, 20{,}000\}$; 10 seeds; 432 cells. Methods (rank 1, fitted on the
+first half): ridge RRR with a small fixed penalty, lagged CCA (ridge-whitened both sides), PCA, and RRR after
+regressing out a proxy $q = d + $ noise of equal variance. Primary recovery: the learned projection's population $R^2$
+for $z$ over its ceiling $\bm a^\top \Sigma^{-1} \bm a\, \sigma_z^2$ (two clarifications, both before the run, fixed
+the normalisation and replaced a held-out metric dominated by chance correlation at tiny ratios). The rule used the A35
+form of the eigenvalues (unit noise, no ridge; for the proxy, half the nuisance variance).
+
+\begin{table}[H]
+  \caption{A35: agreement between the eigenvalue rule and recovery above 0.5, and the fraction of cells recovered
+  (\texttt{results/a35/summary.json}).}
+  \label{tab:a35}
+  \centering\footnotesize
+  \begin{tabular}{lccccc}
+    \toprule
+    Method & $c=0$, $T=20$k & $c=0$, $T=5$k & $c=0.5$, $T=20$k & $c=0.5$, $T=5$k & Recovered ($c=0$, $T=20$k) \\
+    \midrule
+    RRR & 0.97 & 0.94 & 0.95 & 0.94 & 0.18 \\
+    CCA & 0.99 & 0.97 & 0.97 & 0.96 & 0.12 \\
+    PCA & 0.91 & 0.89 & 0.89 & 0.89 & 0.31 \\
+    RRR after noisy proxy & 0.92 & 0.92 & 0.92 & 0.92 & 0.31 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Near the boundary (predicted log margin within $\pm1$) agreement was lower: RRR 0.67 and 0.33 at $T = 20{,}000$ and
+$5{,}000$ (9 cells), CCA 0.97 and 0.91 (33), PCA 0.17 and 0 (12, mostly exact ties), proxy 0.57 (14). Held-out
+(secondary) agreement was lower than population agreement (RRR 0.86 at $c = 0$, $T = 20{,}000$).
+
+\subsection{The methods study protocol (A36 to A43)}
+\label{app:methods-study}
+
+The protocol is summarised in Section~\ref{sec:full-study}; the full specification, with expected and alternative
+outcomes and implementation decisions recorded before each run, is in \texttt{METHODS\_STUDY.md}. Gates passed before
+the sweeps: analytic against Monte Carlo covariances (diagonal 2.0\%, coupled 2.2\%, correlated noise 4.1\% at $10^6$
+samples, a failure of the 3\% criterion at 1 to 2 standard errors, then 0.54\% with ten times the data; both kept);
+eigenvalue rule against numerical eigenvalues (maximum relative error $10^{-11}$ over 2{,}592 cells, excluding 162
+eigenvalues below double-precision resolution, which motivated an exact reduction to the span of the loadings); the
+simulation code's RRR encoder against \texttt{pns.rrr} (identical span); and Monte Carlo against exact recovery
+(errors $\le 0.003$). Random-subspace chance exceeds 0.5 in 119 of 414 tabulated settings (small $p$, high variance),
+so chance is computed per cell.
+
+\pending{Results of A36 to A43 will be added here, with figures (phase diagrams, population versus finite-sample
+curves, objective comparisons), as their result notes appear.}

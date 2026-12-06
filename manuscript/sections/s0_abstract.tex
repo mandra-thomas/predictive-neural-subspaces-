@@ -1,0 +1,30 @@
+\begin{abstract}
+\noindent\textsc{[Provisional abstract; the framing will be revisited once the outstanding analyses are in.]}
+Temporal prediction is often proposed as a way to discover latent structure without supervision: directions of
+population activity that predict activity far ahead should carry slow variables, and slow variables were expected to
+include the animal's beliefs about hidden task state. This project tested that expectation in a pre-specified study of
+mouse secondary motor cortex (16 Neuropixels sessions, 13 mice; International Brain Laboratory decision task), using
+lagged reduced-rank regression (RRR) at horizons of 0.5 to 30\,s. Subspaces fitted at different horizons differed
+more than chance, and longer horizons carried less information about the current stimulus, a result confirmed in a
+pre-specified test on 74 further mice. The central prediction failed: there was no evidence that long-horizon subspaces
+carry more of the Bayes-optimal block prior (Holm-corrected $p = 0.89$). Instead every low-dimensional summary was
+dominated by a slow mode that tracks elapsed time in the session. Post hoc analyses indicate that the test was poorly
+suited to its question rather than informative about the hypothesis. The prior explains about 0.2\% of activity
+variance and forgets itself in about a minute, so a variance-ranked predictive objective would not have selected it
+even if it were represented; in this task the ideal prior is about 90\% a linear memory of the last few stimuli, so
+decoded ``prior'' signal cannot be attributed to a block belief; and the session-scale mode, whose origin (recording
+change or a slow neural process) remains unresolved, supplies most of the predictable variance. A later exploratory
+analysis found that pre-stimulus activity is associated with a slow choice-history variable more than with matched
+artificial histories, but the association does not improve held-out prediction, is largely shared across mice that saw
+the same stimulus sequence, and is roughly halved by adjustment for measured movement and arousal. We then make the
+methodological point explicit. For a linear-Gaussian latent model we write the population solution of ridge RRR and
+show that, for independent orthogonally loaded latents, each latent contributes an eigenvalue proportional to its
+predictable variance times its reliability, so that a weak latent's eligibility scales with the square of its variance
+and longer horizons favour whichever competitor is more persistent. These statements follow from classical
+reduced-rank regression theory. A pilot simulation confirms that the eigenvalue rule predicts finite-sample recovery
+away from the decision boundary; a broader simulation study of rank, sample size, multi-horizon, alternative and
+nuisance-aware objectives is in progress, and its results are marked pending. The evidence so far supports a narrow
+conclusion: a temporal prediction objective allocates its capacity by predictable variance, not by relevance to the
+animal's computation, and in this dataset that allocation is by itself sufficient to account for the subspaces not
+containing the prior, so the registered null says little about whether a block belief is represented.
+\end{abstract}

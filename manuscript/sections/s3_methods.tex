@@ -1,0 +1,97 @@
+% =====================================================================================================
+\section{Empirical setting and methods}
+\label{sec:methods}
+
+\subsection{Task, data and status of each analysis}
+\label{sec:task}
+
+\paragraph{Task.} In the IBL task \citep{ibl2021task} a head-fixed mouse holds a wheel still, a grating appears on the
+left or right (contrast 100, 25, 12.5, 6.25 or 0\%) with a go tone, and the mouse turns the wheel to centre it; correct
+choices are rewarded with water. Write $c_k \in \{+1,-1\}$ for the side of trial $k$. The first 90 trials are unbiased;
+thereafter $P(c_k = +1)$ alternates between 0.2 and 0.8 in uncued blocks of 20 to 100 trials (truncated exponential,
+mean 60). In the registered sessions the median interval between stimuli is 3.9\,s and the median completed block
+lasts 46 trials (3.6\,min). IBL reuses pre-generated stimulus sequences, so the 16 registered sessions use only 5
+distinct sequences and the 161 sessions of the later pool 12; sessions on the same sequence see identical stimuli.
+
+\paragraph{The block prior.} The ideal observer's prior $\pi_k = P(c_k = +1 \mid c_{1:k-1})$ is the forward filter
+of a hidden Markov model over (block length, block probability) with the task's hazard, a tested port of IBL's
+implementation \citep{findling2025} (Appendix~\ref{app:registered}). It depends only on earlier stimulus sides. In
+the registered sessions it correlates 0.64 with the previous side, and linear regressions on the last 1, 5 and 10 sides
+explain 41\%, 81\% and 86\% of its variance (session medians).
+
+\paragraph{Data.} Public IBL Brain-Wide Map recordings \citep{ibl2025bwm} (spike-sorting revision 2024-05-06; units
+passing all IBL single-unit quality metrics \citep{iblrepro2025}; trials passing the Brain-Wide-Map mask). The
+\emph{registered sample} is every MOs session that met a census rule fixed before analysis: 16 sessions from 13 mice,
+22 to 128 units (median 48.5), 413 to 700 trials, task epochs of 54 to 99\,min. The \emph{pool} used from A21 onwards is
+465 listed (session, region) pairs from 74 mice that exclude the registered mice; 456 pairs from 161 sessions in 119
+regions met the unit minimum.
+
+\paragraph{Status.} The registered analysis (amendments A1 to A11 and deviations D1 to D10 in the project record) was
+specified in a timestamped commit before the data were analysed and is the only confirmatory analysis of the original
+hypotheses; its three primary tests are Holm-corrected. A21 was specified before any outcome on data that no earlier
+analysis had touched, and is confirmatory for its own hypotheses. Everything else is post hoc or exploratory. From A16
+onwards most analyses were written down before their own outcome was computed, but they were run on data already
+analysed, often repeatedly, and designed in light of earlier results; we call them \emph{pre-specified, exploratory}.
+Exploratory $p$-values are not corrected across analyses. Appendix~\ref{app:idmap} maps every analysis identifier to
+its place in this paper, and Appendix~\ref{app:chronology} gives the chronology.
+
+\subsection{Neural preprocessing and the predictive subspaces}
+\label{sec:preproc}
+
+Spike counts in 0.5\,s bins of the task epoch were square-root transformed and z-scored per unit with a floor of 0.218
+on the standard deviation (the standard deviation of $\sqrt N$ for a Poisson count at the 0.1\,Hz inclusion rate; the
+original floor of $10^{-3}$ was a bug, fixed as D10). The z-scored population vector is $\bm x_t$. Lagged ridge RRR
+(Section~\ref{sec:rrr-pop}) was fitted at horizons $\Delta = 0.5, 2, 8, 30$\,s (1, 4, 16, 60 bins), rank $d = 5$
+(sensitivity $d = 3, 10$), with one penalty $\alpha$ per session chosen from 13 log-spaced values by five contiguous,
+purged folds (10-bin embargo), maximising the held-out rank-$d$ $R^2$ averaged over horizons, so that the penalty
+cannot differ between horizons. The \emph{readout basis} $V_\Delta = \orth(\hat B_R V_d)$ spans the current-activity
+directions used to predict $\Delta$ ahead. Baselines were the top-$d$ principal components and a covariance-matched
+random subspace $\orth(E \Lambda^{1/2} \Omega)$ \citep{elsayed2016}. The chosen $\alpha$ was 0.1 in 9 of 16 sessions.
+
+\subsection{Decoding, pseudo-session nulls and statistics}
+\label{sec:decode}
+
+For a basis $V$ (or the full population), features are $V^\top \bm w_k$ with $\bm w_k$ the transformed spike counts of
+a trial window. The prior was decoded from 0.6 to 0.1\,s before stimulus onset by ridge regression with five
+contiguous folds of trials (pooled out-of-fold $R^2$); the current side from the 0.5\,s after onset on nonzero-contrast
+trials by logistic regression (area under the ROC curve, AUC); elapsed time from every bin. A slowly varying target can
+be ``decoded'' from any slowly varying activity \citep{harris2020}, so each score was compared with the same decoder
+applied to 200 \emph{pseudo-sessions}: block sequences redrawn from the task's generator, sides drawn from them and the
+prior recomputed. The corrected score is the real score minus the pseudo-session median, and horizon contrasts use the
+null of the same paired difference. Two properties of this correction recur. First, with contiguous folds raw prior
+$R^2$ is typically negative and the corrected score has no upper bound (one session scores 1.59), so medians and rank
+statistics are more reliable than means. Second, pseudo-priors come with pseudo-sides, so a population that merely
+remembers recent stimuli predicts the real prior better than pseudo-priors: the correction removes chance alignment
+with block-like sequences, not stimulus memory (Section~\ref{sec:identifiability}).
+
+Registered statistics averaged sessions within mouse and compared the 13 mouse values with one-sided Wilcoxon
+signed-rank tests, Holm-corrected over P1 to P3 \citep{holm1979}. P1 compared mean principal angles between subspaces
+fitted on session halves (separated by 30\,s): the cross-horizon angle had to exceed both same-horizon split-half
+floors (intersection-union test). P2 was the pseudo-corrected change in prior $R^2$ from the 0.5\,s to the 30\,s
+subspace; P3 the corrected drop in current-side AUC. The pool analyses (A21 onwards) average pairs within mice, and
+from A22 onwards within stimulus sequences, with exact sign-flip tests over the 12 sequences, because mice on the same
+sequence share its idiosyncrasies (Section~\ref{sec:a22}).
+
+\subsection{Simulation gates}
+\label{sec:gates}
+
+From A18 onwards most analyses were preceded by a \emph{gate}: the same analysis applied to simulated or semi-synthetic
+data in which the answer is known, with rules, fixed before any real-data outcome, for whether the analysis can detect
+the effect (power) and whether it reports effects that are absent (false positives). Two kinds were used. Fully
+simulated sessions (A18, A20, A21) copy each recorded session's task, unit count and firing rates and generate
+Poisson activity from a log-rate model with a prior, a stimulus memory, low-rank slow drift, task-event responses and
+shared noise, with six gains calibrated to six recorded session medians. Semi-synthetic gates (A22, A23, A27, A28, A34)
+rotate each pair's real activity in trial order by at least 100 trials, which keeps its drift and noise but destroys
+its alignment with the task, and plant a known signal along a random direction. A gate result is reported as power and
+false-positive rates over 1{,}000 resampled datasets of the pool's size.
+
+\subsection{Design limitations known in advance or discovered}
+\label{sec:design-limits}
+
+Several limitations constrain every empirical section. The registered sample is 13 mice in one region, with 5 shared
+stimulus sequences, so for the prior the mice are not independent replicates. The decoded prior signal is small:
+the full-population corrected $R^2$ has a session median of 0.108 on the subspace decoder. Session time, trial number
+and cumulative movement are nearly collinear within a session. The recordings are acute, so electrode drift and
+sorting changes are possible over a session \citep{steinmetz2021,boussard2021,pachitariu2024}. And the dataset has
+been analysed many times, by one analyst, with each analysis chosen after the previous results were known; only the
+registered study and A21 are protected from this.

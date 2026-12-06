@@ -1,0 +1,102 @@
+\subsection{Pre-registration and amendments}
+\label{app:chronology-old}
+
+The amendment file was committed before any real-data fit. Tables~\ref{tab:amend} and~\ref{tab:amend2} summarize every entry with
+three labels. \emph{Pre-specified}: written in a timestamped commit before the relevant data were analysed (called
+pre-registered in the repository). \emph{Exploratory}: the pilots on the slow signal, each documented in a commit
+before it ran (A12 before the 20 November analysis freeze, A13 to A15 after it) but outside the primary tests.
+\emph{Post hoc}: designed after the primary results were seen; from A16 on, each was specified in a commit before
+its main computation, with the exceptions under Record-keeping below. The 20 November freeze (bug fixes only) governs
+the primary analysis; the tag \texttt{freeze-2026-11-23-post-talk} marks the repository after the presentation, and
+A17 to A20 come after it.
+
+\begin{table}[H]
+  \caption{Deviations from the proposal (D) and additions (A), committed before any real-data fit.}
+  \label{tab:amend}
+  \centering\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    \# & Change & Reason & Status \\
+    \midrule
+    D1 & Bin the task epoch only, not the whole session & Excludes passive and spontaneous periods & pre-specified \\
+    D2 & $\ge 400$ trials counted after the BWM trial mask & Unambiguous, stricter & pre-specified \\
+    D3 & Bayes-optimal prior without skipping no-go trials & Prior depends only on earlier stimuli & pre-specified \\
+    D4 & One cross-validated $\alpha$ per session, shared by all lags & Removes the $\lambda$ confound & pre-specified \\
+    D5 & Current side decoded on nonzero-contrast trials only & Zero-contrast side carries only block information & pre-specified \\
+    D6 & One-sided Wilcoxon tests & Directional hypotheses & pre-specified \\
+    D7 & Geometry as intersection-union test; Holm over 3 tests & Proposal required both floors & pre-specified \\
+    D8 & Halves use whole-session z-scoring and the session $\alpha$ & Same coordinates in both halves & pre-specified \\
+    D9 & Drop units below 0.1\,Hz & Guards z-scoring & pre-specified \\
+    A1 & Full-population prior gate (Lasso, pseudo-sessions) & Go/no-go before main analyses & pre-specified \\
+    A2 & Covariance-matched random baseline & Chance level for angles and estimator & pre-specified \\
+    A3--A4 & Nesting index; orthogonal-complement and single-dimension decoding & Distinguish nested from absent & pre-specified \\
+    A5 & Side variables as AUC gain over a prior-only model & Side variables are confounded with the block & pre-specified \\
+    A6 & Null shared across lags; paired-difference null; real minus null median (proposal: mean) & Valid lag contrasts; as Findling et al. & pre-specified \\
+    A7 & Bootstrap CIs; Fisher-combined session $p$; Spearman trend over lags & Secondary summaries & pre-specified \\
+    A8 & Purge, 10-bin embargo; 60-bin gap between halves & Leakage hygiene & pre-specified \\
+    A9 & Choice and feedback probe windows & Unspecified in proposal & pre-specified \\
+    A10 & Drift flag coded explicitly & Proposal's rule made explicit & pre-specified \\
+    A11 & Trial-locked residual rerun & Sensitivity & pre-specified \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \caption{Later amendments, after the first real-data fit.}
+  \label{tab:amend2}
+  \centering\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    \# & Change & Reason & Status \\
+    \midrule
+    D10 & z-score SD floor raised from $10^{-3}$ to 0.218 & Bug (Section~\ref{sec:preproc}) & post hoc (bug fix) \\
+    P1h & Leave-one-mouse-out and flagged-session robustness & Robustness only & post hoc \\
+    A12 & Pilot: stable units, probe motion, pupil (17 Nov) & What is the slow mode? & exploratory (pre-registered) \\
+    A13 & Pilot: engagement, satiety, amplitude, multi-unit (21 Nov) & Ramp-independent evidence & exploratory \\
+    A14 & Pilot: amplitude-rate coupling, corrected refits, timing (22 Nov) & Is amplitude loss sufficient? & exploratory; 2 post hoc checks \\
+    A15 & Neighbouring areas, cross-area slow mode, behaviour (22 Nov) & Does it generalize? & exploratory \\
+    A16 & Detrend-and-refit, same-scale prior reference, spatial reproducibility, step sessions (22 Nov) & Post hoc follow-up checks & post hoc \\
+    A17 & Prior timescales, variance shares, horizons to 4\,min on detrended data (23 Nov) & Instructor's timescale questions & post hoc \\
+    A18 A & Calibrated simulation of the recorded tasks: prior, drift, stimulus memory (24 Nov) & Can drift explain the result? & post hoc; memory-only condition added after calibration \\
+    A18 B & Latent state-space model with explicit drift, on simulated sessions only, with gate (24 Nov) & Is RRR the only model? & post hoc; failed its gate \\
+    A19 & Sensitivity of reported comparisons to one session (25 Nov) & Implausible corrected score & post hoc \\
+    A20 & Simulation and raw recordings to 4\,min; P2 power and intervals; longer memory; latent model without history inputs; in-fold subspaces (1 Dec) & Audit of untested claims and open checks & post hoc \\
+    A21 & Redesigned horizon test on 74 new mice: persistence-ranked objective, slow-target decoders, simulation gate (3--4 Dec) & Could the registered design have detected the effect? & post hoc; prospectively documented \\
+    Notes 13--14 & Two A21 decoder bugs fixed (in-fold detrend extrapolation; per-fold feature scaling); full rerun (4 Dec) & Outlier values in a few pairs & post hoc (bug fixes); no reading changed \\
+    A22 & History kernel of pre-stimulus activity: memories, behaviour prior, residual targets, switch alignment, gate (4 Dec) & Block belief or stimulus memory? & post hoc; prospectively documented; exploratory (pool already analysed by A21); test revised after the gate, before the pool run \\
+    Note 15 & Ideal prior against memories across task statistics; K5 power at the pool's signal size (4 Dec) & What could separate the accounts? & post hoc \\
+    A23 & Joint latent model of choices and activity: 352 candidate update rules, held-out likelihood, gate (5 Dec) & Would a different kind of model help? & post hoc; prospectively documented; exploratory (pool already analysed by A21 and A22) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Relation to the proposal.} The proposal promised three figures (geometry, the variables-by-lags decoding
+matrix and the estimator check); they appear here as Figure~\ref{fig:geometry}, Figure~\ref{fig:content} with
+Table~\ref{tab:content}, and Figure~\ref{fig:estimator}. Its risk table had a row ``the slow subspace is drift: it
+encodes elapsed time, and prior decoding does not survive the null'', with the response ``report it as a negative
+result on long-lag objectives''; this report follows it. A separate row, ``no dissociation across lags: Analysis 1 shows
+the subspaces coincide'', with the response ``report the shared slow mode and characterize what it encodes'', was not
+triggered (P1 was significant), although Appendix~\ref{app:sessionmode} does that characterization. Of the proposal's
+ordered extensions, a second region (here, neighbouring areas in the same sessions), the GLM residual rerun, the
+GLM-HMM engagement probe, horizons beyond 30\,s (A17) and a latent dynamical model (A18 part B, on simulated data
+only) were carried out; Dynamical Components Analysis was not. The main analysis, including the rerun after the bug fix, was completed on
+16 November 2026, before the 20 November freeze; the pilots do not alter it.
+
+\paragraph{Record-keeping.} All reviews of this project's code and analysis were AI-agent reviews (Claude
+subagents), not independent human review. A17 part 6, a block-switch-aligned analysis, was specified but not done
+and was dropped on 25 November; a descriptive version was later run as part of A22. Two timing details cannot be verified from the repository history and are recorded
+as such in \texttt{AMENDMENTS.md}: one A17 descriptive addendum was committed after the run it governs, and A17 part 0
+(task data only) ran five minutes before its entry was committed.
+
+\paragraph{The post-registration bug fix (D10).} The z-scoring floor on the standard deviation ($10^{-3}$) let a unit
+silent across a training fold but active in its test fold dominate the pooled held-out variance, corrupting
+cross-validated $R^2$ and the chosen $\alpha$. The floor was raised to 0.218, the standard deviation of the
+square-root count of a unit at the 0.1\,Hz inclusion rate. At $d=5$ it changed $\alpha$ in 2 sessions (4 in the residual run; 4 of 16 at $d=3$, 4 of 12 at $d=10$)
+and no whole-session z-score. Raw $d=5$ primary and raw leave-one-mouse-out $p$-values did not move. These Holm
+$p$-values moved: residual P1 0.048 to 0.013 and P3 0.012 to 0.0051; residual worst leave-one-mouse-out P1 0.092 (not
+significant) to 0.027 and P3 0.024 to 0.010; $d=3$ P1 0.049 to 0.032. P2 values changed slightly (residual 0.999 to
+0.996, $d=3$ 0.23 to 0.21, $d=10$ 0.81 to 0.88) and stayed far from significance. An earlier estimator result
+(reduced rank beating full-rank ridge at 30\,s) was an artifact of the bug. The proposal froze analyses on 20 November
+(``bug fixes only from here''); the main analysis, including this rerun, was complete on 16 November, the first pilot (A12) was pre-registered on 17 November, A13--A15 were prospectively documented on 21 and 22
+November, and the post hoc A16 checks were designed on 22 November after all earlier results were known.
+

@@ -1,0 +1,153 @@
+\subsection{A joint latent model of choices and activity (A23, post hoc, prospectively documented, exploratory)}
+\label{app:a23}
+
+\emph{Revised on 5 December after two outside reviews.} The pool had been analysed by A21 and A22 when A23 was
+specified, so its pre-specified tests are exploratory. Three kinds of claim are kept apart:
+\begin{itemize}
+  \item raw predictive improvement: the latent improves held-out prediction over the no-latent model;
+  \item null-relative association: the real latent does better than latents from pseudo-sessions or other mice;
+  \item mechanistic identification: which computation produces the signal.
+\end{itemize}
+
+A22 decoded each candidate history variable with its own decoder, so each candidate used the data separately, and
+the tests that would separate a block belief from a memory had almost no power. A23 asks whether a different kind of
+model does better. Its design was committed before any A23 outcome on unrotated activity (\texttt{AMENDMENTS.md},
+A23, commit \texttt{6c6ffcc}). Its gate outcome was committed before the pool run (\texttt{b6a7767}), and its results
+are in the A23 result note (\texttt{8099098}). Outputs are in \texttt{results\_a23\_\{gate,pool\}/}.
+
+\paragraph{Model.} On trial $t$ a scalar latent $z_t$, computed only from earlier trials, enters two models. The
+choice model is a logistic psychometric curve with one weight per nonzero signed contrast $c$ and one weight on the
+latent,
+\begin{equation}
+  \operatorname{logit} P(\text{choice}_t = \text{left}) = b_0 + \sum_{c} b_c\, \mathbb{1}[\text{contrast}_t = c] + \beta z_t ,
+\end{equation}
+with an L2 penalty of 0.1 on every weight but the intercept. In the activity model every unit $i$ has its own mean
+and its own weight on the same latent,
+\begin{equation}
+  x_{it} = \mu_i + w_i z_t + d_{it} + \varepsilon_{it}, \qquad \varepsilon_{it} \sim \mathcal{N}(0, \sigma_i^2),
+\end{equation}
+where $x_{it}$ is the unit's square-root spike count 0.6 to 0.1\,s before the stimulus (z-scored and clipped as in
+A22), $d_{it}$ is slow drift, removed inside each training fold, and the noise is independent across units. With
+roughly 33 units per pair and a weak latent, unshrunk least-squares weights cost more held-out likelihood than the
+latent gains. The weights are therefore shrunk across units by empirical Bayes: with $\hat w_i$ the least-squares
+weight and $v_i$ its sampling variance,
+\begin{equation}
+  w_i = \hat w_i\, \frac{\tau^2}{\tau^2 + v_i}, \qquad \tau^2 = \max\Bigl(\overline{\hat w^2} - \overline{v},\, 0\Bigr),
+\end{equation}
+where bars are means over units.
+
+The update rule for $z_t$ is one of 352 candidates, each z-scored over the analysed trials. The \emph{linear} class
+contains exponential memories \eqref{eq:expmem} of past sides and of the mouse's past choices, with 13 time
+constants from 1 to 64 trials each, and 294 mixes of a choice memory and a weighted stimulus memory. The
+\emph{Bayesian} class contains 30 two-state block filters (switch probability per trial from 0.2 to 0.006, and the
+probability that the stimulus is on the block's side from 0.6 to 0.95) and the ideal prior. A last candidate is no
+latent at all.
+
+\paragraph{Tests.} Every quantity is a held-out log-likelihood: the models are fitted on four of five folds of
+contiguous trial chunks (three-trial embargo), the candidate is selected by training-fold likelihood, and the score
+is the log-likelihood of the held-out trials in nats per trial (summed over units for activity). Write $L(z)$ for
+the held-out activity log-likelihood with latent $z$, and $L(\varnothing)$ without one. The three tests are
+\begin{align}
+  J_0 &= L(z^{\mathrm{ch}}) - L(\varnothing), &
+  J_1 &= L(z^{\mathrm{Bayes}}) - L(z^{\mathrm{lin}}), &
+  J_2 &= L(z^{\mathrm{act}}) - L(z^{\mathrm{ch}}),
+\end{align}
+where $z^{\mathrm{ch}}$ is the latent selected by the choice model on the real choices, $z^{\mathrm{Bayes}}$ and
+$z^{\mathrm{lin}}$ the best latents of each class selected on activity, and $z^{\mathrm{act}}$ the best latent over all
+candidates selected on activity. A positive $J_0$ rank means the real choice-selected latent does better than the
+same formula applied to pseudo-sessions; a positive raw $J_0$ would mean it improves on no latent; $J_1$ is
+two-sided; $J_2 > 0$ would mean activity follows a different history variable from the one that biases choices. As in
+A22, each pair is scored against 100 pseudo-sessions (rank score 0.5 minus the pseudo-session $p$-value), averaged
+within mice and then within stimulus sequences, and tested with an exact sign-flip test over the 12 sequences, with
+Holm correction over the three tests. Two design choices were made before the design was committed, from runs on
+rotated activity only. First, $z^{\mathrm{ch}}$ is selected once on the real choices and its formula reused on every
+pseudo-session; re-selecting it on simulated choices biased $J_0$ upwards with nothing planted. Second, the
+shrinkage above was added; without it a planted latent barely moved $J_0$.
+
+\paragraph{Simulation gate.} As in A22, each pair's activity was rotated in trial order by at least 100 trials and a
+known latent was planted along a random direction, at per-unit amplitudes from 0.035 to 0.1; the choices stayed real.
+The planted latents were a 2-trial or a 32-trial stimulus memory, an 8-trial choice memory, the ideal prior, the A22
+behaviour prior, and the latent the A23 choice model selects. Table~\ref{tab:a23gate} gives the rejection rates over
+1{,}000 resampled datasets of 74 mice. $J_0$ is calibrated and nearly powered at the reference amplitude 0.04. $J_1$
+cannot detect a planted ideal prior below amplitude 0.1: mixes of choice and stimulus memories approximate it too
+closely. Its negative direction and $J_2$ failed their false-positive gate.
+
+\begin{table}[H]
+  \caption{A23 gate: largest false-positive rate over the conditions where each effect is absent, power at the
+  reference amplitude 0.04, and power at the amplitude whose planted $J_0$ matches the pool's (0.051). Eligible: false
+  positives at most 0.10. Powered: power at least 0.80 at the reference amplitude.}
+  \label{tab:a23gate}
+  \centering\small
+  \begin{tabular}{lcccc}
+    \toprule
+    Test & false positives & power at 0.04 & power at 0.051 & status \\
+    \midrule
+    $J_0$ choice latent explains activity & 0.002 & 0.70 & 0.91 & eligible \\
+    $J_1$ Bayesian better than linear & 0.02 & 0.00 & 0.01 & eligible, no power \\
+    $J_1$ linear better than Bayesian & 0.15 & 0.07 & 0.10 & ineligible \\
+    $J_2$ activity's latent differs & 0.78 & 0.02 & 0.01 & ineligible \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Pre-specified results.} All 456 pairs were analysed (Table~\ref{tab:a23res}). $J_0$'s rank is positive
+(11 of 12 stimulus sequences, 50 of 74 mice), and the median null-corrected gain is 0.023 nats per trial. The raw
+gain is another matter: the choice-selected latent beats the no-latent model in only 38\% of pairs (median raw $J_0$
+$-0.014$ nats per trial), and the latent selected by activity in 27\% (median $-0.080$). $J_0$ is positive only
+because the pseudo-session latents lose more (median $-0.034$). The
+pool's $J_0$ signal matches a planted amplitude of about 0.051, where its power is 0.91, so a real effect of this
+size would usually be detected. $J_1$ is inconclusive: its value lies where the gate's null condition sits (median
+rank $-0.04$), and its power at the pool's size is 0.01 and 0.10 in the two directions. $J_2$ is inconclusive because
+it failed the gate.
+
+\begin{table}[H]
+  \caption{A23 pool, pre-specified tests (456 pairs, 74 mice, 12 sequences; exploratory): mean rank score over sequences with its 95\%
+  bootstrap interval, sequences in the positive direction, Holm-corrected $p$, and the reading.}
+  \label{tab:a23res}
+  \centering\small
+  \begin{tabular}{lcccl}
+    \toprule
+    Test & mean rank (95\% interval) & sequences & $\holm$ & reading \\
+    \midrule
+    $J_0$ choice latent & $+0.097$ ($+0.061$, $+0.132$) & 11 of 12 & 0.002 & association \\
+    $J_1$ Bayesian $-$ linear & $-0.033$ ($-0.094$, $+0.019$) & 6 of 12 & 0.32 & inconclusive \\
+    $J_2$ activity $-$ choice latent & $+0.042$ ($-0.006$, $+0.104$) & 8 of 12 & 0.18 & inconclusive \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Secondary results.} These are descriptive (Figure~\ref{fig:a23}c). The null-corrected held-out gain in
+activity is flat across the plausible latents. In medians over mice, the best stimulus memory (2 to 3 trials) gains
+0.036 nats per trial over its pseudo-sessions, the best choice memory (1.5 to 2 trials) 0.033, the best Bayesian
+filter 0.037, the ideal prior 0.032, and the best mix 0.047; memories of 32 trials or more gain about nothing. The
+raw gains of the same candidates are $-0.001$, $-0.003$, $-0.006$, $-0.032$ and $-0.005$, and no family's best raw
+gain exceeds 0.011. The latents activity selects are mostly slow: a 64-trial choice memory in 187 pairs, and ``choice
+memory minus stimulus memory'' (close to a running average of the side the mouse errs towards) in 165. The association
+is broad (positive in 13 of 14 well-sampled regions, robust to dropping any sequence) and strongest in brainstem and
+midbrain motor areas. The choices alone prefer a linear latent to a
+Bayesian one in 120 of 161 sessions, and their best single memory is of the mouse's own last 2 to 3 choices, in line
+with A22. Per mouse, the best choice-memory time constant for activity (median 6 trials) is unrelated to that for
+choices (median 3; Spearman 0.07, $p = 0.53$), as in A22. With the activity profile this flat, each mouse's optimum
+is poorly determined, so this is weak evidence of a mismatch.
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_a23.pdf}{width=\linewidth}{4cm}
+  \caption{A23. (a) Gate: power of each test against the planted amplitude, over 1{,}000 resampled datasets of 74
+  mice; the dotted line marks 0.80 and the dashed line the amplitude that matches the pool's $J_0$. (b) Pool: rank
+  scores of the 12 stimulus sequences (grey) with their mean and 95\% bootstrap interval. (c) Pool: held-out gain in
+  activity log-likelihood over no latent, corrected by the pseudo-sessions (median over mice, millinats per trial),
+  for stimulus and choice memories against their time constant, with the best Bayesian filter and the ideal prior as
+  reference lines. Built by \texttt{scripts/48\_confirm\_A23.py}.}
+  \label{fig:a23}
+\end{figure}
+
+\paragraph{Reading} (revised). Pre-stimulus activity across many regions is associated with the mouse's own slow
+choice-bias history more than with matched artificial histories. This is an exploratory, null-relative association.
+It is not improved prediction, and it does not identify a mechanism: a bias represented in activity, a slow state
+shared by behaviour and activity, and movement could all produce it (Appendix~\ref{app:a24}). The joint model was the model change proposed after A22 for using the tenth of the prior's
+variance where a block belief and a memory differ, but it does not separate them in this task. The gate showed that
+it could not at the recorded signal size, and the flat profile shows why: every short memory and every block filter
+explains activity about as well. This measures what A22 argued: in this task the limit is the design, not the model.
+
+

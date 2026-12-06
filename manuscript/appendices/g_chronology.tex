@@ -1,0 +1,50 @@
+% =====================================================================================================
+\section{Chronology, amendments and record-keeping}
+\label{app:chronology}
+
+This appendix preserves the history of the project in the order it happened. The first part is reproduced from the
+archived report (to A23); the table after it continues the record to the present. Nothing in the underlying record
+(\texttt{AMENDMENTS.md}, \texttt{METHODS\_STUDY.md}) has been removed; corrections are added as dated notes.
+
+\input{appendices/_extracted/chronology_old}
+
+\subsection{Later entries (5 and 6 December)}
+
+\begin{table}[H]
+  \caption{Amendments and analyses after the archived report. All are exploratory; each was written down before its
+  own outcome was computed, on data already analysed.}
+  \label{tab:amend3}
+  \centering\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+    \toprule
+    \# & Change & Reason & Status \\
+    \midrule
+    A24 & Session-swap null; wheel and reaction-time control & Two outside reviews of A23 & exploratory; swap statistic biased (found on reading) \\
+    A25 & Matched-unit-count control for the stable subset; addendum separating rate and amplitude & Main open challenge to the session-time mode & exploratory; ``mixed'' \\
+    A26 & Video movement and arousal adjustment & Movement uncontrolled in A21--A23 & exploratory; missing-data rule flaw recorded \\
+    A27 & Gate: stationary shared slow state & Could a slow state produce $J_0$? & exploratory; time-asymmetry statistic miscalibrated \\
+    A28 & Drift-removal sweep with controls & Is $J_0$ a slow confound? & exploratory; ``cannot distinguish'' \\
+    A29 & Budget margin vs recovery; stage 1 existing fits, stage 2 rank sweep & Can the budget predict recovery? & stage 1 inconclusive; stage 2 pending \\
+    A30--A31 & Fuller movement model; many-donor swap test & Open items of 5 Dec & pending \\
+    A32 & Session-time mode in spontaneous activity & Does the mode continue at rest? & ``does not continue'' \\
+    A33 & Session-time mode in the original sorting & Sorting-version robustness & pending \\
+    A34 & Gate: ramp, step and lapse states & Gaps in A27 & verdict empty (no plausible state) \\
+    A35 & Pilot simulation of the eigenvalue rule & Turn the budget into a predictive account & rule predicts recovery away from the boundary \\
+    A36--A43 & Methods study (\texttt{METHODS\_STUDY.md}) & When does temporal prediction recover a weak latent? & pending \\
+    A44 & Follow-ups of A32 & What does the mode track at the task's end? & mode decelerates before task end; reading of A32 revised \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{How the interpretation of A32 changed.} The A32 note interpreted the stop at rest as the mode stopping
+because the task stopped, which would argue against a recording process independent of behaviour. A44 found that the
+deceleration begins minutes before the end of the task and follows time rather than trials. A pointer to this was
+appended to the A32 note; the A32 description and its pre-specified reading stand, and its interpretation is
+superseded (Section~\ref{sec:sessionmode}).
+
+\paragraph{Record-keeping issues noticed while restructuring.} (1) The ``about a fifth'' comparison of swap-corrected
+and pseudo-corrected $J_0$ mixed a sequence mean and a mouse median (corrected in Section~\ref{sec:identifiability} and
+Appendix~\ref{app:followups}). (2) In A29 stage 1, six of sixteen sessions had a non-positive pseudo-corrected prior
+variance and their margins were set by a floor of $10^{-6}$; the A29 stage-1 summary field
+\texttt{median\_V\_pct\_of\_units} (0.082) is the median of $V$ summed over z-scored units, not a percentage. (3) The
+budget heuristic is the strong-latent limit of the RRR eigenvalue (Remark~\ref{rem:budget}).

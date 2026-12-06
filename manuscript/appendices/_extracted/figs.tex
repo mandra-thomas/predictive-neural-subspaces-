@@ -1,0 +1,51 @@
+\subsection{Additional figures}
+\label{app:figs}
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_geometry.pdf}{width=\linewidth}{1.9in}
+  \caption{Subspace geometry ($d=5$; mouse means). \textbf{a}, readout basis: per-mouse (grey) and mean (blue; values
+  in parentheses) angles between fits on opposite halves; dashed, covariance-matched chance. The low grey trace is
+  DY\_014. \textbf{b}, all five principal angles, readout basis. \textbf{c}, loading basis, where the cross-horizon
+  angle does not exceed the 30\,s floor.}
+  \label{fig:geometry}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_controls.pdf}{width=0.92\linewidth}{2.3in}
+  \caption{Elapsed-time $R^2$ of the 30\,s subspace after refitting the full pipeline on each modified data copy
+  (exploratory). Grey: mice; filled marker and bar: mean over mice and 95\% bootstrap CI (orange: post hoc variant);
+  open circle: the original value for the same sessions; solid line: original 0.84; dashed: the 75\% and 50\%
+  thresholds written in advance. The prospectively specified conservative amplitude correction is omitted because it
+  corrects in the wrong direction. Right: copy versus same-session original, with sessions/mice.}
+  \label{fig:controls}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \maybefig{fig5_slowmode_examples.pdf}{width=0.85\linewidth}{2.1in}
+  \caption{Slow-mode time courses (30\,s windows, z-scored, sign-aligned) in six sessions chosen by a fixed rule
+  (first session of each of the first six mice in the frozen list), with straight-line fits and correlation $r$ with
+  time. CSHL058, CSHL060 and KS023 are near-linear ramps; CSH\_ZAD\_024 rises in several steps (near 22--23, 55 and 80--82 minutes); CSHL049 is flat with a step near 49 minutes that is spread over several windows, below the 30\% single-window rule;
+DY\_014 is flat with a single abrupt step near 43 minutes.}
+  \label{fig:examples}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_estimator.pdf}{width=0.7\linewidth}{2.4in}
+  \caption{Estimator check: held-out $R^2$ of future activity against lag (mean $\pm$ s.e.m.\ over 13 mice). RRR uses
+  the session's shared penalty; the other methods use their best penalty.}
+  \label{fig:estimator}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \maybefig{rfig_nesting.pdf}{width=\linewidth}{2.2in}
+  \caption{\textbf{a}, nesting index of each subspace's leading direction in the other (grey: mice; blue: mean over
+  mice with 95\% bootstrap CI; dashed: isotropic chance $d/p$). \textbf{b}, null-corrected decoding from the orthogonal
+  complements (mean and 95\% CI over mice).}
+  \label{fig:nesting}
+\end{figure}
+

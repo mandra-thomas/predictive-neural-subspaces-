@@ -1,0 +1,68 @@
+% =====================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\noindent\textsc{[Provisional: the framing of this section will be revisited with the author.]}
+
+\paragraph{Prediction as a route to latent structure.} A recurring idea in neuroscience and machine learning is that
+an objective which only asks a representation to predict the future of its inputs will, as a by-product, recover the
+latent variables that generate those inputs. The idea has a precise linear form: the directions of a multivariate
+time series that best predict its own future are found by reduced-rank regression of the future on the past
+\citep{izenman1975,reinsel1998,velu1986}, or, when each direction is normalised, by canonical correlation analysis
+between past and future \citep{hotelling1936,boxtiao1977,akaike1975}, the basis of subspace system identification
+\citep{larimore1990,vanoverschee1996,katayama2005}. Information-theoretic versions maximise the information that a
+compressed representation of the past carries about the future \citep{bialek2001,creutzig2009}; slow feature analysis
+\citep{wiskott2002} is a temporally local member of this family \citep{creutzig2008,turner2007}; dynamical components
+analysis \citep{clark2019} maximises predictive information of a linear projection; and contrastive predictive coding
+\citep{vandenoord2018} and world models \citep{ha2018,ha2018wm} apply the same principle with nonlinear encoders.
+
+The appeal for neuroscience is that cognitive variables which change slowly, such as beliefs about hidden task state,
+should be predictable far ahead, while sensory and motor transients should not. If so, the \emph{horizon} of a
+predictive objective would act as a filter: long-horizon predictive subspaces of population activity would isolate
+slow cognitive variables without any supervision by task labels. This project set out to test that expectation.
+
+\paragraph{The test.} The International Brain Laboratory (IBL) decision task \citep{ibl2021task,ibl2025bwm} has a
+hidden variable with a known normative description. The probability that the next visual stimulus appears on the
+left switches between uncued blocks, and an ideal observer's running estimate of it, the \emph{block prior}, has been
+decoded from many brain regions \citep{findling2025}. We pre-specified three predictions for lagged RRR subspaces of
+activity in mouse secondary motor cortex (MOs) at horizons from 0.5 to 30\,s: that subspaces fitted at short and long
+horizons differ (P1), that long-horizon subspaces carry more of the block prior (P2), and that they carry less of the
+current stimulus (P3). P1 and P3 were supported; P2 was not (Section~\ref{sec:horizons}).
+
+\paragraph{From a failed test to a methodological question.} Most of the subsequent work asked why P2 failed and what
+the failure means. The answer that emerged is that a predictive objective has its own statistical incentives, and
+that those incentives need not coincide with relevance to the animal's computation. Three distinctions organise the
+rest of the paper. The first is between \emph{recoverability} and \emph{identifiability}. A latent variable is
+recoverable by an objective if, when it is present and observable, the objective's optimum represents it;
+it is identifiable if the observations and the experimental design can distinguish it from alternative latent
+variables at all. P2 required both: that RRR's variance ranking would select a weak prior over a strong slow mode
+(recoverability, Section~\ref{sec:capacity}), and that a decoded prior signal would indicate a block belief rather
+than a memory of recent stimuli or choices (identifiability, Section~\ref{sec:identifiability}). Neither held here.
+The second distinction is between population recoverability, finite-sample learnability and downstream usefulness:
+an objective may favour a latent in the population yet fail to estimate it from one session, or estimate it yet
+represent it in a form that a particular decoder cannot exploit. The third is between levels of empirical claim about a
+neural signal: improved held-out prediction, association relative to a null, and identification of a computation.
+
+\paragraph{Research questions.} The paper is organised around four questions. (Q1) Does the prediction horizon change
+what lagged RRR subspaces of MOs activity encode, and in particular do long horizons isolate the block prior? (Q2) What
+explains the outcome: the objective, the identifiability of the task variable, behavioural and arousal signals, or
+the slow session-scale mode? (Q3) Under what conditions does a linear temporal-prediction objective recover a weak,
+designated-relevant latent in the presence of stronger predictable nuisance, in the population and in finite samples?
+(Q4) What do the answers imply for using predictive objectives to discover computational variables?
+
+\paragraph{Contributions, separated by status.} \emph{Established by the registered study and a confirmatory
+replication:} horizon-dependent geometry that mostly reflects reproducibility of short-horizon fits; a fall in
+current-stimulus content with horizon, replicated on 74 new mice; and no evidence for a rise in block-prior content
+(Section~\ref{sec:horizons}). \emph{Established by post hoc analyses, as properties of this estimator and this
+dataset:} the prior is too weak and too short-lived to be selected by variance-ranked prediction; the decoded prior
+signal cannot be separated from a short memory of recent stimuli or choices in this task design; and a slow mode
+tracking elapsed time dominates every predictive summary (Section~\ref{sec:interpretation}). \emph{Exploratory:} a
+null-relative association between pre-stimulus activity and a slow choice-history variable, with its controls
+(Section~\ref{sec:behaviour}). \emph{Mathematical, and largely classical:} the population solution of ridge RRR,
+the per-latent eigenvalue for independent orthogonal latents, and the resulting entry and exit conditions in horizon
+and rank (Section~\ref{sec:framework}). \emph{Ongoing:} a controlled simulation study of when temporal prediction
+recovers a weak latent (Section~\ref{sec:simulation}), of which only a pilot has results at the time of writing.
+
+The thesis that predictive relevance is not computational relevance emerged from this sequence of analyses; it was
+not the hypothesis the study was designed to test, and the paper does not present it as such
+(Section~\ref{sec:discussion}).

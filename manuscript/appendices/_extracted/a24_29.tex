@@ -1,0 +1,71 @@
+\subsection{Robustness of A23, the session-time mode and the variance budget (A24 to A29, exploratory)}
+\label{app:a24}
+
+These analyses followed two outside reviews of A23 on 5 December. Each was specified in \texttt{AMENDMENTS.md} before
+its outcome (question, competing explanations, readings, and the cases it cannot distinguish), and all are
+exploratory, on data already analysed. \texttt{CLAIMS.md} summarises every claim with its evidence. A fast
+implementation of $J_0$ reproduces A23 exactly.
+
+\paragraph{Session-swap null (A24).} The 161 sessions use 12 pre-generated stimulus sequences, and sessions on the
+same sequence have identical sides and contrasts. Replacing a mouse's choices with another mouse's real choices on
+the same sequence therefore gives a null with real choice statistics and identical stimuli. $J_0$ does not survive it
+(pre-specified rank $-0.083$, $p = 0.98$). The pre-specified rank is biased when there are few donors (four sequences
+have one or two per pair). A post hoc centred score gives $+0.009$ ($p = 0.37$) over all sequences, and $+0.034$
+($p = 0.023$) over the 8 sequences with at least 9 donors. The swap-corrected $J_0$ is $+0.005$ nats per trial as a sequence mean and $+0.0007$ as a mouse median, against a
+pseudo-corrected mouse median of 0.023 (the archived report compared the sequence mean with the mouse median and called it ``about a fifth''; on matched summaries it is about 3\%). Most of the association is therefore shared with other mice on the same
+stimulus sequence.
+
+\paragraph{Movement and arousal (A24, A26).} With wheel speed before the stimulus and in the 2\,s before that, and the
+previous trial's log reaction time, partialled out inside each training fold, $J_0$ survives ($+0.088$, 11 of 12
+sequences, $p = 0.0007$; the corrected median is 23\% lower). With video-derived motion energy, pupil, licking and signed wheel velocity added (A26; 385 pairs in the primary sample), $J_0$ still exceeds its pseudo-sessions ($+0.065$, 10 of 12 sequences, $p = 0.013$), but its corrected median halves (0.021 to 0.010) and it still fails the swap null. Whether the removed half was a confound or a history signal expressed through movement cannot be told apart. 49 pairs whose pupil files hold almost no usable values were dropped by the identical-sample rule.
+
+\paragraph{A shared slow state (A27).} Activity was rotated in time and choices were simulated with a slow AR(1)
+state added to the choice bias and to the activity, with no history representation in the activity. Real mice show no
+slow choice bias beyond their own fitted behaviour model (variance ratio 0.99). The simulated states add 1.5 to 5.8
+times as much. At the nearest plausible strength, $J_0$ rejects in at most 0.6\% of resamples. It rejects often only
+for states that give the mice 3 to 6 times the slow choice bias real mice show. A proposed time-asymmetry statistic,
+comparing latents built from past and future choices, was miscalibrated and is not interpreted. Nonstationary trends
+and states acting on lapses were not tested.
+
+\paragraph{Drift removal (A28).} $J_0$'s rank against the pseudo-sessions at five drift-removal settings
+(Table~\ref{tab:a28}) is shown next to the detection rate of a planted history signal at the same setting. $J_0$
+disappears at 5 and 2.5\,min, but so do planted history signals, so the sweep cannot separate removing a confound from
+removing the target. Without drift removal, the planted controls are almost undetectable. The part of the
+association specific to the mouse's own choices is significant only there, which suggests drift rather than history.
+
+\begin{table}[H]
+  \caption{A28: $J_0$ against pseudo-sessions at each drift-removal setting (shortest cosine period removed), and the
+  share of A27 gate resamples that detect a planted history latent (selected / 2-trial memory, amplitude 0.05) at the
+  same setting.}
+  \label{tab:a28}
+  \centering\small
+  \begin{tabular}{lccc}
+    \toprule
+    Drift removed & $J_0$ mean rank (sequences $>0$) & $p$ & Planted history detected \\
+    \midrule
+    none & $+0.114$ (9 of 12) & 0.003 & 0.04 / 0.02 \\
+    20\,min (A23) & $+0.097$ (11 of 12) & 0.0007 & 0.89 / 0.84 \\
+    10\,min & $+0.104$ (11 of 12) & 0.011 & 0.75 / 0.60 \\
+    5\,min & $+0.045$ (7 of 12) & 0.14 & 0.13 / 0.09 \\
+    2.5\,min & $-0.006$ (6 of 12) & 0.58 & 0.01 / 0.02 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The session-time mode in stable units (A25).} In the 5 original MOs sessions with at least 20 units stable
+in both rate and amplitude, the stable subset decodes elapsed time worse than random subsets of the same size in all
+5. The median gap is $-0.13$ for the 30\,s subspace and $-0.09$ for PCA. Unit count accounts for about half of the
+original drop. Rate-stable units decode as well as random units, and amplitude-stable units decode worse even when
+there are more of them. The pre-specified 4-of-5 rule was not reached, so the formal reading is ``mixed''. The
+direction points towards a recording contribution, without establishing one.
+
+\paragraph{The variance budget across ranks (A29).} Across 16 sessions, 4 lags and $d \in \{3, 5, 10\}$, the budget
+margin and the observed prior score correlate with Spearman 0.12 (95\% interval $-0.21$ to $0.46$): inconclusive, with
+existing results too noisy to test the heuristic. A second stage with new fits is specified but deferred.
+
+\paragraph{Reading.} A23's $J_0$ is a null-relative association between pre-stimulus activity and a choice-history
+latent, not improved prediction. It is not explained by wheel movement and reaction-time state, and survives, at about half its size, video-based movement and arousal adjustment, and a slow
+state of the tested kind cannot produce it at strengths consistent with the choices. But it is not shown to be
+specific to the mouse's own choices: it is largely shared with other mice on the same stimuli, which points to
+stimulus history and shared choice tendencies. No analysis here identifies a mechanism.
+

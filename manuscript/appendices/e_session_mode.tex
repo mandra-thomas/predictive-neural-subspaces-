@@ -1,0 +1,78 @@
+% =====================================================================================================
+\section{The session-time mode: pilots, stability, rest and sorting}
+\label{app:sessionmode}
+
+\input{appendices/_extracted/pilots}
+
+\subsection{Matched-unit-count control and amplitude stability (A25 and addendum, exploratory)}
+\label{app:a25}
+
+In each of the 5 registered sessions with at least 20 units stable in both rate (A12 rule) and spike amplitude (A13:
+absolute Spearman correlation of amplitude with time below 0.5), the registered pipeline was rerun on the stable subset,
+on all units, and on 40 random subsets of the stable subset's size from all units, from rate-stable units and from
+units not stable in both (Table~\ref{tab:a25}). The addendum compared all amplitude-stable and all rate-stable units.
+Readings by the pre-specified rules were ``mixed'' in both (the 4-of-5 criteria were not reached; 3 of 5 sessions met
+the ``stability matters'' and ``amplitude instability carries the mode'' criteria, and DY\_014 is uninformative because
+39 of its 44 units are stable).
+
+\begin{table}[H]
+  \caption{A25: elapsed-time $R^2$ of the 30\,s subspace (from \texttt{AMENDMENTS.md}, A25 result notes;
+  \texttt{results/a25/}).}
+  \label{tab:a25}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+    \toprule
+    Session & Stable / all & Stable & All & Random, all units: median (5--95\%) & Rate-stable random & All amp.-stable & All rate-stable \\
+    \midrule
+    0f77ca5d (NR\_0027) & 21 / 67 & 0.771 & 0.961 & 0.872 (0.769--0.907) & 0.889 & 0.834 (35) & 0.952 (42) \\
+    8207abc6 (CSH\_ZAD\_024) & 20 / 51 & 0.528 & 0.895 & 0.718 (0.563--0.849) & 0.672 & 0.532 (21) & 0.878 (48) \\
+    aad23144 (KS023) & 29 / 52 & 0.395 & 0.680 & 0.537 (0.472--0.624) & 0.534 & 0.395 (29) & 0.650 (50) \\
+    dfbe628d (KS046) & 20 / 48 & 0.391 & 0.745 & 0.526 (0.410--0.618) & 0.522 & 0.508 (25) & 0.704 (39) \\
+    ee8b36de (DY\_014) & 39 / 44 & 0.381 & 0.388 & 0.383 (0.376--0.392) & 0.385 & 0.381 (39) & 0.388 (44) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Spontaneous activity after the task (A32) and its follow-up (A44)}
+\label{app:a32}
+
+\paragraph{A32 design.} For the 14 registered sessions with a passive-period table, spikes of the analysed units were
+binned at 0.5\,s in the spontaneous period (5 to 10\,min, starting a median 1.2\,min after the last task bin),
+square-root transformed and z-scored with the task's statistics, and projected on the registered 30\,s subspace's slow
+direction (signed to increase over the task). Measures: the slope of the projection (30\,s windows) per minute in
+units of the task's window SD; unit consistency (Spearman correlation across units between rest slopes and whole-task
+slopes); and carry-over of the task's elapsed-time decoder. Each was compared with task stretches of the same length.
+The rule ``does not continue'' required neither sign test below 0.05 and unit consistency below the within-task median
+in at least 10 of 14 sessions; it was met (14 of 14). Results: slope $-0.003$ (3 of 14 positive, sign test $p = 0.99$)
+against $+0.030$ for task stretches and $+0.045$ for the whole task; unit consistency $-0.05$ (5 of 14, $p = 0.91$)
+against $+0.20$; carry-over $-0.04$ (5 of 14) against $+0.33$. The rest level matched the end-of-task level (median
+difference $+0.03$ SD). The within-task references are in-sample (direction, unit slopes and decoder were fitted on the
+task) and therefore inflated; the sign tests do not depend on them.
+
+\paragraph{A44 design and results.} (1) A two-segment linear fit to the slow-mode projection from 20\,min before task
+end through the spontaneous period, with the breakpoint searched over task end $\pm 10$\,min: breakpoint within
+$\pm 2$\,min of task end in 0 of 14 sessions (rule ``abrupt'' needed 9); median breakpoint 6.75\,min before task end
+(five at the search limit); slope 0.035 before and 0.000 after; last 10\,min of task 0.008. (2) Within the task, the
+window-to-window change regressed on trials per window and wheel movement with an intercept: intercept (drift per
+minute) positive in 14 of 14 ($p = 6\times10^{-5}$, median $+0.04$), trial coefficient positive in 8 of 14 ($p =
+0.40$), wheel positive in 5 of 14; reading ``advances with time''. (3) The first 5\,min of rest did not differ from the
+full period ($+0.003$ against $-0.005$). (4) With the slow direction cross-fitted on the first 60\% of the task, the
+real boundary's plateau statistic fell below within-task pseudo-boundaries in 12 of 14 sessions (median percentile
+0.19, $p = 0.006$). (5) Rest-to-task slope ratios along each amplitude class's own direction: $-0.51$ for
+amplitude-stable and $-0.09$ for amplitude-unstable units (13 sessions, $p = 0.22$); neither class continues at rest.
+(6) Wheel movement fell from the last 10 task minutes to rest (7.2 to 3.3 per window) while motion energy barely
+changed (5.2 to 5.0); within the task movement did not track the mode (median correlations $-0.01$). Limits: trial
+count and time are nearly collinear; the search window truncates early breakpoints; the cross-fitted direction uses
+60\% of the task; none of it distinguishes neural from recording causes.
+
+\subsection{The original spike sorting (A33)}
+\label{app:a33}
+
+A true re-sort with another algorithm needs the raw 30\,kHz data and a GPU and was not feasible; both IBL sortings
+already apply drift registration, and the multi-unit refit (A13) reproduced the mode without sorting. A33 therefore
+checks robustness to the sorting version: the original pykilosort output (revision 2024-03-12) of the same sessions,
+binned identically, with the registered pipeline. Readings: ``the mode reproduces'' if the median correlation between
+the two sortings' slow-mode time courses is at least 0.8; ``the amplitude finding reproduces'' if amplitude-stable
+subsets fall below random subsets in at least 4 of 5 (or 80\% of) informative sessions with sign-test $p < 0.05$.
+
+\pending{A33. No result note at the time of writing.}
