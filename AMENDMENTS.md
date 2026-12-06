@@ -2360,3 +2360,42 @@ its pseudo-session 95th percentile.
 - A positive result would not show that any neural objective, as opposed to this estimator, has this property.
 
 **Rules.** Stage 1 runs once, after this entry is committed, when the CPU is free of the A24 to A28 runs.
+
+## A25 result note, main run (2026-12-05; after `50_stability_A25.py --stage run` and `--stage analyse`; the addendum is reported separately)
+
+5 sessions; 40 matched random subsets per pool (`results/a25/`, `summary.json`). Elapsed-time R² from the 30 s
+subspace (PCA in brackets):
+
+| Session | Strict stable / all units | Stable subset | All units | Matched random from all units: median (5th to 95th pct) | From rate-stable units: median | From not-both-stable units: median |
+|---|---|---|---|---|---|---|
+| 0f77ca5d (NR_0027) | 21 / 67 | 0.771 (0.731) | 0.961 (0.927) | 0.872 (0.769 to 0.907) | 0.889 | 0.878 |
+| 8207abc6 (CSH_ZAD_024) | 20 / 51 | 0.528 (0.366) | 0.895 (0.834) | 0.718 (0.563 to 0.849) | 0.672 | 0.810 |
+| aad23144 (KS023) | 29 / 52 | 0.395 (0.294) | 0.680 (0.592) | 0.537 (0.472 to 0.624) | 0.534 | n/a (pool too small) |
+| dfbe628d (KS046) | 20 / 48 | 0.391 (0.417) | 0.745 (0.705) | 0.526 (0.410 to 0.618) | 0.522 | 0.615 |
+| ee8b36de (DY_014) | 39 / 44 | 0.381 (0.357) | 0.388 (0.367) | 0.383 (0.376 to 0.392) | 0.385 | n/a (pool too small) |
+
+**Readings by the pre-specified rules.**
+- *Stability matters* (stable subset below the matched draws' 5th percentile in at least 4 of 5 sessions): not met.
+  For the 30 s subspace the stable value is numerically below the 5th-percentile value in 3 sessions (8207abc6,
+  aad23144, dfbe628d), and in a fourth (0f77ca5d) it is 0.771 against 0.769, with 2 of 40 draws lower. The summary
+  script counts "fewer than 5% of draws below the stable value", which gives 1 of 5; the two counts differ only by
+  ties at 2 of 40 draws. For PCA: 2 of 5 numerically, 2 by the script's count.
+- *Unit count explains the drop* (central 90% in at least 4 of 5 sessions and a median gap above -0.05): not met.
+  The median gap is -0.134 (30 s) and -0.088 (PCA).
+- The reading is therefore **mixed**.
+
+**Descriptive.**
+- The stable subset lies below its matched random median in all 5 sessions (one-sided sign test p = 0.031 for both
+  measures).
+- In DY_014 the strict subset is 39 of 44 units, so the comparison is empty there.
+- In the other 4 sessions, unit count accounts for roughly half of the original drop (all units to matched random:
+  0.96 to 0.87, 0.90 to 0.72, 0.68 to 0.54, 0.75 to 0.53). Which units are kept accounts for the other half.
+- Random subsets from rate-stable units decode as well as random subsets from all units (median differences -0.05 to
+  +0.02). So the extra loss comes with the amplitude criterion, which the addendum tests directly.
+- In the 3 sessions where it is possible, subsets of units that are not stable in both decode better than matched
+  random subsets (0.878, 0.810, 0.615 against 0.872, 0.718, 0.526).
+
+**Interpretation, with its limits.** The session-time mode is carried disproportionately by units that are unstable
+in rate or amplitude, beyond what fewer units would explain. That is consistent with a recording-related contribution.
+It does not establish one: amplitude-unstable units can carry genuine slow signals. This is 4 informative sessions
+from 4 mice, and the pre-specified rule did not reach either clean reading.
