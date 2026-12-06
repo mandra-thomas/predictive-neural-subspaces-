@@ -58,6 +58,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | Note 14 | 2026-12-04 (after the A21 confirmatory run) | post hoc fix of per-fold feature scaling in the A21 decoders; cause of the outlier session | Redesigned horizon test (A21) | `pns.a21._scale_fold`, `run_A21_fixed_overnight.sh` |
 | Note 15 | 2026-12-04 (after the A22 pool outcome) | post hoc: task-only calculation of how far the ideal prior differs from linear memories across task statistics; supplementary A22 power at the pool's own signal size | History kernel of pre-stimulus activity (A22) | `44_task_identifiability.py`, `45_gate_A22_matched.py`, `results_task_kernel/`, `results_a22_gate/power_matched.json` |
 | A23 | 2026-12-05 (`6c6ffcc`), before any A23 outcome on unrotated activity; gate note `b6a7767` after the gate, before the pool run; result note after the pool run | post hoc relative to the registered study; prospectively documented; gate on rotated pool activity, confirmatory on the A21 pool | Joint latent model of choices and activity (A23) | `pns.a23`, `46_gate_A23.py` to `48_confirm_A23.py` |
+| A24 | 2026-12-05, after the A23 outcome and two outside reviews, before any A24 outcome | exploratory | Robustness of A23 (A24) | `pns.a24`, `49_robust_A23.py` |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -2012,3 +2013,52 @@ expected in the A23 entry, the joint model does not overcome the task's limit. B
 short linear memories explain activity about equally (D1), the class comparison sits at its null value (J1), and
 the gate shows it would not have detected a Bayesian latent even at the pool's signal size. Behaviour, which has far
 more signal per trial, prefers linear memories (D3, 120 of 161 sessions), consistent with A22.
+
+## A24: robustness of A23's J0 (written 2026-12-05, after the A23 pool outcome and two outside reviews of it, before any A24 outcome; exploratory)
+
+**Why.** Two reviews of A23 (an outside assessment and an independent AI-agent code review, both pasted into the
+working session on 5 December) raised points about J0 that were checked before this entry was written:
+- J0's raw held-out gain is negative in most pairs. The choice-selected latent beats "no latent" in 38% of pairs
+  (median -0.014 nats per trial), and the latent selected by activity in 27% (median -0.080). J0 is positive only
+  relative to the pseudo-sessions, whose latents lose more. Recomputed here from `results_a23_pool/sessions/`.
+- The latents activity selects are dominated by a 64-trial choice memory (187 of 456 pairs) and by the weighting
+  kappa = -1, "choice memory minus stimulus memory" (165 pairs), a slow running average of the side the mouse errs
+  towards. Recomputed here from `results_a23_pool/pairs.csv`.
+- The pseudo-choices come from a stationary behaviour model, and the gate rotated the activity in time. The gate
+  therefore never tested a slow trend shared by real choices and activity. The in-fold detrend removes only
+  periods of 20 min or more (`pns.timescales.MIN_PERIOD_MIN`), and a 64-trial memory spans about 4 min. One
+  review measured that real choices drift more slowly than the behaviour model's (median ratio 1.17).
+- Nothing in A21 to A23 controls for movement or arousal.
+- The pool was already analysed by A21 and A22 before A23 was written, so A23 is not an independent confirmation.
+
+A24 is exploratory: it runs on the same pool, after the A23 outcome. It does not touch J1 or J2.
+
+**Checks** (`pns.a24`, `scripts/49_robust_A23.py`).
+1. *Session-swap null.* The 161 sessions use 12 pre-generated stimulus sequences, and sessions on the same sequence
+   have identical sides and contrasts trial by trial (checked for every sequence before this entry). For each pair,
+   every session of another mouse on the same sequence is a donor. J0 is computed with the donor's real choices in
+   place of the mouse's own, on the analysed trials both sessions have, with the same folds and the candidate the
+   real choices select in each training fold. The real J0 is computed on the same trials. Per pair, the rank score
+   is 0.5 minus (1 + donors at or above the real J0) / (1 + donors). Pairs are averaged within mice, then within
+   sequences, and tested with A23's one-sided exact sign-flip over sequences. The swap-corrected J0 (real minus
+   median donor) is reported too. Donors share the stimulus history, so this null removes everything any mouse's
+   choices on that sequence would give, including stimulus memory and slow choice statistics. It asks whether
+   activity follows the mouse's *own* choice history beyond that. The swap null has no gate; its power is unknown.
+2. *Movement and arousal control.* Three per-trial covariates are partialled out inside each training fold, from the
+   features and the latents alike, alongside A23's cosine drift: mean wheel speed over the pre-stimulus window (-0.6
+   to -0.1 s), mean wheel speed over the 2 s before that window, and the previous trial's log reaction time. J0 and
+   size are recomputed with and without them against A23's own 100 pseudo-sessions (A23 seed). Without the
+   covariates this reproduces A23's J0 exactly (checked on one pair; the run reports the largest difference over all
+   pairs). Pose, pupil and video motion energy are not in the local data; whether to fetch them is a separate decision.
+3. *Raw gains* are reported for every version, next to the corrected ones.
+
+**Readings.** For each check: "J0 survives" if the one-sided sign-flip p is below 0.05, otherwise "J0 does not
+survive this check". With two checks there is no correction, and both are exploratory. Interpretation fixed now:
+- If J0 fails the swap null, the A23 result cannot be attributed to the mouse's own choice history. It may come from
+  stimulus history or from slow choice statistics shared across mice, and A23's wording must say so.
+- If J0 fails the movement control, wheel movement or reaction-time state can account for it.
+- If J0 passes both, it is an association between pre-stimulus activity and the mouse's own slow choice history.
+  That is still not evidence that the latent is a belief, because video-based movement and arousal remain
+  uncontrolled.
+
+**Rules.** The run covers every included pool pair once. Results go to `results_a24/`.
