@@ -10,9 +10,9 @@ variants differ mainly in how they weight that covariance before truncating its 
 \citep{akaike1975,larimore1990,vanoverschee1995,vanoverschee1996,katayama2005}. Canonical correlation between past
 and future is the Gaussian case of the past--future information bottleneck \citep{chechik2005,creutzig2009}, which
 formalises predictive information \citep{bialek2001}. Slow feature analysis extracts the most slowly varying
-projections of a signal \citep{wiskott2002,turner2007}, and time-lagged independent component analysis does the same
-for molecular dynamics, where it is known that the slowest processes can mask the coordinates of interest
-\citep{molgedey1994,perezhernandez2013,husic2019}. Our horizon-indexed RRR is the simplest member of this family. We
+projections of a signal \citep{wiskott2002,turner2007}. Time-lagged independent component analysis
+\citep{molgedey1994} does the same for molecular dynamics \citep{perezhernandez2013}, where the slowest processes
+are known to mask coordinates of interest \citep{husic2019}. Our horizon-indexed RRR is the simplest member of this family. We
 use its classical population solution and do not claim new theory.
 
 \paragraph{Prioritising behaviourally relevant dynamics.} Preferential subspace identification (PSID) addresses the
@@ -24,8 +24,8 @@ response \citep{jolliffe1982}. Our study asks the complementary question: what a
 retains when the target is deliberately withheld from it, and how to interpret its failure.
 
 \paragraph{Movement, state and slow change in neural activity.} Cortex-wide activity is dominated by movement and
-arousal \citep{musall2019,stringer2019}, internal states such as thirst or engagement modulate activity across the
-brain \citep{allen2019,ashwood2022}, and slow drifts of population activity can reflect cognitive state
+arousal \citep{musall2019,stringer2019}, internal states such as thirst modulate activity across the brain \citep{allen2019},
+mice in this task switch between engaged and disengaged strategies within a session \citep{ashwood2022}, and slow drifts of population activity can reflect cognitive state
 \citep{cowley2020}. Acute probes also move relative to tissue during a session, which changes recorded spike
 amplitudes and unit identities \citep{steinmetz2021,boussard2021,pachitariu2024}. Any of these can supply the slow,
 predictable variance that competes with a cognitive variable. Slowly varying signals also create statistical hazards:
@@ -39,8 +39,9 @@ choices better than the Bayes-optimal prior. We use their prior computation and 
 unsupervised predictive subspaces of MOs isolate the same signal.
 
 \paragraph{Weak-signal recovery and identifiability.} The recovery of a weak low-rank signal from noisy covariance
-estimates undergoes a phase transition: below a threshold set by signal strength, dimension and sample size, the
-sample eigenvectors carry no information about the signal
-\citep{baik2005,benaych2012,bao2019}. Identifiability results in representation learning show that latent factors
+estimates undergoes a phase transition: the leading sample eigenvalue separates from the noise bulk only above a
+threshold set by signal strength, dimension and sample size \citep{baik2005}, below which the sample eigenvectors
+carry no information about the signal \citep{benaych2012}; sample canonical correlations show an analogous
+threshold \citep{bao2019}. Identifiability results in representation learning show that latent factors
 cannot in general be recovered without assumptions or supervision \citep{hyvarinen2017,locatello2019}. We use these
 results as context for our simulations, which make no new claim about them.

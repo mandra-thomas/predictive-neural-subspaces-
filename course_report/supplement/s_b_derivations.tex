@@ -47,10 +47,10 @@ $R^2_\lambda$ and so overstates the signal by $\log(1/R^2_\lambda)$, a median of
 margin $m^* = m + \log R^2_\lambda$ was specified post hoc, before its outputs were read. Both forms assume the signal
 does not mix with other components, which the simulations show is a strong assumption.
 
-\paragraph{Finite-sample threshold.} In spiked random-matrix models, the leading sample eigenvector carries no
-information about a weak low-rank signal unless the signal's strength exceeds a threshold that grows with the ratio of
-dimension to sample size, $p/N$ \citep{baik2005,benaych2012}; canonical correlation analysis has an analogous threshold
-\citep{bao2019}. The simulations found, post hoc, that median recovery crossed 0.5 near $N \approx 2p/\lambda_z$, with
+\paragraph{Finite-sample threshold.} In spiked random-matrix models, the leading sample eigenvalue separates from
+the noise only above a threshold that grows with the ratio of dimension to sample size, $p/N$ \citep{baik2005}, and
+below it the leading sample eigenvector carries no information about the signal \citep{benaych2012}; sample canonical
+correlations show an analogous threshold \citep{bao2019}. The simulations found, post hoc, that median recovery crossed 0.5 near $N \approx 2p/\lambda_z$, with
 $\lambda_z$ the latent's eigenvalue in the whitened objective (the constant ranged from about 1 to 3.3 across
 settings). This is the kind of threshold these models predict, but we did not derive it for ridge-whitened lagged
 objectives with temporally dependent data, and we make no claim about its exact form.

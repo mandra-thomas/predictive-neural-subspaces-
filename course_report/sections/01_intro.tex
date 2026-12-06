@@ -4,10 +4,10 @@
 Many methods for finding structure in neural population activity are, at bottom, prediction problems. Reduced-rank
 regression finds the few directions of activity that best predict activity elsewhere or later
 \citep{izenman1975,semedo2019}; subspace system identification recovers latent states from the covariance between
-past and future \citep{akaike1975,larimore1990,vanoverschee1996}; slow feature analysis and the past--future
-information bottleneck keep the components of a signal that carry information about its future
-\citep{wiskott2002,bialek2001,creutzig2009}; and contrastive predictive coding learns representations by predicting
-future observations \citep{vandenoord2018}. A natural hypothesis follows. If the prediction horizon is varied, the
+past and future \citep{akaike1975,larimore1990,vanoverschee1996}; slow feature analysis keeps the most slowly varying
+components of a signal \citep{wiskott2002}, and the past--future information bottleneck keeps those that carry
+predictive information \citep{bialek2001,creutzig2009}; and contrastive predictive coding learns representations by
+predicting the latent representation of future observations \citep{vandenoord2018}. A natural hypothesis follows. If the prediction horizon is varied, the
 directions that remain predictable should change: short horizons should favour fast sensory and motor signals, and
 long horizons should favour slowly varying internal variables. A long-horizon predictive subspace would then be an
 unsupervised probe for cognitive variables that unfold over many seconds, such as a belief about which context is in

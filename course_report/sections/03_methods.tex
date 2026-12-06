@@ -31,7 +31,7 @@ $\bx_t \in \RR^p$. Lagged ridge RRR at horizon $h$ bins and rank $d$ solves
 \end{equation}
 Write $C(h) = \E[\bx_t \bx_{t+h}^\top]$ for the lagged covariance and $\Cl = C(0) + \lambda I$.
 
-\begin{proposition}[population ridge RRR; classical \citep{izenman1975,reinsel1998}]
+\begin{proposition}[population ridge RRR; classical \citep{izenman1975,reinsel1998,mukherjee2011}]
 \label{prop:rrr}
 Let $\bm{v}_1, \dots, \bm{v}_d$ be the leading eigenvectors of $G_h = C(h)^\top \Cl^{-1} C(h)$, with eigenvalues
 $\mu_1 \ge \dots \ge \mu_d$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises
@@ -67,7 +67,7 @@ simulations of Section~\ref{sec:res-sim} test where it holds.
 The registered analysis was fixed in a timestamped commit before the data were analysed. RRR was fitted at horizons of
 0.5, 2, 8 and 30\,s (1, 4, 16 and 60 bins) with rank $d = 5$; one ridge penalty per session was chosen by five
 contiguous, purged cross-validation folds, shared across horizons. Baselines were the top five principal components
-and covariance-matched random subspaces \citep{elsayed2017}. For each subspace, the block prior was decoded from the
+and covariance-matched random subspaces \citep{elsayed2016}. For each subspace, the block prior was decoded from the
 projected activity 0.6 to 0.1\,s before stimulus onset by cross-validated ridge regression (out-of-fold $R^2$), and the
 current stimulus side from the 0.5\,s after onset by logistic regression (area under the ROC curve, AUC). Because slow
 targets can be ``decoded'' from any slow activity \citep{harris2020}, every score was compared with the same decoder
