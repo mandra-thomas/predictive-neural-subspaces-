@@ -91,7 +91,7 @@ Interpretation:
 - That capacity competition *explains* the P2 null: A41 (planting a prior-like latent into the real sessions) now shows,
   by its pre-specified rule, that the null is "consistent" with the variance budget for a latent of the prior's size (the 30 s
   subspace needs a 1% share, 5 to 8 times the prior's, while the planted direction itself is detected at 0.05 to 0.2%).
-  This establishes that the registered test could not have found such a prior; it does not establish that the prior is
+  This indicates (for random loadings) that the registered test would not have found such a prior; it does not show that the prior is
   represented, nor that capacity competition rather than absence is the actual cause. Caveats: random loadings (the real
   prior's loading may align differently with drift), 16 sessions, exploratory, and the fit was switched to a faster
   (verified bitwise-identical) code path after interim results up to 1% had been seen (recorded as an amendment). The rank-dependent quantitative form
