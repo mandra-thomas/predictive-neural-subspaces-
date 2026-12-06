@@ -1,0 +1,36 @@
+{
+ "n_pairs": 161,
+ "n_mice": 74,
+ "real_ratio_signed_median": 1.03157819034502,
+ "real_ratio_easy_median": 0.6233038700366426,
+ "plausible_window_signed": [
+  1.0,
+  1.5
+ ],
+ "plausible_window_easy": [
+  1.0,
+  1.5
+ ],
+ "null_rejection_20min": {
+  "rank_pseudo": 0.0,
+  "rank_swap": 0.0,
+  "c_swap": 0.0
+ },
+ "reading": {
+  "rank_pseudo": {
+   "cannot_distinguish": false,
+   "offending": [],
+   "max_rej_plausible": null
+  },
+  "rank_swap": {
+   "cannot_distinguish": false,
+   "offending": [],
+   "max_rej_plausible": null
+  },
+  "c_swap": {
+   "cannot_distinguish": false,
+   "offending": [],
+   "max_rej_plausible": null
+  }
+ }
+}

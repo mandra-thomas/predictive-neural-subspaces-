@@ -3001,3 +3001,41 @@ note") find that the slow mode decelerates within the last part of the task, wit
 before task end. It advances with time rather than with trials, and does not follow movement. The A32 interpretation
 that the mode stops because the task stops is therefore not supported. A decelerating time-driven process, recording
 or neural, fits the data. A32's description and its pre-specified reading are unchanged.
+
+## A34 result note (2026-12-06; after `62_gate_A34.py --stage library` and `--stage gate`)
+
+All 161 pairs from 74 mice ran without errors (`results_a34_gate/`). The null condition rejected in 0 of 1,000
+resamples for every procedure at 20 min. (In `rates.csv` the condition label "null" is read as missing by pandas'
+defaults; read it with `keep_default_na=False`.)
+
+**Plausibility.**
+- Real mice: the signed-error-memory ratio is 1.03 (A27 gave 0.99), and the easy-error-memory ratio is 0.62.
+- Every simulated state was far outside the pre-specified window of 1.0 to 1.5:
+  - bias ramps and steps: signed ratio 2.4 to 7.8;
+  - lapse states: easy ratio 2.7 to 6.5.
+- Real mice show *less* slow variation in easy-trial errors than their own stationary behaviour model, so lapse
+  states of the simulated strength are implausible for these mice.
+
+**Reading by the pre-specified rule:** no procedure meets the "cannot distinguish" criterion. *That verdict is
+empty*: no condition was plausible, so the rule never had a qualifying case.
+
+**What the numbers show** (maximum rejection over activity amplitudes; J0 vs pseudo / swap rank / swap centred):
+
+| State | 20 min detrend (A23) | No detrend | 5 min detrend |
+|---|---|---|---|
+| ramp_bias, b 0.5 / 1 | 0 / 0 for all | 0.20, 0.04, 0.19 / 0.74, 0.00, 0.00 | 0 / ≤ 0.01 |
+| step_bias, b 0.5 / 1 | 0 / ≤ 0.001 | 0.15, 0.07, 0.21 / 1.00, 0.21, 0.32 | 0.06, 0.03, 0.20 / ≤ 0.03 |
+| lapse_ar, lambda 0.2 / 0.4 | ≤ 0.002 | ≤ 0.02, 0.12 / ≤ 0.03, 0.16 | 0 |
+| lapse_ramp, lambda 0.2 / 0.4 | ≤ 0.03 | 0 / ≤ 0.07 | 0.04, 0.19, 0.58 / ≤ 0.02 |
+
+**Interpretation.**
+- At A23's 20 min detrend, none of these states produces a J0 rejection, even at strengths several times anything
+  in the real choices. Ramps are removed by the detrend; lapses are unsigned and do not align with signed history
+  latents.
+- Without detrend, trending bias states fool J0 against pseudo-sessions strongly, and partly fool the swap null. This
+  matches A28, where the mouse-specific centred swap score was significant only without detrend.
+- *One anomaly, unexplained:* at 5 min, lapse_ramp with lambda 0.2 rejects on the centred swap score in 0.58 of
+  resamples, but with lambda 0.4 in 0.02. Each condition rests on one simulated library per pair, so rejection rates
+  across conditions are not independent replicates. Non-monotone values like this can come from a single realisation.
+  It is recorded, not interpreted.
+- *Limitation:* A34 has no history plants, so its power is A27's (0.84 to 0.89 at 20 min).
