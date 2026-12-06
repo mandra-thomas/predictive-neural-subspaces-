@@ -964,3 +964,81 @@ feedback (which removes the one-trial component of the choice-history latent by 
 null-relative association. It is therefore carried by history older than one trial, or by more than a linear response
 to last-trial events. A pure carry-over of last-trial sensory or motor responses does not account for it. This does
 not make the association mouse-specific (claim 8c) or mechanistic, and it does not exclude slow states (claim 8d).
+
+### FU-PSID result note (2026-12-06, after jobs 7596484, 7596487 and 7596489)
+
+**What ran.** Validation (job 7596484, 48 s) and all 16 sessions (job 7596487; tasks 7 to 74 min). Per session: 18 planted
+cells and the real prior, each with 5 folds, unsupervised fits (one per fold) and supervised fits (one per fold and
+target column), about 91,000 PSID fits in all. No fit raised an error. In 716 fits (about 0.8%) PSID could not solve
+the steady-state Riccati equation; those were filtered with PSID's own non-steady-state Kalman filter, as the script
+specifies, which is what made the large sessions slow. Outputs: `results_fu/psid/validation.json`, `summary.json`,
+`cells.csv.gz`.
+
+**Validation: all four checks pass** (see the note above). The real-data results are read.
+
+**Null calibration (rule 1).** Share-0 exceedance 0.104 for supervised PSID (5 states and the relevant state alone)
+and 0.083 for unsupervised PSID (48 decodings each). None is flagged.
+
+**Positive control (rules 2 and 3): sessions (of 16) with majority detection (at least 2 of 3 plants).**
+
+| Method | 0.2% | 0.5% | 1% | 2% | 5% | Recovery strength |
+|---|---|---|---|---|---|---|
+| Supervised PSID, 5 states | 5 | 7 | 7 | 10 | 13 | 2% |
+| Supervised PSID, relevant state | 5 | 7 | 7 | 10 | 13 | 2% |
+| Unsupervised PSID | 0 | 5 | 10 | 11 | 13 | 1% |
+| Instantaneous RRR, 30 s (FU-A cells) | — | — | — | — | — | 1% |
+
+Readings: supervised PSID is **"not more sensitive than instantaneous RRR"**. Its recovery strength is one step
+*higher*, and the plant-level counts are 7 sessions higher and 7 lower (p = 0.27). Unsupervised PSID is **"not more
+sensitive"** either (same recovery strength; 5 higher, 8 lower; p = 0.86).
+
+Supervised PSID detects some plants at 0.2% in 5 sessions, but it never reaches 8 sessions below 2% and only 13 of 16
+at 5%. Its held-out R² is strongly negative under the null: the median pseudo-target R² is about −0.7 at every share,
+because each supervised refit overfits its target.
+
+**Real prior (rule 4).**
+
+| Method | Median corrected R² over 13 mice | Mice positive | p | Sessions above the null 95th percentile |
+|---|---|---|---|---|
+| Supervised PSID, 5 states | 0.46 | 9 | 0.024 | 8 of 16 |
+| Supervised PSID, relevant state | 0.47 | 9 | 0.020 | 7 of 16 |
+| Unsupervised PSID | 0.003 | 7 | 0.37 | 2 of 16 |
+
+Pre-specified readings: supervised PSID **"detected"**; unsupervised PSID **"not detected"**.
+
+**Qualifications (the first is the interpretation fixed in advance; the others are post hoc descriptions of the
+same outputs).**
+- *Fixed interpretation.* Supervised PSID is a supervised decoder with a dynamical bottleneck, and its Kalman states
+  integrate activity over many past trials. A detection means that activity history carries information correlated
+  with the real prior. Responses to past stimuli could supply that, since the prior is close to a short stimulus memory
+  in this task. It is not evidence for a represented belief and says nothing about predictive subspaces.
+- *The detection is relative to a badly overfitting null.* The real prior's held-out R² is positive in only 4 of 16
+  sessions. Pseudo-target refits have median held-out R² between −4.3 and −0.36 per session. The large corrected
+  values (0.46) are therefore differences between negative numbers: the real prior's supervised fit generalises less
+  badly than pseudo-priors' fits.
+- *Conflict with the positive control.* That is consistent with the real prior being partly predictable from
+  activity history, but it sits uneasily with the positive control. Supervised PSID is less sensitive than
+  instantaneous RRR for planted prior-like latents, and at the prior's size (0.2%) its plants' median corrected R² is
+  −0.59. A plant of that size is not reliably detected, so the real-prior detection is unlikely to reflect a prior-like
+  latent of that size alone. A plausible but untested reason is that the real prior, unlike a plant, is linked to the
+  stimulus responses in the activity history.
+- *Conflict with FU-A.* FU-A's supervised ridge decoders from all units (instantaneous and multi-timescale input) did
+  not detect the real prior (p 0.25 and 0.50), and neither did its 4-trial stimulus memory target. The difference is
+  that PSID's states integrate further back in time.
+- *Next step.* A specified test would decode the 4-trial stimulus memory and the previous stimulus side with
+  supervised PSID under the same refit null. A prior result at least as strong for those would support the
+  stimulus-memory route. This is an overnight candidate.
+
+**What this means.** PSID does not make prior-like signals easier to find than the registered encoder: unsupervised
+PSID is no better and supervised PSID is worse on planted latents. Supervised PSID, refitted for every pseudo-session,
+reports a group-level association with the real prior (p = 0.024). The association rests on less negative held-out R²
+than its null, and the plants show this decoder is noisy. It should be treated as a lead about prior-correlated
+information in activity history, not as a recovered representation.
+
+## Second-round storage after the runs
+
+`pace-quota` after all second-round jobs: scratch 275.4 of 300 GB (91.8%, still flagged WARNING), 403,893 files.
+`~/scratch/pns_fu` is 783 MB (it was 757 MB before the runs), and `~/scratch/pns` is unchanged at 2.2 GB. Large outputs
+were compressed (`cells.csv.gz`, `plant_cells.csv.gz`, `sessions.tar.gz`), no fitted models were saved, and both git
+bundles were deleted. The per-cell JSON files stay on PACE for re-analysis. Nothing outside this project's directories
+was touched.
