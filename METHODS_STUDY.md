@@ -534,3 +534,60 @@ Every script writes complete per-cell results (CSV), its configuration (JSON) an
   each). The 4k-dimensional reference is flagged "unmatched capacity" in every table.
 - Finite-sample spot check: N = 20,000 in one trajectory, evaluation seeds 0 to 9; multi-horizon objectives use
   N - 128 common input pairs (N - 64 for {1, 4, 16, 64}), single horizons N - h pairs; reported.
+
+## A44 result note (2026-12-06 ~04:30; after `72_a44_spont_followup.py`; empirical, exploratory)
+
+All 14 sessions ran. The A13 spikes reproduced the registered counts, and the continuous bins extended the task bins
+exactly (both asserted). Motion energy was missing in the spontaneous period for 2 sessions, and absent for one
+session altogether. Values are in `results/a44/` (`sessions.csv`, `pseudo_boundaries.csv`, `windows.csv`,
+`summary.json`). Slopes are in task-window SD per minute.
+
+1. **Breakpoint: not abrupt at task end** (pre-specified rule).
+   - The breakpoint lies within ±2 min of task end in 0 of 14 sessions.
+   - The median fitted breakpoint is 6.75 min *before* task end. Five sessions sit at or near the search limit of
+     -10 min.
+   - Median slope before the breakpoint 0.035; after it 0.000.
+   - The slope over the last 10 min of the task is 0.008, against 0.045 over the whole task (A32).
+   - So the mode decelerates within the task and is already nearly flat when the task ends.
+2. **Per trial or per minute: "advances with time"** (pre-specified rule).
+   - The intercept (drift per minute) is positive in 14 of 14 sessions, p = 6e-5, median +0.04.
+   - The coefficient on trials per window is positive in only 8 of 14, p = 0.40. Its window-to-window variation is
+     modest (median coefficient of variation 0.34).
+   - Wheel movement in the window is positive in 5 of 14.
+3. **Duration.** The spontaneous slope over the first 5 min (median +0.003) is no different from the full period
+   (-0.005).
+4. **Cross-fitted pseudo-boundaries.**
+   - With the slow direction refitted on the first 60% of the task, the real boundary's plateau statistic falls below
+     the within-task pseudo-boundaries of the last 40%: median percentile 0.19, 12 of 14 below 0.5, sign test
+     p = 0.006.
+   - The cross-fitted spontaneous slope has median -0.013.
+   - There is some additional flattening or reversal at the end of the task beyond the within-task variation. It is
+     small next to the within-task deceleration in item 1.
+5. **Amplitude classes.**
+   - The ratio of the spontaneous slope to the task slope, along each class's own direction, has median -0.51 for
+     amplitude-stable units and -0.09 for amplitude-unstable units (13 sessions; two-sided Wilcoxon p = 0.22).
+   - Neither class continues its task trend at rest.
+   - The ratios are very noisy, because some classes have few units.
+6. **Movement.**
+   - Wheel movement falls from the last 10 task minutes to rest (median 7.2 to 3.3 per window), while motion energy
+     barely changes (5.2 to 5.0).
+   - Within the task, movement does not track the change of the mode (median correlation -0.01 wheel, -0.01 motion
+     energy).
+
+**What this changes.** A32's "the mode does not continue outside the task" stands as a description. But the
+interpretation offered in the A32 note, that the mode stops *because* the task stops, is not supported:
+- The deceleration starts minutes before task end.
+- The mode advances with time, not with trials.
+- It does not follow movement.
+
+The pattern fits a *decelerating, time-driven process* that has mostly saturated by the end of the session, plus a
+small additional change at the boundary (item 4). Such a process could be recording settling after probe insertion
+(typically fastest early and slowing), or a saturating neural process such as satiety or fatigue. It no longer
+argues against a recording cause. The two remain undistinguished. The A32 conclusion that the result "moves the
+session-time mode towards something tied to doing the task" should be read with this note.
+
+**Limits.**
+- Trial count and time are nearly collinear except for pace variation within the session.
+- The breakpoint search window (±10 min) truncates earlier breakpoints.
+- The cross-fitted direction is estimated on 60% of the task.
+- None of this distinguishes neural from recording causes.

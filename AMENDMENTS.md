@@ -2995,3 +2995,9 @@ The held-out (secondary) agreement is lower (RRR 0.86 at c = 0, T = 20,000), as 
 - At the recordings' scale (the prior is about 0.2% of activity variance), none of these objectives would recover it.
 - This is a pilot. It shows that the direction is tractable and that the simple rule is a usable first-order guide.
   It is not yet a result about neural data.
+
+**Pointer added 2026-12-06 ~04:30 to the A32 result note:** follow-up analyses (A44, `METHODS_STUDY.md`, "A44 result
+note") find that the slow mode decelerates within the last part of the task, with its breakpoint a median of 6.75 min
+before task end. It advances with time rather than with trials, and does not follow movement. The A32 interpretation
+that the mode stops because the task stops is therefore not supported. A decelerating time-driven process, recording
+or neural, fits the data. A32's description and its pre-specified reading are unchanged.
