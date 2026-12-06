@@ -1,0 +1,7 @@
+family,method,agree,heuristic_pessimistic,inherited_via_nuisance,metric_artefact
+both,cca,2980,246,1938,1424
+both,rrr,3006,284,1874,1424
+correlated,cca,11870,638,2940,4316
+correlated,rrr,11892,616,2940,4316
+overlap,cca,18969,277,426,92
+overlap,rrr,19187,256,229,92
