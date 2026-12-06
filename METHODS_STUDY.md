@@ -1350,3 +1350,59 @@ each nuisance's stays fixed. For RRR, where the eigenvalue scales with Var(z)^2,
 - k = 1, h = 4 only; random, not orthogonalised, nuisance loadings.
 - Boundaries are interpolated on a grid with 0.21 log10 resolution, so median gains below about 0.1 are not
   resolved.
+
+## A42 result note (2026-12-06 ~07:45; after `70_a42_nonlinear.py`; pilot as specified)
+
+**Implementation notes.**
+- The run was restarted at 07:29, about 2 minutes after its first start, with one parallel task per (data, k,
+  model) instead of per (data, k), for compute. Nothing else changed, and no output of the first start was used.
+- The killed first start had left three orphaned worker processes. They were stopped; two stale loss curves they
+  wrote were overwritten by the rerun.
+
+**What ran.** 2 data models (linear-Gaussian, and sqrt-Poisson counts of softplus rates) x k = 1, 2 x 4 networks x 3
+initialisations, plus closed-form RRR and matched-history RRR. Outputs in `results_sim/a42/`: `runs.csv` (56 rows),
+`summary.csv`, `cells/*.json`, `curves/*.npy` (training loss per epoch) and `fig_a42_recovery.png`.
+- The ceiling R^2 of z from all of x_t is low by construction (variance ratio 0.05): 0.088 (linear) and 0.033
+  (Poisson). From the 5-lag history it is 0.27 and 0.11.
+- Chance 95th percentiles of normalised recovery: 0.13 and 0.21 (linear, k = 1, 2); 0.14 and 0.20 (Poisson).
+
+**Optimisation check.** No network is flagged. Every MLP-encoder network reaches a *lower* training MSE than RRR at
+the same k (for example, linear k = 2: 0.955 against 0.963), and linear-encoder networks match RRR within 0.03%. But
+every MLP network has a *lower test* predictive R^2 than RRR:
+- linear: 0.032 against 0.041;
+- Poisson: 0.002 against 0.009;
+- history MLP against history RRR: 0.015 against 0.055 (linear), and -0.025 against 0.017 (Poisson).
+
+The networks fit noise in the 20,000 training samples (150 epochs, no regularisation, as specified).
+
+**Pre-specified reading: "expressivity does not help recovery".**
+- No network recovers z (normalised linear-probe recovery >= 0.5 and above chance) in any cell, in any seed.
+- The only single-time cell where RRR recovers z is linear, k = 2 (0.68, the A37 case-3 population behaviour).
+  There every network fails in all 3 seeds:
+  - linear encoder + MLP head: 0.25, 0.08, 0.00;
+  - MLP + MLP: 0.04, 0.10, 0.14;
+  - MLP + linear: 0.01, 0.04, 0.02.
+- So expressivity *loses* the weak latent that the linear objective finds.
+- The MLP probe does not rescue it (at most 0.25).
+
+**Matched-history reading (secondary, added after the pilot).** No history network beats its linear control. The
+matched-history RRR recovers z at k = 2 in both data models: 2.11 (linear) and 0.89 (Poisson), relative to the x_t
+ceiling. Values above 1 mean that history adds information about z. The history MLP stays at chance (at most 0.02
+in either). Single-time RRR fails on the Poisson data. Linear history helps, while the expressive history model does
+not.
+
+**Surprising.** The linear-encoder + MLP-head network reaches RRR's training loss to within 0.03% at k = 2, yet
+recovers z in only 0 to 1 of 3 seeds where RRR does. z's contribution to the loss is so small that a solution at
+essentially optimal loss need not contain z's direction. Matching the objective value does not imply matching the
+subspace when the relevant latent is weak. This is a practical form of the A37 "objective ignores z" result: the
+loss landscape is nearly flat along z.
+
+**Nuisance (d) decodability.** RRR and the linear-encoder networks keep d (normalised recovery 0.996 to 1.00). The
+MLP encoders keep less, 0.52 to 0.87, and the Poisson history MLP 0.23. Expressive encoders spend capacity on
+nonlinear features that predict the training data and carry less of the linear nuisance as well.
+
+**Limitations.**
+- One data seed; 3 initialisations; one fixed training recipe (no early stopping, no weight decay, no search), as
+  specified. These results are about this recipe, not about nonlinear predictive learning in general.
+- p = 30; T = 20,000.
+- Normalisation by the x_t ceiling credits history models with extra information.

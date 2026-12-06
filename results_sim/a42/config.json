@@ -1,0 +1,28 @@
+{
+ "p": 30,
+ "h": 4,
+ "T": 20000,
+ "n_test": 2,
+ "lambda_frac": 0.001,
+ "tau_z": 20.0,
+ "tau_d": 500.0,
+ "var_d": 2.0,
+ "ratio": 0.05,
+ "ks": [
+  1,
+  2
+ ],
+ "init_seeds": [
+  0,
+  1,
+  2
+ ],
+ "epochs": 150,
+ "batch": 256,
+ "lr": 0.001,
+ "hidden": 64,
+ "n_lag": 5,
+ "reading": "expressivity does not help recovery | matched-history reading: no history network beats hist_rrr",
+ "poisson": "counts ~ Poisson(softplus(L s + 1)) per bin; x = sqrt(counts)",
+ "git": "403ab044a9a7321bf6f4b6c1c07430995de2f559"
+}

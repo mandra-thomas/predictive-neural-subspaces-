@@ -93,8 +93,9 @@ def latents_at(S, hist):
     return S[NLAG - 1:len(S) - H] if hist else S[:-H]
 
 
-def run_cell(kind, k, pilot=False):
-    f = OUT / "cells" / f"{kind}_k{k}{'_pilot' if pilot else ''}.json"
+def run_cell(kind, k, pilot=False, part="all"):
+    """part: 'all', 'base' (ceilings, chance, RRR and hist_rrr rows) or one network name (its 3 seeds)."""
+    f = OUT / "cells" / f"{kind}_k{k}_{part}{'_pilot' if pilot else ''}.json"
     if f.exists():
         return json.loads(f.read_text())
     sets = make_data(kind)
@@ -136,9 +137,12 @@ def run_cell(kind, k, pilot=False):
         Fte = ite @ W
         pred = np.c_[np.ones(len(Fte)), Fte] @ B
         test_r2 = float(1 - np.sum((ote - pred) ** 2) / np.sum((ote - otr.mean(0)) ** 2))
-        rows.append(evaluate(name, kind, k, None, Ftr, Fte, Str, [S for _, S in Z[1:]], hist, ceil, rrr_loss[hist],
-                             rrr_loss[hist], test_r2, np.nan))
+        if part in ("all", "base"):
+            rows.append(evaluate(name, kind, k, None, Ftr, Fte, Str, [S for _, S in Z[1:]], hist, ceil,
+                                 rrr_loss[hist], rrr_loss[hist], test_r2, np.nan))
     for name, (eh, hh) in NETS.items():
+        if part not in ("all", name):
+            continue
         hist = name.startswith("hist")
         itr, otr = pairs(Z[0][0], hist)
         te = [pairs(Xt, hist) for Xt, _ in Z[1:]]
@@ -188,9 +192,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     cells = [(kind, k) for kind in ("linear", "poisson") for k in KS]
-    res = Parallel(n_jobs=args.n_jobs)(delayed(run_cell)(kind, k, args.pilot) for kind, k in cells)
+    parts = ["base"] + list(NETS)            # one task per (cell, part) so that the workers stay busy
+    tasks = [(kind, k, pt) for pt in reversed(parts) for kind, k in cells]
+    res = Parallel(n_jobs=args.n_jobs)(delayed(run_cell)(kind, k, args.pilot, pt) for kind, k, pt in tasks)
     rows = []
-    for (kind, k), r in zip(cells, res):
+    for (kind, k, pt), r in zip(tasks, res):
         for row in r["rows"]:
             row.update({"chance_p95_z": r["chance_p95"][0], "chance_p95_d": r["chance_p95"][1],
                         "ceil_x_z": r["ceil_x"][0], "ceil_x_d": r["ceil_x"][1], "ceil_hist_z": r["ceil_hist"][0]})
