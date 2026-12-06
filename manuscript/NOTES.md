@@ -47,7 +47,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A24 (swap, wheel/RT), A26, A27, A28, A34 | Sections 5.2 and 5.3, Appendix D |
 | A25 and addendum, A32, A44, A33 (pending) | Section 5.4, Appendix E |
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
-| A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
+| A30 (pending), A31 | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
 | A36 to A43 (A36 to A41 done; A42, A43 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
 | Notes 1 to 12 | Appendix G |
@@ -111,8 +111,8 @@ Interpretation:
 - That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; A42 is a pilot.
 - That the session-time mode is a recording artifact, or neural: unresolved (A25 leans recording; A32 and A44 fit both;
   A33 pending).
-- That the J0 association reflects the animal's own history: not established (fails pre-specified swap null; A31
-  pending); that it is not movement: partly (halved by A26; A30 pending); mechanism: unsupported.
+- That the J0 association reflects the animal's own history: not established (fails the pre-specified swap null in A24 and, with many donors, in A31;
+  A31 shows only a small post hoc lean in 8 many-donor sequences); that it is not movement: partly (halved by A26; A30 pending); mechanism: unsupported.
 - Belief vs memory: not decidable with this design (structural non-identifiability).
 - The reliability-factor point about the budget heuristic: a model statement; real activity is not orthogonal/isotropic.
 
@@ -122,7 +122,7 @@ Interpretation:
 |---|---|
 | A29 stage 2 (rank sweep 1 to 20) | 5.1 (pending box), Appendix A row |
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
-| A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
+| (A31 incorporated about 07:05) | 5.2, Appendix D |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
 | A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
 | (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25) | 5.1, 6.4, 7, 8 |
@@ -216,11 +216,9 @@ also forces deciding which paper owns the mathematical framework (probably the m
 citing it).
 
 **(iv) A revised neuroscience-centred manuscript, if outstanding empirical analyses reveal a substantial new result.**
-The pending empirical analyses (A29 stage 2, A30, A31, A33) are mostly controls; none is designed to produce a
-new positive neuroscience finding. The candidates that could change the picture are A31 (if a mouse-specific
-component is detected with many donors, the history association becomes more interesting, though still not
-mechanistic) and A33 (if the mode does not reproduce in the original sorting, that points to the recording). Neither
-would make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
+The pending empirical analyses (A29 stage 2, A30, A33) are mostly controls; none is designed to produce a
+new positive neuroscience finding. A31 has now reported "not detected" for a mouse-specific component (with only a small post hoc lean), so the remaining candidate is
+A33 (if the mode does not reproduce in the original sorting, that points to the recording). It would not make the block-belief question answerable; that needs a new experiment. On present evidence (iv) is the least
 likely outcome.
 
 **Overall:** today, (i) is the honest fit; (ii)/(iii) depend entirely on what A36 to A43 show and on a literature check
@@ -251,3 +249,13 @@ None of these was fixed in analysis code; they are reported for the author.
    agreement for RRR (0.67 and 0.33) rests on 9 cells.
 7. **Archived A22 appendix** headed its pre-specified pool results "Confirmatory results"; relabelled here.
 8. **A32 interpretation** is superseded by A44 (a pointer is already in `AMENDMENTS.md`).
+9. **A28's descriptive reading** (the mouse-specific centred swap score is significant only without drift removal) is
+   contradicted by A31 with many donors (no-detrend score not significant; a small post hoc lean appears at the 20 min
+   detrend instead). A28's no-detrend result may have rested on the few-donor sequences. The manuscript now says so in
+   Sections 5.3 and 5.2.
+10. **Reliability factor, found independently.** The methods-theory review (`research/predictive_relevance/`, §4.3)
+   independently identified the same missing factor in the A29 margin (the decodability term a^T C_lambda^-1 a, at
+   most 1). AMENDMENTS.md now specifies a post hoc corrected-margin secondary for A29 stage 2; its result is pending.
+   Remark 1 of the manuscript states the orthogonal-model version of this factor.
+11. **A41 code path.** The fit was switched to a faster code path after interim results up to the 1% share had been
+   seen; verified bitwise identical, recorded as an amendment. Mentioned in Section 5.1.
