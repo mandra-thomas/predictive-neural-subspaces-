@@ -1034,7 +1034,7 @@ centring; `fig_a37_learning_curves.png`, which plots convergence to the populati
   trajectory comparison below for what produces it.
 
 **Several short trajectories versus one long one (pooled centring).** For c1, c2, c3 the medians at equal N do not
-differ systematically between m = 1 and m = 64 (Mann-Whitney p > 0.03 at every N except c2 at N = 500, p = 0.004, and
+differ systematically between m = 1 and m = 64 (Mann-Whitney p > 0.05 at every N except c2 at N = 500, p = 0.004, and
 c3 rank 2 at N = 50,000, p = 0.04; 9 comparisons per case, no correction; e.g. c3 rank 2 at N = 20,000: 0.50, 0.56,
 0.53, 0.49 for m = 1, 4, 16, 64). For c4 they differ strongly at small N: at N = 1,000 recovery is 0.59 (m = 1), 0.07
 (m = 4), 0.06 (m = 16), 0.01 (m = 64), p < 1e-4 for m = 1 against 64. This is the stated alternative, and the
