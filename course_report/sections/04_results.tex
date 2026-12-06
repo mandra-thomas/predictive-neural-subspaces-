@@ -157,7 +157,7 @@ strength were not tested and are not excluded.
   \label{fig:ident}
 \end{figure}
 
-\subsection{A prior-sized signal along random loadings is not detected}
+\subsection{A prior-sized signal is not detected}
 \label{sec:res-sens}
 
 To ask whether P2 could have detected the prior, we planted prior-like latents of known size into the recordings, where
@@ -171,12 +171,23 @@ detected at a rate consistent with the null.
 
 This insensitivity is not specific to temporal prediction. The 0.5\,s subspace and PCA detected plants about as often
 (73\%, 67\% and 60\% of plants above the null at a 1\% share for the 30\,s subspace, 0.5\,s subspace and PCA), although
-the 30\,s subspace's median corrected score was higher (0.46 against 0.26 and 0.15); the planting measures absolute
-sensitivity and does not test the horizon contrast itself. Decoding along the exact planted direction, a privileged
+the 30\,s subspace's median corrected score was higher (0.46 against 0.26 and 0.15). Decoding along the exact planted direction, a privileged
 reference that no real analysis has, detected the latent from 0.05\%, so the decoder, window and null are adequate and
 the loss happens in the subspace; this reference was added after a pilot and has a 10.4\% false-positive rate under the
-null. The loadings were random and dense, so the real prior's alignment with the drift, which could move sensitivity in
-either direction, is not represented.
+null.
+
+Two follow-ups, specified and run on the day this report was completed (pre-specified, exploratory;
+Supplement~\ref{app:followups}), address the main limitations of this planting. Planting along the real prior's own
+loading, estimated on the other half of each session, gave the same reading: the prior's share lay about four times
+below the 30\,s subspace's recovery strength for that loading, which leans towards the drift (median absolute cosine
+0.35 with the slow mode, against about 0.14 for random directions). And the registered P2 contrast itself was sensitive
+to a horizon difference of a planted signal: a slow prior-like latent at a planted share of 0.5\%, several times the
+prior's, gave a positive P2 across mice (median 0.26, 10 of 13 mice, $p = 0.002$), and P2 distinguished it from a
+matched latent with the temporal structure destroyed, partly because the 30\,s subspace lost the fast latent. The
+horizon test was therefore not insensitive by construction; the prior lay below its reach. In these half-session
+follow-ups the 30\,s subspace was one grid step more sensitive than the 0.5\,s subspace for most loading types, unlike in
+the full-session planting, but it also had a higher null exceedance rate (0.104 against 0.042), and the reason for the
+difference was not tested.
 
 Could the ranking rule predict, session by session, where the prior enters the subspace? A pre-specified rank sweep
 refitted the 30\,s subspace at every rank from 1 to 20 and recorded the first rank at which the decoded prior exceeded
@@ -210,7 +221,9 @@ for RRR, CCA and PCA matched the exact population boundary in every such cell of
 1 to 4 and with up to three nuisances). This follows from the algebra and serves as a check. With overlapping loadings,
 the exact boundary was lower than the rule's in 83 to 88\% of cells, typically by about 0.09 $\log_{10}$ units of the
 variance ratio and by up to 1.1 (RRR) and 1.7 (CCA) units, because the leading encoder direction mixes in part of the
-relevant latent before the eigenvalues cross, so recovery rises gradually (Figure~\ref{fig:sim}a). Constructed
+relevant latent before the eigenvalues cross, so recovery rises gradually (Figure~\ref{fig:sim}a); a follow-up audit
+of two-latent families traced every such shift to the overlap or to correlation between latents
+(Supplement~\ref{app:followups}). Constructed
 departures broke the rule more strongly: a latent that drives a strong observed variable was recovered through it more
 than 2 $\log_{10}$ units earlier than predicted, a nuisance whose loading rotates occupied two encoder dimensions and made
 the rule too optimistic by up to 2.3 units, and with correlated latents recovery was non-monotone in the variance ratio
@@ -230,7 +243,10 @@ its boundary the relevant latent has more variance than the nuisance: whitening 
 nuisance's persistence advantage. Large gains required privileged information (a good measurement of the nuisance, or
 labels of the latent), and a nuisance measurement that partly contains the latent recovers it spuriously. In a small
 pilot, a linear model given a five-step history window recovered a latent that instantaneous models missed (a post hoc
-reading), which motivates, but does not establish, history-based encoders.
+reading). On the recordings, a follow-up gave a history-window encoder a 2.5\,s window of past activity: its recovery
+strength for planted latents was one grid step better, but the session-level comparison was inconclusive
+(7 sessions better, 3 worse, $p = 0.20$), and it did not change the reading for the real prior
+(Supplement~\ref{app:followups}).
 
 \begin{figure}[t]
   \centering

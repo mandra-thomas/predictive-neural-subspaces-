@@ -30,8 +30,9 @@ reproduced the recorded P2 pattern, and the data isolate neither cause.
 mice are not independent replicates for the prior, and the mouse-level Wilcoxon tests, which treat them as independent,
 may be anti-conservative. The dataset was analysed many times by one analyst, each follow-up chosen after earlier
 results were known; only the registered study and the confirmatory replication are protected from this, and the
-exploratory $p$-values are uncorrected. The planting used random loadings, and its privileged reference was added after
-a pilot. The simulations are linear-Gaussian. Whether nonlinear movement terms explain the residual history association
+exploratory $p$-values are uncorrected. The main planting used random loadings and its privileged reference was added after a
+pilot; the follow-ups with realistic loadings were run in half-sessions on the last day and have not been reviewed to
+the same standard. The simulations are linear-Gaussian. Whether nonlinear movement terms explain the residual history association
 remains open, because the pre-specified fuller movement model was numerically invalid. The origin of the session-time
 mode is unresolved, so we do not know how much of the competing variance is neural.
 
@@ -39,9 +40,9 @@ mode is unresolved, so we do not know how much of the competing variance is neur
 none of them completed for this report. The registered encoder reads a single 0.5\,s bin, whereas a variable integrated
 over trials may be better recovered from a window of past activity, as the simulation pilot suggests; past--future
 objectives such as canonical variate analysis would test whether added temporal information changes recovery. Behaviour-prioritised methods such as
-PSID \citep{sani2021} trade unsupervised discovery for attention to a measured variable. A stronger sensitivity
-analysis would plant signals along realistic loadings, such as the real prior's estimated loading or directions aligned
-with the drift, and would test sensitivity to a horizon difference as well as to absolute recovery. Controls for
+PSID \citep{sani2021} trade unsupervised discovery for attention to a measured variable. The sensitivity analyses
+could be extended with finer planted shares near the prior's size, full-session planting along realistic loadings, and
+preferential subspace identification with a refit for every null. Controls for
 previous-trial events and engagement states, and a comparison of the session-time mode across simultaneously recorded
 probes, would address the remaining empirical questions.
 
@@ -51,7 +52,7 @@ probes, would address the remaining empirical questions.
 Predictive reduced-rank subspaces of mouse MOs activity change with the prediction horizon, mainly by losing information
 about the current stimulus, and at every horizon they track a slow mode of session time. They did not show a
 preferential long-horizon representation of the block prior. That result does not show the prior is absent: a
-prior-sized signal along random loadings lies several times below what any of the tested five-dimensional summaries
+prior-sized signal lies several times below what any of the tested five-dimensional summaries
 detects in these recordings, the prior is weakly identifiable from short memories, and the ranking rule that motivated
 the design describes predictive subspaces only in an idealised case. Before the absence of a hypothesised variable in a
 predictive or other unsupervised representation is treated as evidence, planted signals in the real data should show
