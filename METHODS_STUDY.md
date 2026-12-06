@@ -1423,3 +1423,27 @@ Two qualifications of the A41 result note. They come from the review and were ch
   - Because the 30 s and 0.5 s subspaces score alike at large shares too, P2's horizon contrast might have been null
     even for a strong prior.
   - The consistency rule's reading ("consistent") concerns only the size comparison and is unchanged.
+
+## Addendum after the mathematical-ML review of the manuscript (2026-12-06 ~08:30)
+
+The review (scratch report `review_math.md`, summarised in `reports/overnight_report_2026-12-06.md` §10) re-derived
+Propositions 1 and 2 and the rank-1 boundary formula, and found them correct. It also qualified several result notes
+above. The qualifications are recorded here; the notes themselves are unchanged.
+
+- *A37 threshold regularity.* N* ≈ 2p/λ_z is consistent with known spiked random-matrix results (for example
+  Benaych-Georges and Nadakuditi 2012), not a new regularity. The reviewer's simulations match it. 2p/λ_z is the
+  50%-recovery point; the detection threshold is about p/λ_z.
+- *A37 case 4.* "Recovery falls with N" reflects window length and centring, which change the estimand: with 64
+  jointly centred windows, recovery is already 0.01 at N = 1,000.
+- *A43 expectation.* The -0.5 log10 E expectation assumes a weak latent, which does not hold at the A43 boundaries. The
+  reviewer derives about -0.2, -0.5 and -0.7 at E = 2, 5 and 10. The simulated pooled methods whiten with the average
+  covariance, so they are not the analysed objective. The A43 note's comparisons with -0.5 log10 E should not be read
+  as agreement with or departure from theory.
+- *A36 floor.* "No recovery below a ratio of about 0.14" is a property of the grid explored, not a general floor; A38
+  has counterexamples.
+- *Normalised recovery.* It is inflated when the ceiling R² is small, which drives part of the A39 disagreement counts
+  and part of A36's finding that overlap helps. "Recovery without identifiability" (A39) is better called "high
+  normalised recovery at negligible absolute R²".
+- *Windowed nonstationary cases* (A39 e, f and h; A43 drift). These are evaluated at the expected windowed covariance.
+  For a random walk the within-window variance does not concentrate (coefficient of variation about 0.89), so single
+  sessions can differ greatly from the expected case.
