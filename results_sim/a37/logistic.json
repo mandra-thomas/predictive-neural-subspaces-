@@ -1,0 +1,92 @@
+{
+ "c1": {
+  "n_fits": 600,
+  "n_recovered": 0,
+  "deviance_logN": 4.9874129846480645e-06,
+  "coef_logN": [
+   -2.4934867284010878,
+   -6.11980566221034
+  ],
+  "deviance_logNeff": 2.2802542529100742e-05,
+  "coef_logNeff": [
+   -11.400997983604134,
+   -6.379149158013825
+  ],
+  "rel_diff": -0.7812782070997961,
+  "verdict": "N explains recovery better",
+  "primary": true,
+  "degenerate": true
+ },
+ "c2": {
+  "n_fits": 600,
+  "n_recovered": 0,
+  "deviance_logN": 4.9874129846480645e-06,
+  "coef_logN": [
+   -2.4934867284010878,
+   -6.11980566221034
+  ],
+  "deviance_logNeff": 2.2802542529100742e-05,
+  "coef_logNeff": [
+   -11.400997983604134,
+   -6.379149158013825
+  ],
+  "rel_diff": -0.7812782070997961,
+  "verdict": "N explains recovery better",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r1": {
+  "n_fits": 600,
+  "n_recovered": 0,
+  "deviance_logN": 4.9874129846480645e-06,
+  "coef_logN": [
+   -2.4934867284010878,
+   -6.11980566221034
+  ],
+  "deviance_logNeff": 2.2802542529100742e-05,
+  "coef_logNeff": [
+   -11.400997983604134,
+   -6.379149158013825
+  ],
+  "rel_diff": -0.7812782070997961,
+  "verdict": "N explains recovery better",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r2": {
+  "n_fits": 600,
+  "n_recovered": 194,
+  "deviance_logN": 173.54029085588718,
+  "coef_logN": [
+   -28.758425972926986,
+   6.513043125875924
+  ],
+  "deviance_logNeff": 449.04163989841584,
+  "coef_logNeff": [
+   -6.84084285444324,
+   2.1456723981883083
+  ],
+  "rel_diff": -0.6135318522016217,
+  "verdict": "N explains recovery better",
+  "primary": false,
+  "degenerate": false
+ },
+ "c4": {
+  "n_fits": 600,
+  "n_recovered": 69,
+  "deviance_logN": 375.7089188044891,
+  "coef_logN": [
+   1.9097135786567319,
+   -1.1337209617311466
+  ],
+  "deviance_logNeff": 352.63329190916147,
+  "coef_logNeff": [
+   0.5211249122958534,
+   -1.2418584663985925
+  ],
+  "rel_diff": 0.06141889569391799,
+  "verdict": "N_eff explains recovery better",
+  "primary": false,
+  "degenerate": false
+ }
+}

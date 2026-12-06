@@ -902,7 +902,7 @@ decisive: the population gain of differencing does not survive 20,000 samples.
 - Finite-sample checks only at N = 20,000 in one trajectory.
 - The ratio grid stops at 1e-4 (a -inf boundary means recovered down to 1e-4).
 
-## A36 result note (2026-12-06, 05:10; after the full A36 sweep)
+## A36 result note (2026-12-06, 05:05; after the full A36 sweep)
 
 **What was run.** `scripts/64_a36_phase.py` (exact population objectives, `pns.predsim` at commit c9fbd77 plus
 this script), after gates G1 to G4 had passed (`results_sim/gates.json`; G1 via the pre-declared 10x diagnostic,
@@ -1000,3 +1000,94 @@ class (incidental "recovery" of a dominant, unpredictable latent under strong ri
 **Limitations.** Population only, isotropic white noise, diagonal dynamics. The random "other" loadings are a single
 fixed draw per (p, design), so the size of their effect is one realisation. The 0.5 threshold on a smooth recovery
 curve makes the non-orthogonal boundary partly a matter of definition (the transition is 1 to 2 log10 units wide).
+
+## A37 result note (2026-12-06, 05:35; after the full A37 sweep)
+
+**What was run.** `scripts/65_a37_learning.py` on gated core c9fbd77 (gates passed), after a pilot (development
+seeds 10,000 and 10,001, 3 sample sizes, 6 models; checked: n_pairs, chance, in-sample inflation, recovery of a
+known-easy setting). Base model: p = 60, noise 1, one nuisance (time constant 500, variance 2), relevant time constant
+20, orthogonal loadings, RRR at h = 4, lambda_frac 1e-3. The exact rank-1 boundary of this model is a variance ratio of
+1.343, so the four designated cases are: c1 ratio 0.01 with rank 2 (the population optimum recovers z); c2 ratio 0.1
+with rank 1 (the population ignores z); c3 ratio 0.05 with rank 1 (ignores) and rank 2 (recovers); c4 ratio 0.672 (half
+the boundary) with rank 1 (ignores). Total samples N from 250 to 200,000 in m = 1, 4, 16 or 64 independent
+trajectories, evaluation seeds 0 to 19, one independent test set of 4 x 50,000 steps per model; sweeps at m = 1 over
+p, k, relevant time constant and lambda_frac. 400 tasks, 20 seeds per cell, 22 min on 4 workers. Only N = 250 with
+m = 64 was skipped (3-step trajectories leave no lag-4 pairs). Results in `results_sim/a37/` (`fits.csv.gz` one row
+per fit, `summary.csv`, `population.csv`, `logistic.json`, `table_a37_threshold.csv`, figures `fig_a37_*.png`).
+The population optimum's recovery of z is exactly 1 (k = 2) or 0 (k = 1) in every model used (orthogonal loadings).
+
+**Reading per case** (median over 20 seeds of the population recovery of the learned encoder, m = 1, pooled
+centring; `fig_a37_learning_curves.png`, which plots convergence to the population optimum separately):
+- *c1 (population recovers, ratio 0.01, rank 2).* Estimation fails throughout the range: recovery 0.02 at N = 500,
+  0.006 at 20,000 and 0.075 at 200,000; 0 of 200 fits at m = 1 meet the "recovered" criterion (1 of 180 at m = 64).
+  The distance to the population optimum falls from 0.90 to a plateau near 0.5 by N = 5,000: the learned 2-dimensional
+  subspace finds the nuisance direction early and the second direction stays noise. Expected direction (recovery
+  rises towards its population value), but not reached within N = 200,000; with p = 20 it reaches 0.67 at 200,000.
+- *c2 (population ignores, ratio 0.1, rank 1).* Recovery is near zero at every N and falls with N (0.013 at 500, 0 from
+  5,000), while the distance to the optimum falls to 0.001: the estimate converges to an objective that ignores z, as
+  expected.
+- *c3 (ratio 0.05).* Rank 1 never recovers (0.004 at N = 500, 0 from 5,000); rank 2 rises from 0.04 at N = 5,000 to
+  0.50 at 20,000, 0.83 at 50,000 and 0.95 at 200,000 (recovered in 100% of seeds from N = 50,000). As expected.
+- *c4 (half the boundary, rank 1).* Recovery *falls* with N, as expected (0.48 at N = 500, 0.59 at 1,000, 0.013 at
+  5,000, 0 at 200,000) while the learned encoder converges to the nuisance-only optimum (distance 0.93 at N = 500 to
+  0.001). The small-N recovery is far above chance (95th percentile 0.14) and is not mere estimation noise; see the
+  trajectory comparison below for what produces it.
+
+**Several short trajectories versus one long one (pooled centring).** For c1, c2, c3 the medians at equal N do not
+differ systematically between m = 1 and m = 64 (Mann-Whitney p > 0.03 at every N except c2 at N = 500, p = 0.004, and
+c3 rank 2 at N = 50,000, p = 0.04; 9 comparisons per case, no correction; e.g. c3 rank 2 at N = 20,000: 0.50, 0.56,
+0.53, 0.49 for m = 1, 4, 16, 64). For c4 they differ strongly at small N: at N = 1,000 recovery is 0.59 (m = 1), 0.07
+(m = 4), 0.06 (m = 16), 0.01 (m = 64), p < 1e-4 for m = 1 against 64. This is the stated alternative, and the
+mechanism is window-mean removal: a single trajectory of 1,000 steps (twice the nuisance time constant) has its mean
+removed, which absorbs much of the slow nuisance's variance and its lagged covariance, so z (time constant 20) becomes
+the most predictable direction. With pooled centring over many trajectories, the differences between trajectory
+means keep the nuisance variance in the estimate. The number of lagged pairs differs only slightly between m
+(e.g. 996 against 744 at N = 1,000), which cannot explain a 0.59 against 0.01 difference.
+
+**Per-trajectory centring (secondary).** It confirms the mechanism directly: with each trajectory centred separately,
+c4 recovery is high whenever the trajectories are short relative to the nuisance time constant and N is large enough
+to estimate: m = 64 gives 0.90 at N = 5,000 (78-step trajectories) up to 0.99 at N = 50,000 (781 steps), then 0.04
+at 100,000 (1,562 steps); m = 16 gives 0.94 to 0.96 at N = 5,000 to 10,000 (313 to 625 steps) and 0.20 at 20,000
+(1,250 steps); m = 4 gives 0.73 to 0.84 at N = 1,000 to 2,000 (250 to 500 steps) (`fig_a37_centring.png`). Window-mean
+removal is a high-pass filter: it changes the objective being estimated (the expected windowed covariance), not the
+precision of the estimate, and it helps z here because z is the faster latent. For cases far below the boundary
+(c2, c3 rank 1) the effect is absent; for c3 rank 2 per-trajectory centring with 64 windows delays convergence slightly
+(0.26 against 0.49 at N = 20,000).
+
+**Effective sample size (pre-specified logistic comparison).** The primary comparison (c1, pooling relevant time
+constants 5, 20, 80 at m = 1) is *not estimable*: 0 of 600 fits are recovered, so both deviances are about zero and the
+programmatic verdict in `logistic.json` ("N explains recovery better") is meaningless and is disregarded here. In the
+secondary cases with variation: c3 rank 2 (194 of 600 recovered), deviance 174 with log10 N against 449 with log10
+N_eff: **N explains recovery better** (by 61%); c4 (69 of 600 recovered) favours N_eff by 6%, but its "recovery" is the
+small-N window effect above, not convergence. So the expected reading "N_eff is the better predictor" is not supported.
+
+**Why (exploratory, after seeing the results).** The relevant quantity is not the autocorrelation of z but the size of
+z's eigenvalue in the objective relative to the estimation noise. Across every sweep setting in which the population
+optimum recovers z (`table_a37_threshold.csv`), the N at which the median recovery crosses 0.5 satisfies
+N* x lambda_z / p = 1.7 to 2.1 (p = 20, 60, 200; time constants 5, 20, 80; ratios 0.05 and 0.1; lambda_frac up to
+1e-2; ranks 2 and 4), with lambda_z the population eigenvalue of z in G_h (whitened units): N* is about 2p / lambda_z.
+Examples: c3 rank 2, p = 20, 60, 200: N* = 5,700, 19,900, 68,500. A slower z (time constant 80) has *fewer* effective
+samples but a *larger* lambda_z (more predictable at h = 4), so it is learned sooner (N* 15,600 against 69,700 for time
+constant 5); N_eff orders these the wrong way. This is the behaviour of a spiked random-matrix detection threshold
+(the signal eigenvalue has to clear the noise bulk, whose scale is p / N), stated here as an empirical regularity, not
+a derivation. For c1 it predicts N* of about 460,000 at p = 60 (beyond the grid), consistent with the slow rise at
+200,000. With lambda_frac = 1 the constant is 0.96, because strong ridge shrinks both the signal eigenvalue and the noise.
+
+**Test, in-sample and population metrics.** In-sample recovery is inflated wherever estimation is poor (c1 at
+N = 1,000: in-sample 0.43, population 0.02, test -0.57; normalised by the small ceiling R^2 of 0.02, so out-of-sample
+R^2 below zero becomes a large negative number), and the three agree once the estimate has converged (c3 rank 2 at
+N = 200,000: 0.97, 0.95, 0.95). Test-trajectory recovery tracks the population metric of the learned encoder closely
+when N >= 20,000.
+
+**Sweeps** (`fig_a37_sweeps.png`). Larger p delays convergence in proportion to p (above); k = 4 is slightly faster
+than k = 2 (c3: N* 17,300 against 19,900) because the extra directions give the weak direction more chances to be
+included; lambda_frac from 1e-4 to 1e-2 changes nothing visible, lambda_frac = 1 changes the population eigenvalues and
+little else at these N.
+
+**Expected versus surprising.** As expected: c2, c3 and c4 behave as their population optimum dictates at large N,
+and recovery falls with N in c4. Not as expected: c1 is estimation-limited over the entire range; trajectory number
+matters only through centring, and strongly so for a latent just below the boundary when windows are short relative to
+the nuisance time constant; N_eff of the relevant latent is a worse predictor than N.
+
+**Limitations.** One base model (orthogonal loadings, one nuisance); RRR only; "recovered" uses the population metric
+of the learned encoder; the threshold regularity is fitted post hoc across 10 settings and not derived.

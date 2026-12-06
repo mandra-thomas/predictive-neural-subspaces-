@@ -1,0 +1,92 @@
+{
+ "c1": {
+  "n_fits": 6,
+  "n_recovered": 0,
+  "deviance_logN": 3.367791147982276e-06,
+  "coef_logN": [
+   -1.6838948796323077,
+   -4.5625337827671855
+  ],
+  "deviance_logNeff": 8.813862581431325e-06,
+  "coef_logNeff": [
+   -4.406926455635506,
+   -6.1682759219446535
+  ],
+  "rel_diff": -0.6178983825913741,
+  "verdict": "N explains recovery better",
+  "primary": true,
+  "degenerate": true
+ },
+ "c2": {
+  "n_fits": 0,
+  "n_recovered": 0,
+  "deviance_logN": -0.0,
+  "coef_logN": [
+   0.0,
+   0.0
+  ],
+  "deviance_logNeff": -0.0,
+  "coef_logNeff": [
+   0.0,
+   0.0
+  ],
+  "rel_diff": 0.0,
+  "verdict": "neither preferred (within 2%)",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r1": {
+  "n_fits": 6,
+  "n_recovered": 0,
+  "deviance_logN": 3.367791147982276e-06,
+  "coef_logN": [
+   -1.6838948796323077,
+   -4.5625337827671855
+  ],
+  "deviance_logNeff": 8.813862581431325e-06,
+  "coef_logNeff": [
+   -4.406926455635506,
+   -6.1682759219446535
+  ],
+  "rel_diff": -0.6178983825913741,
+  "verdict": "N explains recovery better",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r2": {
+  "n_fits": 6,
+  "n_recovered": 2,
+  "deviance_logN": 0.0012996317052701746,
+  "coef_logN": [
+   -73.21280262645229,
+   17.46284865604731
+  ],
+  "deviance_logNeff": 0.0007013439376846692,
+  "coef_logNeff": [
+   -54.052119210890815,
+   18.70786952511476
+  ],
+  "rel_diff": 0.4603517790150634,
+  "verdict": "N_eff explains recovery better",
+  "primary": false,
+  "degenerate": false
+ },
+ "c4": {
+  "n_fits": 0,
+  "n_recovered": 0,
+  "deviance_logN": -0.0,
+  "coef_logN": [
+   0.0,
+   0.0
+  ],
+  "deviance_logNeff": -0.0,
+  "coef_logNeff": [
+   0.0,
+   0.0
+  ],
+  "rel_diff": 0.0,
+  "verdict": "neither preferred (within 2%)",
+  "primary": false,
+  "degenerate": true
+ }
+}

@@ -1,0 +1,102 @@
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done   3 out of   6 | elapsed:   11.1s remaining:   11.1s
+[Parallel(n_jobs=4)]: Done   6 out of   6 | elapsed:   19.0s finished
+test sets 19.4
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+/opt/miniconda3/envs/pns/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+[Parallel(n_jobs=4)]: Done   8 out of  12 | elapsed:   16.5s remaining:    8.2s
+[Parallel(n_jobs=4)]: Done  12 out of  12 | elapsed:   26.3s finished
+{
+ "c1": {
+  "n_fits": 6,
+  "n_recovered": 0,
+  "deviance_logN": 3.367791147982276e-06,
+  "coef_logN": [
+   -1.6838948796323077,
+   -4.5625337827671855
+  ],
+  "deviance_logNeff": 8.813862581431325e-06,
+  "coef_logNeff": [
+   -4.406926455635506,
+   -6.1682759219446535
+  ],
+  "rel_diff": -0.6178983825913741,
+  "verdict": "N explains recovery better",
+  "primary": true,
+  "degenerate": true
+ },
+ "c2": {
+  "n_fits": 0,
+  "n_recovered": 0,
+  "deviance_logN": -0.0,
+  "coef_logN": [
+   0.0,
+   0.0
+  ],
+  "deviance_logNeff": -0.0,
+  "coef_logNeff": [
+   0.0,
+   0.0
+  ],
+  "rel_diff": 0.0,
+  "verdict": "neither preferred (within 2%)",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r1": {
+  "n_fits": 6,
+  "n_recovered": 0,
+  "deviance_logN": 3.367791147982276e-06,
+  "coef_logN": [
+   -1.6838948796323077,
+   -4.5625337827671855
+  ],
+  "deviance_logNeff": 8.813862581431325e-06,
+  "coef_logNeff": [
+   -4.406926455635506,
+   -6.1682759219446535
+  ],
+  "rel_diff": -0.6178983825913741,
+  "verdict": "N explains recovery better",
+  "primary": false,
+  "degenerate": true
+ },
+ "c3r2": {
+  "n_fits": 6,
+  "n_recovered": 2,
+  "deviance_logN": 0.0012996317052701746,
+  "coef_logN": [
+   -73.21280262645229,
+   17.46284865604731
+  ],
+  "deviance_logNeff": 0.0007013439376846692,
+  "coef_logNeff": [
+   -54.052119210890815,
+   18.70786952511476
+  ],
+  "rel_diff": 0.4603517790150634,
+  "verdict": "N_eff explains recovery better",
+  "primary": false,
+  "degenerate": false
+ },
+ "c4": {
+  "n_fits": 0,
+  "n_recovered": 0,
+  "deviance_logN": -0.0,
+  "coef_logN": [
+   0.0,
+   0.0
+  ],
+  "deviance_logNeff": -0.0,
+  "coef_logNeff": [
+   0.0,
+   0.0
+  ],
+  "rel_diff": 0.0,
+  "verdict": "neither preferred (within 2%)",
+  "primary": false,
+  "degenerate": true
+ }
+}
+done 47.6

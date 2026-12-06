@@ -1,0 +1,84 @@
+{
+ "analysis": "A37",
+ "p": 60,
+ "noise": 1.0,
+ "tau_d": 500.0,
+ "var_d": 2.0,
+ "tau_z": 20.0,
+ "h": 4,
+ "lam_frac": 0.001,
+ "loadings": "orthonormal pair, fixed random orientation per p",
+ "exact_rank1_boundary_ratio": 1.3430547571672746,
+ "cases": {
+  "c1": {
+   "ratio": 0.01,
+   "k": 2
+  },
+  "c2": {
+   "ratio": 0.1,
+   "k": 1
+  },
+  "c3r1": {
+   "ratio": 0.05,
+   "k": 1
+  },
+  "c3r2": {
+   "ratio": 0.05,
+   "k": 2
+  },
+  "c4": {
+   "ratio": 0.6715273785836373,
+   "k": 1
+  }
+ },
+ "N": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000,
+  20000,
+  50000,
+  100000,
+  200000
+ ],
+ "m": [
+  1,
+  4,
+  16,
+  64
+ ],
+ "seeds": [
+  10000,
+  10001
+ ],
+ "sweeps": {
+  "p": [
+   20,
+   200
+  ],
+  "tau_z": [
+   5.0,
+   80.0
+  ],
+  "k": [
+   1,
+   2,
+   4
+  ],
+  "lam_frac": [
+   0.0001,
+   0.01,
+   1.0
+  ]
+ },
+ "test_set": {
+  "n_traj": 4,
+  "T": 50000
+ },
+ "n_fit_rows": 234,
+ "skipped_settings": [],
+ "seconds": 47.5,
+ "git": "9f43afc"
+}
