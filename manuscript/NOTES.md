@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
 | A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (A36 to A40 done; A41 to A43 pending) | Section 6.4, Appendix F |
+| A36 to A43 (A36 to A41 done; A42, A43 pending) | Section 6.4 (A41 also Section 5.1), Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -88,10 +88,13 @@ Interpretation:
 
 ## (d) Claims that remain provisional or unsupported
 
-- That capacity competition *caused* the P2 null in the recordings: supported by theory, the budget and a calibrated
-  simulation, but the quantitative test on the recordings was inconclusive (A29 stage 1), stage 2 is pending, and the
-  simulation matched recordings about as well without any prior. A41 (planting in real sessions) is the most direct
-  pending test.
+- That capacity competition *explains* the P2 null: A41 (planting a prior-like latent into the real sessions) now shows,
+  by its pre-specified rule, that the null is "consistent" with a represented prior of the recorded size (the 30 s
+  subspace needs a 1% share, 5 to 8 times the prior's, while the planted direction itself is detected at 0.05 to 0.2%).
+  This establishes that the registered test could not have found such a prior; it does not establish that the prior is
+  represented, nor that capacity competition rather than absence is the actual cause. Caveats: random loadings (the real
+  prior's loading may align differently with drift), 16 sessions, exploratory. The rank-dependent quantitative form
+  (A29 stage 1 inconclusive, stage 2 pending) is not yet tested.
 - That the eigenvalue rule describes recovery beyond two orthogonal latents: A39 shows it is exact for independent
   orthogonal latents (also nonstationary ones) and fails in characteristic ways for correlated, coupled and rotating
   structure; A36 shows it is exact with orthogonal loadings at any rank, noise and ridge, and conservative (recovery
@@ -120,8 +123,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
-| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00) | 6.4, 7, 8 |
+| A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated about 04:40; A36 about 05:10; A37 about 05:35; A38 about 06:00; A41 about 06:25) | 5.1, 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).
@@ -188,7 +191,7 @@ how to budget for them), which some neuroscience venues value, but the empirical
 Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A37, A39
 and A40 so far), and much of the linear theory is classical. It would become viable if the simulation study yields
 non-obvious, robust findings beyond the eigenvalue rule, and if positioning against PSID/DPAD, SFA/DCA and the RL
-distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge.
+distractor literature shows a clear gap. The IBL case would then be a motivating example, with A41 as the bridge (A41 is now done and supports the capacity account on real data).
 
 *Update after A36, A37, A39 and A40 (about 05:45).* Several results now go beyond restating the rule, all in single
 base configurations and all simulation-only: recovery that falls with more data just below the boundary (A37);
@@ -200,8 +203,8 @@ contaminated nuisance proxies acting as labels (A40); differencing that helps in
 N = 20,000 (A40); and overlapping loadings making recovery easier than the rule predicts (A36). Most are recognisable
 consequences of known theory (partial covariance, prewhitening, spiked-model detection, high-pass filtering), so their
 value would be as a systematic, quantitative map for neuroscientists rather than as new theory. This makes (ii) more
-plausible than it was at 04:20, but the generality across configurations, the nonlinear pilot (A42) and the bridge to
-real data (A41) are still missing, and the literature check (especially subspace identification, spiked models for
+plausible than it was at 04:20 (and A41 now supplies the bridge to real data), but the generality across
+configurations and the nonlinear pilot (A42) are still missing, and the literature check (especially subspace identification, spiked models for
 cross-covariance/CCA, and the PSID/DPAD line) has not been done.
 
 **(iii) Two manuscripts, if the methodological work becomes an independent contribution.** Reasonable only if (ii)
@@ -212,7 +215,7 @@ also forces deciding which paper owns the mathematical framework (probably the m
 citing it).
 
 **(iv) A revised neuroscience-centred manuscript, if outstanding empirical analyses reveal a substantial new result.**
-The pending empirical analyses (A29 stage 2, A30, A31, A33, A41) are mostly controls; none is designed to produce a
+The pending empirical analyses (A29 stage 2, A30, A31, A33) are mostly controls; none is designed to produce a
 new positive neuroscience finding. The candidates that could change the picture are A31 (if a mouse-specific
 component is detected with many donors, the history association becomes more interesting, though still not
 mechanistic) and A33 (if the mode does not reproduce in the original sorting, that points to the recording). Neither
