@@ -75,6 +75,19 @@ $\hat B_R^\top X^\top X \hat B_R + \lambda \hat B_R^\top \hat B_R$ and $\hat B_R
 Y^\top X (X^\top X + n\lambda I)^{-1} X^\top Y$ (Appendix~\ref{app:derivations}; checked numerically against
 \texttt{pns.rrr}).
 
+\paragraph{Reconciling the model with the pipeline.} Four features of the empirical pipeline (Section~\ref{sec:preproc})
+depart from \eqref{eq:lds}--\eqref{eq:rrr-obj}. (i) Activity is the square root of spike counts, which makes Poisson
+noise variance approximately constant (about $1/4$ per unit for counts that are not too small), so after the transform
+the observation noise is closer to the homogeneous noise of \eqref{eq:orth} than raw counts would be. (ii) Each unit is
+z-scored, so $\tr C(0)/p = 1$, $\lambda = \alpha$, and every unit has unit total variance; a latent's ``variance'' is then
+measured in units of summed z-scored variance (the quantity $V$ of Section~\ref{sec:capacity}), and units dominated by
+slow drift have their noise down-weighted relative to quieter units, so the noise is not isotropic after z-scoring.
+(iii) The empirical covariances are sample covariances over one session with the session mean removed; for latents whose
+timescale is comparable to the session, the mean removal absorbs part of their variance and the lagged covariances are
+biased, a finite-sample effect that the population analysis ignores (A37 tests it). (iv) The penalty is chosen by
+cross-validated prediction, not to favour any latent. None of these changes the ranking principle of
+Proposition~\ref{prop:rrr}; they change the numbers that enter it.
+
 \subsection{Independent orthogonal latents: one eigenvalue per latent}
 \label{sec:orth}
 
@@ -106,7 +119,31 @@ its direction, the eigenvalue is approximately $\sigma_i^4 \rho_i^{2h} / (\sigma
 \emph{quadratic} in its variance. For a strong latent it approaches $\sigma_i^2 \rho_i^{2h}$. Canonical correlation
 removes one power of the variance but not the reliability factor, so for weak latents it is still linear in
 $\sigma_i^2$, and only for strong latents does it approach a pure persistence ranking $\rho_i^h$
-(Figure~\ref{fig:theory}c). PCA ignores persistence entirely.
+(Figure~\ref{fig:theory}c). PCA ignores persistence entirely. Table~\ref{tab:ranking} collects the ranking quantity
+of each objective under \eqref{eq:orth}.
+
+\begin{table}[t]
+  \caption{What each linear objective ranks latents by, under independent AR(1) latents with orthonormal loadings and
+  isotropic noise \eqref{eq:orth}, with $s = \sigma_\varepsilon^2 + \lambda$. ``Weak'' means $\sigma_i^2 \ll s$.}
+  \label{tab:ranking}
+  \centering\small
+  \begin{tabular}{llll}
+    \toprule
+    Objective & Ranking quantity & Weak-latent limit & Strong-latent limit \\
+    \midrule
+    PCA & $\sigma_i^2 + \sigma_\varepsilon^2$ & variance & variance \\
+    Lagged RRR, horizon $h$ & $\sigma_i^4 \rho_i^{2h} / (\sigma_i^2 + s)$ & $\sigma_i^4 \rho_i^{2h}/s$ & $\sigma_i^2 \rho_i^{2h}$ \\
+    Lagged CCA, horizon $h$ & $\sigma_i^2 \rho_i^{h} / (\sigma_i^2 + s)$ & $\sigma_i^2 \rho_i^{h}/s$ & $\rho_i^{h}$ \\
+    Multi-horizon RRR & $\sum_h w_h \sigma_i^4 \rho_i^{2h} / (\sigma_i^2 + s)$ & weighted sum & weighted sum \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Slow feature analysis and time-lagged ICA whiten first and then rank by one-step (or lag-$\tau$) autocorrelation of the
+whitened signal, which in this model is the CCA quantity at $h = 1$ (or $h = \tau$); dynamical components analysis ranks
+projections by their Gaussian predictive information, which, like CCA, does not depend on a projection's scale but does
+depend on how much of it is noise. All of these remove the explicit variance weighting of RRR; none removes the
+dependence on reliability, and all retain a dependence on persistence.
 
 \begin{remark}[the variance-budget heuristic]
 \label{rem:budget}
