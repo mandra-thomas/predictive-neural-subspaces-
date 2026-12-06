@@ -54,12 +54,25 @@ share no data with the original 13. Each design and its simulation gate were com
     memory's length.
 - **A23** fits one latent history variable that drives both the choices and every unit's pre-stimulus activity, with
   352 candidate update rules compared by held-out likelihood.
-  - The latent selected by the mouse's choices also explains activity (supported: 11 of 12 stimulus sequences,
-    Holm p = 0.002; power 0.91 at the pool's signal size).
-  - Block filters, the ideal prior and short linear memories explain activity about equally. The Bayesian-versus-
-    linear test is inconclusive, and the gate shows it has no power at this signal size, so the model change does
-    not overcome the task's limit.
+  - Activity is associated with the latent the mouse's choices select more than with pseudo-session latents (11 of
+    12 stimulus sequences, Holm p = 0.002). This is a null-relative association from an exploratory analysis: the
+    pool had already been analysed by A21 and A22. In most pairs the latent does not improve raw held-out
+    prediction over no latent (raw gain positive in 38% of pairs). The latents activity prefers are slow choice-bias
+    variables, so a shared slow state or movement could produce the association (A24 to A28 test this).
+  - Block filters, the ideal prior and short linear memories do about equally well. The Bayesian-versus-linear test
+    is inconclusive, and the gate shows it has no power at this signal size, so the model change does not overcome
+    the task's limit.
   - The report has an A23 appendix and the slides two A23 frames (5 December).
+- **A24 to A29** (5 December, after two outside reviews; each specified before its outcome; exploratory).
+  `CLAIMS.md` lists every claim with its evidence.
+  - A23's association is largely shared with other mice on the same stimulus sequence (it fails a session-swap null).
+  - It survives wheel and reaction-time control. With video-derived motion energy, pupil, licking and signed wheel
+    movement it survives against pseudo-sessions but at about half its size.
+  - A shared slow state could produce it only at strengths that would give the mice far more slow choice bias than
+    they show (simulation gate).
+  - A drift-removal sweep cannot tell whether removing drift removes a confound or the target.
+  - The session-time mode is carried disproportionately by units whose spike amplitude drifts (stable-unit control).
+  - Whether the variance budget predicts recovery across ranks is not yet testable with existing results.
 
 All reviews of this repository so far were AI-agent reviews (Claude subagents), not independent human review. The
 report (`report/main.tex`, `report/main.pdf`) was rewritten on 25 November to include A17 to A19, updated on 1 December with A20, and on
@@ -281,6 +294,24 @@ held-out likelihood (`pns.a23`, tests in `tests/test_a23.py`).
 
 Run: `python scripts/46_gate_A23.py --stage library --n-jobs 8 && python scripts/46_gate_A23.py --stage gate && python scripts/47_run_A23.py --set pool --n-jobs 8 && python scripts/48_confirm_A23.py` (about 4.7 h for the gate library and about 1.4 h for the pool on 8 workers).
 
+
+### Robustness of A23, stable units, slow state, drift, movement, budget (A24 to A29, scripts 49 to 55); exploratory
+
+Each analysis is specified in `AMENDMENTS.md` before its outcome. `pns.j0fast` computes A23's J0 only for the
+candidates the choices select (identical to A23, much faster); `pns.a24`, `pns.a25`, `pns.slowstate` and
+`pns.movement` hold the rest (tests in `tests/test_a24.py` and `tests/test_j0fast.py`).
+
+| Script | Role | What it does |
+|---|---|---|
+| `49_robust_A23.py` | A24 | Session-swap null (other mice's real choices on the same stimulus sequence) and wheel/reaction-time control for J0; writes `results_a24/` |
+| `50_stability_A25.py` | A25 | Elapsed-time decoding in the strict stable-unit subset against matched random subsets (all, rate-stable, unstable units); `--stage extra` adds the amplitude-stable-only and rate-stable-only subsets; writes `results/a25/` |
+| `51_fetch_movement.py` | A26 data | Downloads left-camera motion energy, pupil, licks and wheel for the 161 pool sessions (public IBL data, about 1.7 GB) and inventories coverage and video QC |
+| `52_movement_A26.py` | A26 | Builds per-trial movement and arousal covariates, then compares adjusted and unadjusted J0 on identical trials (nuisance fitted inside training folds); writes `results_a26/` |
+| `53_gate_A27.py` | A27 | Simulation gate: rotated activity, simulated choices with a shared slow AR(1) state and/or planted history latents, at 5 drift-removal settings; writes `results_a27_gate/` |
+| `54_drift_A28.py` | A28 | J0 on the real pool at 5 drift-removal settings, with the A27 controls alongside; writes `results_a28/` |
+| `55_budget_A29.py` | A29 stage 1 | Variance-budget margin against the decoded prior score across sessions, lags and ranks (existing results only); writes `results/a29/` |
+
+Run (16 cores): `python scripts/49_robust_A23.py --stage run --n-jobs 14`, `python scripts/50_stability_A25.py --stage run`, `--stage extra`, `python scripts/53_gate_A27.py --stage library --n-jobs 14 && python scripts/53_gate_A27.py --stage gate`, `python scripts/54_drift_A28.py --stage run --n-jobs 14`, `python scripts/51_fetch_movement.py && python scripts/52_movement_A26.py --stage build && python scripts/52_movement_A26.py --stage run --n-jobs 14`, then each script's `--stage analyse` (about 4 hours in all).
 
 ### Figures (scripts 19 and 20)
 

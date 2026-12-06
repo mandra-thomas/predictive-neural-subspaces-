@@ -624,11 +624,11 @@ for this outcome.)}}
 % =====================================================================================
 % Post-talk section (added 4 December 2026; A23 frames added 5 December). Not part of the presented talk: the
 % presented version is presentation_andra-thomas.pdf and tag freeze-2026-11-23-post-talk. Number sources: RESULTS.md
-% (A21, A22, A23), results_a21_{sim,pool}_fixed/, results_a22_{gate,pool}/, results_task_kernel/,
+% (A21 to A29), results_a21_{sim,pool}_fixed/, results_a22_{gate,pool}/, results_task_kernel/, results_a24/ to results_a28/,
 % results_a23_{gate,pool}/; figures from scripts/38_figures_A21.py --suffix _fixed, 43_figures_A22.py,
 % 44_task_identifiability.py and 48_confirm_A23.py (report/figures/).
 \section{After the talk (post hoc)}
-\begin{frame}{After the talk: three follow-ups on 74 new mice}
+\begin{frame}{After the talk: follow-ups on 74 new mice}
 \small
 \begin{columns}[T,onlytextwidth]
 \column{0.47\textwidth}
@@ -641,16 +641,17 @@ for this outcome.)}}
 \column{0.49\textwidth}
 \textbf{What was run}
 \begin{itemize}\setlength{\itemsep}{3pt}
-\item New sample: 456 region-sessions, 74 mice, 118 regions, 12 stimulus sequences; none of the original 13 mice.
+\item 456 region-sessions, 74 new mice, 118 regions.
 \item \hl{A21}: the horizon test, redesigned.
 \item \hl{A22}: which trial-history signal the population carries.
 \item \hl{A23}: one latent history variable for choices and activity together.
-\item Designs and simulation gates committed before any outcome.
+\item \hl{A24--A29}: robustness checks after two outside reviews.
+\item Designs and gates committed before outcomes.
 \end{itemize}
 \end{columns}
 
 \medskip
-\muted{\footnotesize Post hoc relative to the registered study; prospectively documented. Registered results unchanged.}
+\muted{\footnotesize Post hoc; prospectively documented. Registered results unchanged.}
 \note{%
 After the talk I ran three follow-ups. A review argued that the registered design could not have found the effect even if
 it were there, and the question from the talk, belief or memory, was still open. The third asks whether a different
@@ -756,25 +757,29 @@ works at the sequence level. It was fixed before the pool run, and both versions
 \end{frame}
 
 % -------------------------------------------------------------------------------------
-\begin{frame}{A23: one latent drives choices and activity; its kind is still open}
+\begin{frame}{A23: activity tracks choice history beyond chance, not better prediction}
 \centering
 \figorplaceholder{../report/figures/rfig_a23.pdf}{\textwidth}{4.1cm}
 
 \raggedright\footnotesize
 One latent $z_t$ from past trials enters the choice model and every unit's activity, $x_{it} = \mu_i + w_i z_t +
 \text{drift} + \text{noise}$; 352 update rules (memories, mixes, Bayesian filters, ideal prior) compared by held-out
-likelihood. (b) The latent the \hl{choices} pick explains activity: \hl{11 of 12} sequences, Holm $p = 0.002$.
-(c) But short memories, block filters and the ideal prior fit activity \hl{about equally}.
+likelihood. (b) The latent the \hl{choices} pick does better than pseudo-session latents: \hl{11 of 12} sequences,
+Holm $p = 0.002$ (exploratory: pool already analysed). Raw: beats no latent in only 38\% of pairs. (c) Null-corrected:
+short memories, block filters and the ideal prior \hl{about equal}.
 \note{%
 A23 is the model I suggested after A22. Instead of one decoder per candidate, there is one hidden history variable,
 computed from earlier trials, that drives both the mouse's choice and every neuron's pre-stimulus activity. Its update
 rule is chosen from 352 candidates: fading memories of past stimuli or choices, mixes of them, Bayesian block filters,
-and the ideal prior. Panel b: the variable that the mouse's own choices select also improves the prediction of activity
-in 11 of 12 stimulus sequences. That is the first confirmatory link between the behavioural and the neural history
-signal inside one model. Panel c: but every short memory and every block filter improves activity about equally; long
-memories add nothing.
-\qa{How big is the effect?}{About 0.02 nats per trial over roughly 33 units, after subtracting what shuffled task
-sequences give. Small per trial, but consistent: 50 of 74 mice, and power 0.91 at this size in the gate.}}
+and the ideal prior. Panel b: the variable that the mouse's own choices select does better at predicting activity than
+the same formula applied to artificial sessions, in 11 of 12 stimulus sequences. Be careful with what that means. In
+most pairs it does not predict activity better than no latent at all; it only loses less than the artificial
+versions. And the pool had already been analysed twice, so this is exploratory. The latents activity prefers are slow
+choice-bias variables, which a slow state shared by behaviour and activity, or movement, could also produce; the
+follow-up checks test that. Panel c: relative to the artificial sessions, every short memory and every block filter
+does about equally; long memories add nothing.
+\qa{How big is the effect?}{About 0.02 nats per trial over roughly 33 units relative to the artificial sessions. The
+raw gain over no latent is about zero or negative in most pairs.}}
 \end{frame}
 
 % -------------------------------------------------------------------------------------
@@ -785,7 +790,7 @@ sequences give. Small per trial, but consistent: 50 of 74 mice, and power 0.91 a
 \toprule
 Test & false pos. & power (pool's size) & pool & reading \\
 \midrule
-J0 choice latent explains activity & 0.002 & 0.91 & 11/12 & \leavevmode\hl{supported} \\
+J0 choice latent vs pseudo-sessions & 0.002 & 0.91 & 11/12 & \leavevmode\hl{association} \\
 J1 Bayesian better than linear & 0.02 & 0.01 & 6/12 & inconclusive \\
 J1 linear better than Bayesian & 0.15 & 0.10 & (same) & \\
 J2 activity prefers another latent & 0.78 & 0.01 & 8/12 & inconclusive \\
@@ -806,8 +811,44 @@ essentially no power: even with the ideal prior planted at the real size, the be
 mixes of stimulus and choice memories imitate the prior closely. Its other direction and the third test failed
 calibration. On the real data the class test sits exactly where it sits with nothing planted. Behaviour, which has
 more signal per trial, prefers linear memories in three quarters of sessions.
-\qa{So was the new model worth it?}{Yes for one question: it shows the choice-biasing variable is in the activity.
-No for belief versus memory: that difference is not in this task's data at a detectable size, whatever the model.}}
+\qa{So was the new model worth it?}{Partly: it shows an association between activity and the mouse's own slow
+choice-bias history, beyond matched artificial histories, though not improved prediction and not a mechanism. No for
+belief versus memory: that difference is not in this task's data at a detectable size, whatever the model.}}
+\end{frame}
+
+% -------------------------------------------------------------------------------------
+\begin{frame}{After two reviews: what A23's association survives (A24--A28)}
+\scriptsize
+\centering
+\begin{tabular}{L{4.6cm}L{3.4cm}L{3.8cm}}
+\toprule
+Check & Result & What it means \\
+\midrule
+Other mice's choices, same stimuli (swap) & fails ($p = 0.98$) & mostly shared, not the mouse's own \\
+Wheel speed, reaction time removed & survives ($p = 0.0007$) & not wheel movement \\
+Video: motion energy, pupil, licks, wheel & survives, half size ($p = 0.013$) & half goes with movement or arousal \\
+Simulated shared slow state & needs $3$--$6\times$ real slow bias & not this kind of state \\
+More drift removed (10 to 2.5 min) & vanishes; so do planted signals & cannot tell \\
+\bottomrule
+\end{tabular}
+
+\raggedright
+\medskip
+\footnotesize
+Raw gain over no latent: positive in 29--38\% of pairs. All checks specified before their outcomes; exploratory.
+Session-time mode (A25): carried by units whose spike amplitude drifts.
+\note{%
+After two outside reviews I tested A23's association five ways, each written down before it ran. Swap in another
+mouse's real choices on the same stimulus sequence, and most of the association remains, so it is not specific to the
+mouse's own choice history; it is largely what the stimuli and shared choice tendencies produce. Removing wheel
+movement and reaction time leaves it intact. Removing video-derived motion energy, pupil, licking and signed wheel
+movement leaves it significant but halves it, and I cannot tell whether that half was a confound or history expressed
+through movement. A simulated slow state shared by behaviour and activity could produce it only if the mice's choices
+drifted far more slowly than they do. And removing more drift kills it, but it also kills planted signals, so that
+check cannot decide. Separately, the session-time mode lives in units whose spike amplitude drifts.
+\qa{So what is left?}{An association between pre-stimulus activity and a choice-history latent, beyond matched
+artificial histories, not explained by wheel movement and halved by video measures of movement. Not better prediction,
+not specific to the mouse, and not a mechanism.}}
 \end{frame}
 
 % -------------------------------------------------------------------------------------
@@ -817,23 +858,24 @@ No for belief versus memory: that difference is not in this task's data at a det
 \item The fast half of the hypothesis holds in 74 new mice: the current stimulus fades with horizon.
 \item The prior-related signal is a widespread memory of the last 2--4 trials with no horizon dependence, so horizon
 selection cannot isolate it, however directions are ranked.
-\item The history variable that biases the mouse's choices is carried by pre-stimulus activity (A23, one joint model).
-\item Block belief or memory? In this task they differ in about a tenth of the prior's variance, below what these
-recordings resolve, and a joint model of choices and activity does not change that. A limit of the task, not of the
-model.
+\item Activity tracks a choice-history latent beyond chance (A23), but mostly shared across mice, halved by
+movement measures, and not better prediction.
+\item Block belief or memory? They differ in a tenth of the prior's variance, below what these recordings
+resolve, whatever the model: a limit of the task.
 \end{enumerate}
 
 \medskip
-Next: the same animals under \hl{different block statistics}, where a belief must change its memory length and a fixed
-memory need not.
+Next: when do \hl{prediction objectives} recover weak, relevant latents (simulations); \hl{different block
+statistics} in the same animals.
 \note{%
 Four updated takeaways. First, the fast half replicates. Second, the slow ``prior'' signal is really a short history
-signal, the same at every horizon, so a horizon-based method has nothing to select. Third, the history variable that
-biases the mouse's choices is the one in the activity, shown in one joint model. Fourth, belief versus memory cannot
+signal, the same at every horizon, so a horizon-based method has nothing to select. Third, activity is associated with
+a choice-history latent beyond artificial histories, but most of that is shared across mice on the same stimuli, half
+of it goes with measured movement, and it is not better prediction. Fourth, belief versus memory cannot
 be settled in this task. The two predictions differ in about ten percent of the prior's variance, and that difference
 is smaller than these recordings resolve.
 \qa{Would a different model help?}{It was tried (A23): one latent history variable fitted jointly to all neurons and
-the choices. It found the link between choices and activity, but its Bayesian-versus-linear comparison had no power at
+the choices. It found an association between activity and the mouse's own choice history, but its Bayesian-versus-linear comparison had no power at
 the real signal size, as its gate showed beforehand. No model can create information the task does not contain. The
 decisive test is a design where block statistics change.}}
 \end{frame}

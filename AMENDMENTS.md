@@ -2574,3 +2574,47 @@ swap score, added after the A24 note (commit `fa24890`, before this run), is rep
 - *The mouse-specific part* (the post hoc centred swap score) is significant only without drift removal. The part
   of J0 specific to the mouse's own choices appears only when slow drift is left in, which is what a slow state or
   drift, not choice history, would produce.
+
+## A26 result note (2026-12-05; after `51_fetch_movement.py` and `52_movement_A26.py --stage build`, `run`, `analyse`)
+
+**Data.** 161 sessions inventoried (`data_pool/meta/movement_inventory.csv`; about 1.7 GB newly downloaded, more than
+the ~1 GB estimated because the wheel files are larger than expected). Coverage (`results_a26/coverage.csv`):
+- left camera motion energy and pupil: 152 sessions, plus 3 from the right camera; 6 sessions with no camera;
+- licks: 154 sessions;
+- wheel: 161 sessions;
+- all four modalities: 154 sessions;
+- IBL's left-video QC: PASS 31, WARNING 85, FAIL 35, CRITICAL 10.
+
+No camera's frame count differed from its timestamps by more than 1%. The median pair keeps 99.7% of its A23 trials.
+
+**Missing data.**
+- 49 pairs (15 sessions) were skipped, because fewer than 200 trials remained. Their pupil files exist but contain
+  almost no finite values (median 0.08% of frames). Under the pre-specified identical-sample rule, every trial
+  lacking pupil is dropped from both versions.
+- *Limitation:* the rule counted "pupil available" as "the dataset exists", not "the dataset is usable". These
+  sessions were not rerun without pupil, to avoid a post-result change.
+- 434 pairs used all 10 covariates, 18 used 5 and 4 used 8.
+
+**Results** (identical trials in each pair; sequence-level one-sided sign-flip).
+
+| Sample | Version | Raw J0 > 0 (pairs) | Pseudo-corrected median | J0 vs pseudo: mean rank (sequences > 0), p | J0 vs swap: rank, p | Centred swap (post hoc), p |
+|---|---|---|---|---|---|---|
+| Primary (385 pairs, 139 sessions, 70 mice) | unadjusted | 37% | 0.021 | +0.093 (9/12), 0.008 | -0.10, 0.99 | n/a |
+| | adjusted | 29% | 0.010 | +0.065 (10/12), 0.013 | -0.10, 0.998 | -0.013, 0.58 |
+| Secondary (407 pairs, 146 sessions, 73 mice) | unadjusted | 37% | 0.023 | +0.093 (10/12), 0.004 | -0.11, 0.99 | -0.027, 0.74 |
+| | adjusted | 30% | 0.011 | +0.070 (10/12), 0.010 | -0.10, 0.99 | -0.009, 0.56 |
+
+**Readings by the pre-specified rules.**
+- *J0 survives the movement adjustment against the pseudo-session null* (primary p = 0.013).
+- *J0 does not survive it against the swap null.* It did not survive that null unadjusted either.
+- *J0 is substantially reduced:* the adjusted corrected median, 0.010, is below half the unadjusted 0.021.
+
+A post hoc split by video QC (not pre-specified) shows the adjustment lowers the mean rank in sessions with good video
+as well: PASS 0.110 to 0.068, WARNING 0.080 to 0.043, FAIL 0.130 to 0.099. Poor video is not driving the result.
+
+**Interpretation, by the rules fixed in A26.**
+- Measured movement and arousal, entered linearly, account for about half of A23's null-relative association. The
+  rest survives against pseudo-sessions.
+- Whether the removed half was a confound (E2) or a mediated history signal (E3) cannot be told apart.
+- The surviving half is still not specific to the mouse's own choices (swap null). Unmeasured movements, nonlinear
+  effects and a slow state not captured by these covariates remain possible.

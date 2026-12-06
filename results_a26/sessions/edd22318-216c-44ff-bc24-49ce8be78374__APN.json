@@ -1,0 +1,1 @@
+{"key": "edd22318-216c-44ff-bc24-49ce8be78374__APN", "subject": "CSH_ZAD_019", "region": "APN", "sequence_id": "21a72942d0", "eid": "edd22318-216c-44ff-bc24-49ce8be78374", "cols": ["me_pre", "me_iti", "pupil_pre", "lick_pre", "lick_iti", "wvel_pre", "wvel_iti", "wspeed_pre", "wspeed_iti", "prev_log_rt"], "n_trials_a23": 492, "n_trials": 2, "n_cov": 10, "skipped": true}

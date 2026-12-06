@@ -1,0 +1,1 @@
+{"key": "1ec23a70-b94b-4e9c-a0df-8c2151da3761__ENTl", "subject": "CSH_ZAD_029", "region": "ENTl", "sequence_id": "c58488c495", "eid": "1ec23a70-b94b-4e9c-a0df-8c2151da3761", "cols": ["me_pre", "me_iti", "pupil_pre", "lick_pre", "lick_iti", "wvel_pre", "wvel_iti", "wspeed_pre", "wspeed_iti", "prev_log_rt"], "n_trials_a23": 1057, "n_trials": 1, "n_cov": 10, "skipped": true}

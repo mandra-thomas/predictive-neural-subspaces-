@@ -24,7 +24,10 @@ supplementary power check for A22 were added (`AMENDMENTS.md`, note 15), and the
 a summary paragraph in the discussion) and the slides (a post-talk section) were updated. On 5 December a joint
 latent model of choices and activity (A23; pre-registered before any outcome on unrotated activity, commit
 `6c6ffcc`, gate `b6a7767`) ran on the same pool (section "Joint latent model" below), and the report (an appendix) and slides (two
-post-talk frames) were updated with it.
+post-talk frames) were updated with it. Later on 5 December, after two outside reviews, A23's claims were restated as
+an exploratory null-relative association, and A24 to A29 (robustness of A23, the stable-unit control, a slow-state
+simulation gate, a drift-removal sweep, video-based movement adjustment and the variance budget across ranks) were
+specified and run (section "Robustness of A23" below; `CLAIMS.md` lists every claim with its evidence).
 
 Primary tables live in `results/stats/d5/` (d = 3 and d = 10 in `results/stats/d3/` and `d10/`). Results with
 trial-locked responses removed are in `results_residual/stats/d5/`. Robustness checks are in `results*/robustness/`.
@@ -81,7 +84,8 @@ What dominates every five-dimensional summary is a slow **session-time mode**: a
 changes steadily over the session. It is present in the 30 s subspace (elapsed-time $R^2$ 0.84), and nearly as much in
 the 0.5 s subspace (0.82), in PCA (0.80) and even in covariance-matched random subspaces (0.64). Its time course is
 consistent across sessions, but which units carry it appears to change between session halves (post hoc). Of the
-recording causes tested, none accounts for most of it; the strictest unit filter is the main unresolved challenge.
+recording causes tested, none accounts for most of it alone. A matched-unit-count control (A25, exploratory) found the
+mode carried disproportionately by units whose spike amplitude drifts, which leans towards a recording contribution.
 One candidate explanation for why the hypothesis failed, tested only partly (A18), is variance ranking: lagged RRR keeps the
 directions that predict the most variance, and a large slow signal wins those dimensions before a small one like the
 prior. The registered P2 test shows no evidence of a rise: the bootstrap interval for the mean change (−0.218 to
@@ -128,13 +132,14 @@ the block belief beyond recent stimuli is at zero. The gate had already shown th
 prior from a six-trial stimulus memory, so the prior readings are "inconclusive" by the pre-set rule; horizon
 selection does not isolate the prior because the signal has no horizon dependence to exploit.
 
-Two further post hoc, pre-registered analyses on the same pool asked what the history signal is. A22 found that
+Two further post hoc analyses on the same pool, each specified before its own outcome but not independent confirmations (the pool had already been analysed), asked what the history signal is. A22 found that
 memories of the last 2 to 4 stimuli and choices are decodable across the brain, but its tests separating a block
 belief from a memory had no power, because in this task the two differ in about a tenth of the prior's variance
 (note 15). A23 fitted one latent history variable that drives both the choices and every unit's activity. The latent
-the mouse's own choices select also explains pre-stimulus activity (supported: 11 of 12 stimulus sequences, Holm
-p = 0.002, power 0.91 at the pool's signal size), but block filters, the ideal prior and short linear memories explain
-activity about equally, and the class comparison is inconclusive with no power at this signal size. Behaviour prefers
+the mouse's own choices select is associated with pre-stimulus activity more than pseudo-session latents are (11 of
+12 stimulus sequences, Holm p = 0.002; exploratory, since the pool had been analysed before). In most pairs it does
+not improve raw held-out prediction over no latent. Block filters, the ideal prior and short linear memories do
+about equally well, and the class comparison is inconclusive with no power at this signal size. Behaviour prefers
 linear memories (120 of 161 sessions).
 
 ## Data and design
@@ -829,6 +834,21 @@ original failure, or that the prior was mathematically excluded from the subspac
 model that followed are A18 (next section). The block-switch alignment (part 6) was not done and is dropped
 (`AMENDMENTS.md`, notes of 25 November).
 
+**Variance budget for the registered P2 test (added 5 December; from an outside review, reproduced here; post
+hoc).** Under the same two-component heuristic (a signal with total variance V and lag autocorrelation rho adds about
+rho² V to the ridge-RRR objective at that lag; not a bound when components mix), the prior could hardly have been
+selected at 30 s:
+- After subtracting what pseudo-session priors give by chance, the prior explains a median 0.21% of the variance of
+  the z-scored activity over continuous bins.
+- Its autocorrelation at 30 s is about 0.77 (median over sessions).
+- Its contribution rho² V reaches the fifth eigenvalue of the population 30 s objective (same penalty as the
+  registered fit) in only 3 of 16 sessions. In the median session it reaches 0.26 of it.
+
+So the P2 null was close to predictable from the variance and persistence of the prior and the drift, before any
+subspace was fitted. A positive P2 would likewise have shown only that the prior is persistent and large, not that a
+prediction horizon shapes neural coding. P2 is therefore weak evidence about the hypothesis in either direction.
+The calculation reads only the cached session files.
+
 ## Calibrated simulation: prior against drift (amendment A18 part A, post hoc, run locally)
 
 A17 showed the prior is small and short-lived next to the slow component, but not that this causes the failure. A18
@@ -1521,7 +1541,10 @@ even when the answer is planted. The one comparison the gate rated as powered de
 activity follows the mouse's fitted prior and the ideal observer's. Note 15 found that power at the pool's own signal
 size is between 0.54 and 0.99, so this is "not detected" rather than evidence of no difference. So the question is not unanswerable in principle, but answering it needs
 either much stronger single-session signals or designs that manipulate the two candidates independently, for
-example sessions with different block statistics or hazard rates. More sessions from the same task would not help.
+example sessions with different block statistics or hazard rates. More sessions from the same task could separate
+them in principle, because the accounts are not exactly equivalent, but the number needed at this signal size is
+impractical: A23's gate found almost no power for the class comparison with all 456 pairs (an earlier version said
+more sessions "would not help", which overstated it).
 
 ### Task statistics and K5's power at the pool's signal size (note 15, post hoc)
 
@@ -1567,7 +1590,14 @@ ideal prior. Power at the pool's own signal size lies between about 0.54 and 0.9
 could have been missed. The 24-pair calibration of the "realistic" amplitude did not represent the full pool: near the
 decoder's detection threshold, a small change in amplitude moves the decoded size several-fold.
 
-## Joint latent model of choices and activity (A23, post hoc, prospectively documented)
+## Joint latent model of choices and activity (A23, post hoc, prospectively documented, exploratory)
+
+*Revised on 5 December after two outside reviews (`AMENDMENTS.md` A24 and the specifications that follow). The
+pool had already been analysed by A21 and A22 when A23 was specified, so A23's pre-specified tests are exploratory,
+not an independent confirmation. Three kinds of claim are kept apart below:*
+- *raw predictive improvement: the latent improves held-out prediction over the no-latent model;*
+- *null-relative association: the real latent does better than latents built from pseudo-sessions or other mice;*
+- *mechanistic identification: which computation produces the signal.*
 
 **Question and design.** A22 decoded each candidate history variable with its own decoder, so each candidate spent
 the data separately, and the tests that would separate a block belief from a linear memory were unpowered. After
@@ -1588,7 +1618,8 @@ likelihood. The latent's update rule is chosen from 352 candidates:
 
 Every comparison uses held-out log-likelihood (5 folds of contiguous trial chunks), and each pair is scored against
 100 pseudo-sessions with regenerated stimulus sequences and simulated choices. Three tests were fixed in advance:
-- **J0:** does the latent selected by the mouse's choices explain activity better than no latent?
+- **J0:** the held-out activity log-likelihood of the latent selected by the mouse's choices, minus that of no
+  latent, scored against the pseudo-sessions (a null-relative score; see below for the raw values);
 - **J1:** in activity, does the best Bayesian latent beat the best linear one (or the reverse)?
 - **J2:** does activity prefer a different latent from the one the choices select?
 
@@ -1605,33 +1636,164 @@ planted) failed their false-positive gate.
 
 | Test | Sequence mean rank (95% interval) | Sequences > 0 | Holm p | Reading |
 |---|---|---|---|---|
-| J0, choice latent explains activity | +0.097 (+0.061 to +0.132) | 11 / 12 | 0.002 | supported |
+| J0, choice latent relative to pseudo-sessions | +0.097 (+0.061 to +0.132) | 11 / 12 | 0.002 | supported as a null-relative association (exploratory) |
 | J1, Bayesian against linear | -0.033 (-0.094 to +0.019) | 6 / 12 | 0.32 | inconclusive |
 | J2, activity's latent differs from the choices' | +0.042 (-0.006 to +0.104) | 8 / 12 | 0.18 | inconclusive |
 
 The pool's J0 signal matches a planted amplitude of about 0.051, where J0's power is 0.91 and J1's is 0.01 (positive)
 and 0.10 (negative). J1's pool value lies where the gate's null condition sits (median rank -0.04).
 
-Descriptively, the held-out gain in activity is flat across the plausible latents. Medians over mice, in nats per
-trial:
-- the best stimulus memory (2 to 3 trials): +0.036;
-- the best choice memory (1.5 to 2 trials): +0.033;
-- the best Bayesian filter: +0.037;
-- the ideal prior: +0.032;
-- the best mix: +0.047.
+**Raw against null-relative.** A positive J0 rank is not improved prediction.
+- The choice-selected latent improves held-out prediction of activity over the no-latent model in only 38% of pairs
+  (median raw J0 -0.014 nats per trial). The latent selected by activity itself does so in 27% (median -0.080).
+- J0 is positive only relative to the pseudo-sessions: their latents lose more held-out likelihood (median -0.034)
+  than the real one (-0.014).
+- So the finding is that activity is *associated* with the mouse's real choice-history variable more than with
+  matched artificial ones. In a typical pair, that latent still does not predict activity better than no latent. The
+  gate's 0.2% false-positive rate was measured with activity rotated in time, which removes any slow trend shared by
+  choices and activity. The A24 to A28 checks address that.
+
+**Which latents.** The latents that activity selects are mostly slow:
+- a 64-trial choice memory in 187 of 456 pairs;
+- the weighting "choice memory minus stimulus memory" in 165 pairs. On correct trials the choice equals the side, so
+  this weighting is close to a running average of the side the mouse errs towards, its slow choice bias.
+
+That fits an internal bias variable, and equally a shared slow state such as engagement, arousal or posture. J0 is
+broad: its mean rank is positive in 13 of 14 regions with at least 9 pairs, and it survives dropping any one
+stimulus sequence (sign-flip p at most 0.0015 each time). The strongest regions are brainstem and midbrain motor
+areas (pontine reticular nucleus, periaqueductal grey, gigantocellular and intermediate reticular nuclei, superior
+colliculus), which is also what a movement-related account predicts.
+
+Descriptively, the *null-corrected* held-out gain in activity is flat across the plausible latents. Medians over
+mice, in nats per trial, with the raw gain of the same candidate in brackets:
+- the best stimulus memory (2 to 3 trials): +0.036 (raw -0.001);
+- the best choice memory (1.5 to 2 trials): +0.033 (raw -0.003);
+- the best Bayesian filter: +0.037 (raw -0.006);
+- the ideal prior: +0.032 (raw -0.032);
+- the best mix: +0.047 (raw -0.005).
+
+The best raw gain in any family is at most +0.011, positive in 26 to 41 of 74 mice.
 
 All memories of 32 trials or more give about zero. The choices alone prefer a linear latent to a Bayesian one in 120
 of 161 sessions; their best single memory is of the mouse's own last 2 to 3 choices. Per mouse, the activity's best
 choice-memory time constant (median 6 trials) is unrelated to the choices' (median 3; Spearman 0.07), as in A22, but
 with a profile this flat each mouse's activity optimum is poorly determined.
 
-**What A23 shows.** The latent that biases the mouse's choices is also carried by pre-stimulus activity, now shown
-in one model with a confirmatory test rather than by correlating separate fits. A joint model, the model change
-proposed after A22, does not separate a block belief from a linear memory in this task. The gate shows that it could
+**What A23 shows** (revised). Pre-stimulus activity is associated with the mouse's own choice-history variable more
+than with the same variable computed from pseudo-sessions: a null-relative association, found in an exploratory
+analysis of a pool already analysed twice. It is not raw predictive improvement, and it does not identify a
+mechanism. A slow choice bias represented in activity, a slow state shared by activity and behaviour, and movement
+are all compatible with it. A24 to A28 test the last two. A joint model, the model change proposed after A22, does
+not separate a block belief from a linear memory in this task. The gate shows that it could
 not have done so at the pool's signal size, and the descriptive profile shows why: every short memory and every
 block filter explains activity about equally well. This confirms, now by measurement, the answer given after A22:
 more statistical machinery cannot resolve what the task design does not contrast. The remaining route is data in
 which the candidates come apart, such as the same animals under different block statistics (note 15).
+
+## Robustness of A23, the session-time mode and the variance budget (A24 to A29, exploratory)
+
+These analyses followed two outside reviews of A23 and written instructions from the author on 5 December. Each was
+specified in `AMENDMENTS.md` before its outcome, including its question, competing explanations, readings and the
+cases it cannot distinguish, and each is exploratory: it runs on data already analysed. A fast implementation of
+A23's J0 (`pns.j0fast`) reproduces A23 exactly. The claims are summarised in `CLAIMS.md`.
+
+### A24: two checks of A23's J0
+
+- *Session-swap null.* The 161 sessions use 12 stimulus sequences, with identical sides and contrasts across sessions
+  of the same sequence. Other mice's real choices on the same sequence therefore make a null that has real choice
+  statistics and identical stimuli. J0 does not survive it (pre-specified rank -0.083, p = 0.98). The pre-specified
+  rank turned out to be biased with few donors: four sequences have only 1 or 2 donors per pair. A post hoc centred
+  score gives +0.009 (p = 0.37) over all sequences, and +0.034 (p = 0.023) over the 8 sequences with at least 9
+  donors. The swap-corrected J0 is +0.005 nats per trial, about a fifth of A23's pseudo-corrected +0.023. Most of
+  A23's association is reproduced by other mice's choices on the same stimuli.
+- *Wheel and reaction-time control.* Partialled out inside training folds: wheel speed before the stimulus and in
+  the 2 s before that, and the previous trial's log reaction time. J0 survives (+0.088, 11 of 12 sequences,
+  p = 0.0007). The corrected median is 23% lower (0.018).
+
+### A26: video-derived movement and arousal
+
+Video-derived covariates were downloaded for all 161 pool sessions:
+- left-camera motion energy and pupil (155 sessions, 3 of them from the right camera);
+- licks (154);
+- signed wheel velocity (161).
+
+They were added to the A24 covariates and removed inside each training fold. Adjusted and unadjusted J0 were computed
+on identical trials. In the primary sample (all four modalities: 385 pairs, 139 sessions, 70 mice):
+- *Against pseudo-sessions,* J0 survives the adjustment (+0.065, 10 of 12 sequences, p = 0.013, against +0.093 and
+  p = 0.008 unadjusted).
+- *But it is substantially reduced:* the corrected median falls from 0.021 to 0.010, and raw J0 is positive in 29%
+  of pairs instead of 37%.
+- *Against swap donors* it fails, as it did unadjusted.
+- *Skipped pairs:* 49 pairs from 15 sessions, whose pupil files hold almost no usable values, were dropped under the
+  identical-sample rule. This is a limitation of the rule as written.
+- *Video quality:* a post hoc split shows that poor video quality does not drive the result.
+
+So measured movement and arousal account for about half of the null-relative association. Adjustment cannot tell
+whether that half was a confound or a history signal expressed through movement.
+
+### A27: could a shared slow state produce J0?
+
+Real activity was rotated in time, and choices were simulated with a slow AR(1) state added to their bias and to the
+activity, with no history representation. Real mice show no excess slow choice bias over their own behaviour model
+(variance ratio 0.99). Every simulated slow state adds 1.5 to 5.8 times as much. At the nearest plausible strength
+(ratio 1.54), J0 rejects in at most 0.6% of resamples against pseudo-sessions and 0% against swap donors. It rejects
+often (51 to 73%) only for states that give the mice 3 to 6 times the slow choice bias real mice show and that
+are large in activity. Planted history representations are detected (84 to 89% at amplitude 0.05).
+
+A proposed time-asymmetry statistic, J0 from past choices minus J0 from future choices, was miscalibrated (13%
+false positives with nothing planted, up to 55% under slow states). It is not interpreted.
+
+The slow state tested is a stationary AR(1) process acting on choice bias. Nonstationary trends and states that act
+on lapses were not tested.
+
+### A28: how J0 depends on drift removal
+
+| Drift removed (shortest period) | J0 vs pseudo: rank, p | Planted history detected (a = 0.05) |
+|---|---|---|
+| none | +0.114, 0.003 | 4% / 2% |
+| 20 min (A23) | +0.097, 0.0007 | 89% / 84% |
+| 10 min | +0.104, 0.011 | 75% / 60% |
+| 5 min | +0.045, 0.14 | 13% / 9% |
+| 2.5 min | -0.006, 0.58 | 1% / 2% |
+
+J0 disappears with drift removal at 5 and 2.5 minutes, but so do planted history signals. So the sweep cannot
+distinguish removing a confound from removing the target. Below 10 minutes the in-fold cosine detrend (up to about
+40 columns, extrapolated across held-out chunks) damages any signal. Without drift removal, J0 is significant but
+the planted controls are almost undetectable, which is a drift-dominated regime. The mouse-specific part (centred
+swap score) is significant only there (+0.055, p = 0.015), consistent with drift rather than choice history.
+
+### A25 and addendum: the session-time mode in stable units
+
+In the 5 original MOs sessions with at least 20 units stable in both rate and amplitude, the stable subset decodes
+elapsed time worse than random subsets of the same size in all 5 sessions. The median gap is -0.13 for the 30 s
+subspace and -0.09 for PCA, and the one-sided sign test gives p = 0.031. Unit count accounts for roughly half of the
+original drop and the choice of units for the rest.
+
+Random subsets of rate-stable units decode as well as random subsets of all units. All amplitude-stable units decode
+worse than matched random subsets, even when there are more of them. The strict subset is essentially the
+amplitude-stable subset.
+
+By the pre-specified 4-of-5 rule, both readings are "mixed" (3 of 5 sessions fall below the 5th percentile, and one
+session is uninformative). The direction is consistent: the mode lives disproportionately in units whose spike
+amplitude drifts. That points towards a recording contribution, without establishing one.
+
+### A29: does the variance budget predict recovery across ranks?
+
+The budget margin (the prior's predictable variance relative to the d-th eigenvalue of the population RRR objective)
+was compared with the observed corrected prior score over 16 sessions x 4 lags x d in {3, 5, 10}. The Spearman
+correlation is 0.12 (95% interval -0.21 to 0.46). The reading is inconclusive: these existing results are too noisy
+to test the heuristic. A sharper second stage, which needs new fits at ranks 1 to 20 with a higher-variance target,
+is specified but deferred.
+
+### What A24 to A29 change
+
+- A23's J0 is a null-relative association, not improved prediction.
+- It survives wheel and reaction-time control and survives, at about half its size, adjustment for video-derived motion energy, pupil, licking and signed wheel movement, and a slow state of the tested kind cannot produce it at
+  strengths consistent with the choices.
+- It is not shown to be specific to the mouse's own choices. Most of it is shared with other mice on the same
+  stimulus sequence, which points to stimulus history and shared choice tendencies.
+- Whether drift removal eliminates a confound or the target cannot be decided below 10-minute periods.
+- The session-time mode leans towards a recording contribution.
 
 ## Where the session-time mode stands
 
@@ -1650,8 +1812,11 @@ Taking A12 to A16 together:
   be blind to motion that was already corrected.
 - **The main unresolved challenge.** In the 5 sessions that keep 20 or more units stable in both rate and amplitude,
   elapsed-time decoding falls from 0.73 to 0.49 in the same sessions, while PCA falls from 0.68 to 0.43. Separating "fewer
-  units" from "the mode lives in unstable units" needs matched-unit-count, stability-stratified resampling, which has not
-  been done.
+  units" from "the mode lives in unstable units" needed matched-unit-count resampling, done on 5 December as A25 and its
+  addendum. The stable subset decodes elapsed time worse than matched random subsets in 5 of 5 sessions (median gap
+  -0.13), so unit count explains about half the drop. Rate-stable units decode as well as random units, while
+  amplitude-stable units decode worse. The pre-specified readings are "mixed" (4-of-5 rule not reached), but the
+  direction points towards a recording contribution through units whose amplitude drifts.
 - **Spatial carrier.** The time course is consistent, but the spatial carrier appears to change across session halves
   (post hoc, A16).
 - **Steps.** The one abrupt step (DY_014) is artifact-consistent (post hoc, A16).
@@ -1665,8 +1830,9 @@ cognitive, and it is not explained by any single recording artifact tested.
 
 ## Possible next steps
 
-1. **Matched-unit-count, stability-stratified resampling** of the amplitude-stable subset, to resolve the main open
-   challenge above.
+1. **Matched-unit-count, stability-stratified resampling**: done as A25 and addendum (above). It leans towards a
+   recording contribution, without settling it. What would settle it is a spike-sorting comparison: re-sorting with
+   drift correction, or units tracked across sessions.
 2. **Spontaneous-activity epochs** (not registered). IBL sessions include spontaneous periods outside the task. Does
    the mode continue through them (not tied to doing the task) or reset or flatten (task-linked)?
 3. **Independent sessions and regions**, which need new downloads. MOp has 14 sessions from 12 mice under the census
@@ -1710,6 +1876,17 @@ cognitive, and it is not explained by any single recording artifact tested.
    subspace identification with the choice bias as the behaviour) would find where the history signal lives, but not
    what kind of signal it is.
 7. **A block-transition-aligned analysis**: done descriptively as A22 S4 (above).
+8. **A coherent direction from here** (after the 5 December reviews). The work on these data has reached its limit
+   on the belief-versus-memory question (A22, A23) and on the A23 association (A24 to A28), and J1 and J2 are not to
+   be rescued. Two directions remain worth the effort:
+   - *Predictive representation learning.* When does a temporal-prediction objective recover a weak, behaviourally
+     relevant latent rather than a large persistent nuisance? A controlled synthetic benchmark (variance, persistence,
+     overlap, rank, sample length), with the variance budget tested as a predictor (A29 stage 2), and only then a
+     behaviour-aware or nuisance-aware objective.
+   - *A discriminating design.* Data in which the candidate computations come apart, such as the same animals under
+     different block statistics.
+
+   More analyses of the same IBL sessions are unlikely to change the readings above.
 
 Done already: the stationarity control (A12), the engagement, satiety, amplitude and multi-unit checks (A13), the
 amplitude-corrected refits (A14), the same-session second-area run (A15), the detrended refits (A16), and the
@@ -1718,7 +1895,8 @@ the one-session sensitivity analysis (A19), and the long-horizon, power, memory,
 (A20),
 the redesigned horizon test with a simulation gate on 74 new mice (A21) and its rerun with both decoder fixes (notes 13
 and 14), the history-kernel test (A22), the task-statistics calculation and supplementary power check (note 15), and the
-joint latent model of choices and activity (A23).
+joint latent model of choices and activity (A23), and its robustness checks, the stable-unit control, the slow-state
+gate, the drift sweep, the movement adjustment and the first budget-across-ranks test (A24 to A29).
 
 The presented talk is `slides/presentation_andra-thomas.pdf` (frozen; `slides/slides.tex` at tag
 `freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 to A23, after

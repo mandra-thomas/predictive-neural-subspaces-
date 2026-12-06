@@ -1,0 +1,1 @@
+{"key": "5b44c40f-80f4-44fb-abfb-c7f19e27a6ca__POST", "subject": "CSH_ZAD_011", "region": "POST", "sequence_id": "21a72942d0", "eid": "5b44c40f-80f4-44fb-abfb-c7f19e27a6ca", "cols": ["me_pre", "me_iti", "pupil_pre", "lick_pre", "lick_iti", "wvel_pre", "wvel_iti", "wspeed_pre", "wspeed_iti", "prev_log_rt"], "n_trials_a23": 413, "n_trials": 0, "n_cov": 10, "skipped": true}

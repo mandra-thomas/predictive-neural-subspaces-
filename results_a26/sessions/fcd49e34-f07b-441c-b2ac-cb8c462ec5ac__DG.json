@@ -1,0 +1,1 @@
+{"key": "fcd49e34-f07b-441c-b2ac-cb8c462ec5ac__DG", "subject": "CSH_ZAD_029", "region": "DG", "sequence_id": "3641bea11d", "eid": "fcd49e34-f07b-441c-b2ac-cb8c462ec5ac", "cols": ["me_pre", "me_iti", "pupil_pre", "lick_pre", "lick_iti", "wvel_pre", "wvel_iti", "wspeed_pre", "wspeed_iti", "prev_log_rt"], "n_trials_a23": 1175, "n_trials": 36, "n_cov": 10, "skipped": true}

@@ -190,3 +190,18 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-12-05 11:06 | b6a7767-dirty | 3d83323a46 | 48_confirm_A23 pool | {"J0": "supported", "J1": "inconclusive (no difference detected; underpowered)", "J2": "inconclusive (not detected; the test is underpowered)"} |
 | 2026-12-05 11:06 | b6a7767-dirty | 3d83323a46 | 48_confirm_A23 pool | {"J0": "supported", "J1": "inconclusive (no difference detected; underpowered)", "J2": "inconclusive (not detected; the test is underpowered)"} |
 | 2026-12-05 11:06 | b6a7767-dirty | 3d83323a46 | 48_confirm_A23 pool | {"J0": "supported", "J1": "inconclusive (no difference detected; underpowered)", "J2": "inconclusive (not detected; the test is underpowered)"} |
+| 2026-12-05 19:57 | 8dabfd3-dirty | 3d83323a46 | 50_stability_A25 run | 5 sessions |
+| 2026-12-05 19:57 | 8dabfd3-dirty | 3d83323a46 | 50_stability_A25 analyse | {"rrr_60": -0.13446880289695046, "pca": -0.08800026281665319} |
+| 2026-12-05 20:08 | cb190aa-dirty | 3d83323a46 | 55_budget_A29 stage1 | {"spearman": 0.12381025753907111, "spearman_ci": [-0.20934561599278767, 0.4604542167502854]} |
+| 2026-12-05 21:45 | 2d9a787-dirty | 3d83323a46 | 49_robust_A23 run | A24 run: 456 pairs; 364 done, 0 errors |
+| 2026-12-05 21:45 | 2d9a787-dirty | 3d83323a46 | 49_robust_A23 analyse | {"swap_p": 0.980224609375, "control_J0_p": 0.000732421875} |
+| 2026-12-05 21:49 | fa24890-dirty | 3d83323a46 | 50_stability_A25 extra | 5 sessions |
+| 2026-12-05 22:08 | fa24890-dirty | 3d83323a46 | 53_gate_A27 library | A27 gate library: 161 pairs; 161 done, 0 errors |
+| 2026-12-05 22:08 | fa24890-dirty | 3d83323a46 | 50_stability_A25 analyse | {"rrr_60": -0.13446880289695046, "pca": -0.08800026281665319} |
+| 2026-12-05 22:24 | 486ddb6-dirty | 3d83323a46 | 54_drift_A28 run | A28 run: 456 pairs; 456 done, 0 errors |
+| 2026-12-05 22:24 | 486ddb6-dirty | 3d83323a46 | 54_drift_A28 analyse | {"0": [0.00341796875, 0.985595703125], "2.5": [0.579833984375, 0.999755859375], "5": [0.136474609375, 0.975830078125], "10": [0.010498046875, 0.93359375], "20": [0.000732421875, 0.980224609375]} |
+| 2026-12-05 22:25 | 486ddb6-dirty | 3d83323a46 | 52_movement_A26 build | 161 sessions; all four modalities in 154 |
+| 2026-12-05 22:26 | 486ddb6-dirty | 3d83323a46 | 53_gate_A27 gate | {"max_false_positive_at_20min": 0.548, "eligible": false, "power_H_sel_a0.05_at_20min": 0.721, "powered": false} |
+| 2026-12-05 22:27 | 486ddb6-dirty | 3d83323a46 | 54_drift_A28 analyse | {"0": [0.00341796875, 0.985595703125], "2.5": [0.579833984375, 0.999755859375], "5": [0.136474609375, 0.975830078125], "10": [0.010498046875, 0.93359375], "20": [0.000732421875, 0.980224609375]} |
+| 2026-12-05 22:38 | 9443424-dirty | 3d83323a46 | 52_movement_A26 run | A26 run: 456 pairs; 456 done, 0 errors |
+| 2026-12-05 22:38 | 9443424-dirty | 3d83323a46 | 52_movement_A26 analyse | {"primary": [0.013427734375, 0.998046875], "secondary": [0.009765625, 0.98779296875]} |
