@@ -205,3 +205,17 @@ Scripts append a row automatically. Add manual notes for any config change, with
 | 2026-12-05 22:27 | 486ddb6-dirty | 3d83323a46 | 54_drift_A28 analyse | {"0": [0.00341796875, 0.985595703125], "2.5": [0.579833984375, 0.999755859375], "5": [0.136474609375, 0.975830078125], "10": [0.010498046875, 0.93359375], "20": [0.000732421875, 0.980224609375]} |
 | 2026-12-05 22:38 | 9443424-dirty | 3d83323a46 | 52_movement_A26 run | A26 run: 456 pairs; 456 done, 0 errors |
 | 2026-12-05 22:38 | 9443424-dirty | 3d83323a46 | 52_movement_A26 analyse | {"primary": [0.013427734375, 0.998046875], "secondary": [0.009765625, 0.98779296875]} |
+| 2026-12-06 03:17 | 3677ca4 | 3d83323a46 | 63_phase_A35 | {"rrr": "rule predicts finite-sample recovery", "cca": "rule predicts finite-sample recovery", "pca": "rule predicts finite-sample recovery", "rrr_proxy": "rule predicts finite-sample recovery"} |
+| 2026-12-06 03:18 | 0557ad9-dirty | 3d83323a46 | 60_spont_A32 | it does not continue |
+| 2026-12-06 04:01 | 3cb7a21-dirty | 3d83323a46 | 62_gate_A34 library | A34 gate library: 161 pairs; 161 done, 0 errors |
+| 2026-12-06 04:04 | 3cb7a21-dirty | 3d83323a46 | 72_a44_spont_followup | {"1": "not abrupt at task end (rule)", "2": "advances with time"} |
+| 2026-12-06 04:06 | 9b7108f-dirty | 3d83323a46 | 62_gate_A34 gate | {"rank_pseudo": false, "rank_swap": false, "c_swap": false} |
+| 2026-12-06 06:49 | e7738c4-dirty | 3d83323a46 | 59_swap_A31 run | A31 run: 456 pairs; 456 done, 0 errors |
+| 2026-12-06 06:49 | e7738c4-dirty | 3d83323a46 | 59_swap_A31 analyse | {"p20": 0.506591796875, "p0": 0.09912109375, "adj": 0.61572265625} |
+| 2026-12-06 07:32 | 1a9dc33-dirty | 3d83323a46 | 57_budget_A29_stage2 run | 320 session x rank files |
+| 2026-12-06 07:32 | 1a9dc33-dirty | 3d83323a46 | 57_budget_A29_stage2 analyse | {"prior": "inconclusive", "stim4": "inconclusive"} |
+| 2026-12-06 07:45 | c402c60-dirty | 3d83323a46 | 61_sort0_A33 | {"mode_reproduces": true, "amp_finding": "does not reproduce"} |
+| 2026-12-06 07:46 | c402c60-dirty | 3d83323a46 | 58_pose_A30 build | 161 sessions; DLC in 155 |
+| 2026-12-06 07:51 | c188a6b-dirty | 3d83323a46 | 58_pose_A30 run | A30 run: 456 pairs; 456 done, 0 errors |
+| 2026-12-06 07:51 | c188a6b-dirty | 3d83323a46 | 58_pose_A30 analyse | {"primary": [false, true], "secondary": [false, true]} |
+| 2026-12-06 07:57 | aff8166-dirty | 3d83323a46 | 58_pose_A30 analyse | {"primary": [false, true], "secondary": [true, true]} |
