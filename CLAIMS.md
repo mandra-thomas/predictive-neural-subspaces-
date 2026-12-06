@@ -27,49 +27,64 @@ Three levels of claim about a neural signal are kept apart:
 | # | Claim | Kind of evidence | Status | Key numbers | Main open issue |
 |---|---|---|---|---|---|
 | 1 | In MOs, subspaces fitted at 0.5 s and 30 s horizons differ more than chance | Registered (P1) | Supported, but thin | +12.7° over the 0.5 s floor, +3.6° over the 30 s floor; Holm p 0.0026; 11 of 13 mice | Mostly reflects short-lag subspaces reproducing across halves and long-lag ones not |
-| 2 | Longer horizons carry less current-stimulus information | Registered (P3); confirmatory on fresh data (A21 H2) | Supported | P3 Holm p 0.0061 (10 of 13 mice); A21 H2, rerun with both decoder fixes: 55 of 74 mice, Holm p 0.0008 | Fails at d = 3 in the registered study |
-| 3 | Longer horizons carry more block-prior information | Registered (P2); confirmatory on fresh data (A21 H1) | Not supported (P2); inconclusive, capped by its gate (A21) | P2 Holm p 0.89, 4 of 13 mice; A21 prior slope flat | The variance budget made P2's null close to predictable (claim 4), so P2 says little about the hypothesis either way |
-| 4 | Variance-ranked prediction favours session drift over the prior | Descriptive and simulation (A17, A18, A20); reproduced budget calculation | Supported as a property of this estimator on these data | Prior is 0.21% of activity variance; enters the 30 s top 5 in at most 3 of 16 sessions; simulation loses a recorded-size prior to recorded-size drift | A heuristic, not a bound. A29 stage 1 could not test whether it predicts recovery across ranks (Spearman 0.12, interval -0.21 to 0.46) |
-| 5 | The session-time mode is a recording artifact | Exploratory (A12 to A16, A25 and addendum) | Not established; leans towards a recording contribution | Strict stable subset below matched random in 5 of 5 sessions (gap -0.13); rate-stable units keep elapsed-time decoding and amplitude-stable units lose it; pre-specified readings "mixed" (4-of-5 rule not reached) | Amplitude can change for physiological reasons; only 4 informative sessions |
+| 2 | Longer horizons carry less current-stimulus information | Registered (P3); confirmatory on fresh data (A21 H2) | Supported | P3 Holm p 0.0061 (10 of 13 mice); A21 H2, confirmatory run: median slope −0.0005, 52 of 74 mice, Holm p 0.002 (the post hoc rerun after two decoder fixes, −0.0006, 55 of 74, Holm 0.0008, changes no reading) | Fails at d = 3 in the registered study; the A21 pool is brain-wide, not MOs, and the effect is small |
+| 3 | Longer horizons carry more block-prior information | Registered (P2); confirmatory on fresh data (A21 H1) | Not supported (P2); inconclusive, capped by its gate (A21) | P2 Holm p 0.89, 4 of 13 mice. A21 H1, confirmatory run: median slope +0.0002, 38 of 74 mice, Holm p 0.91, capped at inconclusive because the pre-data gate showed that a six-trial stimulus memory alone produces false rises (worst-case rate 0.69 for the selected decoder D1, 0.89 to 0.99 for the others). The post hoc rerun's negative interval (−0.0060 to −0.0016) comes with a different selected decoder and is not a confirmatory result | A41 shows the real prior is below what any tested subspace detects in these recordings (claim 4), and that strong plants are detected alike at 0.5 s and 30 s, so P2 says little about the hypothesis either way |
+| 4 | Variance-ranked prediction favours session drift over the prior | Descriptive and simulation (A17, A18, A20); planting into real activity (A41, pre-specified exploratory); rank sweep (A29 stage 2) | Supported as a statement about absolute sensitivity; not as a predictive account, and not specific to temporal prediction | Prior is 0.19% to 0.21% of activity variance. A41: the registered 30 s subspace detects a planted latent in most sessions only from about 1% planted share (1.55% in budget units), about 8 times the prior; a prior-sized plant is detected at the null rate (0 to 1 of 16). The 0.5 s subspace and PCA detect plants about as often (73%, 67%, 60% at 1%). A29 stage 2: the prior enters the 30 s subspace in 2 of 16 sessions even at rank 20 | A41's plants use random loadings and its planted-direction reference has a 10.4% null rate. Neither form of the budget margin predicts entry rank: the registered one predicts 8 prior entries that never happen, and the decodability-corrected one (post hoc) places the 2 real entries 7 and 10 ranks late (A29 stage 2, reading inconclusive, Spearman 0.21). The A39 simulations show the scalar rule fails when loadings overlap or latents interact |
+| 5 | The session-time mode is a recording artifact | Exploratory (A12 to A16, A25 and addendum, A32, A33, A44) | Not established; origin open | A25: amplitude-stable units lose elapsed-time decoding (readings "mixed"). A33: the mode reproduces in the original spike sorting (median correlation 0.976, 15 sessions), but the amplitude finding does not (3 of 5 informative sessions, p 0.5). A32: the mode does not continue into post-task spontaneous activity (positive slope in 3 of 14). A44 (post hoc): it follows elapsed time (14 of 14) rather than trial number (8 of 14) and decelerates a median 6.75 min before the task ends; movement does not track it | Recording settling and a slow neural process both fit; a drift-corrected re-sort (raw data, GPU) or a cross-probe comparison would discriminate |
 | 6 | Pre-stimulus activity carries a short memory of recent stimuli and choices | Pre-specified, exploratory (A22; pool already analysed by A21) | Supported as a null-relative decoding signal (held-out R² above the pseudo-session median; raw R² not separately established) | Stimulus memory peaks at 4 trials (median corrected R² 0.021, 59 of 74 mice); choice memory at 2 trials (0.024, 62 of 74) | Which of the correlated memories, and whether it is a belief, cannot be separated (claim 9) |
 | 7 | Mice's choices follow their own recent choice history, not the ideal prior | Behaviour only (A22, A23 D3) | Supported | 160 of 161 sessions better fitted by memories than by the ideal prior; linear beats Bayesian latents in 120 of 161 | Behaviour model is stationary within a session |
 | 8a | Raw predictive improvement: the choice-selected history latent predicts held-out activity better than no latent | Pre-specified, exploratory (A23) | Not supported in most pairs | Raw gain positive in 38% of pairs (median -0.014 nats per trial); best activity-selected latent positive in 27% | Typical effect is smaller than the model's own overfitting cost |
-| 8b | Null-relative association: activity tracks the real choice-selected latent more than pseudo-session latents | Pre-specified, exploratory (A23; robustness A24, A26 to A28) | Supported as an association | Rank +0.097, 11 of 12 sequences, Holm p 0.002; survives wheel/RT control (+0.088, p 0.0007); survives video movement and arousal adjustment at about half size (+0.065, p 0.013; corrected 0.021 to 0.010); drift sweep cannot distinguish (A28) | Largely shared across mice on the same stimulus sequence (claim 8c) |
-| 8c | The association is specific to the mouse's own choice history | Pre-specified, exploratory (A24 swap null) | Not supported by the pre-specified test | Swap rank -0.083, p 0.98. Post hoc centred check: +0.009 (p 0.37) over all sequences, +0.034 (p 0.023) in the 8 with at least 9 donors; mouse-specific part significant only without drift removal (A28) | Swap statistic biased with few donors; any mouse-specific part looks drift-related |
-| 8d | The association is produced by a shared slow state (engagement, arousal) rather than history | Simulation gate (A27) | Not supported in the AR(1) form tested | A slow state rejects J0 only when it gives mice 3 to 6 times the slow choice bias real mice show; at the nearest plausible strength J0 rejects in at most 0.6% of resamples | Not tested: nonstationary trends, states acting on lapses |
+| 8b | Null-relative association: activity tracks the real choice-selected latent more than pseudo-session latents | Pre-specified, exploratory (A23; robustness A24, A26 to A28) | Supported as an association | Rank +0.097, 11 of 12 sequences, Holm p 0.002; survives wheel/RT control (+0.088, p 0.0007); survives video movement and arousal adjustment at about half size (+0.065, p 0.013; corrected 0.021 to 0.010); drift sweep cannot distinguish (A28). A30: the registered fuller movement model is numerically invalid (squared covariates extrapolate; 53 of 456 pairs beyond ±5 nats) and is not interpreted; a post hoc version without squares (pose, lagged movement) adds nothing beyond A26 (+0.048, p 0.036, all pairs; +0.043, p 0.074, pose-complete pairs) | Largely shared across mice on the same stimulus sequence (claim 8c); a regularised nonlinear movement model is untested |
+| 8c | The association is specific to the mouse's own choice history | Pre-specified, exploratory (A24 swap null; A31 many-donor swap null) | Not supported by either pre-specified test | A24: swap rank −0.083, p 0.98. A31 (median 79 donors, centred score): −0.001, p 0.51 with the 20 min detrend; +0.030, p 0.099 without; −0.015, p 0.62 with movement covariates. Post hoc, 8 sequences with many donors: +0.053, 7 of 8, p 0.008 with detrend; +0.017, p 0.016 with movement; −0.004 without detrend (same restriction and target mice as A24's post hoc check, so not independent) | The post hoc lean reverses A28's pattern (it appears with detrend, not without); 4 sequences still have 2 to 6 donors; a mouse-specific part would not be history-specific, since a mouse's own slow state is also mouse-specific |
+| 8d | The association is produced by a shared slow state (engagement, arousal) rather than history | Simulation gates (A27, A34) | Not supported for the forms tested; not excluded at realistic strengths | A27: a stationary AR(1) bias state rejects J0 only at 3 to 6 times the slow choice bias real mice show (at most 0.6% at the nearest plausible strength). A34: ramping or stepped bias, AR(1) lapse states and lapse ramps produce no rejection at A23's 20 min detrend; without detrend a bias step rejects in 100% of resamples | A34's plausibility check was empty (every simulated state changed behaviour 2.4 to 7.8 times more than real mice), so realistic-strength states were not tested; one unexplained anomaly at the 5 min detrend |
 | 9 | Activity carries a Bayesian block belief rather than a linear memory (or the reverse) | Pre-specified, exploratory (A22 K1, A23 J1) | Inconclusive; the tests have no power at this signal size | A23 J1 power 0.01 at the pool's size; in this task a 4-trial memory explains 87% of the ideal prior's variance and 7 memories 90% | Limit of the task design (note 15); needs block statistics that change within animals |
 | 10 | Activity and choices follow different history variables | Pre-specified, exploratory (A23 J2) | Not established; the test failed its gate | J2 false positives 0.78 | Choice-side latent selection is imprecise |
 | 11 | Mechanism: which computation produces the history signal | None | Not established | none | No analysis here can identify it (claims 9 and 8d) |
+| 12 | The scalar ranking rule (keep the latents with the largest per-latent predictive eigenvalue) describes the population RRR/CCA solution, and therefore which latents a predictive subspace recovers | Simulation, pre-specified exploratory (`METHODS_STUDY.md` A35 to A43) | Exact only for independent latents with orthogonal loadings (a property of the block structure, not a discovery); fails otherwise | Overlapping loadings: exact boundary below the rule's in 83% to 88% of cells, by up to 1.13 (RRR) and 1.71 (CCA) log10 units; a rotating nuisance loading makes the rule optimistic by up to 2.3; a latent driving a strong observable makes it pessimistic by more than 2. Finite samples: the population can recover a latent the estimate misses at 200,000 samples (A37 case 1); the 50% point tracks about 2p/λ_z, a known spiked-model result (post hoc). Multi-horizon sums never beat the best single horizon at matched rank (A38) | Not a new theory; each failure follows from the covariance structure. Normalised recovery can be high at negligible absolute R², so recovery claims need absolute R² beside them |
 
 ## What would change these readings
 
-- **Claim 8b** would weaken to "explained by movement" if a fuller video model (pose, paw and face tracking,
-  nonlinear and lagged terms) removed what remains after A26. It would strengthen to "mouse-specific" if a swap null
-  with many donors per sequence, using the centred score, detected a positive effect. The post hoc check on the 8
-  sequences with at least 9 donors leaned that way (p = 0.023), so a version specified in advance is worth running
-  only if the question matters.
-- **Claim 8d** covers only a stationary AR(1) slow state acting on choice bias. A nonstationary trend, or a state
-  acting on lapses, was not simulated.
-- **Claim 5** would be settled by re-sorting with drift correction, or by units tracked across days. A25 cannot settle
-  it, because amplitude can change for physiological reasons.
+- **Claim 8b** would weaken to "explained by movement" if a regularised (for example winsorised or penalised)
+  nonlinear movement model, specified in advance, removed what remains after A26. A30's registered fuller model could
+  not answer this because it was numerically invalid; its post hoc linear version without squares changed nothing.
+- **Claim 8c** now rests on A31's pre-specified test with adequate donors where the data allow, which detected
+  nothing. The post hoc lean in the 8 well-donated sequences would need an independent set of target mice to become a
+  claim, and even then it would not separate history from a mouse-specific slow state.
+- **Claim 8d** is not excluded at realistic strengths. A34's simulated states were all far stronger than real
+  behaviour allows; a state calibrated to real behaviour statistics is the missing test.
+- **Claim 5** would be settled by a drift-corrected re-sort from raw data, by units tracked across days, or by
+  comparing the mode across simultaneously recorded probes (a recording process need not be shared across probes; a
+  brain state should be). A33 used the original sorting, which is not a drift-corrected re-sort.
 - **Claims 9 and 11** need different data, such as the same animals under different block statistics, where a
   belief must change its effective memory length and a fixed memory need not. No further analysis of these sessions
   is expected to change them.
-- **Claim 4** would become a quantitative, predictive account if A29 stage 2 (ranks 1 to 20, a higher-variance
-  target) showed the budget margin predicting where recovery begins. Stage 1 was inconclusive.
+- **Claim 4** would become specific to temporal prediction only if a horizon-sensitive comparison (for example
+  plants along realistic loadings, or history-window encoders, as in the A42 pilot) showed the 30 s subspace losing
+  signals that other subspaces keep. As it stands, A41 shows absolute insensitivity common to the 30 s, 0.5 s and PCA
+  subspaces. It would become predictive only with a margin that accounts for overlap with drift directions; both
+  forms tested in A29 stage 2 fail.
 
 ## Where this leaves the project
 
-The original hypothesis (longer horizons isolate the block prior) failed. The project now explains why: the variance
-budget, the task's near-equivalence of belief and memory, and the session-time mode. Its one positive neural finding
-about history (claim 8b) is an association, much of it shared across mice and about half of it explained by measured
-movement. The most coherent next step is not another analysis of these sessions. It is either:
-- a controlled study of when temporal-prediction objectives recover weak, behaviourally relevant latents (claim 4
-  generalised); or
-- a discriminating experimental design for claims 9 and 11.
+The original hypothesis (longer horizons isolate the block prior) was not supported: P2 failed and A21's
+confirmatory test of it was inconclusive, capped by its own gate. The project can now say why that null is
+uninformative rather than evidence of absence: planting shows the prior is far below what any of the tested
+subspaces detects in these recordings (A41), and the task makes belief and short memory nearly indistinguishable
+(claim 9). It cannot say that temporal prediction specifically is to blame, and the quantitative predictor of
+recovery it proposed (A29) does not work. The simulation study (claim 12) explains when a variance-and-persistence
+ranking describes a predictive subspace and when it does not; it is a framework for interpreting the null, not a new
+theory. The one positive neural finding about history (claim 8b) is an association, much of it shared across mice,
+about half of it explained by measured movement, and not shown to be mouse-specific. The session-time mode is
+time-driven and decelerating, of open origin.
+
+The course report (`course_report/` on branch `redesign-a21`) and the comprehensive technical report
+(`manuscript/` on branch `manuscript-rewrite`) state these claims at these strengths.
 
 ## Provenance
 
 The registered analyses (A1 to A11), every amendment and gate, and every result note are kept unchanged in
 `AMENDMENTS.md`. Earlier wordings of A22 and A23 as "confirmatory" are preserved there and in the git history; the
-summaries in `RESULTS.md`, `README.md`, the report and the slides were revised on 5 December.
+summaries in `RESULTS.md`, `README.md`, the report and the slides were revised on 5 December. On 6 December claims
+2 to 5 and 8b to 8d were updated with the overnight analyses (A29 stage 2, A30 to A34, A41, A44), claims 2 and 3 were
+corrected to report A21's confirmatory run rather than its post hoc rerun, and claim 12 (the simulation study) was
+added; the previous wording is in the git history.
