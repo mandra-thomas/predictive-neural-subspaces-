@@ -2912,3 +2912,86 @@ the pilot says nothing about the recordings directly.
 
 The downloads (running) come first. Then A34 and A35 (simulation), A31 and A29 stage 2 (CPU), then A30 (needs DLC),
 A32 and A33 (needs sort 0). Analyses are not examined until each run completes. Results notes follow in this file.
+
+## A32 result note (2026-12-06; after `60_spont_A32.py`)
+
+The run was clean: the A13 spikes reproduced the registered counts exactly in every session. There are 14 sessions
+from 12 mice. The spontaneous period started a median of 1.2 min after the last task bin (range 0.7 to 13.3) and
+lasted 10 min (5 min in 2 sessions). Values are in `results/a32/` (`sessions.csv`, `task_windows.csv`,
+`summary.json`).
+
+| Measure | Spontaneous period: median (sessions > 0 of 14), sign-test p | Task stretches of the same length: median of session medians |
+|---|---|---|
+| Slow-mode slope (SD of the task's window values per minute) | -0.003 (3), 0.99 | +0.030 (87% of stretches positive); whole task +0.045 |
+| Unit consistency (Spearman across units) | -0.05 (5), 0.91 | +0.20 |
+| Decoder carry-over (corr. of decoded and actual time) | -0.04 (5), 0.91 | +0.33 |
+
+- The spontaneous slope falls below the median task stretch in 13 of 14 sessions. Its median percentile within the
+  session's own task stretches is 0.07.
+- The level of the slow mode in the spontaneous period is close to its level over the last stretch of the task:
+  median difference +0.03 SD, interquartile range -0.06 to +0.07. Three sessions are lower, by 0.34 to 0.43 SD.
+
+**Reading by the pre-specified rule: "it does not continue".** Neither sign test is below 0.05, and unit consistency
+is below the within-task median in 14 of 14 sessions.
+
+**Interpretation, with limits the specification did not anticipate.**
+- The mode does not run on during rest. It holds roughly the level the task left it at and stops drifting. That is
+  hard to square with a recording process that proceeds independently of behaviour, such as slow tissue relaxation
+  around the probe or steady amplitude decay, which should continue at its task rate.
+- *It does not rule out every recording cause.* Probe micro-motion or electrode changes driven by the task's own
+  movements (wheel turning, licking) would also stop when the task stops. The specification said only that stopping
+  would argue against a recording cause. The accurate statement is narrower: it argues against a recording cause
+  unrelated to the animal's behaviour.
+- *The within-task references are in-sample:*
+  - the slow direction was fitted on the task;
+  - the unit-consistency reference correlates a stretch with a whole-task slope that includes it;
+  - the decoder was trained on all task bins.
+  
+  So the task references are inflated, and the comparison with them is not a test. The sign tests and the slope
+  values themselves do not depend on them: the task slope of about +0.03 to +0.05 SD per minute would give 0.3 to 0.5
+  SD over a 10 min period, and the spontaneous periods show none.
+- *Other caveats:* the spontaneous periods are short (10 to 20 windows), and the animal's state at rest differs from
+  its state in the task.
+- Together with A25, this moves the session-time mode towards something tied to doing the task: task-driven neural
+  change (fatigue, satiety, engagement), or recording change driven by task movements. A25 leaned towards a recording
+  contribution; A32 says that, if it is one, it depends on the task.
+
+## A35 result note (2026-12-06; after `63_phase_A35.py`)
+
+There are 432 grid cells, each with 10 seeds, and four methods (`results/a35/cells.csv`, `summary.json`). Agreement is
+between the population eigenvalue rule and normalised population recovery above 0.5, cell means over seeds.
+
+| Method | c = 0, T = 20,000 | c = 0, T = 5,000 | c = 0.5, T = 20,000 | c = 0.5, T = 5,000 | Cells recovered (c = 0, T = 20,000) |
+|---|---|---|---|---|---|
+| RRR | 0.97 | 0.94 | 0.95 | 0.94 | 0.18 |
+| CCA | 0.99 | 0.97 | 0.97 | 0.96 | 0.12 |
+| PCA | 0.91 | 0.89 | 0.89 | 0.89 | 0.31 |
+| RRR after noisy proxy | 0.92 | 0.92 | 0.92 | 0.92 | 0.31 |
+
+**Readings by the pre-specified rules.**
+- *"The rule predicts finite-sample recovery"* for all four methods (at least 0.90 at c = 0, T = 20,000).
+- *"The proxy moves the boundary"* in 3 of 4 settings: recovered fraction +0.13, +0.13 and +0.11. At c = 0.5 with
+  T = 5,000 the gain is +0.09.
+
+**Descriptive, added after the run.** Most cells lie far from the boundary, which flatters the agreement. Among
+cells whose predicted log margin is within ±1, agreement is:
+- RRR: 0.67 at T = 20,000 and 0.33 at T = 5,000 (9 cells);
+- CCA: 0.97 and 0.91 (33 cells);
+- PCA: 0.17 and 0 (12 cells, most of them exact ties at variance ratio 1);
+- proxy: 0.57 (14 cells; the half-variance approximation is conservative, since the proxy recovers z at ratios where
+  the approximation says it should not).
+
+The held-out (secondary) agreement is lower (RRR 0.86 at c = 0, T = 20,000), as the smoke test anticipated.
+
+**Interpretation.**
+- In this two-latent model the variance-ranking account is quantitatively right away from the boundary, and coarse
+  near it for RRR in finite samples.
+- With the nuisance more persistent than the relevant latent (every cell here), the relevant latent is never
+  recovered by RRR or CCA below a variance ratio of 1. It is lost at longer horizons even at ratio 3.2: for example,
+  RRR loses it at horizon 60 unless the relevant time constant is 80 bins.
+- Whitening (CCA) recovers fewer cells than RRR, because it removes the variance advantage but not the persistence
+  advantage. This is the outside review's point, confirmed numerically.
+- A noisy measurement of the nuisance helps more than whitening does.
+- At the recordings' scale (the prior is about 0.2% of activity variance), none of these objectives would recover it.
+- This is a pilot. It shows that the direction is tractable and that the simple rule is a usable first-order guide.
+  It is not yet a result about neural data.

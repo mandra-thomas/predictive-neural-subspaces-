@@ -1,0 +1,27 @@
+{
+ "n_sessions": 14,
+ "n_mice": 12,
+ "positive": {
+  "slope": 3,
+  "unit_cons": 5,
+  "carry": 5
+ },
+ "sign_test_p": {
+  "slope": 0.9935302734375,
+  "unit_cons": 0.91021728515625,
+  "carry": 0.91021728515625
+ },
+ "median": {
+  "slope": -0.0030654721089712613,
+  "unit_cons": -0.05053448017296325,
+  "carry": -0.043499995326106454,
+  "task_slope_whole": 0.044562331516659566
+ },
+ "task_stretch_median_of_medians": {
+  "slope": 0.02951111313840213,
+  "unit_cons": 0.19708446282398062,
+  "carry": 0.32880569720196595
+ },
+ "sessions_unit_cons_below_task_median": 14,
+ "reading": "it does not continue"
+}
