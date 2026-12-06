@@ -1,0 +1,85 @@
+{
+ "n_pairs_expected": 456,
+ "n_pairs": 456,
+ "n_skipped": 0,
+ "n_errors": 0,
+ "trials_kept_fraction_median": 0.9979444993704634,
+ "prev_columns_dropped": {},
+ "all_pairs": {
+  "n_pairs": 456,
+  "n_sessions": 161,
+  "n_mice": 74,
+  "unadj": {
+   "corr_pseudo_mouse_median": 0.017417864620983457,
+   "raw_mouse_median": -0.022938351793377422,
+   "rank_pseudo": {
+    "n_sequences": 12,
+    "sequence_mean": 0.08350307407952245,
+    "n_sequences_positive": 10,
+    "sequence_ci": [
+     0.041132983071972704,
+     0.12294684273654896
+    ],
+    "p_signflip": 0.00244140625,
+    "n_mice": 74,
+    "n_mice_positive": 48,
+    "mouse_wilcoxon_p": 0.0005967145381907419
+   }
+  },
+  "prev": {
+   "corr_pseudo_mouse_median": 0.008864677574462939,
+   "raw_mouse_median": -0.042882121544447094,
+   "rank_pseudo": {
+    "n_sequences": 12,
+    "sequence_mean": 0.07136524883717515,
+    "n_sequences_positive": 10,
+    "sequence_ci": [
+     0.020244954359223064,
+     0.12475241439237249
+    ],
+    "p_signflip": 0.01123046875,
+    "n_mice": 74,
+    "n_mice_positive": 47,
+    "mouse_wilcoxon_p": 0.01019161799325074
+   }
+  },
+  "a26": {
+   "corr_pseudo_mouse_median": 0.009478695927020185,
+   "raw_mouse_median": -0.035188052325503504,
+   "rank_pseudo": {
+    "n_sequences": 12,
+    "sequence_mean": 0.06562481917586324,
+    "n_sequences_positive": 10,
+    "sequence_ci": [
+     0.02349652782011575,
+     0.10294349670062053
+    ],
+    "p_signflip": 0.007568359375,
+    "n_mice": 74,
+    "n_mice_positive": 47,
+    "mouse_wilcoxon_p": 0.0011268609579835269
+   }
+  },
+  "a26_prev": {
+   "corr_pseudo_mouse_median": 0.009035170705650047,
+   "raw_mouse_median": -0.0442974374410221,
+   "rank_pseudo": {
+    "n_sequences": 12,
+    "sequence_mean": 0.09152040539744426,
+    "n_sequences_positive": 10,
+    "sequence_ci": [
+     0.04329255150217404,
+     0.13995960243014674
+    ],
+    "p_signflip": 0.002685546875,
+    "n_mice": 74,
+    "n_mice_positive": 49,
+    "mouse_wilcoxon_p": 0.0002825210537253918
+   }
+  },
+  "prev_survives": true,
+  "a26_prev_survives": true,
+  "prev_fraction_of_unadj": 0.8546421748403168,
+  "a26_prev_fraction_of_a26": 1.3946004963790497
+ }
+}
