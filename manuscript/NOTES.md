@@ -92,11 +92,16 @@ Interpretation:
   simulation, but the quantitative test on the recordings was inconclusive (A29 stage 1), stage 2 is pending, and the
   simulation matched recordings about as well without any prior. A41 (planting in real sessions) is the most direct
   pending test.
-- That the eigenvalue rule describes recovery beyond two orthogonal latents: pilot only (A35); A36 to A40 pending.
-  Near the decision boundary RRR agreement was 0.67 / 0.33 (T = 20k / 5k).
-- That whitening, multi-horizon, nuisance adjustment or multiple environments help: not established; pending. The draft
-  states analytic constraints only (multi-horizon cannot beat the best single horizon with one nuisance; pooling is
-  coherent averaging).
+- That the eigenvalue rule describes recovery beyond two orthogonal latents: A39 shows it is exact for independent
+  orthogonal latents (also nonstationary ones) and fails in characteristic ways for correlated, coupled and rotating
+  structure; A36 (phase diagrams, rank, noise, ridge) pending. Near the decision boundary A35's RRR agreement was 0.67
+  and 0.33 (T = 20k and 5k).
+- That whitening, multi-horizon, nuisance adjustment or multiple environments help: A40 (one configuration) found no
+  unsupervised gain that survives N = 20,000 and large gains only with privileged information; multi-horizon (A38) and
+  environments (A43) pending. The draft states analytic constraints only for these (multi-horizon cannot beat the best
+  single horizon with one nuisance; pooling is coherent averaging).
+- A40 and A39 rest on one base configuration each (k = 1 or 2, p = 60, unit noise); generality across configurations is
+  not established.
 - That conclusions extend to nonlinear self-supervised objectives (CPC, world models): hypothesis only; A42 is a pilot.
 - That the session-time mode is a recording artifact, or neural: unresolved (A25 leans recording; A32 and A44 fit both;
   A33 pending).
@@ -113,7 +118,8 @@ Interpretation:
 | A30 (pose / nonlinear / lagged movement) | 5.3 (pending box), Appendix D.6 |
 | A31 (many-donor swap) | 5.2 (pending box), Appendix D.6 |
 | A33 (original sorting) | 5.4 (pending box), Appendix E.3 |
-| A36 to A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| A36, A37, A38, A41, A42, A43 (methods study) | 6.4 (pending boxes), 7 and 8 (provisional), Appendix F.3; abstract mentions them as in progress |
+| (A39, A40 incorporated at about 04:40) | 6.4, 7, 8 |
 
 When these arrive, the abstract, Section 7 and Section 8 need revisiting, and Section 6 needs figures (phase diagrams,
 population vs finite-sample curves, objective comparison).
