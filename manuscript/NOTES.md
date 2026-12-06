@@ -49,7 +49,7 @@ The complete table is Appendix A of the PDF (`appendices/a_idmap.tex`). Summary:
 | A29 stage 1, stage 2 (pending) | Section 5.1 |
 | A30, A31 (pending) | Sections 5.3 and 5.2, Appendix D |
 | A35 | Section 6.3, Appendix F |
-| A36 to A43 (pending) | Section 6.4, Appendix F |
+| A36 to A43 (A36, A39, A40 done; others pending) | Section 6.4, Appendix F |
 | Notes 1 to 12 | Appendix G |
 
 ## (c) Major structural and interpretive changes relative to the archived report
@@ -167,7 +167,7 @@ As a neuroscience paper, the most defensible contribution is cautionary and meth
 how to budget for them), which some neuroscience venues value, but the empirical novelty is modest.
 
 **(ii) Methodological investigation of predictive representation learning, motivated by the empirical case study.**
-Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is pending, and much of the linear
+Potentially the stronger paper, but not yet supported: its core content (A36 to A43) is only partly in (A36, A39 and A40 so far), and much of the linear
 theory is classical. It would become viable if the simulation study yields non-obvious, robust findings beyond the
 eigenvalue rule (for example: where the rule fails for coupled or nonstationary latents; finite-sample regimes where
 recovery falls with more data; quantitative boundaries for nuisance adjustment with contaminated proxies; whether
