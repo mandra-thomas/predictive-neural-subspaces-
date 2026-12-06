@@ -172,7 +172,28 @@ mouse's own slow state is also mouse-specific.
 
 ### A29 stage 2: does the variance budget predict the entry rank?
 
-PENDING (starts after A31).
+**What was asked.** The "variance budget" (claim 4) is our explanation of why the 30 s subspace missed the prior: the
+prior's predictable variance is too small to compete with drift for the subspace's few dimensions. If that is right,
+the budget should predict the rank at which a task signal enters the subspace as the rank grows.
+
+Stage 2 fitted the registered pipeline at every rank from 1 to 20 in each of the 16 sessions. At each rank it:
+
+- decoded two targets from the 30 s subspace: the block prior, and a 4-trial stimulus memory with more variance;
+- compared each with 100 pseudo-sessions.
+
+A target "enters" when it beats the pseudo-session 95th percentile at three consecutive ranks. The predicted entry
+rank is the first rank at which the budget margin is positive.
+
+**Findings.** By the pre-specified rule, the reading is *inconclusive* for both targets. The rank correlation between
+predicted and observed entry is 0.21 for the prior (interval −0.08 to 0.56) and 0.33 for the stimulus memory (−0.13
+to 0.76).
+
+The descriptive pattern is more informative than the correlation:
+
+- *Entry is rare.* With ranks up to 20, the prior enters in only 2 of 16 sessions, and the stimulus memory in 5.
+- *The registered margin over-predicts entry.* It predicts entry in 10 of 16 sessions for each target. It catches
+  every real entry, and places it within 1 to 5 ranks. But it also predicts 8 prior entries, and 5 stimulus-memory
+  entries, that never happen.
 
 **A known issue with the pre-specified predictor, found overnight by the separate review session.** The A29 budget
 margin is defined as
@@ -197,7 +218,29 @@ $$\log\left(\frac{1}{R^2_\lambda}\right).$$
 
 That is about 2.5 nats for the prior, whose median single-bin decodability is about 0.08. I checked the algebra and
 agree. It does not change stage 1's "inconclusive", but it means stage 2's predicted entry ranks are biased low.
-Stage 2 runs as registered; the correction is reported beside it, labelled post hoc.
+
+I wrote the corrected margin into `AMENDMENTS.md` and committed it as a post hoc secondary while stage 2 was still
+running, before reading any of its outputs (commit `0f66319`). Its results:
+
+- *The overstatement.* The registered margin overstates by a median 2.7 nats for the prior and 2.5 for the stimulus
+  memory. Positive-margin cells fall from 131 to 51 for the prior.
+- *The formal reading.* For the prior, the corrected margin meets the rule for "the budget predicts the entry rank"
+  (correlation 0.35, interval 0.05 to 0.77).
+- *Why that reading does not hold.* All of its agreements within 3 ranks are sessions where the prior enters on
+  neither side. In the 2 sessions where the prior does enter, the corrected margin places entry 7 and 10 ranks too
+  late. For the stimulus memory it is 3 to 15 ranks too late, and it misses one entry.
+
+**Interpretation.** Neither margin is a good quantitative predictor:
+
+- the registered one is too optimistic about *whether* a signal enters;
+- the corrected one is too pessimistic about *where* it enters.
+
+A plausible reason, untested, is that both treat the signal as an isolated component and measure its decodability
+from a single bin. In reality the signal's directions overlap with the drift's (A36 and A39 show how much that
+matters), and the decoder averages a window.
+
+What stands is the descriptive fact. The prior enters the 30 s subspace in at most 2 of 16 sessions even at rank 20,
+which agrees with A41's planting result. Claim 4 remains a heuristic, not a predictive account.
 
 ### A30: a fuller movement model
 
