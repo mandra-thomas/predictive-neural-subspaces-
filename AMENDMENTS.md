@@ -62,6 +62,7 @@ means a review by Claude subagents, not by a person; no independent human review
 | A25 | 2026-12-05, before any A25 outcome | exploratory | Session-time mode (A25) | `pns.a25`, `50_stability_A25.py` |
 | A25 addendum, A26, A27, A28 | 2026-12-05, before any of their outcomes (A24, A25 still running) | exploratory | Robustness of A23; session-time mode | `pns.j0fast`, scripts 50 to 54 |
 | A29 (specification) | 2026-12-05, before any A29 computation | exploratory | P2 variance budget and rank | (stage 1: existing results) |
+| A29 stage 2, A30 to A35 | 2026-12-06, before any of their outcomes | exploratory | Robustness of A23; session-time mode; P2 variance budget; simulation pilot | `pns.followups`, scripts 56 to 63 |
 
 The figure scripts `19_talk_figures.py` and `20_slide_figures.py` read existing results only and implement no
 amendment (the `timescales` option of script 20 plots A17 part 0 results). The entries below are the original dated record and are left exactly as written.
@@ -2618,3 +2619,285 @@ as well: PASS 0.110 to 0.068, WARNING 0.080 to 0.043, FAIL 0.130 to 0.099. Poor 
 - Whether the removed half was a confound (E2) or a mediated history signal (E3) cannot be told apart.
 - The surviving half is still not specific to the mouse's own choices (swap null). Unmeasured movements, nonlinear
   effects and a slow state not captured by these covariates remain possible.
+
+## Follow-ups A30 to A35 and A29 stage 2 (written 2026-12-06, before any of their outcomes; all exploratory)
+
+These carry out the items left open on 5 December (CLAIMS.md, "What would change these readings"), at the author's
+request to run them all overnight. Nothing below changes A21 to A29 or their readings. Every analysis runs once, on
+the data named, after this entry is committed. As before, three levels of claim are kept apart: raw predictive
+improvement, null-relative association and mechanistic identification. All of these are exploratory: the pool and
+the original 16 sessions have already been analysed many times.
+
+Data fetched for them (`scripts/56_fetch_followups.py`, public IBL server; started before this entry, no outcome
+computed): the passive-period tables of the 16 original sessions (14 have one; 2 do not); the DeepLabCut pose table of
+each pool session's A26 camera; and the original, pre-2024 pykilosort output of the 16 original sessions (revision
+`2024-03-12`, which resolves to the un-revisioned files; the analyses so far used the `2024-05-06` re-sort).
+
+### A29 stage 2: rank sweep at the 30 s lag
+
+**Question.** As in A29: does the budget margin predict the rank at which a task-history signal enters the 30 s
+lagged-RRR subspace?
+
+**Design** (`scripts/57_budget_A29_stage2.py`). For each of the 16 sessions and each d from 1 to 20 (d < p), the
+registered pipeline (`pns.pipeline.fit_session`) is run unchanged; it chooses its penalty by cross-validation at
+each rank, as it did at d = 3, 5 and 10 (no frozen penalty exists for other ranks). From the 30 s subspace (lag
+60 bins), two targets are decoded from the pre-stimulus window with the registered ridge decoder and folds: the
+Bayes-optimal prior and the 4-trial exponential stimulus memory. The null is 100 pseudo-sessions (registered
+generator; the same pseudo sides for both targets and every rank). The margin at each rank is computed as in A29
+stage 1 for each target (V and rho from that target), with the penalty that rank's fit chose.
+
+**Per session and target.**
+- Predicted entry rank d*: the smallest d with margin > 0 (21 if none).
+- Observed entry rank d_obs: the smallest d at which the real score exceeds the pseudo 95th percentile at d, d + 1
+  and d + 2 (21 if none).
+
+**Interpretation rules** (per target; prior and stimulus memory reported separately).
+- "The budget predicts the entry rank" if the Spearman correlation between d* and d_obs across sessions is positive
+  with a 95% session-bootstrap interval excluding zero, and |d* - d_obs| is at most 3 in at least half the sessions.
+- "Not predictive" if the interval includes zero and its upper end is below 0.3.
+- Otherwise "inconclusive".
+
+The margin and the decoded score both rise with d by construction. So correlations across ranks *within* a session
+are not evidence and are not used. With d* and d_obs censored at 21, ties are frequent, so the correlation is
+reported with the number of censored sessions.
+
+**Cannot distinguish.** As A29: session-level confounds, and mixing between components that the heuristic ignores.
+Also, the penalty changes with rank, so a rank effect and a penalty effect are mixed.
+
+### A30: a fuller movement model (pose, nonlinear and lagged terms)
+
+**Question.** Does the half of A23's association that survived A26 also survive richer movement covariates?
+
+**Covariates** (`pns.movement` and `pns.followups`, `scripts/58_pose_A30.py`). They are A26's ten covariates plus:
+- *Pose:* DeepLabCut points with likelihood ≥ 0.9 (others missing):
+  - speeds of the left paw, right paw and nose tip (pixels per second, frame to frame), each over the pre (-0.6 to
+    -0.1 s) and inter-trial (-2.6 to -0.6 s) windows;
+  - the fraction of frames with a visible tongue (either tongue point), in both windows;
+  - mean positions (x, y) of both paws and the nose tip over the pre window.
+- *Nonlinear:* the square of every standardised covariate.
+- *Lagged:* the previous trial's pre-window values of motion energy, pupil, licks, wheel velocity, wheel speed and the
+  three pose speeds.
+
+The same window rule applies (at least half the frames finite). Fitting is as in A26: standardised with training-fold
+statistics, fitted on training trials only, jointly with the 20 min cosine basis, removed from features and latents.
+
+**Missing data, decided now.**
+- A covariate is used in a session only if it is finite on at least 90% of the A23 trials. Otherwise it is dropped
+  for that session and the drop recorded. This also repairs A26's sessions with unusable pupil files, which A26's
+  rule did not.
+- Then, as A26, the three versions are computed on identical trials (A23 trials with every used covariate finite):
+  - unadjusted;
+  - A26 covariates;
+  - full set.
+- Pairs with fewer than 200 such trials are skipped and counted.
+- *Primary sample:* sessions in which motion energy, pupil, licks, signed wheel and the three pose speeds all pass
+  the 90% rule. *Secondary:* every pair.
+
+**Statistics.** As A26: raw J0, rank and corrected J0 against A23's pseudo-sessions (A23 seed), sequence-level
+one-sided sign-flip, per-mouse medians.
+
+**Interpretation rules.**
+- "J0 survives the fuller movement model" if the full-set p is below 0.05 in the primary sample.
+- "Further reduced" if the full-set corrected median over mice is below half the A26-covariate corrected median on
+  the same trials.
+
+**Cannot distinguish.** A confound from a mediated history signal (A26 E2 versus E3), now with more covariates, so
+removal is more likely to strip genuine signal too. With up to about 70 nuisance columns against 400 to 900 trials,
+in-fold overfitting of the nuisance model removes some test-trial signal in real and null alike. Survival again
+shows only that these measured covariates do not explain J0.
+
+### A31: a many-donor session-swap test with the centred score
+
+**Question.** Is any part of A23's association specific to the mouse's own choices? A24's pre-specified swap test
+failed, and its rank score was biased when donors were few. A post hoc centred check leaned positive in sequences
+with many donors (p 0.023).
+
+**Donors** (`scripts/59_swap_A31.py`). Every Brain-Wide Map session (aggregate trials table, tag
+2024_Q2_IBL_et_al_BWM) of another mouse on the same pre-generated sequence: all 459 sessions fall in the pool's 12
+sequences, giving 298 sessions outside the pool. Only their choices are used. A donor is skipped if its sides
+differ from the target's on the common trials, or fewer than 200 analysed trials are in common. The number of donors
+ranges from about 1 to 80 per pair, with no cap.
+
+**Statistic** (decided now). Per pair, c = (donors below real - donors above real) / (2 x donors), where real and
+donor J0 are computed on the common trials as in A24. Under the null that the mouse's own choices are exchangeable
+with other mice's, c has mean zero whatever the number of donors. Averaged within mouse, then within sequence,
+one-sided exact sign-flip over the 12 sequences.
+
+**Versions.**
+- *Primary:* J0 as A23 (20 min detrend).
+- *Secondary:* no detrend (A28 found the mouse-specific part only there), and the A26-adjusted J0 (A26 primary
+  sessions).
+
+**Interpretation rules.**
+- "A mouse-specific component is detected" if the primary p is below 0.05.
+- Otherwise "not detected". Its power is unknown: it has no gate.
+- A detection without detrend but not at 20 min would point to slow drift, as in A28.
+
+**Cannot distinguish, and limits.** The targets, and the pool's donors, are the same as A24's. Only the 298 new
+donors are new, so this is not independent of the post hoc check that motivated it. Mouse-specific does not mean
+history-specific: a mouse's own slow state would also be mouse-specific (A27).
+
+### A32: the session-time mode in spontaneous activity
+
+**Question.** Does the session-time mode continue through the spontaneous period recorded after the task, when the
+mouse sees no stimuli and gets no rewards?
+
+**Data** (`scripts/60_spont_A32.py`): the 14 original sessions with a passive-period table. Spontaneous periods last
+5 to 10 min and start about 1 to 2 min after the task. Spikes come from the A13 full-session files of the same
+analysed units, checked against the registered counts in the task bins. The spontaneous period is binned at 0.5 s,
+square-root transformed and z-scored with the task's statistics. The registered d = 5 fit gives the 30 s subspace
+and its slow direction (first column, signed to increase with elapsed time over the task).
+
+**Measures.**
+1. *Slope:* the slope per minute of the slow-mode projection (30 s windows) within the spontaneous period, divided by
+   the SD of the task's 30 s window values.
+2. *Unit consistency:* the Spearman correlation, across units, between each unit's z-activity slope within the
+   spontaneous period and its slope over the whole task.
+3. *Decoder carry-over:* the registered elapsed-time ridge decoder, trained on all task bins from the 30 s
+   subspace, is applied to the spontaneous bins. We record the correlation between decoded and actual time within
+   the spontaneous period.
+
+Each measure is also computed on task windows of the same length as the session's spontaneous period, slid in
+1-window steps across the task. Each window's own slope is the reference for measure 2. These windows give a
+within-task distribution.
+
+**Competing explanations and expected outcomes.**
+- *Recording drift* (electrode or sorting): the mode continues in the same direction, with positive slope, positive
+  unit consistency and positive carry-over, at a rate like the task's.
+- *A task-independent slow neural state* (fatigue, arousal, satiety): the same, except that the rate may change.
+- *Task engagement or learning:* the mode stops or changes direction, with no consistent slope and unit consistency
+  near zero.
+
+**Interpretation rules.**
+- "The mode continues outside the task" if both the slope and the unit consistency are positive in more sessions than
+  chance (one-sided sign test over the 14 sessions, p < 0.05 each).
+- "It does not continue" if neither sign test is below 0.05 and the median unit consistency is below the within-task
+  distribution's median in at least 10 of 14 sessions.
+- Otherwise "mixed".
+- Carry-over is reported descriptively.
+
+**Cannot distinguish.** Continuation cannot separate recording drift from a task-independent neural state; only
+stopping is diagnostic, and it would argue against a recording cause. The spontaneous period is short, so the slope is
+estimated from 10 to 20 windows. Activity levels differ between task and rest, so the level of the projection is not
+compared across the boundary.
+
+### A33: the session-time mode in the original spike sorting
+
+**Question.** Are the session-time mode and its concentration in amplitude-unstable units (A25 addendum) properties of
+the recording, or of the 2024 re-sort used so far?
+
+**Why not a true re-sort.** Re-sorting with another algorithm needs the raw 30 kHz data (about 44 GB per probe, 16
+probes) and a GPU. That is not feasible here, and the attempt is recorded as not done. Both IBL sortings already
+apply Kilosort-2.5-style drift registration, and the multi-unit refit (A13) already reproduced the mode without any
+sorting. So this is a check of robustness to sorting version, not a drift-correction test.
+
+**Design** (`scripts/61_sort0_A33.py`). In each original session, the sort-0 good units are:
+- label 1 in that sorting's own metrics (revision 2024-03-12);
+- located in MOs (Beryl) by their channel;
+- firing at or above the registered minimum rate over the task epoch.
+
+They are binned exactly as the registered sessions, with the same edges, validity mask, windows, trials and the
+registered `fit_session` at d = 5. Measures:
+1. elapsed-time R² from the 30 s subspace and from PCA, in sort 0 and in the registered sort;
+2. the correlation between the two sortings' slow-mode time courses (30 s windows);
+3. per-unit amplitude trends (A13 rule) in sort 0;
+4. the A25 addendum's test in sort 0, in sessions with at least 20 amplitude-stable units: the amplitude-stable
+   subset against 40 random subsets of the same size from all sort-0 units.
+
+**Interpretation rules.**
+- "The mode reproduces in the original sorting" if the median over sessions of the correlation in measure 2 is at
+  least 0.8.
+- "The amplitude finding reproduces" if, in at least 4 of 5 informative sessions (or at least 80% if more are
+  informative), the amplitude-stable subset is below the random draws' median, and the sign test over sessions has
+  p < 0.05.
+- Otherwise "does not reproduce", or "uninformative" if fewer than 4 sessions qualify.
+
+**Cannot distinguish.** Both sortings start from the same raw data with related algorithms. Agreement shows
+robustness to sorting version, not that the mode is neural. The physiological-amplitude caveat of A25 stands.
+
+### A34: slow-state gate, nonstationary and lapse-acting states
+
+**Question.** A27 tested only a stationary AR(1) state acting on choice bias. Would A23's J0, or the swap null, reject
+under a state that trends over the session, or under one that acts on lapses (disengagement) rather than bias?
+
+**Design** (`scripts/62_gate_A34.py`, `pns.followups.gate_pair_ext`). As A27: the same 161 pairs, rotated real
+activity, the session's behaviour model, the activity amplitude a (0.05, 0.1, 0.2) along a random direction. A
+separate seed salt is used. The states are:
+- *ramp_bias:* a linear ramp over the session (standardised) added to the logit with weight b (0.5, 1);
+- *step_bias:* a smooth step (tanh, width 25 trials) at a uniform random trial in the middle half of the session,
+  weight b;
+- *lapse_ar:* an AR(1) state (tau 100 trials). On each trial, with probability lambda_max x Phi(u_t), the choice is a
+  fair coin. lambda_max is 0.2 or 0.4;
+- *lapse_ramp:* the same with the lapse probability rising linearly from 0 to lambda_max;
+- a null.
+
+Swap donors are 20 independent simulations from the same behaviour model, each with its own state of the same kind.
+Ramps are identical in shape across donors, steps and AR draws are independent. Detrend periods: none, 20 min and
+5 min.
+
+**Plausibility.**
+- For bias states, A27's ratio of signed-error-memory variance.
+- For lapse states, the ratio of the variance of the 64-trial memory of the easy-trial error indicator (contrast at
+  least 0.5; 0 elsewhere), simulated against b = 0.
+- The real ratios are computed the same way.
+
+**Interpretation rules** (as A27). A procedure "cannot distinguish" a state of that kind from history at
+recording-like strength if it rejects in more than 0.10 of 1,000 resamples (74 mice, sequence-level sign-flip) at the
+20 min detrend, under a condition with a at most 0.1 whose plausibility ratio is within 1.0 to max(1.5, the real
+median ratio). The centred swap score is reported next to the rank score.
+
+**Cannot distinguish.** A state acting on both bias and lapses at once, or acting on reaction time, is not simulated.
+A ramp shared by every mouse is removed by the swap null by construction, and largely by the 20 min detrend.
+
+### A35: pilot of the controlled simulation study (when does a temporal-prediction objective recover a weak latent?)
+
+**Question.** Can the variance budget be turned into a predictive account? The rule compares the leading population
+eigenvalue each component contributes to the method's objective. Does it predict which of two latents a rank-1
+predictive subspace recovers in finite samples, with overlapping loadings? How do whitening (CCA) and a noisy
+nuisance proxy move the boundary? This is a pilot of the direction CLAIMS.md recommends, run on simulated data only.
+
+**Model** (`pns.followups.phase_cell`, `scripts/63_phase_A35.py`). Population activity has p = 60 units:
+
+$$x_t = \sigma_z z_t a + \sigma_d d_t b + \epsilon_t.$$
+
+Here $z_t$ is the relevant latent, an AR(1) process with time constant $\tau_z$; $d_t$ is the nuisance latent, an
+AR(1) process with time constant $\tau_d$; both have unit variance. The loadings $a$ and $b$ are unit-norm, with
+cosine c, and $\epsilon_t$ is independent unit-variance noise.
+
+Grid:
+- relevant-to-nuisance variance ratio from 0.001 to 10 (9 log-spaced steps; nuisance variance 2);
+- relevant time constant of 5, 20 and 80 bins;
+- nuisance time constant of 500 bins;
+- horizon of 1, 4, 16 and 60 bins;
+- c of 0 and 0.5;
+- T of 5,000 and 20,000 bins;
+- 10 seeds.
+
+Methods, all rank 1, fitted on the first half and scored on the second:
+- ridge-RRR as `pns.rrr` (fixed small penalty);
+- lagged CCA (ridge-whitened both sides);
+- PCA;
+- ridge-RRR after regressing out a noisy proxy of d (proxy = d + noise of equal variance).
+
+Recovery is the held-out R² of z from the 1-dimensional projection.
+
+**Prediction.** For orthogonal loadings in the population limit, the relevant latent wins when its eigenvalue exceeds
+the nuisance's. For component $i$, with $\rho_i = e^{-1/\tau_i}$ and horizon $\Delta$, the RRR eigenvalue is
+
+$$\lambda_i^{\mathrm{RRR}} = \frac{(\sigma_i^2\rho_i^{\Delta})^2}{\sigma_i^2+1},$$
+
+the CCA eigenvalue is $\sigma_i^2\rho_i^{\Delta}/(\sigma_i^2+1)$, and the PCA eigenvalue is $\sigma_i^2$.
+
+**Interpretation rules.**
+- "The rule predicts finite-sample recovery" for a method if recovery R² > 0.5 agrees with the predicted winner in
+  at least 90% of cells at c = 0 and T = 20,000.
+- Agreement at c = 0.5 and T = 5,000 is reported as the degradation.
+- "The proxy moves the boundary" if the fraction of cells recovered rises by at least 0.1 with the proxy.
+
+**Cannot distinguish.** It is a two-component linear model. Real nuisance is multi-dimensional and nonstationary, so
+the pilot says nothing about the recordings directly.
+
+### Order
+
+The downloads (running) come first. Then A34 and A35 (simulation), A31 and A29 stage 2 (CPU), then A30 (needs DLC),
+A32 and A33 (needs sort 0). Analyses are not examined until each run completes. Results notes follow in this file.
