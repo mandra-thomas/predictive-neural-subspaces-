@@ -55,15 +55,20 @@ exceedance rate was higher (0.097 against 0.083), and at matched false-positive 
 which points to temporal averaging rather than a better subspace.
 \emph{Why half-sessions favour the 30\,s subspace (FU-B2).} In full sessions no method had a horizon-specific
 advantage, whether shares were defined on raw or z-scored activity; in half-sessions the 30\,s subspace did ($p =
-0.003$), also at matched false-positive rates. The 0.5\,s subspace and PCA lose more sensitivity in halves than the
-30\,s subspace does; the mechanism is being tested.
+0.003$), also at matched false-positive rates. A third-round factorial (segments of 25\% to 100\% of the session,
+interleaved halves, and full sessions with half-length blocks) supported none of the three candidate mechanisms (number
+of bins, number of blocks, share of slow drift): the advantage appeared in 75\% and 50\% segments but not in quarters,
+interleaved halves or full sessions, and, compared like for like, it came mainly from the 30\,s subspace gaining rather
+than the others losing.
 \emph{Preferential subspace identification (FU-PSID).} After validation on simulated data, neither supervised nor
 unsupervised PSID was more sensitive than instantaneous RRR to planted latents (pre-specified reading ``not more
 sensitive''). Supervised PSID with the prior as its target formally detected the real prior (median corrected $R^2$
 0.46, 9 of 13 mice, $p = 0.024$), but its held-out $R^2$ was positive in only 4 of 16 sessions and the refitted null
 overfits strongly (null medians $-4.3$ to $-0.36$), so the corrected values are differences between negative numbers;
-it shows at most prior-correlated information in activity history, which stimulus memory could supply, and a test with
-stimulus-memory targets is running.
+it shows at most prior-correlated information in activity history, which stimulus memory could supply. A third-round
+test with the same procedure found a four-trial stimulus memory detected at least as strongly (median corrected $R^2$
+0.59, 12 of 13 mice, $p = 0.0006$) and the part of the prior not explained by past stimuli not detected ($p = 0.85$,
+an arm with little power), so the detection is best read as stimulus memory in the activity history.
 \emph{Previous-trial covariates (FU-D1).} Adjusting the history association for the previous trial's side, choice,
 feedback and contrast left the rank score at $+0.071$ ($p = 0.011$), but a later review found that the adjustment, which
 regresses the real session's covariates out of real and pseudo-session latents alike, can raise the rank on activity
