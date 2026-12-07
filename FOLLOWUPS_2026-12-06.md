@@ -1057,3 +1057,24 @@ The FU-A2 note says the best case "stays 3 to 4 times above the real prior's siz
 scale mix-up corrected above: FU-A2's shares are planted shares of total square-root-count variance, on which the
 prior-associated variance is about 0.125% to 0.140%, so 0.7% is about 5 to 5.6 times it (1% is about 7 to 8 times). No
 reading changes. The note is left as written. None of the second-round results is used in the course report.
+
+## Corrections from the 7 December audit (added by the coordinating session)
+
+From `reports/audit_2026-12-07.md`; the notes above are left as written.
+
+- **FU-D1 is not interpreted.** `j0_versions` regresses the real session's previous-trial covariates out of the real
+  and every pseudo-session latent alike, but they correlate only with the real latent, so only the real latent is
+  reshaped. On rotated activity with no history signal (102 pairs), the adjustment raised the rank by about +0.04
+  (paired difference +0.047, SE 0.021), more than half of the reported +0.071. A corrected null would residualise each
+  pseudo latent on its own pseudo previous-trial events. A26's adjustment may carry a weaker version (untested).
+- **FU-B2 note, post hoc bullets.** "19 of 32 against 12 of 16" compares a 1% z-share in halves with a 1% raw share in
+  full sessions. Like for like (z-share), majority detection at 1% is 4 of 16 (full) against 19 of 32 (halves) for the
+  30 s subspace, and the full-session 30 s recovery strength is 2% against 1% in halves. FU-B's 4.4-times figure comes
+  from the more sensitive half-session setting.
+- **FU-B "the prior's loading leans towards the drift".** Pseudo-prior loadings estimated the same way lean more
+  (median |cos| 0.50 against 0.40); the lean is generic to estimating a loading for a block-structured target without
+  removing drift.
+- **FU-PSID.** Kalman states run over the whole session, so training-anchor features can carry test-block activity
+  beyond the 60-bin gap; calibration under the exchangeable null is unaffected (share-0 rate 0.104).
+- **Null rule.** "real > 95th percentile of 50 nulls" has a nominal per-plant rate of about 6.6%, not 5%; A41's
+  planted-direction 10.4% (5 of 48) is not significantly above it (binomial p 0.22).

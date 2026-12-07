@@ -1901,3 +1901,31 @@ gate, the drift sweep, the movement adjustment and the first budget-across-ranks
 The presented talk is `slides/presentation_andra-thomas.pdf` (frozen; `slides/slides.tex` at tag
 `freeze-2026-11-23-post-talk`). `slides/slides.tex` now also has a post-talk section on A21 to A23, after
 "Takeaways". The earlier suggested slide outline in this file was superseded and has been removed.
+
+## Corrections from the 7 December audit
+
+Seven read-only reviews (`reports/audit_2026-12-07.md`; checks in `scripts/90_audit_checks.py`, outputs in
+`results/audit_2026-12-07/`) found the following; the text above is left as written.
+
+- **P3 is not a stimulus measure.** On the decoded trials movement starts inside the 0 to 0.5 s window in a median 90%
+  of trials and 90% are correct. Choice decodes as well as side and falls as much with horizon (AUC 0.74 to 0.65,
+  p 0.005); side beyond choice is small (0.019 at 0.5 s; fall p 0.064); on error trials the side decoder is at chance
+  (median AUC 0.51). The registered reading stands; "current-stimulus information" should read "early post-stimulus
+  task information, largely choice and movement".
+- **A21 gate.** Every no-prior condition contained drift. With a real prior and no drift the H1 slope under O-CCA-nr
+  was never significantly positive (rejection 0 for every decoder; medians −0.003 to −0.006); with drift it rose (0.64
+  for D1); under raw O-RRR the drift-free prior rose (0.93 to 1.0). H1's sign was set by drift and nuisance removal.
+  D1's power (0.64 < 0.8) alone makes H1 "inconclusive". The G1 rule bootstraps 74 pseudo-mice from 64 sessions and
+  fails calibrated decoders often; no condition could show H2 failing. "No horizon dependence" holds for D1 only:
+  coding-direction capture falls with horizon in the pool.
+- **Prior-associated variance.** The 0.19% median has a session-bootstrap 95% interval of −0.03% to 0.55%; with nothing
+  planted the estimator's SD is 0.51%; single-session values are dominated by chance alignment with drift. Ratios to
+  it ("8 times", "4.4 times") need this interval; at its upper end detection thresholds are about 2 to 3 times.
+- **Session-time mode (A44).** The time-versus-trials test is uninformative (centred regressors make the time term the
+  mode's mean change, positive by construction). Per-trial and per-minute models each fit better in 7 of 14 sessions.
+  3 of 14 breakpoints are at the search limit.
+- **Behaviour.** "The mice do not use the ideal prior" compares memory models with choice history against the ideal
+  prior alone. A stimulus memory alone beats the ideal prior in 132 of 161 sessions by a median 0.006 nats per trial.
+- **Registered extras not to omit.** The P1 sensitivity in the output basis fails (p 0.96); the registered drift flag
+  fired in 14 of 16 sessions; the residual P2 interval below zero is unregistered and decoder-dependent (no fall is
+  claimed, as stated above).

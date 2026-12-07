@@ -1456,3 +1456,24 @@ above. The qualifications are recorded here; the notes themselves are unchanged.
   0.672, k = 2), with 3.03 at k = 4.
 - *A41.* "A factor of 5 to 8" mixes units. Like for like, in budget-V units, the recovery strength is 1.55% against
   the prior's 0.19%, a factor of about 8. The planted share of 1% against 0.21% gives about 5.
+
+## Corrections from the 7 December audit
+
+From `reports/audit_2026-12-07.md` (checks in `scripts/90_audit_checks.py`); the text above is left as written.
+
+- **A36 recovery criterion.** Boundaries use exact recovery of 0.5 only, not "at least 0.5 and above the chance 95th
+  percentile" as documented (A37 and A38 do apply chance). In 487 of 1,793 RRR and 369 of 1,480 CCA non-trivial,
+  finite overlap cells, random subspaces already reach 0.5 at the boundary, so "lower in 83 to 88% of cells" depends on
+  the criterion (a resampled estimate under the documented criterion was about 70%). With three nuisances, overlap
+  also makes the rule optimistic (265 RRR and 325 CCA cells above +0.01, up to 0.09 and 0.57 log10 units). PCA's 4,320
+  cells are 540 distinct.
+- **A38.** "0 of 1,600" includes 800 conditions where the rank covers every latent and recovery is guaranteed.
+- **A37.** "0 of 200 fits" is 0 of 20 at 200,000 samples. The c·p/μ_z regularity was measured only where the rank
+  covers every latent.
+- **A39 (h) and A43 drift variant.** Under a random-walk nuisance the window-averaged covariance does not describe
+  single windows (see `research/predictive_relevance/EXPERIMENTS_COMMENTARY.md`, E3 and E6).
+- **A42.** On linear data instantaneous RRR also recovered the latent at k = 2 (normalised 0.68); on Poisson data the
+  history model's 0.89 is normalised by the x_t-only ceiling (absolute R² 0.030; 0.27 of its own 5-lag ceiling); its
+  chance comparator projects x_t, not the stacked history.
+- **Supplement B isolated-signal condition.** Vanishing cross-terms do not make the loading an eigenvector of G_h; the
+  rest of G_h must also annihilate it (a three-unit counterexample was found).

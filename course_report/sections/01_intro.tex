@@ -23,7 +23,7 @@ this is a variable it should find.
 We report a study that began as a test of that hypothesis and became an investigation of why the test could not
 answer it. The original study was pre-registered, in the sense that its analysis was fixed in a timestamped commit
 before the data were analysed. In mouse secondary motor cortex (MOs), it compared predictive subspaces fitted at
-horizons of 0.5 to 30\,s on their geometry (P1), their block-prior content (P2) and their current-stimulus content
+horizons of 0.5 to 30\,s on their geometry (P1), their block-prior content (P2) and their current-side content
 (P3). Two predictions held, the central one (P2) failed, and a redesigned confirmatory test on 74 further mice was
 inconclusive for the prior.
 
@@ -44,9 +44,10 @@ computational neuroscience hypothesis. First, we report the registered and confi
 including the inconclusive test of the main hypothesis. Second, we show that the block prior is weakly identifiable
 from simpler history variables in this task, and that a history signal in pre-stimulus activity is an association
 relative to null histories rather than an improvement in held-out prediction. Third, by planting prior-like signals of
-known size into the recordings and rerunning the registered pipeline, we measure the test's sensitivity to artificial prior-like signals: the variance associated with the ideal prior lies
-several times below it for every subspace tested, along random loadings and along the prior's own estimated loading, so
-the problem is not specific to temporal prediction.
+known size into the recordings and rerunning the registered pipeline, we measure the test's sensitivity to artificial prior-like signals: the median variance associated with the ideal
+prior lies several times below it for every five-dimensional subspace tested, along random loadings and along the
+prior's own estimated loading, so the problem is not specific to temporal prediction, although that median is
+uncertain and ten-dimensional subspaces come closer.
 Fourth, using the population solution of predictive reduced-rank regression and simulations, we show where a simple
 per-latent ranking rule describes which latents a predictive subspace retains and where it fails, and we report that a
 quantitative predictor built on it did not work for the recordings.

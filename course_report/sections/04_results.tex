@@ -14,14 +14,15 @@
   \label{fig:design}
 \end{figure}
 
-\subsection{Longer horizons lose the current stimulus, and every subspace tracks session time}
+\subsection{Longer horizons lose early post-stimulus information, and every subspace tracks session time}
 \label{sec:res-horizons}
 
 Table~\ref{tab:primary} gives the registered outcomes. P1 passed, but its margin over the 30\,s split-half floor was
 only $3.6^\circ$, and the 30\,s split-half angle ($68.0^\circ$) equals the covariance-matched chance level
 ($67.9^\circ$; Figure~\ref{fig:horizons}a): long-horizon subspaces do not reproduce across halves of a session, so P1
 cannot be read as showing two distinct, stable subspaces. Consistent with this, the 0.5\,s subspace contains 92\% of the
-squared norm of the 30\,s subspace's leading direction.
+squared norm of the 30\,s subspace's leading direction, and a registered sensitivity analysis repeating P1 in the
+regression's output basis failed (the cross-horizon angle lay $1.0^\circ$ below the 30\,s floor; $p = 0.96$).
 
 \begin{table}[t]
   \caption{Registered primary tests (rank 5; 13 mice; one-sided Wilcoxon over mice, Holm-corrected over the three
@@ -47,17 +48,25 @@ squared norm of the 30\,s subspace's leading direction.
 
 P3 passed: corrected current-side AUC fell from 0.218 at 0.5\,s to 0.144--0.161 at longer horizons
 (Figure~\ref{fig:horizons}c). A random subspace scored the same as the 0.5\,s subspace (0.218) and PCA slightly higher
-(0.240), so long horizons lose the stimulus rather than short horizons specialising in it; P3 did not hold at rank 3
-($\holm = 0.11$). The confirmatory replication agreed in sign: under its CCA objective, current-side decodability fell
-with horizon (median slope $-0.0005$ AUC per doubling, negative in 52 of 74 mice, $\holm = 0.002$). This is not a
+(0.240), so long horizons lose this information rather than short horizons specialising in it; P3 did not hold at rank 3
+($\holm = 0.11$) or after quadratic detrending ($\holm = 0.22$). What is lost is largely choice and movement
+information. On the decoded trials, movement began inside the window in a median 90\% of trials and 90\% were correct;
+in a post hoc check with the stored subspaces (uncorrected scores), the mouse's choice was decoded as well as the side
+and its decodability fell as much (AUC 0.74 to 0.65, $p = 0.005$ over mice), side information beyond choice was small
+(AUC gain 0.019 at 0.5\,s) and its fall was not significant ($p = 0.064$), and on error trials, where side and choice
+disagree, the side decoder was at chance (median AUC 0.51, against 0.69 on correct trials). The confirmatory
+replication, whose measure is the side information gained over a choice-only model, agreed in sign: under its CCA
+objective, that measure fell with horizon (median slope $-0.0005$ AUC per doubling, negative in 52 of 74 mice, $\holm = 0.002$). This is not a
 replication in MOs: the pool spans 118 regions, the objective and metric differ, and the effect is small (about
 $-0.004$ AUC from 0.5 to 60\,s, against the registered drop of 0.061).
 
 Elapsed session time was decodable from every subspace ($R^2$ of 0.82 to 0.84 across horizons and 0.80 for PCA, against
 0.64 for random subspaces; Figure~\ref{fig:horizons}d), and the leading direction of the 30\,s subspace correlated with
-elapsed time at a median of 0.96. Exploratory analyses of this \emph{session-time mode} found that it reproduces in the
-original spike sorting and in unsorted multi-unit activity, follows elapsed time rather than trial number, and
-decelerates several minutes before the task ends; whether it reflects recording change or a slow neural process
+elapsed time at a median of 0.96 (in 30\,s windows). The registered drift probe, a slow direction that encodes time but
+not the corrected prior, flagged 14 of 16 sessions; it cannot separate electrode drift from a slow state. Exploratory
+analyses of this \emph{session-time mode} found that a time-tracking direction is present in the original spike sorting
+and in unsorted multi-unit activity and that the mode decelerates several minutes before the task ends; elapsed time
+and trial number could not be separated, and whether the mode reflects recording change or a slow neural process
 remains open (Supplement~\ref{app:sessionmode}).
 
 \begin{figure}[t]
@@ -77,8 +86,9 @@ remains open (Supplement~\ref{app:sessionmode}).
 The registered gate passed: the prior was decodable from the full MOs population (median corrected $R^2$ 0.064 with the
 decoder of \citet{findling2025}; 5 of 16 sessions individually significant; Fisher-combined $p = 1.2\times10^{-5}$). P2
 failed. The corrected change in prior $R^2$ from the 0.5\,s to the 30\,s subspace was $-0.099$ (positive in 4 of 13 mice,
-$\holm = 0.89$), and in the trial-locked residuals the bootstrap interval lay below zero ($-0.154$ to $-0.038$): the 30\,s
-subspace carried less prior than the 0.5\,s subspace. Subspace prior scores were near the noise floor (0.054 at 0.5\,s,
+$\holm = 0.89$). In the trial-locked residuals the bootstrap interval lay below zero ($-0.154$ to $-0.038$), but no
+test in that direction was registered, the residualisation was implemented after the primary results were seen, and
+the apparent fall depends on the decoder and on detrending, so no fall is claimed. Subspace prior scores were near the noise floor (0.054 at 0.5\,s,
 $-0.046$ at 30\,s and 0.013 for PCA; mouse means), against 0.159 for the full population with the same decoder (mouse
 mean, post hoc; Figure~\ref{fig:horizons}b shows the session median, 0.108). The test had little power: resampling the recorded spread over mice, power
 stayed below 80\% for true rises up to 0.20 (69\% at 0.20; post hoc). P2 was non-significant in every registered and
@@ -90,12 +100,17 @@ integrated timescale is about a minute (12 trials), far shorter than a block, be
 variance is predictable 30\,s ahead and almost none 2\,min ahead (Figure~\ref{fig:design}c), while a session-long drift
 remains predictable at every horizon.
 
-The confirmatory test of the main hypothesis was inconclusive. Its simulation gate, run before any real data, showed
-that when simulated activity carried only a six-trial memory of past stimuli and no prior, every decoder reported a
-rising ``prior'' in most datasets (worst-case false-positive rates 0.69 for the best decoder and 0.89 to 0.99 for the
-others). By the pre-set rule, H1 and H3 were therefore capped at ``inconclusive'' before the pool was analysed. On the
-pool, the H1 prior slope was $+0.0002$ (38 of 74 mice positive, $\holm = 0.91$). A post hoc rerun after two decoder bug
-fixes changed no reading (Supplement~\ref{app:registered}).
+The confirmatory test of the main hypothesis was inconclusive, and its gate shows that H1 could not test the
+hypothesis. The gate, run before any real data, simulated sessions with calibrated slow drift. With drift and a
+six-trial memory of past stimuli but no prior, every decoder reported a rising ``prior'' in most datasets (worst-case
+false-positive rates 0.69 for the best decoder and 0.89 to 0.99 for the others), so by the pre-set rule H1 and H3 were
+capped at ``inconclusive''. Read post hoc, the gate's other conditions matter more. With a real prior and no drift, the
+prior's slope under the confirmatory objective was never significantly positive for any decoder and its median was
+negative; adding the calibrated drift to the same prior made it rise (rejection rate 0.64 for the selected decoder);
+and under RRR without nuisance removal the same drift-free prior rose. The slope's sign was therefore set by drift and
+nuisance removal rather than by the presence of a prior. On the pool, the H1 prior slope was $+0.0002$ (38 of 74 mice
+positive, $\holm = 0.91$); with gate power 0.64 this reads ``inconclusive'' even without the cap. A post hoc rerun after
+two decoder bug fixes changed no reading (Supplement~\ref{app:registered}).
 
 \subsection{The block prior is weakly identifiable, and the history signal is an association}
 \label{sec:res-ident}
@@ -107,7 +122,7 @@ with $\tau$ from 1 to 64 trials leave about 10\% of its variance unexplained (Fi
 calculation over 15 block tasks of the same kind, with other block probabilities and lengths, gave 2\% to 11\%. The
 property that would distinguish a belief from a fixed filter that happens to equal the Bayes filter for this block
 structure, an effective memory length that adapts to the block statistics, cannot be identified within a single task,
-and pre-specified tests targeting the residual 10\% had power of 0.00 to 0.36. Stimulus memory can also produce much of the
+and pre-specified tests targeting the residual 10\% had power of about 0.01. Stimulus memory can also produce much of the
 recorded prior score: in a calibrated simulation with no prior (post hoc), a one-trial stimulus memory matched to the
 recordings' previous-side decodability gave a median corrected prior score of 0.059 to 0.075, 55 to 69\% of the
 recordings' session median with the registered decoder, 0.108. The confirmatory gate made the same point at the pool's scale.
@@ -116,7 +131,9 @@ Relative to pseudo-sessions, pool pre-stimulus activity carries recent history: 
 trials (median corrected $R^2$ 0.021, positive in 59 of 74 mice) and memories of the mouse's own choices at two trials
 (0.024, 62 of 74), against 0.015 for the ideal prior (57 of 74). The mice's choices were better predicted by memories of
 past stimuli and choices than by the ideal prior in 160 of 161 sessions, consistent with \citet{findling2025}, who found
-that an action-kernel model of past choices fits choices better than the Bayes-optimal prior.
+that an action-kernel model of past choices fits choices better than the Bayes-optimal prior; most of this advantage
+comes from choice history, since a stimulus memory alone beat the ideal prior in 132 of 161 sessions by only 0.006 nats
+per trial, and the ideal prior was never combined with a choice memory.
 
 A pre-specified joint model of choices and activity selected, for each session, the scalar history latent that best
 predicted the mouse's choices among 352 candidate update rules, and measured how well it predicted held-out
@@ -168,14 +185,16 @@ To ask what P2 could have detected, we planted artificial prior-like latents of 
 they compete with the recordings' own drift, noise and task structure, and reran the registered pipeline
 (pre-specified, exploratory). The comparison point is the \emph{prior-associated variance}: the share of activity
 variance associated with the ideal-observer prior (summed squared correlations of units with the prior, corrected by
-pseudo-sessions), a median of 0.19\% (positive in only
-9 of 16 sessions). This is an estimate of how strongly activity tracks the ideal prior, including any part due to
+pseudo-sessions), a median of 0.19\% over sessions. This median is uncertain: seven session values are below zero, one is
+near zero and eight lie between 0.37\% and 3.2\%, its session-bootstrap 95\% interval is $-0.03\%$ to 0.55\%, and with nothing
+planted the estimator's standard deviation across cells was 0.51\% (post hoc). It is an estimate of how strongly activity tracks the ideal prior, including any part due to
 stimulus memory; it is not the strength of an explicitly represented belief, which is unknown. At planted share zero,
 6\% of plants exceeded the null's 95th percentile. The 30\,s subspace detected the plant in 0, 0, 1, 6, 11 and 15 of 16
 sessions at shares of 0.05, 0.1, 0.2, 0.5, 1 and 2\% (Figure~\ref{fig:sens}a); a majority of sessions detected it from
-1\%, which is 1.55\% in the variance units used for the prior-associated variance, about eight times its median.
-Interpolating between tested shares, half of the sessions would detect a plant of about 1.0\% in those units, about five
-times. Plants of the estimated size were detected at a rate consistent with the null. These results establish
+1\%, which is 1.55\% in the variance units used for the prior-associated variance, about eight times its median and
+about three times the upper end of its interval. Interpolating between tested shares, half of the sessions would detect
+a plant of about 1.0\% in those units, about five times the median and about twice the upper end. Plants of the median
+estimated size were detected at a rate consistent with the null. These results establish
 sensitivity to artificial prior-like signals under the stated assumptions (independent of the task, dense random
 loadings, the registered decoder); a represented prior with a different strength or structure could be more or less
 detectable.
@@ -186,22 +205,26 @@ the 30\,s subspace's median corrected score was higher (0.46 against 0.26 and 0.
 direction, a privileged reference that no real analysis has, detected the latent from 0.05\%. This much greater
 sensitivity indicates that the information is lost mainly in the low-dimensional subspace rather than in the decoder or
 window. It is not an unqualified validation of the decoder, window and null, however: the reference was added after a
-pilot, and its per-plant false-positive rate under the null was 10.4\% (5 of 48 plants), above the nominal 5\%.
+pilot, and its per-plant false-positive rate under the null was 10.4\% (5 of 48 plants), against about 6.6\% expected
+for the rule ``above the 95th percentile of 50 null draws'' (binomial $p = 0.22$).
 
-Two follow-ups, specified and run on the day this report was completed (pre-specified, exploratory;
-Supplement~\ref{app:followups}), relax two of these assumptions. In half-sessions, plants along the real prior's own
-loading, estimated on the other half (a loading that leans towards the drift: median absolute cosine 0.35 with the slow
-mode, against about 0.14 for random directions), gave the same pre-specified reading, ``consistent'': the 30\,s
-subspace's recovery strength for that loading was 0.83\% in variance-budget units, about 4.4 times the prior-associated
-variance in the same units. In full sessions, with the main planting's random loadings, the registered P2 contrast
+Follow-ups specified and run in the days before submission (pre-specified, exploratory;
+Supplement~\ref{app:followups}) relax some of these assumptions. In half-sessions, plants along the real prior's own
+loading, estimated on the other half without removing drift, gave the same pre-specified reading, ``consistent'': the
+30\,s subspace's recovery strength for that loading was 0.83\% in variance-budget units, a grid bound about 4.4 times
+the median prior-associated variance, or about three times by interpolation between grid points. Half-sessions were,
+however, one grid step more sensitive than full sessions for the 30\,s subspace, so this understates the full-session
+threshold, and at rank 10 the 30\,s subspace reached majority detection at about twice the median, with a null
+exceedance rate of 0.11. In full sessions, with the main planting's random loadings, the registered P2 contrast
 was significantly positive for a slow prior-like latent at a planted share of 0.5\% (about 3.5 to 4 times the
 prior-associated variance on the planted-share scale; pre-specified reading: ``detects a planted horizon advantage''):
-median P2 0.26, 10 of 13 mice, $p = 0.002$; and, by its pre-specified discrimination rule, it distinguished that latent from a matched latent with its temporal structure destroyed, partly because the 30\,s subspace
-lost the fast latent. Our interpretation is that the horizon test was not insensitive by construction, but that signals
-of the estimated prior-associated size lay below the shares at which its sensitivity was shown. In the half-session
-follow-ups the 30\,s subspace was also one grid step more sensitive than the 0.5\,s subspace for six of seven loading
-types, unlike in the full-session planting, but it had a higher null exceedance rate (0.104 against 0.042), and the
-reason for the difference was not tested.
+median P2 0.26, 10 of 13 mice, $p = 0.002$; 0.5\% was the smallest share tested; and, by its pre-specified discrimination rule, it distinguished that latent from a matched latent with its temporal structure destroyed, partly because the 30\,s subspace
+lost the fast latent. Our interpretation is that the horizon test was not insensitive by construction, but that signals of the median
+estimated prior-associated size lay below the shares at which its sensitivity was shown; at the upper end of that
+estimate's interval the margin shrinks to about a factor of two, so this conclusion is less secure than the point
+estimate suggests. In the half-session follow-ups the 30\,s subspace was also one grid step more sensitive than the
+0.5\,s subspace for six of seven loading types, unlike in the full-session planting; a later follow-up found that this
+advantage requires halving the session and is not explained by the difference in null exceedance rates.
 
 Could the ranking rule predict, session by session, where the prior enters the subspace? A pre-specified rank sweep
 refitted the 30\,s subspace at every rank from 1 to 20 and recorded the first rank at which the decoded prior exceeded
@@ -210,8 +233,10 @@ prior's predictable variance alone, omitting the reliability factor of equation~
 (Supplement~\ref{app:derivations}). It located the two real entries within one rank but predicted 8 entries that never
 happened (Spearman correlation between predicted and observed entry 0.21, interval $-0.08$ to 0.56; inconclusive;
 Figure~\ref{fig:sens}b). A version including the reliability factor, specified post hoc before its outputs were read,
-halved the false entries but placed the two real entries 7 and 10 ranks too late. Neither is a usable quantitative
-predictor, which is consistent with the simulation results below on how far the rule extends.
+halved the false entries but placed the two real entries 7 and 10 ranks too late; it formally met its rule for
+predicting entry, but only through sessions in which neither rank was observed, an artefact of censoring. Neither is a
+usable quantitative predictor. This was a weak test of the rule, however: its input, each session's prior-associated
+variance, is dominated by estimation noise (above), and the entry criterion's false-positive rate was not measured.
 
 \begin{figure}[t]
   \centering
@@ -232,12 +257,16 @@ The simulations separate three questions: whether the rule describes the populat
 recovers the relevant latent, and whether a finite-sample estimate reaches the optimum (specifications in
 Supplement~\ref{app:sims}). With independent latents and orthogonal loadings, the method-specific versions of the rule
 for RRR, CCA and PCA matched the exact population boundary in every such cell of the grid (4{,}320 per method, half of them
-trivial because the rank covers every latent; ranks 1, 2 and 4; one or three nuisances). This follows from the algebra and serves as a check. With overlapping loadings,
+trivial because the rank covers every latent, and for PCA, which ignores the horizon, only 540 distinct; ranks 1, 2 and 4;
+one or three nuisances). This follows from the algebra and serves as a check. With overlapping loadings,
 the exact boundary was lower than the rule's in 83 to 88\% of cells, typically by about 0.09 $\log_{10}$ units of the
 variance ratio and by up to 1.1 (RRR) and 1.7 (CCA) units, because the leading encoder direction mixes in part of the
 relevant latent before the eigenvalues cross, so recovery rises gradually (Figure~\ref{fig:sim}a); a follow-up audit
 of two-latent families traced every such shift to the overlap or to correlation between latents
-(Supplement~\ref{app:followups}). Constructed
+(Supplement~\ref{app:followups}). These boundaries use recovery of 0.5 alone; in about a quarter of the overlap cells
+(487 of 1{,}793 for RRR) random subspaces of the same dimension also reached 0.5 there, so the share depends on the
+recovery criterion. With three nuisances, overlap also made the rule optimistic in some cells (by up to 0.09
+$\log_{10}$ units for RRR and 0.57 for CCA). Constructed
 departures broke the rule more strongly: a latent that drives a strong observed variable was recovered through it more
 than 2 $\log_{10}$ units earlier than predicted, a nuisance whose loading rotates occupied two encoder dimensions and made
 the rule too optimistic by up to 2.3 units, and with correlated latents recovery was non-monotone in the variance ratio
@@ -245,7 +274,7 @@ the rule too optimistic by up to 2.3 units, and with correlated latents recovery
 (absolute $R^2$ below 0.05), so recovery should be reported with its absolute $R^2$.
 
 Finite samples add a separate limit (Figure~\ref{fig:sim}b). In one designated case the population encoder recovered
-the latent at rank 2 but estimated encoders did not, even with 200{,}000 samples (median recovery 0.075; 0 of 200 fits).
+the latent at rank 2 but estimated encoders did not, even with 200{,}000 samples (median recovery 0.075; 0 of 20 fits at that size).
 Where a crossing occurred within the sample sizes tested, median recovery crossed 0.5 near $N \approx c\,p/\mu_z$, with
 $\mu_z$ the relevant latent's eigenvalue in $G_h$ and $c$ between about 1 and 3.3 (an empirical, post hoc regularity).
 Spiked random-matrix models predict detection thresholds of a related form for sample covariances
@@ -254,15 +283,19 @@ objectives with temporally dependent samples, so the scaling is an analogy rathe
 (Supplement~\ref{app:derivations}).
 
 Other modifications did not rescue a weak latent. In the pre-specified grid, summing objectives over horizons never
-recovered it where the best single horizon of the same rank failed (0 of 1{,}600 population conditions;
+recovered it where the best single horizon of the same rank failed (0 of 1{,}600 population conditions, half of them
+trivial because the rank covered every latent;
 Figure~\ref{fig:sim}c; a wider post hoc search found rare exceptions). Whitening was worse in the base model because at
 its boundary the relevant latent has more variance than the nuisance: whitening removes that advantage and leaves the
 nuisance's persistence advantage. Large gains required privileged information (a good measurement of the nuisance, or
 labels of the latent), and a nuisance measurement that partly contains the latent recovers it spuriously. In a small
-pilot, a linear model given a five-step history window recovered a latent that instantaneous models missed (a post hoc
-reading). On the recordings, a same-day follow-up with a 2.5\,s history window gave an inconclusive primary comparison
-(7 sessions better, 3 worse, $p = 0.20$) and did not change the reading for the real prior
-(Supplement~\ref{app:followups}).
+pilot, a linear model given a five-step history window recovered the weak latent more strongly than instantaneous
+reduced-rank regression on linear data, although the instantaneous model also recovered it; on Poisson data its
+apparent recovery had an absolute $R^2$ of only 0.03 (a post hoc reading). On the recordings, a follow-up with a
+2.5\,s history window gave an inconclusive primary comparison (7 sessions better, 3 worse, $p = 0.20$); a finer second
+round found history encoders one fine grid step more sensitive (0.7\% against 1\% planted share), which its
+pre-specified reading at matched false-positive rates attributed to their higher false-positive rate. Neither changed
+the reading for the real prior (Supplement~\ref{app:followups}).
 
 \begin{figure}[t]
   \centering

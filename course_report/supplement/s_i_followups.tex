@@ -1,11 +1,11 @@
 \section{Follow-up analyses completed on 6 December}
 \label{app:followups}
 
-Three follow-ups were specified in writing and committed before they ran (\texttt{FOLLOWUPS\_2026-12-06.md}), run on the
-PACE ICE cluster, and read strictly by their pre-specified rules. They are exploratory, they were completed on the day
-this report was finalised, and they have not been reviewed to the standard of the rest of the record. A fourth group
-(previous-trial event covariates, engagement-state covariates, a cross-probe comparison of the session-time mode,
-matched pseudo-termination points and informative termination) was specified but not run.
+Two rounds of follow-ups were specified in writing and committed before they ran (\texttt{FOLLOWUPS\_2026-12-06.md}),
+run on the PACE ICE cluster, and read strictly by their pre-specified rules. They are exploratory, they were completed
+in the last days before submission, and they have had less review than the rest of the record. Engagement-state
+covariates, a cross-probe comparison of the session-time mode, matched pseudo-termination points and informative
+termination were specified but not run.
 
 \paragraph{History-based encoders on the recordings (FU-A).} On the 16 registered sessions, with every encoder fitted
 inside training folds and separated from test data by gaps longer than the history plus the horizon, we compared
@@ -39,9 +39,32 @@ loadings restored the rule in every model whose only departure was overlap, and 
 every model whose only departure was correlation; with both present, some models needed both. Among grid points where
 rule and exact recovery disagreed, correlated-latent cases were mostly artefacts of the normalised metric (absolute
 $R^2$ below 0.05) or inherited from the nuisance, and overlap cases were mostly genuine eigenvector mixing. No case was
-found in which the population objective failed where the rule predicted success, which is consistent with the
-optimistic failure in Section~\ref{sec:res-sim} requiring a rotating loading, outside these families. Twelve sampled
+found in these two-latent families in which the population objective failed where the rule predicted success; with
+three nuisances, however, the main grid has such cells (Section~\ref{sec:res-sim}), and only the large optimistic
+failure required a rotating loading. Twelve sampled
 overlap models all recovered the latent at 8{,}000 samples. Finally, an analytic multi-horizon construction, in which
 different nuisances dominate different horizons, was verified: the relevant latent was recovered by neither single
 horizon (recovery below $10^{-27}$) and fully by the summed objective, and also in finite samples (median 0.90 at
 $10^4$ samples). Such configurations exist but, as the main grid showed, are rare.
+
+\paragraph{Second round.} \emph{Finer grid for history encoders (FU-A2).} With planted shares from 0.1\% to 1\% and nine
+plants per share, the five-bin history window reached majority detection at 0.7\% against 1\% for instantaneous RRR
+(12 sessions better, 3 worse; $p = 0.004$; pre-specified reading ``history lowers the share needed''), but its null
+exceedance rate was higher (0.097 against 0.083), and at matched false-positive thresholds the reading was
+``inconclusive'', which the pre-set rule attributes to that higher rate. Smoothed input gave the same one-step gain,
+which points to temporal averaging rather than a better subspace.
+\emph{Why half-sessions favour the 30\,s subspace (FU-B2).} In full sessions no method had a horizon-specific
+advantage, whether shares were defined on raw or z-scored activity; in half-sessions the 30\,s subspace did ($p =
+0.003$), also at matched false-positive rates. The 0.5\,s subspace and PCA lose more sensitivity in halves than the
+30\,s subspace does; the mechanism is being tested.
+\emph{Preferential subspace identification (FU-PSID).} After validation on simulated data, neither supervised nor
+unsupervised PSID was more sensitive than instantaneous RRR to planted latents (pre-specified reading ``not more
+sensitive''). Supervised PSID with the prior as its target formally detected the real prior (median corrected $R^2$
+0.46, 9 of 13 mice, $p = 0.024$), but its held-out $R^2$ was positive in only 4 of 16 sessions and the refitted null
+overfits strongly (null medians $-4.3$ to $-0.36$), so the corrected values are differences between negative numbers;
+it shows at most prior-correlated information in activity history, which stimulus memory could supply, and a test with
+stimulus-memory targets is running.
+\emph{Previous-trial covariates (FU-D1).} Adjusting the history association for the previous trial's side, choice,
+feedback and contrast left the rank score at $+0.071$ ($p = 0.011$), but a later review found that the adjustment, which
+regresses the real session's covariates out of real and pseudo-session latents alike, can raise the rank on activity
+with no history signal (by about $+0.04$ in a partial check), so this result is not interpreted until the null is corrected.

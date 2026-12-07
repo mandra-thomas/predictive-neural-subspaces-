@@ -69,7 +69,8 @@ inside the fold's block, and a training pair had neither within 10 bins of it, s
 principal components and covariance-matched random subspaces \citep{elsayed2016}. For each subspace, the block prior
 was decoded from projected activity 0.6 to 0.1\,s before stimulus onset by cross-validated ridge regression
 (out-of-fold $R^2$), and the current stimulus side from the 0.5\,s after onset by logistic regression (area under the
-ROC curve, AUC). Because slow targets can be ``decoded'' from any slow activity \citep{harris2020}, every score was
+ROC curve, AUC), on trials with a visible grating. In that window the mouse has usually started to move and is usually
+correct, so this current-side score mixes stimulus, choice and movement information, as the original proposal noted. Because slow targets can be ``decoded'' from any slow activity \citep{harris2020}, every score was
 compared with the same decoder applied to 200 \emph{pseudo-sessions}, in which block sequences and stimulus sides are
 redrawn from the task's generator; the corrected score is the real score minus the pseudo-session median
 (Figure~\ref{fig:design}a,b).

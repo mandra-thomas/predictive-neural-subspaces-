@@ -31,7 +31,20 @@ and validation data; the label-free dependencies above do not call for a correct
 
 \paragraph{P1 in detail.} Mean principal angles between subspaces fitted on session halves were $58.9^\circ$ within the
 0.5\,s horizon, $68.0^\circ$ within 30\,s and $71.6^\circ$ across horizons, against $67.9^\circ$ for covariance-matched
-random subspaces. P1 used an intersection--union test: the cross-horizon angle had to exceed both floors.
+random subspaces. P1 used an intersection--union test: the cross-horizon angle had to exceed both floors. A registered
+sensitivity analysis repeating P1 in the output basis failed: the cross-horizon angle lay $1.0^\circ$ below the 30\,s floor
+($p = 0.96$; \texttt{results/stats/d5/secondary.csv}).
+
+\paragraph{What P3 measures.} The current-side window (0 to 0.5\,s after stimulus onset, nonzero-contrast trials) contains
+movement onset in a median 90\% of trials, and 90\% of these trials are correct, so side and choice nearly coincide. A
+post hoc check (\texttt{scripts/90\_audit\_checks.py}, output in \texttt{results/audit\_2026-12-07/}) reran the
+registered side decoder on the stored rank-5 subspaces, with real scores only: the side AUC (0.72 at 0.5\,s, 0.66 at
+30\,s) matched the stored values; choice decoded as well (0.74 and 0.65) and its drop was as significant (one-sided
+Wilcoxon over mice, $p = 0.005$, against $p = 0.003$ for side); side information beyond a choice-only model was 0.019 at
+0.5\,s and 0.004 at 30\,s ($p = 0.064$); and on error trials the side decoder was at chance (median AUC 0.51 over 16
+sessions, against 0.69 on correct trials). The check has no pseudo-session correction and cannot apportion the drop
+between stimulus, choice and movement; it shows only that the registered measure is not a stimulus measure. The
+confirmatory replication's H2 scores side information gained over a choice-only model.
 
 \paragraph{Power of P2.} Resampling the recorded spread of mouse-level P2 values and adding a true rise, a one-sided
 Wilcoxon test stayed below 80\% power for rises up to 0.20 when the values were centred at their median (69\% at
@@ -47,15 +60,26 @@ including at horizons where the prior itself is unpredictable, which suggests th
 rather than selected; in the quadratic copy it was near or below zero throughout.
 
 \paragraph{A21: the confirmatory run and the post hoc rerun.} A21 was specified before any outcome, on the pool. Its
-gate simulated 384 sessions copying each recorded session's task, unit count and firing rates, with Poisson activity
-generated from a log-rate model with calibrated prior, stimulus memory, low-rank drift, task-event responses and
-shared noise. The gate required each decoder's false-positive rate for a rising prior to stay below a fixed limit in
-every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99 and 0.89 for the four decoders, all in the
-six-trial stimulus-memory condition), so by the pre-set rule the decoder with the lowest worst case was used and H1 and
-H3 were capped at ``inconclusive''. Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
+gate simulated 384 sessions copying the task, unit count and firing rates of the 16 registered MOs sessions (median 48
+units, against 33 in the pool), with Poisson activity generated from a log-rate model with calibrated prior, stimulus
+memory, low-rank drift, task-event responses and shared noise. The gate required each decoder's false-positive rate for
+a rising prior to stay below a fixed limit in every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99
+and 0.89 for the four decoders, all in the six-trial stimulus-memory condition), so by the pre-set rule the decoder with
+the lowest worst case was used and H1 and H3 were capped at ``inconclusive''. Every no-prior condition contained the
+calibrated drift. The only drift-free condition had a real prior: under the confirmatory objective its prior slope was
+never significantly positive (rejection rate 0 for every decoder; median slopes $-0.003$ to $-0.006$ per doubling),
+whereas the same prior with drift rose (0.64 for the selected decoder) and, under RRR on raw activity, the drift-free
+prior rose too (0.93 to 1.0). The predicted direction of H1 therefore did not follow from the generating model under
+the objective H1 used; this reading of the gate is post hoc. Two further design limits: the false-positive rule drew 74
+pseudo-mice with replacement from 64 simulated sessions, so even a calibrated decoder would often exceed the limit; and
+no condition held side information flat across horizons, so the gate could not show that H2 can fail. In the post hoc
+rerun, whose selected decoder was coding-direction capture, the prior fell with horizon ($-0.0037$ per doubling, 24 of
+74 mice in the predicted direction; Table~\ref{tab:a21}), the signature of the gate's drift-free prior rather than of
+its memory-with-drift condition. Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
 decoder bugs were found and fixed and the whole analysis was rerun. The rerun changed the gate's false-positive rates
 and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result (Figure~\ref{fig:a21}). Two further qualifications: the gate's power
-was 0.64 for H1 and 0.07 for H3, so H3 was unpowered even without the cap; and the selected decoder had an unfixed
+was 0.64 for H1 and 0.07 for H3, below the 0.8 the pre-set rule required for an informative null, so both read
+``inconclusive'' even without the cap; and the selected decoder had an unfixed
 numerical fragility (an in-fold detrend that extrapolates at session ends) that produced extreme corrected scores in 3
 pool pairs, to which the rank-based tests are robust.
 
