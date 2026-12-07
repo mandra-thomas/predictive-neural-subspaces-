@@ -2,9 +2,10 @@
 \label{app:sensitivity}
 
 \paragraph{Variance shares.} Periods of 20\,min and longer explain 22.6\% of the variance of z-scored activity and
-trial-locked responses 8.6\%, while the prior, after pseudo-session correction, explains 0.19\% of pre-stimulus window
-activity (session medians). These shares are measured differently (the slow share in-sample on all bins and not
-null-corrected; the prior's pseudo-corrected, on pre-stimulus windows), so they show an order of magnitude rather than
+trial-locked responses 8.6\%, while the prior, after pseudo-session correction, explains 0.19\% of activity (session
+medians), measured on every valid 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial, so it
+includes responses to the previous trial's stimulus, movement and feedback. These shares are measured differently (the slow share in-sample on all bins and not
+null-corrected; the prior's pseudo-corrected, on bins assigned to trials), so they show an order of magnitude rather than
 a ratio within one budget.
 
 \paragraph{Planting (A41).} The planted variable was the block prior of a pseudo-session, added to each registered
