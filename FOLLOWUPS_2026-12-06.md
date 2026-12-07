@@ -1214,3 +1214,7 @@ no node in either partition had 16 idle cores, though many had 6 to 12. The thre
 7605915, all this project's) were cancelled and resubmitted at 8 cores and 24 GB per task. FU-PSID2 now runs one
 session per task (16 tasks); FU-B3 keeps 4 tasks of 4 sessions. The worker count follows the allocated cores. Scripts,
 seeds and analyses are unchanged; new job IDs are recorded below.
+
+Resubmitted 2026-12-07 00:32 (PACE clock) from commit `f91b2ce`: FU-PSID2 **7606393** (array 0-15), FU-B3
+**7606394** (array 0-3), summaries **7606395** (afterany on both). Five FU-PSID2 tasks started at once. The
+cancelled 7605913 to 7605915 never ran.
