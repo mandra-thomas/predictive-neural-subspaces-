@@ -293,6 +293,60 @@ def check_paired_ed50(B=1000):
     return out
 
 
+def check_rawr2():
+    """Raw held-out R^2 and null percentiles of the registered prior decoding (results/stats/d5/session_scores.csv,
+    registered decoder, 200 pseudo-sessions) for the main representations, the full-population reference with the
+    same decoder (results/a16/sessions_d5.csv) and the registered gate decoder (results/gate); the registered P2
+    statistic's median and mean (results/stats/d5/primary.csv)."""
+    ss = pd.read_csv(ROOT / "results/stats/d5/session_scores.csv")
+    out = {}
+    for fs in ("rrr_1", "rrr_60", "pca", "random"):
+        g = ss[(ss.feature_set == fs) & (ss.variable == "prior")]
+        out[fs] = {"n": int(len(g)), "raw_r2_median": float(g.score.median()),
+                   "raw_r2_negative": int((g.score < 0).sum()), "raw_r2_min": float(g.score.min()),
+                   "null_percentile_median": float(g.percentile.median()),
+                   "sessions_p_lt_0.05": int((g.p < 0.05).sum()), "corrected_median": float(g.corrected.median())}
+    a16 = pd.read_csv(ROOT / "results/a16/sessions_d5.csv")
+    out["fullpop_same_decoder"] = {"raw_r2_median": float(a16.ridge_full_raw.median()),
+                                   "raw_r2_negative": int((a16.ridge_full_raw < 0).sum()),
+                                   "corrected_median": float(a16.ridge_full_corr.median()),
+                                   "corrected_max": float(a16.ridge_full_corr.max()),
+                                   "eid_max": str(a16.loc[a16.ridge_full_corr.idxmax(), "eid"])[:8],
+                                   "raw_at_max": float(a16.loc[a16.ridge_full_corr.idxmax(), "ridge_full_raw"])}
+    a16["subject"] = a16.eid.map(SUBJ)
+    m = a16.groupby("subject").ridge_full_corr.mean()
+    m2 = a16[a16.ridge_full_corr < a16.ridge_full_corr.max()].groupby("subject").ridge_full_corr.mean()
+    out["fullpop_same_decoder"].update({"mouse_mean": float(m.mean()), "mouse_mean_without_max_session": float(m2.mean())})
+    g = pd.DataFrame([json.loads((ROOT / "results" / "gate" / f"{e}.json").read_text()) for e in EIDS])
+    out["gate_lasso"] = {"raw_r2_median": float(g.r2.median()), "raw_r2_negative": int((g.r2 < 0).sum()),
+                         "null_percentile_median": float(g.percentile.median())}
+    pr = pd.read_csv(ROOT / "results/stats/d5/primary.csv")
+    p2 = pr[pr.test.str.startswith("P2")].iloc[0]
+    out["P2"] = {"mean": float(p2["mean"]), "median": float(p2["median"])}
+    return out
+
+
+def check_offset():
+    """Zero-share offset of the like-for-like 30 s comparison (scripts/92): observed minus the mean, and minus the
+    median, of each session's three unplanted plants; the 1% comparison with the median of three."""
+    b = pd.read_csv(ROOT / "results/restructure_2026-12-07/bound_observed.csv").set_index("eid")
+    c = pd.read_csv(ROOT / "results_sim/a41/plant_cells.csv")
+    out = {}
+    for share in (0.0, 0.005, 0.01):
+        g = c[c.share == share]
+        for agg in ("mean", "median"):
+            pl = g.groupby("eid").rrr_30s_corrected.agg(agg)
+            d = (b.obs_30s - pl).dropna()
+            m = d.groupby(b.subject).mean()
+            out[f"share{share}_{agg}"] = {"mouse_median_diff": float(m.median()), "mice_negative": int((m < 0).sum()),
+                                          "p_less": float(stats.wilcoxon(m, alternative="less").pvalue)}
+    z = c[c.share == 0]
+    out["planted_share0_corrected"] = {"median": float(z.rrr_30s_corrected.median()),
+                                       "mean": float(z.rrr_30s_corrected.mean())}
+    out["observed_30s_corrected"] = {"median": float(b.obs_30s.median()), "mean": float(b.obs_30s.mean())}
+    return out
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     which = sys.argv[1:] or ["gatelev", "reglev", "intervals", "gatecal"]
@@ -301,6 +355,7 @@ if __name__ == "__main__":
     for w in which:
         res[w] = {"gatecal": check_gatecal, "gatelev": check_gatelev, "reglev": check_reglev,
                   "intervals": check_intervals, "extras": check_extras,
-                  "gatecal_spread": check_gatecal_spread, "paired_ed50": check_paired_ed50}[w]()
+                  "gatecal_spread": check_gatecal_spread, "paired_ed50": check_paired_ed50,
+                  "rawr2": check_rawr2, "offset": check_offset}[w]()
         path.write_text(json.dumps(res, indent=1, default=float))
         print(w, json.dumps(res[w], indent=1, default=float), flush=True)

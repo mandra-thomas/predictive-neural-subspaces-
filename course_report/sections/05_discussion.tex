@@ -1,31 +1,27 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The pre-specified test asked whether lengthening the prediction horizon of a low-dimensional predictive subspace
-preferentially recovers the block prior in MOs. It did not detect the predicted advantage, and every subspace, at every
-horizon, strongly tracked elapsed session time. The analyses that followed do not turn this into evidence that the prior
-is absent; they show what the tested pipeline could and could not have detected, and what a detection would and would
-not have meant.
+The pre-specified test found no horizon advantage for the block prior in MOs, and every subspace strongly tracked
+elapsed session time. The analyses that followed do not turn this into evidence that the prior is absent; they show what
+the tested pipeline could and could not detect, and what a detection would and would not have meant.
 
-\paragraph{Sensitivity.} Injected prior-like signals were detected half the time at about 0.55\% planted share and in
-most sessions from 1\%; across mice, the real prior's 30\,s score was lower than that of injected signals of 1\% or more,
-a group-level exclusion under the injection model; and the prior's own signal corresponds to about 0.08\% (post hoc).
-Recovery at that strength was not demonstrated, so the null says little about a signal of the prior's size. Because short-horizon and principal-component
-subspaces were also insensitive at that strength (the 30\,s subspace was, if anything, the most sensitive), the limitation
-is not specific to long-horizon prediction; it is shared by every summary we tested (predictive RRR at every horizon, PCA, history-window and
-past--future encoders, PSID), and whether a full-population decoder would do better is untested. Where the signal is
-lost is not established either: the ranking rule and simulations show that a population objective may not select a
-weak, alternating latent at rank 5 and that finite samples may miss one it does select, but without a reliable
-full-population injection benchmark (injected signals decoded from all units rather than from a subspace)  the
-experiments cannot separate the two. Where
-predictive subspaces have helped, as with dynamical components analysis \citep{clark2019dca}, they decoded strong
-behavioural variables, and non-stationary components are a known confound for time-series decompositions
-\citep{vonbunau2009}. Other latent-variable models \citep[reviewed by][]{cunningham2014}, with an explicit timescale per
-latent \citep{yu2009gpfa}, separate within- and across-trial factors \citep{williams2018tca}, nonlinear dynamics
-\citep{pandarinath2018} or behavioural priority \citep{sani2021,sani2024}, face the same question; apart from PSID they
-were not tested on the recordings.
+\paragraph{Sensitivity.} Injected prior-like signals were detected half the time at about 0.55\% planted share, and the
+real prior's long-horizon score was lower, across mice, than that of injected signals of 1\% or more; both estimates of
+the prior's own signal (0.14\% pre-specified, 0.08\% cross-validated) lie below the demonstrated detection range, so the
+pipeline's sensitivity at that strength was not established and the null says little about a signal of the prior's size.
+The 30\,s subspace was, if anything, the most sensitive of the subspaces tested, so the limitation is not specific to
+long-horizon prediction; whether a full-population decoder would do better is untested. Where the signal is lost is also
+unresolved: the ranking rule and simulations show that a population objective may not select a weak, alternating latent
+at rank 5 and that finite samples may miss one it does select, but without a reliable full-population injection
+benchmark the experiments cannot separate the two. Where predictive subspaces have helped, as with dynamical components
+analysis \citep{clark2019dca}, they decoded strong behavioural variables, and non-stationary components are a known
+confound for time-series decompositions \citep{vonbunau2009}. Other latent-variable models
+\citep[reviewed by][]{cunningham2014}, with an explicit timescale per latent \citep{yu2009gpfa}, separate within- and
+across-trial factors \citep{williams2018tca}, nonlinear dynamics \citep{pandarinath2018} or behavioural priority
+\citep{sani2021,sani2024}, face the same question; apart from PSID they were not tested on the recordings.
 
-\paragraph{Specificity.} Even a detected signal would not have identified adaptive inference. The ideal prior is about
+\paragraph{Specificity.} Even a detected signal would not have identified adaptive inference, a problem
+\citet{findling2025} also faced with a subjective, choice-based prior. The ideal prior is about
 90\% a linear function of past stimulus sides, and stimulus memory reproduced much of the prior's score in a calibrated
 simulation, produced false prior-like rises together with drift in the redesigned test's simulation gate, and was
 detected at least as strongly as the prior by supervised PSID. Supervision by a

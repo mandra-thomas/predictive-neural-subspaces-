@@ -467,3 +467,18 @@ Everything else matches `CLAIMS.md` and the overnight report:
 - Figure 4 rebuilt (above); the former panel b is Figure S4.
 - Figure 5 moved to the supplement; titles "Rule vs exact optimum", "Finite samples", "Multi-horizon objectives".
 - Figure 0 (concept) added.
+
+
+## Changes of 7 December (final revision)
+
+- Figure 0 (concept) removed from the report; its distinctions are stated in the introduction. The function and files
+  remain for reference.
+- Figure 3 rebuilt as a specificity figure: (a) task-only identifiability (unchanged; `results_task_kernel/identifiability.csv`);
+  (b) the redesigned test's simulation gate, rate of a significantly rising "prior" slope by condition for the selected
+  decoder D1 under the CCA objective after nuisance removal (`results_a21_sim/gate_rates.csv`, column `rate_cca_nr`:
+  no-drift prior 0.000, per-unit drift prior 0.022, low-rank drift prior 0.640, drift only 0.072, one-trial memory 0.667,
+  six-trial memory 0.688); (c) supervised PSID on the registered recordings, per-mouse mean null percentile (1 − p) by
+  target (`results_fu/psid2/cells.csv.gz`, method `sup_all`; medians over 13 mice: prior 0.930, four-trial memory 0.970,
+  prior beyond past stimuli 0.438, previous side 0.836).
+- Figure S5 (supplement D): the former Figure 3 panels on the history association (raw held-out gain; rank-score forest),
+  unchanged in content.

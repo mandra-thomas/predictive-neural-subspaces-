@@ -485,9 +485,8 @@ def _forest(ax, rows, xlim, xlabel, sep_before=None, sep_text=None):
 
 def fig3():
     print("fig3_identifiability")
-    fig = plt.figure(figsize=(FULL_W, 3.55), layout="constrained")
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.42], height_ratios=[1, 1])
-
+    fig = plt.figure(figsize=(FULL_W, 2.7), layout="constrained")
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.0, 1.0])
     # (a) task-only identifiability
     ax_a = fig.add_subplot(gs[0, 0])
     d = pd.read_csv(ROOT / "results_task_kernel" / "identifiability.csv")
@@ -504,18 +503,19 @@ def fig3():
               zorder=3)
     ax_a.axvline(0.8, color="#999999", lw=0.6, zorder=0)
     ibl = g[np.isclose(g.gamma, 0.8)].iloc[0]
-    ax_a.text(0.805, 101.5, f"IBL: {100 * ibl.best_corr ** 2:.0f}% ({ibl.best_tau:.0f}-trial)\n"
+    ax_a.text(0.56, 103.0, f"IBL: {100 * ibl.best_corr ** 2:.0f}% ({ibl.best_tau:.0f}-trial)\n"
                             f"{100 * (1 - ibl.resid_share):.0f}% (seven)", fontsize=7, color=INK, va="top")
     ax_a.legend(handles=[Line2D([], [], color=INK, marker="o", ms=3, label="seven memories (1–64 trials)"),
                          Line2D([], [], color=INK, ls=(0, (3, 1.5)), marker="o", ms=3, mfc="white",
                                 label="best single memory"),
                          Line2D([], [], color=MOUSE, label="other block lengths")],
-                loc="lower right", fontsize=7, handlelength=2.0, labelspacing=0.2, borderaxespad=0.1)
+                loc="lower right", fontsize=6, handlelength=1.6, labelspacing=0.15, borderaxespad=0.1)
     ax_a.set_xlim(0.54, 0.92)
-    ax_a.set_ylim(66, 102)
+    ax_a.set_ylim(58, 104)
+    ax_a.set_yticks([70, 80, 90, 100])
     ax_a.set_xlabel("P(stimulus on the block's side)")
     ax_a.set_ylabel("variance explained (%)")
-    ax_a.set_title("Task only: prior vs stimulus memory", loc="left")
+    ax_a.set_title("Task only", loc="center")
     note("fig3", f"a: IBL task (gamma 0.8, blocks 20-100): best single memory tau = {ibl.best_tau} trials, r = "
                  f"{ibl.best_corr:.3f}, r^2 = {100 * ibl.best_corr ** 2:.1f}%; seven memories explain "
                  f"{100 * (1 - ibl.resid_share):.1f}% (IQR over 200 simulated sessions "
@@ -523,9 +523,56 @@ def fig3():
     note("fig3", f"a: residual share across all 15 tasks {100 * d.resid_share.min():.1f}% to "
                  f"{100 * d.resid_share.max():.1f}%; best tau {d.best_tau.min()} to {d.best_tau.max()} trials")
 
+
+    # (b) redesigned test's simulation gate: rate of a significantly rising "prior" slope (selected decoder D1,
+    # CCA after nuisance removal), by simulated condition
+    ax_b = fig.add_subplot(gs[0, 1])
+    g = pd.read_csv(ROOT / "results_a21_sim" / "gate_rates.csv")
+    g["cell"] = g.cell.fillna("null")
+    g = g[(g.target == "prior") & (g.metric == "D1")].set_index("cell")
+    conds = [("nodrift", "prior, no drift", BLUE), ("perunit_x1", "prior + per-unit drift", BLUE),
+             ("lowrank_x1", "prior + low-rank drift", BLUE), ("null", "drift only", PCA_GREY),
+             ("mem1_strong", "1-trial memory + drift", ORANGE), ("mem6", "6-trial memory + drift", ORANGE)]
+    for k, (cell, lab, c) in enumerate(conds):
+        v = float(g.loc[cell, "rate_cca_nr"])
+        ax_b.barh(-k, v, color=c, height=0.62, zorder=2)
+        ax_b.text(v + 0.02, -k, f"{v:.2f}", va="center", fontsize=6.5, color=INK)
+        note("fig3", f"b: {lab}: rate {v:.3f} (CCA-nr, D1)")
+    ax_b.axvline(0.05, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=3)
+    ax_b.set_yticks([-k for k in range(len(conds))], [c[1] for c in conds], fontsize=6.5)
+    ax_b.set_xlim(0, 1.0)
+    ax_b.set_xlabel("rate of a rising ``prior'' slope".replace("``", '"').replace("''", '"'))
+    ax_b.set_title("Redesigned test, simulated", loc="right")
+
+    # (c) supervised PSID on the recordings: per-mouse null percentile by target
+    ax_c = fig.add_subplot(gs[0, 2])
+    c = pd.read_csv(ROOT / "results_fu" / "psid2" / "cells.csv.gz")
+    c = c[c.method == "sup_all"].copy()
+    c["pct"] = 1 - c.p
+    tg = [("prior", "ideal prior"), ("stim4", "4-trial memory"), ("prior_resid", "prior beyond\npast stimuli"),
+          ("prev_side", "previous side")]
+    rng = np.random.default_rng(3)
+    for k, (t, lab) in enumerate(tg):
+        m = c[c.target == t].groupby("subject").pct.mean()
+        ax_c.scatter(m.values, -k + rng.uniform(-0.15, 0.15, len(m)), s=6, color=MOUSE, zorder=2, lw=0)
+        ax_c.plot([m.median()] * 2, [-k - 0.3, -k + 0.3], color=INK, lw=1.6, zorder=3)
+        note("fig3", f"c: {t}: median over 13 mice of mean session null percentile {m.median():.3f}")
+    ax_c.axvline(0.5, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=1)
+    ax_c.set_yticks([-k for k in range(len(tg))], [t[1] for t in tg], fontsize=6.5)
+    ax_c.set_xlim(0, 1.02)
+    ax_c.set_xlabel("null percentile")
+    ax_c.set_title("Supervised PSID", loc="right")
+    finish(fig, "fig3_identifiability", [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")])
+
+
+def figS5():
+    print("figS5_history")
+    fig = plt.figure(figsize=(FULL_W, 2.9), layout="constrained")
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.42])
+
     # (b) forest
     rank_rows, cen_rows, extra = _forest_rows()
-    sub = gs[:, 1].subgridspec(2, 1, height_ratios=[5.6 + 0.55, 3.0])
+    sub = gs[0, 1].subgridspec(2, 1, height_ratios=[5.6 + 0.55, 3.0])
     ax_b = fig.add_subplot(sub[0])
     ys = _forest(ax_b, rank_rows, (-0.2, 0.2), "rank score, mean over 12 sequences",
                  sep_before=4)
@@ -537,15 +584,15 @@ def fig3():
     ax_b2 = fig.add_subplot(sub[1])
     _forest(ax_b2, cen_rows, (-0.12, 0.12), "centred swap score, mean over 12 sequences")
     for row in rank_rows + cen_rows:
-        note("fig3", f"b: {row['label']}: {row['mean']:+.3f} [{row['ci'][0]:+.3f}, {row['ci'][1]:+.3f}], "
+        note("figS5", f"b: {row['label']}: {row['mean']:+.3f} [{row['ci'][0]:+.3f}, {row['ci'][1]:+.3f}], "
                      f"{row['npos']}/{row['nseq']} sequences positive, one-sided sign-flip p {row['p']:.4f}"
              + (f"; same-sample unadjusted {row['ref']:+.3f}" if row["ref"] is not None else ""))
-    note("fig3", f"b: A24 swap median donors {extra['a24_swap_median_donors']}; A31 median donors "
+    note("figS5", f"b: A24 swap median donors {extra['a24_swap_median_donors']}; A31 median donors "
                  f"{extra['a31_median_donors']} (range {extra['a31_donor_range']}); A30 all pairs with A26 "
                  f"covariates {extra['a30_a26cov']['sequence_mean']:+.3f} p {extra['a30_a26cov']['p_signflip']:.3f}")
 
     # (c) raw held-out gain
-    ax_c = fig.add_subplot(gs[1, 0])
+    ax_c = fig.add_subplot(gs[0, 0])
     fs = sorted(glob.glob(str(ROOT / "results_a23_pool" / "sessions" / "*_stats.parquet")))
     j = pd.concat([pd.read_parquet(f) for f in fs])
     j = j[j.stat == "J0"]
@@ -569,11 +616,11 @@ def fig3():
     ax_c.set_ylabel("session–region pairs")
     ax_c.set_title("Raw predictive improvement", loc="left")
     n_out = int(((j.real.abs() > lim) | (j.null_median.abs() > lim)).sum())
-    note("fig3", f"c: n = {len(j)} pairs (74 mice); real gain > 0 in {100 * frac:.1f}%; median {med:+.4f} nats/trial; "
+    note("figS5", f"a: n = {len(j)} pairs (74 mice); real gain > 0 in {100 * frac:.1f}%; median {med:+.4f} nats/trial; "
                  f"pseudo-session median gain: median over pairs {j.null_median.median():+.4f}; real above its "
                  f"pseudo median in {100 * (j.real > j.null_median).mean():.1f}% of pairs; {n_out} pairs with a "
                  f"value beyond +-{lim} are drawn in the edge bins")
-    finish(fig, "fig3_identifiability", [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")])
+    finish(fig, "figS5_history", [(ax_c, "a"), (ax_b, "b")])
 
 
 # =============================================================================================== FIG 4
@@ -1089,7 +1136,7 @@ def figS3():
     finish(fig, "figS3_rule_errors", [(ax, "")])
 
 
-ALL = ["fig0", "fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3", "figS4"]
+ALL = ["fig0", "fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3", "figS4", "figS5"]
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

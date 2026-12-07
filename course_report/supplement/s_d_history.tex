@@ -15,7 +15,21 @@ pool analysis, found the planned mouse-level test miscalibrated, because mice on
 idiosyncrasies, and forced a sequence-level test fixed before the pool run. The residual targets had power between 0.00
 and 0.36 at realistic amplitudes and were inconclusive.
 
-\paragraph{The joint model and $J_0$ (A23).} A scalar history latent was chosen for each session from 352 candidate
+\begin{figure}[tp]
+  \centering
+  \maybefig{figS5_history.pdf}{width=\linewidth}{2.2in}
+  \caption{\textbf{The history association.} \textbf{a}, The choice-selected latent's raw held-out log-likelihood gain
+  over a model with no latent, across session--region pairs (clipped at $\pm0.4$); dotted outline, the median gain of
+  the pseudo-session latents; dashed line, the median real gain. \textbf{b}, Rank score of the choice-selected latent
+  against pseudo-session latents under successive movement controls, and two tests of mouse specificity that use other
+  mice's choices on the same stimulus sequence (rank score above, a score with null mean zero below); mean over 12
+  stimulus sequences with 95\% interval, sequences positive and uncorrected sign-flip $p$ (the first row's Holm-corrected
+  $p$ is 0.002); open circles, the same pairs without the adjustment. The pose row uses all 456 pairs; on its
+  pre-specified pose-complete sample the result is $+0.043$, $p = 0.074$.}
+  \label{fig:history}
+\end{figure}
+
+\paragraph{The joint model and $J_0$ (A23).} Figure~\ref{fig:history} summarises the results. A scalar history latent was chosen for each session from 352 candidate
 update rules (exponential stimulus and choice memories, their mixtures, 30 two-state block filters and the ideal
 prior) by the mouse's choices, and entered a linear-Gaussian model of each unit's pre-stimulus activity with
 empirical-Bayes-shrunk weights. $J_0$ is the held-out log-likelihood of activity with the choice-selected latent minus
