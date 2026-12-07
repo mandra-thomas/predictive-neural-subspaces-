@@ -29,7 +29,7 @@ standardised prior in the first and last parts of the session (separated by 60 b
 averages over units and subtracts the mean over 100 pseudo-priors. Its expectation under the null is zero if chance alignment differs between the halves (persistent non-stationarity shared by both halves is removed only to the extent that the pseudo-prior correction captures it), its median
 within-session null standard deviation is 0.085\% (0.061\% in planted-share units), and it underestimates if the
 prior's loading changes between halves. A first version computed on 7 December standardised each unit within each half,
-which reads planted signals at about 2.5 times their size; it and a single pooled conversion factor (1.29) are superseded
+which reads planted signals at a different, larger scale; it and a single pooled conversion factor (1.29) are superseded
 by the calibration below.
 
 \paragraph{Calibration.} For each session, each of the three plants was added at 0.2\%, 0.5\% and 1\%, and each
@@ -44,7 +44,7 @@ the 50\% detection shares and their session-bootstrap intervals are in Section~\
 the 5 stimulus sequences (cluster sizes 6, 5, 3, 1 and 1, so that interval is crude)
 (\texttt{scripts/92\_restructure\_checks.py}, \texttt{results/restructure\_2026-12-07/}).
 
-\paragraph{The upper bound and why P2 cannot set it.} The real prior's corrected score in the registered 30\,s and
+\paragraph{The conditional exclusion (upper bound) and why P2 cannot set it.} The real prior's corrected score in the registered 30\,s and
 0.5\,s subspaces was recomputed with A41's 50 null draws, decoder and correction, so that it is directly comparable
 with the plants' scores. For each share, each session's observed score minus the mean of its three plants was averaged
 within mice and tested one-sided (observed below planted), against each plant separately, and by an exact sign-flip test
@@ -61,8 +61,8 @@ scores are skewed this gives an upward offset with nothing planted, which makes 
 \paragraph{Decoder instability in planted cells.} In 7 sessions some planted cells produced extreme negative corrected
 scores (minimum $-18.0$ for the 30\,s subspace, $-13.3$ for 0.5\,s and $-3.8$ for PCA); below $-0.5$, there were up to 7 of 48 cells per share for the 30\,s subspace (none at 5\% and 10\%; 3 with nothing
 planted), up to 12 for the 0.5\,s subspace and up to 5 for PCA. These count as non-detections. Refitting the probit without those sessions (sensitivity only) gives 50\%
-detection shares of 0.44\%, 0.55\% and 0.82\%. The real prior's own scores pass through the same decoder; with nothing planted, the real prior's 30\,s score did not
-differ from the plants' ($p = 0.75$), so the comparison underlying the bound is not obviously biased by this artefact
+detection shares of 0.44\%, 0.55\% and 0.82\%. The real prior's own scores pass through the same decoder; with nothing planted, the real prior's 30\,s score was 0.11 above the plants' (one-sided test for below, $p = 0.75$),
+an offset that makes the exclusion harder to reach rather than easier
 (\texttt{scripts/93}, \texttt{results/dependence\_audit\_2026-12-07/}).
 
 \paragraph{Null rate of the detection rule.} A plant is detected when its score exceeds the 95th percentile of 50 null

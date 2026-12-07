@@ -347,6 +347,44 @@ def check_offset():
     return out
 
 
+def check_gate_alpha():
+    """Rejection rates of the A21 simulation gate's H1 test (selected decoder D1, CCA after nuisance removal) for every
+    condition at one common alpha, recomputed with scripts/33's rejection_rate from the saved simulated slopes
+    (results_a21_sim/sim_slopes.parquet). The saved gate_rates.csv reports prior conditions at 0.05/3 (power) and
+    no-prior conditions at 0.05 (false-positive rate)."""
+    import importlib.util as iu
+    sp = iu.spec_from_file_location("g33", ROOT / "scripts" / "33_sim_gate_A21.py")
+    g = iu.module_from_spec(sp)
+    sp.loader.exec_module(g)
+    cs = g.corrected_slopes(pd.read_parquet(ROOT / "results_a21_sim" / "sim_slopes.parquet"))
+    out = {}
+    for cell in ("nodrift", "perunit_x1", "lowrank_x1", "null", "mem1_strong", "mem6"):
+        x = cs[(cs.cell == cell) & (cs.target == "prior") & (cs.metric == "D1")]["cca_nr"].to_numpy()
+        r = {}
+        for lab, a in (("0.0167", 0.05 / 3), ("0.05", 0.05)):
+            r[lab] = float(g.rejection_rate(x, 74, a, np.random.default_rng(2121)))
+        out[cell] = r
+    return out
+
+
+def check_pool_overlap():
+    """Overlap of stimulus sequences between the registered sample and the confirmatory pool (first 400 sides hashed,
+    as SEQ)."""
+    reg = set(SEQ.values)
+    seqs = {}
+    for f in sorted((ROOT / "data_pool" / "interim").glob("*.npz")):
+        z = np.load(f, allow_pickle=True)
+        if "side" not in z.files:
+            continue
+        seqs[f.stem[:36]] = hashlib.sha1(np.asarray(z["side"], np.int8)[:400].tobytes()).hexdigest()[:10]
+    ps = pd.Series(seqs)
+    shared = ps[ps.isin(reg)]
+    return {"pool_sessions": int(len(ps)), "pool_sequences": int(ps.nunique()),
+            "registered_sequences_in_pool": int(len(reg & set(ps.values))), "registered_sequences": len(reg),
+            "pool_sessions_on_registered_sequences": int(len(shared)),
+            "per_registered_sequence": {k: int(v) for k, v in shared.value_counts().items()}}
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     which = sys.argv[1:] or ["gatelev", "reglev", "intervals", "gatecal"]
@@ -356,6 +394,8 @@ if __name__ == "__main__":
         res[w] = {"gatecal": check_gatecal, "gatelev": check_gatelev, "reglev": check_reglev,
                   "intervals": check_intervals, "extras": check_extras,
                   "gatecal_spread": check_gatecal_spread, "paired_ed50": check_paired_ed50,
-                  "rawr2": check_rawr2, "offset": check_offset}[w]()
+                  "rawr2": check_rawr2, "offset": check_offset,
+                  "gate_alpha": check_gate_alpha,
+                  "pool_overlap": check_pool_overlap}[w]()
         path.write_text(json.dumps(res, indent=1, default=float))
         print(w, json.dumps(res[w], indent=1, default=float), flush=True)

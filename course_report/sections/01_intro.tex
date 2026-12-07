@@ -24,8 +24,9 @@ the side of a visual grating, and the probability that it appears on the left al
 blocks of tens of trials. The Bayes-optimal observer's estimate of the current block, the \emph{block prior}, is a
 slowly varying latent variable computed from the task alone, and a prior-like signal has been decoded from many brain
 regions \citep{findling2025}. We tested the hypothesis in mouse secondary motor cortex (MOs), a frontal area thought to
-map sensory cues and context onto actions \citep{barthas2017}. The test was pre-specified: its analysis was fixed in a
-timestamped commit before the data were analysed, an internal record rather than a public registry
+map sensory cues and context onto actions \citep{barthas2017}. The test was \emph{registered}, in the sense used
+throughout: its analysis was fixed in a timestamped commit before the data were analysed, an internal record rather than
+a public registry
 \citep[compare][]{nosek2018}. It compared rank-5 predictive subspaces fitted at horizons of 0.5 to 30\,s on three
 predictions: that they differ in geometry (P1), that the long-horizon subspace carries more block-prior information
 (P2), and that it carries less information about the current trial's side (P3).
@@ -38,25 +39,24 @@ the population-level objective keeps the variable at a given rank is a question 
 That predictability or variance differs from relevance is well established in other settings
 \citep{jolliffe1982,husic2019,sani2021}. Even a variable the objective would keep must be estimated from finite, noisy
 recordings, in which slow series also produce nonsense correlations \citep{yule1926,harris2020,meijer2021}; this is a
-question of \emph{statistical recovery}. The second difficulty is \emph{specificity}: whether a detected signal identifies the computation that produced it
-(computational identifiability).
+question of \emph{statistical recovery}. The second difficulty is \emph{specificity}: whether a detected signal identifies the computation that produced it.
 In this task the ideal prior is a function of past stimulus sides, cortex represents recent sensory history
 \citep{akrami2018}, and perceptual choices are biased by previous trials in humans and mice
 \citep{urai2019,busse2011,findling2025}, so a prior-like signal may reflect a fixed history filter rather than adaptive
 inference. What distinguishes adaptive inference is that its effective memory length changes with the statistics of the
 environment \citep{glaze2015,ossmy2013}, which a single block structure cannot reveal directly.
 
-The proposal named slow drift as the main threat, and a pre-data simulation showed that P2 could be null if both
+The project proposal named slow drift as the main threat, and a pre-data simulation showed that P2 could be null if both
 subspaces shared the same slow mode; how weak the prior would be relative to that competition, and how closely stimulus
 memory would mimic it, were studied after the registered result.
 
 We report four findings, labelled by status (registered, confirmatory, pre-specified exploratory or post hoc). The
 registered test did not detect the predicted horizon advantage, and every subspace strongly tracked elapsed session time.
 Injection-recovery, standard in exoplanet transit searches and spike-sorting validation
-\citep{christiansen2013,christiansen2015,rossant2016}, shows that the sensitivity of the pipeline at the prior's
-estimated signal strength was not established: both estimates of that strength lie below the range in which any tested
-rank-5 subspace reliably detected injected signals. Stimulus memory reproduces much of the signature that would
-otherwise be read as a prior, including under supervised subspace identification. And the population solution of
+\citep{christiansen2013,christiansen2015,rossant2016}, shows that both estimates of the prior's signal strength lie below
+the range in which any tested rank-5 subspace detected injected signals half the time, so the pipeline's sensitivity at
+that strength was not established. Stimulus memory reproduces much of the signature that would otherwise be read as a prior in simulation, and is detected
+at least as strongly as the prior under supervised subspace identification. And the population solution of
 predictive RRR, with simulations, shows how variance, persistence, reliability, loading geometry and sample size can
 determine whether a weak latent is retained; these are possible mechanisms, not ones shown to operate in the recordings.
 

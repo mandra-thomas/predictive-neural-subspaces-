@@ -482,3 +482,16 @@ Everything else matches `CLAIMS.md` and the overnight report:
   prior beyond past stimuli 0.438, previous side 0.836).
 - Figure S5 (supplement D): the former Figure 3 panels on the history association (raw held-out gain; rank-score forest),
   unchanged in content.
+
+
+## Final review fixes (7 December)
+
+- Figure 3 (printed Figure 4) panel b now plots every condition at a common alpha of 0.05, recomputed from the saved
+  simulated slopes (`scripts/93_dependence_audit.py gate_alpha`; `results/dependence_audit_2026-12-07/summary.json`):
+  prior no drift 0.000, prior + per-unit drift 0.077, prior + low-rank drift 0.850, drift only 0.092, one-trial memory
+  0.668, six-trial memory 0.677. The saved `gate_rates.csv` mixes alpha 0.05/3 (prior conditions) and 0.05 (no-prior).
+  Bars are neutral greys (light: prior present; dark: no prior). Panel a legend moved below the axes.
+- Figure 4 (printed Figure 3) panel a: the 0.05 tick is unlabelled to avoid overlapping labels.
+- Figure 2a: "chance" label moved; Figure 1b: horizon label raised; Figure S2 (history): legend removed (caption
+  explains markers), long row label shortened; Figure S4b: legend moved; Figure S6a: medians drawn only where at least
+  5 sessions contribute; Figure S3: title clear of the panel letter.

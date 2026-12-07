@@ -297,5 +297,45 @@
    "median": 0.031403198971140446,
    "mean": -0.03209866710842314
   }
+ },
+ "gate_alpha": {
+  "nodrift": {
+   "0.0167": 0.0,
+   "0.05": 0.0
+  },
+  "perunit_x1": {
+   "0.0167": 0.035,
+   "0.05": 0.077
+  },
+  "lowrank_x1": {
+   "0.0167": 0.677,
+   "0.05": 0.85
+  },
+  "null": {
+   "0.0167": 0.035,
+   "0.05": 0.092
+  },
+  "mem1_strong": {
+   "0.0167": 0.455,
+   "0.05": 0.668
+  },
+  "mem6": {
+   "0.0167": 0.493,
+   "0.05": 0.677
+  }
+ },
+ "pool_overlap": {
+  "pool_sessions": 162,
+  "pool_sequences": 12,
+  "registered_sequences_in_pool": 5,
+  "registered_sequences": 5,
+  "pool_sessions_on_registered_sequences": 122,
+  "per_registered_sequence": {
+   "81898be50d": 31,
+   "60ead42314": 30,
+   "310e2a51c3": 27,
+   "4865bf3665": 24,
+   "5fb84ea36b": 10
+  }
  }
 }

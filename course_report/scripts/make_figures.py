@@ -264,7 +264,7 @@ def fig1():
     ax.plot([0.5, 30], [y, y], color=INK2, lw=0.8, zorder=2)
     for h, c in zip(hs, [TEAL, INK2, INK2, BLUE]):
         ax.plot(h, y, "o", ms=4, color=c, mec="white", mew=0.4, zorder=3)
-    ax.text(np.sqrt(0.5 * 30), y + 0.33, "0.5, 2, 8, 30 s", fontsize=7, ha="center", va="bottom", color=INK)
+    ax.text(np.sqrt(0.5 * 30), y + 0.55, "0.5, 2, 8, 30 s", fontsize=7, ha="center", va="bottom", color=INK)
     ax.set_xscale("log")
     ax.set_xlim(0.3, 9000)
     ax.set_xticks([1, 10, 60, 600, 3600], ["1 s", "10 s", "1 min", "10 min", "1 h"])
@@ -341,7 +341,7 @@ def fig2():
         ax.errorbar(i, m, yerr=[[m - lo], [hi - m]], fmt="o", color=c, ms=4, lw=1.2, capsize=0, zorder=3)
         note("fig2", f"a: {col} mean over 13 mice {m:.1f} deg [{lo:.1f}, {hi:.1f}] (bootstrap over mice)")
     null_line(ax, chance)
-    ax.text(2.45, chance - 0.8, "chance", fontsize=7, ha="right", va="top", color=INK)
+    ax.text(2.7, chance + 0.4, "chance", fontsize=7, ha="right", va="bottom", color=INK)
     p1 = prim[prim.test.str.startswith("P1")].iloc[0]
     ax.text(0.5, 82.5, f"+{p1.mean_diff_short:.1f}°", fontsize=7, ha="center", color=INK)
     ax.text(1.5, 82.5, f"+{p1.mean_diff_long:.1f}°", fontsize=7, ha="center", color=INK)
@@ -352,7 +352,7 @@ def fig2():
     nboth = int(((gs_.groupby('subject')[['diff_short', 'diff_long']].mean()).min(1) > 0).sum())
     note("fig2", f"a: mice with cross above both floors {nboth}/13")
     ax.set_xticks([0, 1, 2], ["0.5 s vs 0.5 s\n(split halves)", "0.5 s vs 30 s", "30 s vs 30 s\n(split halves)"])
-    ax.set_xlim(-0.4, 2.5)
+    ax.set_xlim(-0.4, 2.75)
     ax.set_ylim(45, 86)
     ax.set_ylabel("mean principal angle (°)")
     ax.set_title(f"Geometry · P1 Holm p = {p1.p_holm:.2g}", loc="left")
@@ -430,7 +430,7 @@ def _forest_rows():
         r("+ wheel speed, previous RT", a24["control"]["J0_control"]["rank"]),
         r("+ video movement, pupil, licks (385 pairs)", a26["adj"]["rank_pseudo"],
           ref=a26["unadj"]["rank_pseudo"]["sequence_mean"]),
-        r("+ pose, lagged movement (post hoc; 456 pairs)", a30["full"]["rank_pseudo"],
+        r("+ pose, lagged movement (post hoc)", a30["full"]["rank_pseudo"],
           ref=a30["unadj"]["rank_pseudo"]["sequence_mean"]),
         r("Own vs other mice's choices", a24["swap"]["rank"]),
     ]
@@ -503,13 +503,14 @@ def fig3():
               zorder=3)
     ax_a.axvline(0.8, color="#999999", lw=0.6, zorder=0)
     ibl = g[np.isclose(g.gamma, 0.8)].iloc[0]
-    ax_a.text(0.56, 103.0, f"IBL: {100 * ibl.best_corr ** 2:.0f}% ({ibl.best_tau:.0f}-trial)\n"
-                            f"{100 * (1 - ibl.resid_share):.0f}% (seven)", fontsize=7, color=INK, va="top")
+    ax_a.text(0.795, 62, f"IBL: {100 * ibl.best_corr ** 2:.0f}% ({ibl.best_tau:.0f}-trial)\n"
+                            f"{100 * (1 - ibl.resid_share):.0f}% (seven)", fontsize=7, color=INK, va="bottom", ha="right")
     ax_a.legend(handles=[Line2D([], [], color=INK, marker="o", ms=3, label="seven memories (1–64 trials)"),
                          Line2D([], [], color=INK, ls=(0, (3, 1.5)), marker="o", ms=3, mfc="white",
                                 label="best single memory"),
                          Line2D([], [], color=MOUSE, label="other block lengths")],
-                loc="lower right", fontsize=6, handlelength=1.6, labelspacing=0.15, borderaxespad=0.1)
+                loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=6, handlelength=1.6, labelspacing=0.15,
+                borderaxespad=0.0, frameon=False)
     ax_a.set_xlim(0.54, 0.92)
     ax_a.set_ylim(58, 104)
     ax_a.set_yticks([70, 80, 90, 100])
@@ -527,17 +528,15 @@ def fig3():
     # (b) redesigned test's simulation gate: rate of a significantly rising "prior" slope (selected decoder D1,
     # CCA after nuisance removal), by simulated condition
     ax_b = fig.add_subplot(gs[0, 1])
-    g = pd.read_csv(ROOT / "results_a21_sim" / "gate_rates.csv")
-    g["cell"] = g.cell.fillna("null")
-    g = g[(g.target == "prior") & (g.metric == "D1")].set_index("cell")
-    conds = [("nodrift", "prior, no drift", BLUE), ("perunit_x1", "prior + per-unit drift", BLUE),
-             ("lowrank_x1", "prior + low-rank drift", BLUE), ("null", "drift only", PCA_GREY),
-             ("mem1_strong", "1-trial memory + drift", ORANGE), ("mem6", "6-trial memory + drift", ORANGE)]
+    ga = json.load(open(ROOT / "results" / "dependence_audit_2026-12-07" / "summary.json"))["gate_alpha"]
+    conds = [("nodrift", "prior, no drift", "#9a9a9a"), ("perunit_x1", "prior + per-unit drift", "#9a9a9a"),
+             ("lowrank_x1", "prior + low-rank drift", "#9a9a9a"), ("null", "drift only", "#4d4d4d"),
+             ("mem1_strong", "1-trial memory + drift", "#4d4d4d"), ("mem6", "6-trial memory + drift", "#4d4d4d")]
     for k, (cell, lab, c) in enumerate(conds):
-        v = float(g.loc[cell, "rate_cca_nr"])
+        v = float(ga[cell]["0.05"])
         ax_b.barh(-k, v, color=c, height=0.62, zorder=2)
-        ax_b.text(v + 0.02, -k, f"{v:.2f}", va="center", fontsize=6.5, color=INK)
-        note("fig3", f"b: {lab}: rate {v:.3f} (CCA-nr, D1)")
+        ax_b.text(max(v, 0.06) + 0.03, -k, f"{v:.2f}", va="center", fontsize=6.5, color=INK)
+        note("fig3", f"b: {lab}: rejection rate {v:.3f} at alpha 0.05 (CCA-nr, D1; scripts/93 gate_alpha)")
     ax_b.axvline(0.05, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=3)
     ax_b.set_yticks([-k for k in range(len(conds))], [c[1] for c in conds], fontsize=6.5)
     ax_b.set_xlim(0, 1.0)
@@ -577,10 +576,7 @@ def figS5():
     ys = _forest(ax_b, rank_rows, (-0.2, 0.2), "rank score, mean over 12 sequences",
                  sep_before=4)
     ax_b.set_title("History association and mouse specificity", loc="left")
-    ax_b.legend(handles=[Line2D([], [], marker="o", color=INK, ls="-", ms=4, label="mean, 95% CI"),
-                         Line2D([], [], marker="o", mfc="white", mec=INK2, ls="none", ms=3.6,
-                                label="same pairs, unadjusted")],
-                loc="lower right", fontsize=7, handlelength=1.4, borderaxespad=0.1, labelspacing=0.2)
+
     ax_b2 = fig.add_subplot(sub[1])
     _forest(ax_b2, cen_rows, (-0.12, 0.12), "centred swap score, mean over 12 sequences")
     for row in rank_rows + cen_rows:
@@ -609,7 +605,8 @@ def figS5():
     frac = float((j.real > 0).mean())
     ax_c.text(0.98, 0.62, mn(f"{100 * frac:.0f}% of pairs > 0\nmedian {med:+.3f}\n(dashed line)"), transform=ax_c.transAxes,
               fontsize=7, ha="right", va="top", color=INK)
-    ax_c.legend(loc="upper left", fontsize=7, handlelength=1.2, bbox_to_anchor=(0.0, 1.0))
+    ax_c.legend(loc="upper left", fontsize=7, handlelength=1.2, bbox_to_anchor=(0.0, 1.0), frameon=True,
+                facecolor="white", edgecolor="none", framealpha=1.0)
     ax_c.set_xlim(-lim, lim)
     ax_c.set_ylim(0, ax_c.get_ylim()[1] * 1.45)
     ax_c.set_xlabel("held-out gain over no latent (nats/trial)")
@@ -694,7 +691,7 @@ def fig4():
                      f"{zero[f'{key}_share_all']:.4f}")
     ax.set_xscale("log")
     ax.set_xlim(0.018, 14)
-    ax.set_xticks([X0, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ["0", "0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"])
+    ax.set_xticks([X0, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ["0", "", "0.1", "0.2", "0.5", "1", "2", "5", "10"])
     ax.minorticks_off()
     ax.tick_params(axis="x", labelsize=6.5)
     for xb in (0.033, 0.036):
@@ -760,7 +757,7 @@ def figS4():
     leg_b = fig.add_subplot(gs[1, :])
     leg_b.axis("off")
     axes_b = []
-    for k, (tgt, title) in enumerate((("prior", "Block prior"), ("stim4", "   Stimulus memory (4 trials)"))):
+    for k, (tgt, title) in enumerate((("prior", "Block prior"), ("stim4", "Stimulus memory (4 trials)"))):
         axb = fig.add_subplot(gs[0, k])
         _entry_panel(axb, st[tgt]["entry_ranks"], title)
         if k == 0:
@@ -919,7 +916,10 @@ def figS1():
             gg = g[g.phase == ph].sort_values("t_min_from_task_end")
             ax.plot(gg.t_min_from_task_end, gg.y, color=MOUSE, lw=0.5, zorder=1)
     w["tb"] = np.round(w.t_min_from_task_end)
-    med = w[w.phase.isin(["task", "spont"])].groupby(["phase", "tb"]).y.median().reset_index()
+    grp = w[w.phase.isin(["task", "spont"])].groupby(["phase", "tb"])
+    med = grp.y.median().reset_index()
+    med["n"] = grp.eid.nunique().values
+    med = med[med.n >= 5]
     for ph, ls, lab in (("task", "-", "median, task"), ("spont", (0, (3, 1.5)), "median, after task")):
         m = med[med.phase == ph]
         ax.plot(m.tb, m.y, color=BLUE, lw=1.5, ls=ls, zorder=3, label=lab)
