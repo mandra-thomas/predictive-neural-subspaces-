@@ -9,7 +9,8 @@ specification, gate, result note and correction, timestamped by commit; the comp
 analysis had touched; \emph{Pre-specified}, written down before its own outcome but run on data already analysed
 (exploratory); \emph{Post hoc}, designed after related or its own results were known. A dagger marks pre-specified
 analyses with a component decided after some of their own output had been seen; that component is reported as post hoc
-in the text.
+in the text. \emph{Pilot} analyses were exploratory checks run before a full specification, and \emph{bug fix} marks a
+corrected implementation, reported alongside the original output.
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -34,22 +35,24 @@ A17 & Prior timescales and variance shares; horizons to 4\,min & Post hoc & Prio
 A18, A20 & Calibrated simulation of prior, drift and stimulus memory; P2 power & Post hoc & Drift removes the simulated 30\,s prior score, but the pre-set reading was ``intermediate''; memory mimics prior; power below 80\% up to a rise of 0.20 & \S\ref{sec:res-prior}, \ref{sec:res-ident} \\
 A21 & Redesigned horizon test, 74 new mice & Confirmatory & H2 supported; H1, H3 inconclusive (gate cap; power below 0.8); H1 not a valid test: its positive control used another objective, and the gate shows its sign set by drift and nuisance removal (post hoc reading) & \S\ref{sec:res-horizons}, \ref{sec:res-prior} \\
 A22 & Which history variables does pre-stimulus activity carry? & Pre-specified$^\dagger$ & Memories decodable; belief-versus-memory tests powerless & \S\ref{sec:res-ident} \\
-A23 & Joint latent model of choices and activity ($J_0$) & Pre-specified & Null-relative association; no raw held-out gain in most pairs & \S\ref{sec:res-ident} \\
-A24 & Swap null; wheel and reaction-time control & Pre-specified$^\dagger$ & Not mouse-specific; survives wheel/RT & \S\ref{sec:res-ident} \\
-A25, A33 & Session-time mode in amplitude-stable units; in the original sorting & Pre-specified & Mode reproduces across sortings; amplitude finding does not & \S\ref{sec:res-horizons} \\
-A26 & Video movement and arousal adjustment & Pre-specified & Association survives at about half size & \S\ref{sec:res-ident} \\
-A27, A34 & Can a slow behavioural state produce $J_0$? & Pre-specified & Only at 3--6 times the real slow bias (A27); not for trend or lapse states at the analysis's detrend (A34); realistic strengths untested & \S\ref{sec:res-ident} \\
+A23 & Joint latent model of choices and activity ($J_0$) & Pre-specified & Null-relative association; no raw held-out gain in most pairs & \S\ref{sec:res-signals} \\
+A24 & Swap null; wheel and reaction-time control & Pre-specified$^\dagger$ & Not mouse-specific; survives wheel/RT & \S\ref{sec:res-signals} \\
+A25, A33 & Session-time mode in amplitude-stable units; in the original sorting & Pre-specified & Mode reproduces across sortings; amplitude finding does not & \S\ref{sec:res-signals} \\
+A26 & Video movement and arousal adjustment & Pre-specified & Association reduced (rank $+0.093$ to $+0.065$; corrected median halved) & \S\ref{sec:res-signals} \\
+A27, A34 & Can a slow behavioural state produce $J_0$? & Pre-specified & Only at 3--6 times the real slow bias (A27); not for trend or lapse states at the analysis's detrend (A34); realistic strengths untested & \S\ref{sec:res-signals} \\
 A28 & Drift-removal sweep & Pre-specified & Cannot distinguish; weak hint of a drift-aligned part & \ref{app:history} \\
-A29 & Does the ranking rule predict recovery (stage 1) and entry rank (stage 2)? & Pre-specified$^\dagger$ & Inconclusive; real entries at the chance rate of the entry criterion (11\%, post hoc), noisy input; neither margin usefully predicts entry (corrected margin meets its rule only through censoring) & \S\ref{sec:res-sens} \\
-A30 & Fuller movement model (pose, lags, squares) & Pre-specified$^\dagger$ & Pre-specified version numerically invalid; post hoc no-squares version adds nothing & \S\ref{sec:res-ident} \\
-A31 & Many-donor swap null & Pre-specified$^\dagger$ & Not detected ($p = 0.51$); post hoc lean in 8 sequences & \S\ref{sec:res-ident} \\
-A32, A44 & Session-time mode after the task; breakpoint and time versus trials & Pre-specified; A44 post hoc & Stops after the task, but had decelerated before it; time and trials not separable & \S\ref{sec:res-horizons} \\
+A29 & Does the ranking rule predict recovery (stage 1) and entry rank (stage 2)? & Pre-specified$^\dagger$ & Inconclusive; real entries at the chance rate of the entry criterion (11\%, post hoc), noisy input; neither margin usefully predicts entry (corrected margin meets its rule only through censoring) & \S\ref{sec:res-sens}, \ref{app:sensitivity} \\
+A30 & Fuller movement model (pose, lags, squares) & Pre-specified$^\dagger$ & Pre-specified version numerically invalid; post hoc no-squares version adds nothing & \ref{app:history} \\
+A31 & Many-donor swap null & Pre-specified$^\dagger$ & Not detected ($p = 0.51$); post hoc lean in 8 sequences & \S\ref{sec:res-signals} \\
+A32, A44 & Session-time mode after the task; breakpoint and time versus trials & Pre-specified; A44 post hoc & Stops after the task, but had decelerated before it; time and trials not separable & \S\ref{sec:res-signals} \\
 A35--A40 & Simulations: rule versus exact optimum; finite samples; multi-horizon; departures; alternative objectives & Pre-specified$^\dagger$ & See \S\ref{sec:res-sim} and Supplement~\ref{app:sims} & \S\ref{sec:res-sim} \\
-A41 & Planting prior-like latents into the recordings & Pre-specified$^\dagger$ & Plants detected half the time at about 4 times the cross-validated prior-associated variance (1.5 times its upper end; post hoc); P2 excludes slow plants of 0.5\% or more (post hoc); not specific to horizon & \S\ref{sec:res-sens} \\
-A42 & Nonlinear predictive models (pilot) & Pre-specified$^\dagger$ & Networks lose the weak latent; history window recovers it more strongly than instantaneous RRR on linear data (post hoc) & \S\ref{sec:res-sim} \\
+A41 & Planting prior-like latents into the recordings & Pre-specified$^\dagger$ & Pre-set reading ``consistent''; 50\% detection at 0.55\% planted share (30\,s), 0.73\% (0.5\,s), 0.85\% (PCA); not specific to horizon (post hoc fits) & \S\ref{sec:res-sens} \\
+A42 & Nonlinear predictive models (pilot) & Pre-specified$^\dagger$ & Networks lose the weak latent; a linear history model recovers it on linear data, where instantaneous RRR at rank 2 also does (post hoc reading) & \ref{app:sims} \\
+A43 & Pooling across environments & Pre-specified$^\dagger$ & Pooling helps with aligned loadings; fails at 60$^\circ$ misalignment & \ref{app:sims} \\
 FU-A--C & History encoders; realistic loadings and P2 horizon sensitivity; rule audit (6 December) & Pre-specified & History does not change the reading; realistic loadings ``consistent''; P2 detects a planted horizon difference from 0.5\%; rule failures traced & \ref{app:followups} \\
 FU-A2, B2, PSID, D1 & Finer history grid; half-session advantage; PSID; previous-trial covariates (second round) & Pre-specified & One-step history gain attributed to false-positive rate; halving needed for the 30\,s advantage; PSID not more sensitive, prior ``detection'' against an overfitting null; D1 null biased, not interpreted & \ref{app:followups} \\
-A43 & Pooling across environments & Pre-specified$^\dagger$ & Pooling helps with aligned loadings; fails at 60$^\circ$ misalignment & \ref{app:sims} \\
+FU-B3, PSID2 & Segment factorial for the half-session advantage; PSID with stimulus-memory targets (third round) & Pre-specified & No tested mechanism supported; a four-trial stimulus memory detected at least as strongly as the prior & \S\ref{sec:res-ident}, \ref{app:followups} \\
+Checks, 7 Dec & Cross-validated and calibrated prior-associated variance; like-for-like upper bound; rank-sweep null rate; P3 choice audit & Post hoc & Prior's planted-share equivalent 0.083\% (0.040\% to 0.20\%); 30\,s score excludes slow plants of 1\% or more; A29 entries at chance; P3 mostly choice and movement & \S\ref{sec:res-sens}, \ref{sec:res-signals} \\
 \bottomrule
 \end{longtable}
 }

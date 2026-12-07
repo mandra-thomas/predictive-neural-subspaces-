@@ -301,11 +301,11 @@ def fig2():
     ax.set_xlim(-0.4, 2.5)
     ax.set_ylim(45, 86)
     ax.set_ylabel("mean principal angle (°)")
-    ax.set_title(f"Geometry · P1 Holm p = {p1.p_holm:.3f}", loc="left")
+    ax.set_title(f"Geometry · P1 Holm p = {p1.p_holm:.2g}", loc="left")
 
     sets = ["rrr_1", "rrr_4", "rrr_16", "rrr_60", "pca", "random"]
     xs = [0, 1, 2, 3, 4.5, 5.5]
-    panels = [("prior", "Block prior", r"corrected $R^2$"), ("cur_side", "Current stimulus side", "corrected AUC"),
+    panels = [("prior", "Block prior", r"corrected $R^2$"), ("cur_side", "Current side", "AUC − pseudo median"),
               ("elapsed_time", "Elapsed time", r"$R^2$")]
     for ax, (var, title, ylab) in zip(axs[1:], panels):
         am = _mouse_table(ss, var, sets)
@@ -332,19 +332,22 @@ def fig2():
             null_line(ax, 0.0)
         if var == "prior":
             a16 = pd.read_csv(ROOT / "results" / "a16" / "sessions_d5.csv")
-            full = float(a16.ridge_full_corr.median())
+            a16["subject"] = a16.eid.map(subj)
+            full = float(a16.groupby("subject").ridge_full_corr.mean().mean())
             ax.axhline(full, color=ORANGE, lw=1.0, ls=(0, (4, 2)), zorder=2)
-            ax.text(5.95, full + 0.012, "full population", fontsize=7, color=INK, ha="right", va="bottom")
+            ax.text(5.95, full + 0.012, "full population (mouse mean)", fontsize=7, color=INK, ha="right",
+                    va="bottom")
             p2 = prim[prim.test.str.startswith("P2")].iloc[0]
             ax.set_title(f"Block prior · P2 Holm p = {p2.p_holm:.2f}", loc="left")
             ax.set_ylim(-0.5, 0.3)
-            note("fig2", f"b: full population (same decoder, post hoc A19) session median {full:.3f} (16 sessions)")
+            note("fig2", f"b: full population (same decoder, post hoc A19) mean over 13 mice {full:.3f}; session "
+                         f"median {float(a16.ridge_full_corr.median()):.3f}")
             note("fig2", f"b: P2 paired-null difference mean {p2['mean']:.3f}, median {p2['median']:.3f} "
                          f"[{p2.ci_lo:.3f}, {p2.ci_hi:.3f}], Holm p {p2.p_holm:.3f}; mice with 30 s > 0.5 s "
                          f"(difference of plotted means) {int(((am.rrr_60 - am.rrr_1) > 0).sum())}/13")
         if var == "cur_side":
             p3 = prim[prim.test.str.startswith("P3")].iloc[0]
-            ax.set_title(f"Current stimulus side · P3 Holm p = {p3.p_holm:.3f}", loc="left")
+            ax.set_title(f"Current side · P3 Holm p = {p3.p_holm:.2g}", loc="left")
             ax.set_ylim(-0.05, 0.45)
             note("fig2", f"c: P3 paired-null difference mean {p3['mean']:.3f} [{p3.ci_lo:.3f}, {p3.ci_hi:.3f}], "
                          f"Holm p {p3.p_holm:.4f}; mice with 0.5 s > 30 s (difference of plotted corrected AUCs) "
@@ -369,18 +372,18 @@ def _forest_rows():
     a23d = {"sequence_mean": a23["sequence_mean_rank"], "sequence_ci": a23["sequence_ci"],
             "n_sequences_positive": a23["n_sequences_positive"], "n_sequences": a23["n_sequences"], "p": a23["p"]}
     rank_rows = [
-        r("Own latent vs pseudo-sessions (A23)", a23d),
-        r("+ wheel speed, previous RT (A24)", a24["control"]["J0_control"]["rank"]),
-        r("+ video movement, pupil, licks (A26, 385 pairs)", a26["adj"]["rank_pseudo"],
+        r("Own latent vs pseudo-sessions", a23d),
+        r("+ wheel speed, previous RT", a24["control"]["J0_control"]["rank"]),
+        r("+ video movement, pupil, licks (385 pairs)", a26["adj"]["rank_pseudo"],
           ref=a26["unadj"]["rank_pseudo"]["sequence_mean"]),
-        r("+ pose, lagged movement (A30, post hoc; all 456 pairs)", a30["full"]["rank_pseudo"],
+        r("+ pose, lagged movement (post hoc; 456 pairs)", a30["full"]["rank_pseudo"],
           ref=a30["unadj"]["rank_pseudo"]["sequence_mean"]),
-        r("Own vs other mice's choices (A24 swap)", a24["swap"]["rank"]),
+        r("Own vs other mice's choices", a24["swap"]["rank"]),
     ]
     cen_rows = [
-        r("Many-donor swap, 20-min detrend (A31)", a31["p20"]["c_swap"]),
+        r("Many other mice, 20-min detrend", a31["p20"]["c_swap"]),
         r("same, no detrend", a31["p0"]["c_swap"]),
-        r("same, + A26 movement covariates", a31["adj"]["c_swap"]),
+        r("same, + video movement covariates", a31["adj"]["c_swap"]),
     ]
     extra = {"a24_swap_median_donors": a24["swap"]["median_donors"],
              "a31_median_donors": a31["p20"]["donors_per_pair_median"],
@@ -557,22 +560,26 @@ def _entry_panel(ax, entries, title):
 def fig4():
     print("fig4_sensitivity")
     s = pd.read_csv(ROOT / "results_sim" / "a41" / "plant_summary.csv")
-    summ = json.load(open(ROOT / "results_sim" / "a41" / "summary.json"))
-    fig = plt.figure(figsize=(FULL_W, 2.75), layout="constrained")
-    gs = fig.add_gridspec(2, 3, width_ratios=[1.45, 1, 1], height_ratios=[1, 0.17])
+    rs = json.load(open(ROOT / "results" / "restructure_2026-12-07" / "summary.json"))
+    ed = json.load(open(ROOT / "results" / "design_review_2026-12-07" / "summary.json"))["ed50"]
+    fig = plt.figure(figsize=(FULL_W, 2.6), layout="constrained")
+    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.15], height_ratios=[1, 0.2])
     ax = fig.add_subplot(gs[0, 0])
     leg_a = fig.add_subplot(gs[1, 0])
-    leg_b = fig.add_subplot(gs[1, 1:])
     leg_a.axis("off")
-    leg_b.axis("off")
     X0 = 0.025  # position (in %) at which share 0 is drawn, left of an axis break
     series = [("rrr_30s", "30 s RRR", BLUE, "-", "o"), ("rrr_0.5s", "0.5 s RRR", TEAL, "-", "^"),
               ("pca", "PCA", PCA_GREY, "-", "s"), ("oracle_dir", "planted direction", ORANGE, (0, (4, 2)), "D")]
     pos = s[s.share > 0]
     zero = s[s.share == 0].iloc[0]
-    lo, hi = _a41_band(s)
-    ax.axvspan(100 * lo, 100 * hi, color="#bdbdbd", alpha=0.7, lw=0, zorder=0)
-    ax.text(100 * hi * 1.08, 0.9, "recorded\nprior", fontsize=7, color=INK, ha="left", va="top")
+    cv = rs["calib"]["cv"]
+    lo, hi = cv["boot95_eq"]
+    ax.axvspan(100 * lo, 100 * hi, color="#bdbdbd", alpha=0.6, lw=0, zorder=0)
+    ax.axvline(100 * cv["median_eq"], color="#777777", lw=0.8, zorder=0)
+    ax.text(100 * hi * 1.08, 0.97, "prior\n(estimate)", fontsize=7, color=INK, ha="left", va="top")
+    note("fig4", f"a: grey band = cross-validated prior-associated variance, planted-share equivalent (per-session "
+                 f"calibration), median {100 * cv['median_eq']:.3f}% [{100 * lo:.3f}, {100 * hi:.3f}] "
+                 f"(scripts/92 calib)")
     for key, lab, c, ls, mk in series:
         y = pos[f"{key}_share_units_majority"].to_numpy()
         ax.plot(100 * pos.share, y, ls=ls, color=c, marker=mk, ms=3.3, lw=1.2, label=lab, zorder=3,
@@ -584,8 +591,6 @@ def fig4():
                          f"({round(16 * v)}/16); fraction of all plants above null {va:.3f}")
         note("fig4", f"a: {lab} share 0: sessions {zero[f'{key}_share_units_majority']:.3f}; plants above null "
                      f"{zero[f'{key}_share_all']:.4f}")
-    fpr = float(zero["oracle_dir_share_all"])
-    ax.axhline(fpr, color="black", lw=0.8, ls=(0, (1, 1.5)), zorder=2)
     ax.set_xscale("log")
     ax.set_xlim(0.018, 14)
     ax.set_xticks([X0, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ["0", "0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"])
@@ -596,45 +601,84 @@ def fig4():
                 color="#444444", lw=0.6, clip_on=False)
     ax.set_ylim(-0.03, 1.05)
     ax.set_xlabel("planted share of activity variance (%)")
-    ax.set_ylabel("sessions detecting (of 16)")
-    ax.set_title("Planted prior-like latent (A41)", loc="left")
+    ax.set_ylabel("fraction of sessions detecting")
+    ax.set_title("Injected prior-like signal", loc="left")
     h, l_ = ax.get_legend_handles_labels()
-    h.append(Line2D([], [], color="black", lw=0.8, ls=(0, (1, 1.5))))
-    l_.append(f"its null rate ({100 * fpr:.1f}%)")
     leg_a.legend(h, l_, loc="upper left", fontsize=7, handlelength=1.8, ncol=2, labelspacing=0.2, columnspacing=0.8,
                  handletextpad=0.4, borderaxespad=0.0).set_in_layout(False)
-    note("fig4", f"a: recorded prior band = 0.19-0.21% in budget-V units -> planted-share equivalent "
-                 f"{100 * lo:.3f}-{100 * hi:.3f}% (log-log interpolation of median_V_planted_share); manuscript used "
-                 f"0.12-0.14%; recovery strength {summ['plant']['recovery_strength_planted_share']:g} planted share = "
-                 f"{100 * summ['plant']['recovery_strength_in_budget_V_share']:.2f}% budget units")
     ax_a = ax
 
+    # (b) summary on one planted-share axis
+    axb = fig.add_subplot(gs[:, 1])
+    XMIN = 0.006
+    rows = [("prior, cross-validated", cv["median_eq"], cv["boot95_eq"], INK, "o"),
+            ("prior, pre-specified", rs["calib"]["ins"]["median_eq"], rs["calib"]["ins"]["boot95_eq"], "#888888", "o"),
+            ("50%: planted direction", ed["oracle_dir_exceeds"]["ed50_share"], ed["oracle_dir_exceeds"]["boot95"],
+             ORANGE, "D"),
+            ("50%: 30 s RRR", ed["rrr_30s_exceeds"]["ed50_share"], ed["rrr_30s_exceeds"]["boot95"], BLUE, "o"),
+            ("50%: 0.5 s RRR", ed["rrr_0.5s_exceeds"]["ed50_share"], ed["rrr_0.5s_exceeds"]["boot95"], TEAL, "^"),
+            ("50%: PCA", ed["pca_exceeds"]["ed50_share"], ed["pca_exceeds"]["boot95"], PCA_GREY, "s")]
+    labels = []
+    for k, (lab, m, (l, u), c, mk) in enumerate(rows):
+        yk = -k
+        lpos = max(100 * l, XMIN)
+        axb.plot([lpos, 100 * u], [yk, yk], color=c, lw=1.4, solid_capstyle="butt", zorder=2)
+        if l <= 0:
+            axb.annotate("", (XMIN, yk), (XMIN * 1.6, yk), arrowprops=dict(arrowstyle="->", lw=0.8, color=c))
+        axb.plot(100 * m, yk, mk, color=c, ms=4, mec="white", mew=0.4, zorder=3)
+        labels.append((yk, lab))
+        note("fig4", f"b: {lab}: {100 * m:.3f}% [{100 * l:.3f}, {100 * u:.3f}]")
+    yb = -len(rows) - 0.4
+    bnd = rs["bound"]
+    for sh in (0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1):
+        r = bnd[str(sh)]["30s"]
+        sig = r["p_mouse_less"] < 0.05
+        axb.plot(100 * sh, yb, "o", ms=4.2, mfc=BLUE if sig else "white", mec=BLUE, mew=0.9, zorder=3)
+        note("fig4", f"b: real 30 s score vs plants at {100 * sh:g}%: mouse median diff "
+                     f"{r['mouse_median_obs_minus_planted']:.3f}, {r['mice_negative']}/13 below, p {r['p_mouse_less']:.4f}, "
+                     f"sequences below {r['sequences_negative']}/5, sign-flip p {r['p_sequence_signflip_less']:.3f}")
+    labels.append((yb, "real 30 s score below plants"))
+    axb.set_xscale("log")
+    axb.set_xlim(XMIN, 14)
+    axb.set_xticks([0.01, 0.1, 1, 10], ["0.01", "0.1", "1", "10"])
+    axb.set_yticks([y for y, _ in labels], [t for _, t in labels], fontsize=7)
+    axb.set_ylim(yb - 0.7, 0.7)
+    axb.spines["left"].set_visible(False)
+    axb.tick_params(axis="y", length=0)
+    axb.set_xlabel("planted-share equivalent (%)")
+    axb.set_title("Prior signal against detection limits", loc="left")
+    finish(fig, "fig4_sensitivity", [(ax_a, "a"), (axb, "b")])
+
+
+def figS4():
+    print("figS4_ranksweep")
     st = json.load(open(ROOT / "results" / "a29" / "stage2_corrected.json"))
     reg = json.load(open(ROOT / "results" / "a29" / "stage2.json"))
+    fig = plt.figure(figsize=(FULL_W * 0.75, 2.3), layout="constrained")
+    gs = fig.add_gridspec(2, 2, height_ratios=[1, 0.2])
+    leg_b = fig.add_subplot(gs[1, :])
+    leg_b.axis("off")
     axes_b = []
     for k, (tgt, title) in enumerate((("prior", "Block prior"), ("stim4", "4-trial stimulus memory"))):
-        axb = fig.add_subplot(gs[0, k + 1])
+        axb = fig.add_subplot(gs[0, k])
         _entry_panel(axb, st[tgt]["entry_ranks"], title)
         if k == 0:
             axb.set_ylabel("16 sessions")
         e = pd.DataFrame(st[tgt]["entry_ranks"])
         nobs = int((e.d_obs < 21).sum())
-        note("fig4", f"b: {tgt}: observed entries {nobs}/16 at ranks {sorted(e.d_obs[e.d_obs < 21].tolist())}; "
-                     f"registered predicts entry in {int((e.d_star_registered < 21).sum())}/16, corrected in "
-                     f"{int((e.d_star < 21).sum())}/16; Spearman registered {reg[tgt]['spearman']:.2f} "
-                     f"{[round(v, 2) for v in reg[tgt]['spearman_ci']]}, corrected {st[tgt]['spearman']:.2f} "
-                     f"{[round(v, 2) for v in st[tgt]['spearman_ci']]}")
-        for _, r in e[e.d_obs < 21].iterrows():
-            note("fig4", f"b: {tgt} session {r.eid[:8]}: observed {r.d_obs}, registered {r.d_star_registered}, "
-                         f"corrected {r.d_star}")
+        note("figS4", f"{tgt}: observed entries {nobs}/16 at ranks {sorted(e.d_obs[e.d_obs < 21].tolist())}; "
+                      f"registered predicts entry in {int((e.d_star_registered < 21).sum())}/16, corrected in "
+                      f"{int((e.d_star < 21).sum())}/16; Spearman registered {reg[tgt]['spearman']:.2f} "
+                      f"{[round(v, 2) for v in reg[tgt]['spearman_ci']]}, corrected {st[tgt]['spearman']:.2f} "
+                      f"{[round(v, 2) for v in st[tgt]['spearman_ci']]}")
         axes_b.append(axb)
     leg_b.legend(handles=[Line2D([], [], marker="D", color=INK, ls="none", ms=3.6, label="observed"),
                         Line2D([], [], marker="o", color=BLUE, ls="none", ms=3.6, label="predicted, pre-specified margin"),
                         Line2D([], [], marker="^", mfc="white", mec=BLUE, mew=0.8, ls="none", ms=3.8,
                                label="predicted, corrected margin (post hoc)")],
-               loc="upper left", ncol=1, fontsize=7, handletextpad=0.3, labelspacing=0.2,
+               loc="upper left", ncol=2, fontsize=7, handletextpad=0.3, labelspacing=0.2,
                borderaxespad=0.0).set_in_layout(False)
-    finish(fig, "fig4_sensitivity", [(ax_a, "a"), (axes_b[0], "b")])
+    finish(fig, "figS4_ranksweep", [(axes_b[0], "a"), (axes_b[1], "b")])
 
 
 # =============================================================================================== FIG 5
@@ -657,7 +701,7 @@ def fig5():
     ax.set_ylim(-1.25, 0.5)
     ax.set_xlabel("rule boundary (log$_{10}$ variance ratio)")
     ax.set_ylabel("exact minus rule (log$_{10}$ units)")
-    ax.set_title("Rule vs exact (A36)", loc="left")
+    ax.set_title("Rule vs exact optimum", loc="left")
     ax.legend(loc="upper right", fontsize=7, markerscale=2.5, handletextpad=0.2, borderaxespad=0.1, ncol=1,
               labelspacing=0.15)
     dif = n_.diff_exact_minus_rule
@@ -706,7 +750,7 @@ def fig5():
     ax.set_ylim(-0.02, 1.12)
     ax.set_xlabel("samples N (one trajectory)")
     ax.set_ylabel("recovery of the relevant latent")
-    ax.set_title("Finite samples (A37)", loc="left")
+    ax.set_title("Finite samples", loc="left")
     ax.legend(loc="upper left", fontsize=7, bbox_to_anchor=(0.0, 0.88), handlelength=1.6, labelspacing=0.25, frameon=False)
 
     # (c) A38 multi-horizon vs best single horizon at matched rank
@@ -739,7 +783,7 @@ def fig5():
     ax.set_ylim(-0.1, 1.6)
     ax.set_xlabel("weighting of horizons")
     ax.set_ylabel("excess over best single horizon\n(log$_{10}$ variance ratio)")
-    ax.set_title("Multi-horizon (A38)", loc="left")
+    ax.set_title("Multi-horizon objectives", loc="left")
     fin = r[np.isfinite(r.best) & np.isfinite(r.multi)]
     note("fig5", f"c: {r.key.nunique()} non-trivial conditions x 3 multi-horizon objectives = {len(r)} points; finite "
                  f"pairs {len(fin)}: multi - best single min {(fin.multi - fin.best).min():+.3f}, median "
@@ -991,7 +1035,7 @@ def figS3():
     finish(fig, "figS3_rule_errors", [(ax, "")])
 
 
-ALL = ["fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3"]
+ALL = ["fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3", "figS4"]
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

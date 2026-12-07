@@ -46,6 +46,22 @@ A43 & Pooling across 2--10 environments with their own nuisances; loading misali
 
 \begin{figure}[ht]
   \centering
+  \maybefig{fig5_simulation.pdf}{width=\linewidth}{1.8in}
+  \caption{\textbf{Simulation: rule, population optimum and finite samples} (linear dynamical systems, exact
+  covariances). \textbf{a}, Exact population boundary minus the rule's boundary ($\log_{10}$ of the relevant-to-nuisance
+  variance ratio), against the rule's boundary, for orthogonal and overlapping loadings (RRR; grid cells with rank below
+  the number of latents and finite boundaries; negative values mean the latent is recovered earlier than the rule
+  predicts). Here ``orthogonal'' means designs in which all loadings are orthogonal; the counts in the text use the
+  loading cosine between the relevant latent and the first nuisance, so the two classifications differ.
+  \textbf{b}, Normalised recovery of the relevant latent against sample size for three designated cases (variance ratio
+  and rank in brackets; median over 20 seeds with interquartile band; dotted line, chance); in cases 1 and 3 the
+  population optimum recovers it. \textbf{c}, Excess of the multi-horizon boundary over the best single horizon at
+  matched rank, for three horizon weightings (zero or above: never better).}
+  \label{fig:sim}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
   \maybefig{figS3_rule_errors.pdf}{width=\linewidth}{2.0in}
   \caption{\textbf{Where the ranking rule fails} (A39; population optimum at horizons 1, 4 and 16, ranks 1 and 2). Exact
   minus rule boundary ($\log_{10}$ variance ratio) for each departure from the base model and each method; negative,

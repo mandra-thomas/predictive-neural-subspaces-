@@ -21,7 +21,7 @@ apart.
 
 \paragraph{Controls.} Table~\ref{tab:j0} collects the pre-specified controls. The video adjustment (A26) used
 left-camera motion energy, pupil diameter, licking and wheel speed, fitted in-fold by least squares. The pre-specified
-fuller model of A30 added DeepLabCut pose (paw and nose speeds and positions, tongue visibility), the previous trial's
+fuller model of A30 added DeepLabCut \citep{mathis2018} pose (paw and nose speeds and positions, tongue visibility), the previous trial's
 movement and the square of every covariate. It produced $J_0$ values beyond $\pm5$ nats per trial in 53 of 456 pairs,
 down to $-26{,}000$, while the unadjusted and A26 versions on the same trials had none. A diagnostic traced this to the
 squared covariates, which are heavy-tailed and extrapolate on contiguous held-out blocks. The pre-specified readings are

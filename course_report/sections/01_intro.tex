@@ -1,56 +1,65 @@
 \section{Introduction}
 \label{sec:intro}
 
-Many methods for finding structure in neural population activity are prediction problems. Reduced-rank regression
-finds the few directions of activity that best predict activity elsewhere or later \citep{izenman1975,semedo2019};
-subspace system identification recovers latent states from the covariance between past and future
-\citep{akaike1975,larimore1990,vanoverschee1996}; slow feature analysis keeps the most slowly varying components of a
-signal \citep{wiskott2002}, and the past--future information bottleneck keeps those that carry predictive information
-\citep{bialek2001,creutzig2009}; contrastive predictive coding learns representations by predicting the latent
-representation of future observations \citep{vandenoord2018}. A natural hypothesis follows. If the prediction horizon
-is varied, the directions that remain predictable should change: short horizons should favour fast sensory and motor
-signals, and long horizons slowly varying internal variables. A long-horizon predictive subspace would then be an
-unsupervised probe for cognitive variables that unfold over many seconds, such as a belief about which context is in
-force.
+Many methods for finding structure in neural population activity are prediction problems. Reduced-rank regression (RRR)
+finds the few directions of one set of variables that best predict another \citep{anderson1951,izenman1975}, and has
+been used to describe ``communication subspaces'' between cortical areas \citep{semedo2019}; regressed on a series' own
+past it becomes reduced-rank autoregression \citep{velu1986}. Subspace system identification recovers latent states
+from the covariance between past and future \citep{akaike1975,larimore1990,vanoverschee1996}, canonical analyses of time
+series order components by predictability \citep{boxtiao1977}, slow feature analysis keeps the most slowly varying
+components \citep{wiskott2002}, and the past--future information bottleneck keeps those that carry predictive
+information \citep{bialek2001,creutzig2009}. Applied to neural data, dynamical components analysis finds the projection
+with the most past--future mutual information under a Gaussian approximation, and its subspaces of monkey motor cortex
+and rat hippocampus predicted behavioural variables better than principal components \citep{clark2019dca};
+time-contrastive objectives learn latent embeddings of population activity \citep{schneider2023cebra}. Theory suggests
+why prediction might find cognitive variables: slowness, combined with sparse coding, turns simulated visual input into
+place-, head-direction- and view-like codes \citep{franzius2007}, and networks trained to predict their input come to
+represent the latent structure of their environment \citep{recanatesi2021}. A natural hypothesis follows. If the
+prediction horizon is lengthened, the directions that remain predictable should change from fast sensory and motor
+signals to slowly varying internal variables, and a long-horizon predictive subspace would be an unsupervised probe for
+a cognitive variable that unfolds over many seconds, such as a belief about which context is in force.
 
-The International Brain Laboratory (IBL) decision task \citep{ibl2021task} offers a well-defined target for this
-probe. Mice report the side of a visual grating, and the probability that it appears on the left alternates between
-0.2 and 0.8 in uncued blocks of tens of trials. The Bayes-optimal observer's estimate of the current block, the
-\emph{block prior}, is a slowly varying latent variable computed from the task alone, and a prior-like signal has been
-decoded from many brain regions \citep{findling2025}. If long-horizon prediction isolates slow cognitive variables,
-this is a variable it should find.
+The International Brain Laboratory (IBL) decision task \citep{ibl2021task} offers a well-defined target. Mice report
+the side of a visual grating, and the probability that it appears on the left alternates between 0.2 and 0.8 in uncued
+blocks of tens of trials. The Bayes-optimal observer's estimate of the current block, the \emph{block prior}, is a
+slowly varying latent variable computed from the task alone, and a prior-like signal has been decoded from many brain
+regions \citep{findling2025}. We tested the hypothesis in mouse secondary motor cortex (MOs), a frontal area thought to
+map sensory cues and context onto actions \citep{barthas2017}. The test was pre-specified: its analysis was fixed in a
+timestamped commit before the data were analysed, an internal record rather than a public registry
+\citep[compare][]{nosek2018}. It compared rank-5 predictive subspaces fitted at horizons of 0.5 to 30\,s on three
+predictions: that they differ in geometry (P1), that the long-horizon subspace carries more block-prior information
+(P2), and that it carries less information about the current trial's side (P3).
 
-We report a test of that hypothesis whose result is negative, and analyses of what the negative result covers. The
-original study was pre-registered, in the sense that its analysis was fixed in a timestamped commit before the data
-were analysed. In mouse secondary motor cortex (MOs), it compared predictive subspaces fitted at horizons of 0.5 to
-30\,s on their geometry (P1), their block-prior content (P2) and their current-side content (P3). Two predictions held
-and the central one (P2) failed; a redesigned confirmatory test on 74 further mice could not test the prior.
+Two difficulties stand between such a test and its interpretation, and this report treats both as findings in their
+own right. The first is \emph{sensitivity}. A predictive objective is indifferent to why a direction is predictable, so
+slow signals of no computational interest, such as electrode drift, arousal or a session-long trend in excitability,
+compete for the same few dimensions as the variable of interest. That predictability or variance differs from
+relevance is well established in other settings \citep{jolliffe1982,husic2019,sani2021}, slow series produce
+nonsense correlations \citep{yule1926,harris2020,meijer2021}, and the prior might simply be too weak to be detected by
+any low-dimensional summary. The second is \emph{specificity}. In this task the ideal prior is a function of past
+stimulus sides, cortex represents recent sensory history \citep{akrami2018}, and perceptual choices are biased by
+previous trials in humans and mice \citep{urai2019,busse2011,findling2025}, so a prior-like signal may be a short memory
+rather than a belief. What distinguishes a belief from a fixed memory is that its effective memory length adapts to the statistics of
+the environment \citep{glaze2015,ossmy2013}, which a single task cannot reveal.
 
-A predictive objective is indifferent to why a direction is predictable. It ranks directions by how much future
-variance they explain, so slow, high-variance signals of no computational interest, such as electrode drift, arousal
-or a session-long trend in excitability, compete for the same few dimensions as the variable of interest. That
-predictability and relevance differ is well established: high-variance principal components can discard the component
-relevant to a response \citep{jolliffe1982}, the weighting chosen in subspace identification determines which states
-survive rank truncation \citep{vanoverschee1995}, and preferential subspace identification uses behaviour to prioritise
-the states it extracts because unsupervised models can miss them \citep{sani2021}. The design anticipated this
-competition. The proposal named slow drift as the main threat and specified that a long-horizon subspace encoding
-elapsed time but not the corrected prior would be reported as a negative result for long-horizon objectives. Before any
-data were analysed, a simulation of the planned setup showed that P2 could be null even if the 30\,s subspace were
-purely slow, because the short-horizon subspace would contain the same slow mode, so the registration assigned the
-interpretation of a null P2 to two secondary measures: how far the subspaces are nested, and what their complements
-decode. The follow-up analyses ask what the negative result covers. We label each analysis by its status: registered,
-confirmatory, pre-specified but exploratory, or post hoc.
+The design anticipated part of this. The proposal named slow drift as the main threat and specified that a long-horizon
+subspace encoding elapsed time but not the prior would be reported as a negative result for long-horizon objectives,
+and, if the subspaces at different horizons coincided, that the shared slow mode would be reported and characterised.
+Before any data were analysed, a simulation of the planned setup showed that P2 could be null even if the 30\,s
+subspace were purely slow, because the short-horizon subspace would contain the same slow mode. How weak the prior would
+be, and how closely stimulus memory would mimic it, were not anticipated; they were studied after the registered result.
 
-The general observation that predictive relevance differs from behavioural relevance is not new. Our contribution is a
-specific account of how that difference, together with identifiability, signal strength and estimation, bears on one
-computational neuroscience hypothesis. First, we report the registered and confirmatory outcomes, read by the rules
-fixed before the data, including why the confirmatory test could not test the main hypothesis. Second, we show that the block prior is weakly identifiable
-from simpler history variables in this task, and that a history signal in pre-stimulus activity is an association
-relative to null histories rather than an improvement in held-out prediction. Third, by planting prior-like signals of
-known size into the recordings and rerunning the registered pipeline, we bound the negative result: the registered
-contrast would have detected slow prior-like signals somewhat larger than the upper end of the estimated variance
-associated with the ideal prior, but a signal of the estimated size could have been missed by every five-dimensional
-subspace tested, short-horizon and principal-component subspaces included, so the limitation is not specific to
-temporal prediction. Fourth, using the population solution of predictive reduced-rank regression and simulations, we
-show where a simple per-latent ranking rule, developed after the null to interpret it, describes which latents a
-predictive subspace retains and where it fails; a session-by-session test of it on the recordings was uninformative.
+We report four sets of findings, labelled throughout by status: registered (the pre-specified test), confirmatory (a
+redesigned test on 74 further mice, specified before its data were analysed), pre-specified exploratory (written down
+before its own outcome but designed in light of earlier results), and post hoc. First, the registered test did not
+detect the predicted horizon advantage for the prior, every subspace was dominated by a slow mode that tracks session
+time, and the confirmatory test could not test the prior. Second, by injecting prior-like signals of known size into the
+recordings and rerunning the registered pipeline, a practice standard in other fields
+\citep{christiansen2013,christiansen2015,rossant2016}, we measure the test's detection limits: under the stated signal
+assumptions it would have detected slow prior-like signals several times larger than the signal the prior itself
+carries, and no five-dimensional subspace, at any horizon, would reliably have detected a signal of the prior's
+estimated size. Third, stimulus memory reproduces most of the signatures that would otherwise be read as a prior,
+including under the redesigned analyses. Fourth, using the population solution of predictive RRR and simulations, we
+describe when a predictive subspace retains a weak latent at all. The empirical results concern one region, one task and
+linear subspaces; the bounds hold for the planted signals they were measured with, not for every possible slow
+representation.

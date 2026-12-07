@@ -1,21 +1,20 @@
 \begin{abstract}
-Temporal prediction is often proposed as an unsupervised route to slowly varying cognitive variables: directions of
-population activity that predict activity far ahead should carry, for example, an animal's belief about hidden task
-state. We tested this in mouse secondary motor cortex during the International Brain Laboratory decision task (16
-sessions, 13 mice), fitting predictive reduced-rank regression at horizons from 0.5 to 30\,s. The pre-registered result
-is negative. Longer horizons carried less early post-stimulus task information, largely related to the mouse's choice
-and movement (Holm-corrected $p = 0.006$), but not more of the Bayes-optimal block prior ($p = 0.89$); the long-horizon
-subspace tracked elapsed session time and carried no detectable prior, the outcome our proposal had specified in
-advance would be reported as a negative result for long-horizon objectives. A confirmatory test in 74 further mice
-across 118 brain regions agreed in sign for the post-stimulus measure but could not test the prior: its positive
-control had been specified under a different objective, and its simulation gate showed that the sign of the prior's
-horizon slope was set by slow drift and nuisance removal. Exploratory analyses that planted prior-like signals of known
-size into the recordings bound what the negative result covers. The registered contrast rules out slow prior-like
-signals of 0.5\% of activity variance or more, but the variance associated with the ideal prior is estimated at about
-0.14\% on the same scale (95\% interval 0.02\% to 0.38\%), and plants were detected half the time only at about four
-times that estimate, by short-horizon and principal-component subspaces no better than by long-horizon ones. The ideal
-prior is also about 90\% a linear function of past stimulus sides, so a detection could not have been attributed to a
-belief rather than a memory of stimuli. In simulations, a per-latent ranking rule describes which latents a predictive
-subspace keeps only for independent latents with orthogonal loadings. Before a weak variable is sought in a predictive
-representation, planted signals in the real data should show that a variable of the hypothesised size could be found.
+Temporal prediction has been proposed as an unsupervised route to slow cognitive variables: the directions of
+population activity that best predict activity far ahead should carry, for example, a belief about a hidden task
+context. We tested this in mouse secondary motor cortex during the International Brain Laboratory decision task (16
+sessions, 13 mice) with pre-specified comparisons of rank-5 predictive reduced-rank regression subspaces at horizons
+from 0.5 to 30\,s. Subspaces at longer horizons did not carry more of the Bayes-optimal block prior (Holm-corrected
+$p = 0.89$), although the prior was decodable from the full population; every subspace, at every horizon, was dominated
+by a slow mode that tracked session time, and longer horizons mainly lost early choice and movement information. A
+redesigned test in 74 further mice could not test the prior, because its positive control had been specified under a
+different objective. Injecting prior-like signals of known size into the recordings (exploratory) bounds this null.
+Under the stated signal assumptions the test would have detected slow, task-independent signals of about 1\% of
+activity variance, but the prior's own signal is estimated at about 0.08\% on that scale (95\% interval 0.04\% to
+0.20\%), below what any five-dimensional subspace we tested, short-horizon or principal-component, reliably detects.
+Specificity was also limited: the ideal prior is about 90\% a linear function of past stimulus sides, and stimulus
+memory reproduced the prior's signatures in simulation, in the redesigned analysis and under supervised subspace
+identification. The result therefore bounds the sensitivity and specificity of low-dimensional unsupervised probes in
+these recordings rather than showing that the prior is absent; distinguishing a belief from a memory would require
+varying the block statistics, and absence from such a probe is evidence only once injected signals of the
+hypothesised size are recovered.
 \end{abstract}

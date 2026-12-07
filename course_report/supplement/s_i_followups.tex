@@ -11,9 +11,9 @@ termination were specified but not run.
 inside training folds and separated from test data by gaps longer than the history plus the horizon, we compared
 instantaneous RRR, RRR on a causally smoothed input, RRR on a five-bin (2.5\,s) history window, a multi-timescale history
 input, past--future block RRR and CCA, and PCA, at ranks 2, 5 and 10, using the planted latents of the main analysis.
-At the 30\,s horizon and rank 5 (the primary comparison), the history window's recovery strength was 0.5\% against 1\%
+At the 30\,s horizon and rank 5 (the primary comparison), the history window reached majority detection at 0.5\% against 1\%
 for instantaneous RRR, but the per-session comparison did not meet the second criterion (7 sessions better, 3 worse, 6
-equal; $p = 0.20$): inconclusive. No encoder changed the recovery strength by more than one grid step at any rank or
+equal; $p = 0.20$): inconclusive. No encoder changed the majority-detection share by more than one grid step at any rank or
 horizon. Fitting inside folds cost sensitivity relative to the registered full-session fits. For the real prior, no
 encoder was significant (instantaneous RRR at 30\,s: median corrected $R^2$ 0.007, 7 of 13 mice positive; history window:
 $-0.0003$, 6 of 13; smallest $p$ over encoders 0.21), and the horizon contrast was null for every encoder. History did
@@ -23,10 +23,12 @@ not interpreted.
 \paragraph{Realistic loadings and the horizon contrast (FU-B).} In 32 half-sessions, latents were planted along seven
 loading structures estimated on the other half: random, sparse, dense, the real prior's estimated loading, aligned with
 or orthogonal to the slow mode, and orthogonal to the fitted subspace. At rank 5 the 30\,s subspace reached majority
-detection at a 1\% planted share of z-scored variance for every structure (0.72\% to 0.85\% in budget units; 0.83\% for the prior's loading).
-Only sparse loadings differed from random by the pre-specified rule, being less detectable for PCA and, at rank 2, for
-the 0.5\,s subspace. The prior-associated variance (0.19\%, in the same units) lay about 4.4 times below the recovery strength
-for the prior's own loading; the pre-specified reading was ``consistent''. In a second part, on full sessions and with raw planted shares as in the main planting, a slow plant (a pseudo-prior; autocorrelation 0.75 at 30\,s) was
+detection (at least half of the half-sessions) at a 1\% planted share of z-scored variance for every structure; at rank
+10 it did so one grid step earlier (0.5\%) for random loadings but not for the prior's own loading (1\%). Only sparse
+loadings differed from random by the pre-specified rule, being less detectable for PCA and, at rank 2, for the 0.5\,s
+subspace. For the prior's own loading the pre-specified reading was ``consistent''. Ratios to the prior-associated
+variance quoted on 6 December used an uncalibrated conversion between measured variance and planted share and are
+superseded by Supplement~\ref{app:sensitivity}. In a second part, on full sessions and with raw planted shares as in the main planting, a slow plant (a pseudo-prior; autocorrelation 0.75 at 30\,s) was
 compared with a fast plant (the same values permuted across trials; autocorrelation 0.035) along the random loadings of
 the main planting. The registered P2 statistic was positive for the slow plant at every share from 0.5\% (median over
 mice 0.26 at 0.5\%, 10 of 13 mice, $p = 0.002$; 0.21 at 1\%, 13 of 13), and distinguished slow from fast from 0.5\%
@@ -40,7 +42,7 @@ every model whose only departure was correlation; with both present, some models
 rule and exact recovery disagreed, correlated-latent cases were mostly artefacts of the normalised metric (absolute
 $R^2$ below 0.05) or inherited from the nuisance, and overlap cases were mostly genuine eigenvector mixing. No case was
 found in these two-latent families in which the population objective failed where the rule predicted success; with
-three nuisances, however, the main grid has such cells (Section~\ref{sec:res-sim}), and only the large optimistic
+three nuisances, however, the main grid has such cells (Table~\ref{tab:sims}), and only the large optimistic
 failure required a rotating loading. Twelve sampled
 overlap models all recovered the latent at 8{,}000 samples. Finally, an analytic multi-horizon construction, in which
 different nuisances dominate different horizons, was verified: the relevant latent was recovered by neither single

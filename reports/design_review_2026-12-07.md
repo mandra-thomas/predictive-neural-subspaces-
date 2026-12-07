@@ -120,3 +120,31 @@ The numbers the course report now cites were recomputed by `scripts/91_design_re
   targets score far below their nulls in some sessions; a ridge without that standardisation overfits the slow targets
   even with nothing planted. The report no longer says the information is "lost mainly in the subspace" and cites no
   full-population planting number.
+
+## Second round: review of the reframed draft (same day)
+
+Eight read-only reviewers (numbers, methods, interpretation, cold referee, bibliography accuracy, literature,
+thesis/framing, editing) reviewed commit 76b1e40. The coordinating session re-ran the decisive checks itself.
+Errors found in that draft, corrected with `scripts/92_restructure_checks.py` (outputs `results/restructure_2026-12-07/`):
+
+- The 1.29 conversion between measured variance and planted share was a median pooled over all shares, depressed by
+  saturation at 5 to 10% (about 1.55 at 1%), and was never measured for the cross-validated estimator, which (as written
+  in scripts/91) standardised units within halves and read plants at about 2.5 times their size. Now: whole-session
+  z-scoring and per-session calibration on the plants (median factors 1.65 in-sample, 1.56 cross-validated). Prior's
+  planted-share equivalent: 0.083% (0.040 to 0.20%) cross-validated, 0.14% (-0.01 to 0.35%) in-sample; 50% detection
+  share / cross-validated equivalent 6.6 (2.1 to 17 over sessions; 2.5 to 10 over sequences).
+- "P2 rules out 0.5%" was driven by the 0.5 s term: the real prior's fast stimulus-memory component raises its 0.5 s score
+  above the plants'. On the 30 s score compared like for like (A41's nulls and correction), the real prior lies below
+  plants of 1% (11 of 13 mice, p 0.024; 5 of 5 sequences, p 0.031) and 2% or more (p 0.0001), not 0.5% (p 0.42).
+- The drift flag fires for the 0.5 s subspace in 15 of 16 sessions (30 s: 14), so the proposal's "no dissociation across
+  lags" row applies as well as "the slow subspace is drift".
+- "Neither subspace carries a detectable prior" holds at rank 5 only (rank 10: 0.5 s Fisher p 0.044, 30 s 0.19).
+- Also: per-replicate P2 tests not calibrated (one replicate p 0.03 with nothing planted); post hoc labels dropped from the
+  abstract; per-unit drift in the A21 gate does not make the prior rise (0.00 to 0.15); interval "factor 16" was 18.
+
+The course report was then restructured (user decision) around the registered test, detection limits (sensitivity),
+specificity (stimulus memory mimics the prior; failure to identify a belief with these methods, not a demonstration of
+non-identifiability), the signals the recordings do carry, and the simulations; new title, summary figure (Figure 4),
+literature integrated into introduction, methods and discussion; Figure 5 and the rank sweep moved to the supplement.
+The version before restructuring is tagged `course-report-pre-restructure-2026-12-07` and its PDF archived in
+`report_archive/2026-12-07_course_report_pre_restructure/`.
