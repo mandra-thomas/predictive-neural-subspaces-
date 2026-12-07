@@ -1,23 +1,16 @@
 \begin{abstract}
 Temporal prediction has been proposed as an unsupervised route to slowly varying cognitive variables. We tested whether
-lengthening the prediction horizon of predictive reduced-rank regression preferentially recovers the Bayes-optimal block
-prior, an ideal-observer estimate of hidden task context, in mouse secondary motor cortex during the International Brain
-Laboratory decision task (16 sessions, 13 mice; rank-5 subspaces at horizons of 0.5 to 30\,s; pre-specified tests).
-Longer horizons did not carry more prior information (Holm-corrected $p = 0.89$), although the prior was decodable from
-the full population; every subspace, like principal components, strongly tracked elapsed session time, and longer
-horizons carried less early post-stimulus information, mostly related to choice and movement ($p = 0.006$). A redesigned
-confirmatory test in 74 further mice across 118 brain regions was inconclusive for the prior and, read post hoc, could
-not have tested it. We then examined sensitivity and specificity in exploratory and post hoc analyses. Prior-like
-signals injected into the recordings were detected half the time when they added about 0.55\% to activity variance, and
-in most sessions only from 1\%, by short-horizon and principal-component subspaces no better than by long-horizon ones;
-across mice, the real prior's long-horizon score was lower than that of injected slow signals of 1\% or more, a
-group-level comparison under the injection model rather than a detection probability. The activity variance associated
-with the ideal prior corresponds to only about 0.08\% on the same scale (post hoc cross-validated estimate, 95\%
-interval 0.04\% to 0.20\%; the pre-specified estimate, 0.14\%, has an interval that includes zero), a strength at which
-recovery was not demonstrated. That variance is not by itself evidence of a represented belief: the ideal prior is
-about 90\% a linear function of past stimulus sides, stimulus memory reproduced much of the prior's score in a
-calibrated simulation and produced false prior-like rises together with drift in the redesigned test's simulation gate,
-and supervised subspace identification detected a stimulus memory at least as strongly as the prior. The results
-characterise the sensitivity and specificity of low-dimensional unsupervised probes in these recordings, and argue for
-calibrating both before interpreting the presence or absence of a hypothesised cognitive variable.
+longer prediction horizons in predictive reduced-rank regression preferentially recover the Bayes-optimal block prior in
+mouse secondary motor cortex during the International Brain Laboratory decision task (16 sessions, 13 mice; pre-specified
+tests at horizons of 0.5 to 30\,s). They did not (Holm-corrected $p = 0.89$), although the prior was decodable from the
+full population; every subspace strongly tracked elapsed session time, and a redesigned test in 74 further mice was
+inconclusive. Injecting prior-like signals of known size into the recordings showed that the tested rank-5 subspaces,
+predictive or principal-component, detected them reliably only at strengths several times larger than the activity
+variance associated with the ideal prior (about 0.08\% of variance on the injection scale; post hoc). Specificity was
+also limited: the ideal prior is about 90\% a linear function of past stimulus sides, and stimulus memory reproduced
+much of the prior's signature in simulation, in the redesigned test's simulation gate and under supervised subspace
+identification. The population solution of predictive reduced-rank regression shows how variance, persistence,
+reliability and rank decide which latents a subspace keeps, and simulations show how overlapping loadings and finite
+samples change that. A null result from such a representation is informative only after both its sensitivity and its
+specificity have been calibrated for the hypothesised variable.
 \end{abstract}

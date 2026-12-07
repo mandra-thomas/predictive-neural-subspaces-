@@ -28,7 +28,7 @@ $\Cl^{-1}\bl_i = \bl_i/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ and
 \end{equation*}
 while every direction orthogonal to all loadings has eigenvalue zero. The encoder spans the loadings with the $d$
 largest eigenvalues. The same calculation gives the canonical correlations
-$\sigma_i^2\rho_i^h/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ for ridge CCA and PCA eigenvalues
+$\sigma_i^2\rho_i^h/(\sigma_i^2 + \sigma_\varepsilon^2 + \lambda)$ for ridge CCA with the same $\lambda$ on both sides and PCA eigenvalues
 $\sigma_i^2 + \sigma_\varepsilon^2$. With orthogonal loadings but unequal noise across units, $\Cl^{-1}\bl_i$ is no longer
 proportional to $\bl_i$ and the rule can fail. When loadings overlap or latents are correlated, $G_h$ is not diagonal in the loading basis, its eigenvectors
 mix latents, and the rule no longer holds; this is the regime of Section~\ref{sec:res-sim}.

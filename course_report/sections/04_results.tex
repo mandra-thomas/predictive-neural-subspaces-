@@ -69,7 +69,7 @@ cross-horizon angle lay $1.0^\circ$ below the 30\,s floor; $p = 0.96$). P3 passe
 0.218 at 0.5\,s to between 0.144 and 0.161 at longer horizons (Figure~\ref{fig:horizons}c), but not at rank 3
 ($\holm = 0.11$) or after quadratic detrending ($\holm = 0.22$). A random subspace scored the same as the 0.5\,s
 subspace (0.218) and PCA slightly higher (0.240), so long horizons lose this information rather than short horizons
-specialising in it, and what is lost is mostly choice and movement information (Section~\ref{sec:res-signals}). At the
+specialising in it, and much of what is lost is shared with choice and movement (Section~\ref{sec:res-signals}). At the
 level of the 5 stimulus sequences (post hoc; with 5 sequences, a one-sided test reaches significance only if all 5
 agree), P1's direction held in all 5, P3's in 4 ($p = 0.06$) and P2's in 1 (Supplement~\ref{app:registered}).
 
@@ -78,31 +78,25 @@ Every subspace tracked the session's elapsed time strongly. Elapsed time was dec
 present throughout the activity; Figure~\ref{fig:horizons}d), and the leading direction of the 30\,s subspace correlated
 with elapsed time at a median of 0.96 (in 30\,s windows). The registered drift probe, which flags a subspace that decodes
 time better than PCA and random subspaces while its prior score is not significant, flagged 14 of 16 sessions for the
-30\,s subspace; applied post hoc to the 0.5\,s subspace, it flagged 15. By the proposal's rules this is its ``slow
-subspace is drift'' case, to be reported as a negative result for long-horizon objectives. Its ``no dissociation'' case
-required P1 to show that the subspaces coincide, which P1's pass does not; read post hoc, however, the nesting described next, the
-failed output-direction variant of P1 and the chance-level 30\,s floor place the outcome close to that case too. The
-registration had noted that one shared slow mode would produce nested subspaces and possibly a null P2, and had assigned
-the interpretation of a null P2 to two secondary measures. The subspaces were nested, the part
+30\,s subspace; applied post hoc to the 0.5\,s subspace, it flagged 15. This meets the proposal's
+pre-set ``slow subspace is drift'' case (its ``no dissociation'' case required P1 to fail; read post hoc, the outcome is
+close to it too). The registration had assigned the interpretation of a null P2 to two secondary measures. The
+subspaces were nested, the part
 of each subspace outside the other did not differ in prior content (one-sided $p = 0.39$), and at the registered rank
 neither subspace carried a detectable prior on its own (Fisher-combined $p = 0.15$ at 0.5\,s and 0.12 at 30\,s). At rank 10 (12 sessions with enough units), however, the 0.5\,s subspace did ($p = 0.044$), as did the 2\,s and
 8\,s subspaces, and the 30\,s subspace did not ($p = 0.19$). These readings say
 what the subspaces share; they do not say the prior is absent from them, because, as Section~\ref{sec:res-sens} shows,
 no subspace would reliably detect a signal of the prior's estimated size.
 
-The confirmatory replication on the pool agreed in sign for the current-side measure, defined there as the side
-information gained over a choice-only model (median slope $-0.0005$ AUC per doubling of the horizon, negative in 52 of 74
-mice, $\holm = 0.002$), but the effect is small, the pool spans 118 regions, and the gate could not show that this test can
-fail. For the prior, the pre-set readings of H1 and H3 were ``inconclusive'' (H1 slope $+0.0002$, 38 of 74 mice,
-$\holm = 0.91$; H3 $-0.0001$, 36 of 74, $\holm = 0.91$), because the gate's false-positive rule failed: drift together
-with a six-trial stimulus memory and no prior produced rising ``prior'' slopes in 69\% to 99\% of simulated datasets,
-whereas drift alone rarely did (0.00 to 0.07). Read post hoc, H1 was not a valid test of the hypothesis. Its positive
-control was specified under plain RRR, where a drift-free prior rose with horizon (rejection rates 0.93 to 1.00), but H1
-used CCA after nuisance removal, under which the same prior never rose significantly for any decoder; specified under
-H1's own objective, the control would have stopped H1 and H3 before the pool was analysed. Adding low-rank drift to that
-prior made it rise (0.64), per-unit drift did not (0.00 to 0.15): the slope's sign was set by drift combined with a
-history signal, and by nuisance removal, rather than by the presence of a prior. A post hoc rerun after two decoder bug
-fixes changed no reading (Supplement~\ref{app:registered}).
+The confirmatory replication on the pool agreed in sign for the current-side measure, defined there as side
+information beyond a choice-only model (negative slope in 52 of 74 mice, $\holm = 0.002$), though the effect was small
+and the gate could not show that this test can fail. For the prior, the pre-set readings of H1 and H3 were
+``inconclusive'' (H1 slope $+0.0002$, 38 of 74 mice, $\holm = 0.91$), because drift together with a six-trial stimulus
+memory and no prior produced rising ``prior'' slopes in 69\% to 99\% of simulated datasets, whereas drift alone rarely
+did. Read post hoc, H1 could not have tested the hypothesis: its positive control was specified under plain RRR, where a
+drift-free prior rose with horizon, but H1 used CCA after nuisance removal, under which the same prior never rose
+significantly, so the slope's sign was set by drift, history signals and nuisance removal rather than by a prior
+(Supplement~\ref{app:registered}).
 
 \begin{figure}[t]
   \centering
@@ -125,10 +119,11 @@ a given size. The 30\,s subspace detected the planted
 prior-like signal in 0, 0, 1, 6, 11 and 15 of 16 sessions at planted shares of 0.05\%, 0.1\%, 0.2\%, 0.5\%, 1\% and
 2\%; with nothing planted, 6\% of plants exceeded the null. The 50\% detection share was 0.55\% for the 30\,s subspace
 (session-bootstrap interval 0.38\% to 0.84\%), 0.73\% for the 0.5\,s subspace (0.48\% to 1.10\%) and 0.85\% for PCA
-(0.66\% to 1.08\%) (post hoc). The session-bootstrap intervals overlap (the cruder sequence bootstrap places the 30\,s
-subspace below PCA), so in full sessions we found no evidence that the insensitivity is
-specific to the prediction horizon, although at a 1\% share the 30\,s subspace's median corrected score was higher (0.46,
-against 0.26 and 0.15); in half-sessions the 30\,s subspace was one tested share more sensitive than the 0.5\,s
+(0.66\% to 1.08\%) (post hoc). Compared on the same resampled sessions (a paired session bootstrap), the 30\,s
+subspace's 50\% detection share was lower than PCA's (by 0.06 to 0.55 percentage points) and not distinguishable from
+the 0.5\,s subspace's ($-0.49$ to $+0.10$): the long-horizon subspace was, if anything, the most sensitive of the
+three. What all three share is insensitivity at the prior's estimated strength (below): there, the fitted per-plant
+detection probability was about 5\% (30\,s), 3\% (0.5\,s) and 0.2\% (PCA), at or below each method's null rate; in half-sessions the 30\,s subspace was one tested share more sensitive than the 0.5\,s
 subspace, for reasons that follow-ups did not identify (Supplement~\ref{app:followups}). Decoding
 along the exact planted direction (a privileged reference: it uses the true loading, which no real analysis knows) reached 50\% detection at 0.03\%
 (0.01\% to 0.06\%), so the signal is present in the activity at shares far below the subspaces' thresholds. The
@@ -220,13 +215,10 @@ calibrated simulation with no prior (post hoc), a one-trial stimulus memory matc
 decodability gave a median corrected prior score of 0.059 to 0.075, 55\% to 69\% of the recordings' session median with
 the registered decoder (0.108); a three-trial memory calibrated the same way reached only 34\%. In the confirmatory
 test's simulation gate, a six-trial stimulus memory with no prior produced a rising ``prior'' slope with horizon in 69\%
-to 99\% of simulated datasets when combined with drift, which alone rarely did. In the pool, pre-stimulus activity
-carried memories of past stimuli (decodability peaking at a four-trial time constant, median corrected $R^2$ 0.021,
-positive in 59 of 74 mice) and of the mouse's own choices (peaking at two trials, 0.024, 62 of 74) at least as well as
-the ideal prior (0.015, 57 of 74; pre-specified, exploratory). The mice's own choices were better predicted by memories
-of past stimuli and choices than by the ideal prior in 160 of 161 sessions, consistent with \citet{findling2025}; a
-stimulus memory alone beat the ideal prior in 132 of 161 sessions (post hoc), by only 0.006 nats per trial of choice
-log-likelihood, and the ideal prior was never combined with a choice memory.
+to 99\% of simulated datasets when combined with drift, which alone rarely did. In the pool, pre-stimulus activity carried memories of past stimuli and of the mouse's own choices at least as well
+as the ideal prior (median corrected $R^2$ 0.021, 0.024 and 0.015; pre-specified, exploratory), and the mice's choices
+were better predicted by such memories than by the ideal prior alone in 160 of 161 sessions, consistent with
+\citet{findling2025} (Supplement~\ref{app:history}).
 
 Supervision does not resolve this. Preferential subspace identification extracts the dynamics that predict a chosen
 behavioural or task variable \citep{sani2021}. Targeted at the prior on the registered recordings (pre-specified
@@ -253,9 +245,10 @@ direct way to make the accounts predict different signals; this is a prospective
 \emph{Choice and movement.} On the trials P3 decoded, movement began inside the 0.5\,s window in a median 90\% of trials,
 and 90\% were correct. In a post hoc check, the mouse's choice was decoded as well as the side and its decodability fell
 as much with horizon (AUC 0.74 to 0.65, $p = 0.005$ over mice), side information beyond choice was small (0.019) and its
-fall not significant, and on error trials the side decoder was at chance (median AUC 0.51). Longer horizons therefore lose
-mainly early choice and movement information, consistent with the prominence of movement-related signals in cortical
-activity \citep{musall2019,stringer2019} (Supplement~\ref{app:registered}).
+fall not significant, and on error trials the side decoder was at chance (median AUC 0.51). Much of what longer horizons lose is
+therefore shared with choice and movement, consistent with the prominence of movement-related signals in cortical
+activity \citep{musall2019,stringer2019}; these checks do not apportion the current-side score among stimulus, choice and
+movement (Supplement~\ref{app:registered}).
 
 \emph{A session-time mode.} The time-tracking direction found in every subspace was present in the original spike sorting
 and in unsorted multi-unit activity, and it decelerates several minutes before the task ends; elapsed time and trial

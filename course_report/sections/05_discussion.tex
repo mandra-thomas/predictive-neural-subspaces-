@@ -10,14 +10,14 @@ not have meant.
 \paragraph{Sensitivity.} Injected prior-like signals were detected half the time at about 0.55\% planted share and in
 most sessions from 1\%; across mice, the real prior's 30\,s score was lower than that of injected signals of 1\% or more,
 a group-level exclusion under the injection model; and the prior's own signal corresponds to about 0.08\% (post hoc).
-Recovery at that strength was not demonstrated, so the null says little about a signal of the prior's size. Because
-short-horizon and principal-component subspaces were no more sensitive, the limitation is not specific to long-horizon
-prediction; it is shared by every summary we tested (predictive RRR at every horizon, PCA, history-window and
+Recovery at that strength was not demonstrated, so the null says little about a signal of the prior's size. Because short-horizon and principal-component
+subspaces were also insensitive at that strength (the 30\,s subspace was, if anything, the most sensitive), the limitation
+is not specific to long-horizon prediction; it is shared by every summary we tested (predictive RRR at every horizon, PCA, history-window and
 past--future encoders, PSID), and whether a full-population decoder would do better is untested. Where the signal is
 lost is not established either: the ranking rule and simulations show that a population objective may not select a
 weak, alternating latent at rank 5 and that finite samples may miss one it does select, but without a reliable
-full-population injection benchmark (injected signals decoded from all units rather than from a subspace) the
-experiments cannot separate the two, and PCA, which does not rank by predictability, was no more sensitive. Where
+full-population injection benchmark (injected signals decoded from all units rather than from a subspace)  the
+experiments cannot separate the two. Where
 predictive subspaces have helped, as with dynamical components analysis \citep{clark2019dca}, they decoded strong
 behavioural variables, and non-stationary components are a known confound for time-series decompositions
 \citep{vonbunau2009}. Other latent-variable models \citep[reviewed by][]{cunningham2014}, with an explicit timescale per
@@ -68,18 +68,11 @@ and fixed history filters make different predictions.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We asked whether long-horizon predictive subspaces of mouse MOs activity preferentially recover the block prior. The
-pre-specified test did not detect the predicted horizon advantage; every subspace strongly tracked elapsed session time,
-and longer horizons mainly lost early choice and movement information. Injecting signals of known size into the
-recordings showed that the tested rank-5 subspaces detected slow, task-independent prior-like signals reliably only at
-strengths several times larger than the activity variance associated with the ideal prior (about 0.08\% on the injection
-scale, 0.04\% to 0.20\%), so the null leaves a signal of the prior's size untested. Where
-such a signal is lost, in the population objective's selection or in finite-sample estimation, could not be separated
-without a full-population injection benchmark, which these recordings did not yield reliably. That prior-associated variance is
-itself not evidence of a represented belief: stimulus memory reproduced much of the prior's signature in simulation,
-in the redesigned test's gate and under supervised subspace identification, and within this task adaptive inference and a fixed
-history filter make nearly the same predictions. The results characterise the sensitivity and specificity of
-low-dimensional unsupervised probes in these recordings rather than settling whether MOs represents the block prior.
-Before the presence or absence of a hypothesised cognitive variable in such a representation is interpreted, both
-should be calibrated: by injection-recovery at the hypothesised strength, and by checking that simpler computations do
-not reproduce the same signature.
+Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior; every subspace
+strongly tracked elapsed session time. Injection-recovery shows that the tested rank-5 subspaces detect slow prior-like
+signals reliably only at strengths several times larger than the activity variance associated with the ideal prior,
+so the null leaves a signal of the prior's size untested, and where such a signal is lost could not be determined. That
+variance is itself not evidence of a represented belief, because stimulus memory reproduces much of the prior's
+signature in this task. Before the presence or absence of a hypothesised cognitive variable in a predictive or other
+unsupervised representation is interpreted, both should be calibrated: by injection-recovery at the hypothesised
+strength, and by checking that simpler computations do not reproduce the same signature.

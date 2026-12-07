@@ -253,6 +253,46 @@ def check_gatecal_spread():
             "fpr_shared_count": k, "fpr_shared_ci95": [float(ci.low), float(ci.high)]}
 
 
+def check_paired_ed50(B=1000):
+    """Paired comparison of 50% detection shares between methods: each session-bootstrap resample is shared by all
+    methods, so differences are paired. Also the fitted per-plant detection probability at the prior's planted-share
+    equivalent (cross-validated median and upper 95% end, scripts/92)."""
+    import statsmodels.api as sm
+    c = pd.read_csv(ROOT / "results_sim/a41/plant_cells.csv")
+    c = c[c.share > 0].copy()
+    c["ls"] = np.log10(c.share)
+    cv = json.loads((ROOT / "results/restructure_2026-12-07/summary.json").read_text())["calib"]["cv"]
+    meths = ("rrr_30s", "rrr_0.5s", "pca")
+
+    def fit(d, m):
+        X = sm.add_constant(d.ls.values)
+        return sm.GLM(d[f"{m}_exceeds"].astype(float).values, X,
+                      family=sm.families.Binomial(link=sm.families.links.Probit())).fit().params
+
+    out = {}
+    for m in meths:
+        a_, b_ = fit(c, m)
+        for lab, x in (("median", cv["median_eq"]), ("upper", cv["boot95_eq"][1])):
+            out[f"p_detect_{m}_at_prior_{lab}"] = float(stats.norm.cdf(a_ + b_ * np.log10(x)))
+    rng = np.random.default_rng(5)
+    eids = np.array(EIDS)
+    D = {k: [] for k in ("30s_minus_pca", "30s_minus_0.5s", "0.5s_minus_pca")}
+    for _ in range(B):
+        d = pd.concat([c[c.eid == k] for k in rng.choice(eids, len(eids))])
+        e = {}
+        for m in meths:
+            a_, b_ = fit(d, m)
+            e[m] = 10 ** (-a_ / b_)
+        D["30s_minus_pca"].append(e["rrr_30s"] - e["pca"])
+        D["30s_minus_0.5s"].append(e["rrr_30s"] - e["rrr_0.5s"])
+        D["0.5s_minus_pca"].append(e["rrr_0.5s"] - e["pca"])
+    for k, v in D.items():
+        v = np.array(v)
+        out[f"diff_{k}_boot95"] = [float(x) for x in np.percentile(v, [2.5, 97.5])]
+        out[f"diff_{k}_frac_below_0"] = float(np.mean(v < 0))
+    return out
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     which = sys.argv[1:] or ["gatelev", "reglev", "intervals", "gatecal"]
@@ -261,6 +301,6 @@ if __name__ == "__main__":
     for w in which:
         res[w] = {"gatecal": check_gatecal, "gatelev": check_gatelev, "reglev": check_reglev,
                   "intervals": check_intervals, "extras": check_extras,
-                  "gatecal_spread": check_gatecal_spread}[w]()
+                  "gatecal_spread": check_gatecal_spread, "paired_ed50": check_paired_ed50}[w]()
         path.write_text(json.dumps(res, indent=1, default=float))
         print(w, json.dumps(res[w], indent=1, default=float), flush=True)

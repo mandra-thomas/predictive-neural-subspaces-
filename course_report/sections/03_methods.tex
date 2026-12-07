@@ -30,15 +30,18 @@ RRR at rank $d$ solves
   \min_{\rank(B) \le d} \; \E \big\lVert \bx_{t+h} - B^\top \bx_t \big\rVert^2 + \lambda \lVert B \rVert_F^2 .
   \label{eq:rrr}
 \end{equation}
-Let $C(h) = \E[\bx_t \bx_{t+h}^\top]$ and $\Cl = C(0) + \lambda I$.
+We treat $\bx_t$ as zero-mean and second-order stationary, so that $C(h) = \E[\bx_t \bx_{t+h}^\top]$ does not depend on
+$t$ and input and target share the covariance $C(0)$; in the data, $\E$ is the average over valid pairs of a session.
+Let $\Cl = C(0) + \lambda I$, which is invertible for $\lambda > 0$ (or for $\lambda = 0$ if $C(0)$ is).
 
 \begin{proposition}[population ridge RRR; classical, ridge variant of \citet{mukherjee2011}; see also \citealp{izenman1975}; \citealp{reinsel1998}]
 \label{prop:rrr}
-Let $\bm{v}_1, \dots, \bm{v}_d$ be the leading eigenvectors of $G_h = C(h)^\top \Cl^{-1} C(h)$, with eigenvalues
-$\mu_1 \ge \dots \ge \mu_d$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises
-\eqref{eq:rrr}, uniquely if $\mu_d > \mu_{d+1}$, with minimum $\tr C(0) - \sum_{i \le d} \mu_i$. The \emph{encoder
-subspace}, the directions of current activity that the rank-$d$ predictor reads, is the column span of
-$\Cl^{-1} C(h) V_d$.
+Let $\mu_1 \ge \mu_2 \ge \dots \ge 0$ be the eigenvalues of $G_h = C(h)^\top \Cl^{-1} C(h)$, with orthonormal eigenvectors
+$\bm{v}_1, \bm v_2, \dots$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises
+\eqref{eq:rrr}, with minimum $\tr C(0) - \sum_{i \le d} \mu_i$. The minimiser is unique if $\mu_d > \mu_{d+1}$; under a
+tie any orthonormal basis of the tied eigenspace may complete $V_d$. Directions with $\mu_i = 0$ do not contribute, so
+the \emph{encoder subspace}, the column span of $\Cl^{-1} C(h) V_d$ (the directions of current activity that the rank-$d$
+predictor reads), has dimension equal to the number of positive $\mu_i$ among the first $d$.
 \end{proposition}
 
 To interpret the registered result we later asked which latent variables those directions carry (post hoc). Suppose
@@ -52,13 +55,21 @@ $\sigma_\varepsilon^2$), temporally white and independent of the latents, then e
   \underbrace{\frac{\sigma_i^2}{\sigma_i^2 + \sigma_\varepsilon^2 + \lambda}}_{\text{reliability } r_i} .
   \label{eq:rule}
 \end{equation}
-In this case a rank-$d$ subspace contains latent $i$ if and only if $\mu_i(h)$ is among the $d$ largest; we call this
-the \emph{ranking rule}. For a latent much weaker than the noise along its direction, $\mu_i$ is quadratic in its
-variance, so weak latents are doubly disadvantaged. Canonical correlation analysis (CCA), which whitens both sides,
-ranks by $\rho_i^{2h} r_i^2$: it removes a strong latent's variance advantage but squares the reliability. Principal
-component analysis (PCA) ranks by variance alone. In the variational approach to Markov processes the optimal linear
-model is likewise a canonical correlation analysis of time-lagged data \citep{wu2020vamp}. The rule is the special case
-with independent latents, and the simulations (Section~\ref{sec:res-sim}) test how far it extends.
+In this case a rank-$d$ subspace contains latent $i$ if and only if $\mu_i(h)$ is among the $d$ largest (ties broken
+arbitrarily); we call this the \emph{ranking rule}. For two latents,
+\begin{equation}
+  \log\frac{\mu_1(h)}{\mu_2(h)} = \log\frac{\sigma_1^2 r_1}{\sigma_2^2 r_2} + 2h\,\log\frac{\rho_1}{\rho_2} ,
+  \label{eq:pair}
+\end{equation}
+so lengthening the horizon shifts the competition linearly, in favour of the more persistent latent, from a starting
+point set by variance and reliability. A weak but persistent latent overtakes a strong but less persistent one only
+beyond a crossing horizon, and loses ground to any competitor more persistent than itself, such as a session-long drift
+(Figure~\ref{fig:design}c). For a latent much weaker than the noise along its direction, $\mu_i$ is quadratic in its
+variance. CCA with the same ridge $\lambda$ on both sides ranks by the squared canonical correlation $\rho_i^{2h} r_i^2$:
+it removes a strong latent's variance advantage but squares the reliability. PCA ranks by variance alone. In the
+variational approach to Markov processes the optimal linear model is likewise a CCA of time-lagged data
+\citep{wu2020vamp}. The rule is the special case with independent latents, and the simulations
+(Section~\ref{sec:res-sim}) test how far it extends.
 
 \subsection{Registered analysis and confirmatory replication}
 \label{sec:registered}
@@ -66,15 +77,21 @@ with independent latents, and the simulations (Section~\ref{sec:res-sim}) test h
 RRR was fitted at horizons of 0.5, 2, 8 and 30\,s with rank $d = 5$. One ridge penalty per session, shared across
 horizons, was chosen by cross-validation over five contiguous blocks of the session, with a 10-bin gap so that no bin
 served in both training and validation at any horizon (Supplement~\ref{app:registered}); the subspaces used for decoding
-were then refitted on the whole session. Baselines were the top five principal components and covariance-matched random
+were then refitted on the whole session. Decoding is therefore transductive: the subspace is estimated from all of a
+session's activity, without task labels, and only the decoder is cross-validated, so the pipeline as a whole is not
+evaluated out of sample. The pseudo-session null passes through the same steps, and a follow-up that refitted every
+encoder inside the training folds found no prior detection either (Supplement~\ref{app:followups}). Baselines were the top five principal components and covariance-matched random
 subspaces \citep{elsayed2016}. For each subspace, the block prior was decoded from projected activity in the 0.6 to
 0.1\,s before stimulus onset by cross-validated ridge regression (out-of-fold $R^2$), and the current side from the
 0.5\,s after onset by logistic regression (area under the ROC curve, AUC), on trials with a visible grating. In that
 window the mouse has usually started to move and is usually correct, so this \emph{current-side score} mixes stimulus,
 choice and movement information, as the proposal noted. Because slow targets can be ``decoded'' from any slow activity
 \citep{harris2020}, every score was compared with the same decoder applied to 200 \emph{pseudo-sessions}, in which
-block sequences and stimulus sides are redrawn from the task's generator \citep{harris2020,findling2025}; the \emph{corrected} score is the real score
-minus the pseudo-session median, so zero is chance (Figure~\ref{fig:design}a).
+block sequences and stimulus sides are redrawn from the task's generator \citep{harris2020,findling2025}. The
+\emph{corrected} score is the real score minus the pseudo-session median (Figure~\ref{fig:design}a). It is a
+null-relative statistic, not a share of explained variance: held-out $R^2$ for slow targets is often strongly negative,
+so a corrected $R^2$ can exceed one when the null median is far below zero, and a positive corrected score is not by
+itself a detection. Detection means exceeding the null's 95th percentile (per session) or a test over animals.
 
 P1 compared mean principal angles between the 0.5\,s and 30\,s subspaces with the angles between subspaces at the same
 horizon fitted on the two halves of a session (the \emph{split-half floors}); P2 compared the corrected prior $R^2$ of
@@ -112,8 +129,10 @@ correlation of each z-scored unit with the ideal prior, averaged over units and 
 pseudo-priors, a share of z-scored variance. It was measured on every 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial,
 so it includes responses to the previous trial. The pre-specified estimate correlates units with the prior over the
 whole session. A post hoc \emph{cross-validated} estimate multiplies each unit's covariance with the prior in the first and
-second halves of the session (units z-scored over the whole session; halves separated by 60 bins); chance alignment does
-not repeat across halves, so its null expectation is zero and it is less noisy. Measured
+second halves of the session (units z-scored over the whole session; halves separated by 60 bins) and subtracts the same
+quantity computed for pseudo-priors. Chance alignment that differs between halves cancels on average, which makes it
+less noisy, but persistent non-stationarity shared by both halves would not; its null expectation is zero only to the
+extent that the pseudo-prior correction captures such alignment. Measured
 variance and planted share are on different scales, so we converted each estimate into a \emph{planted-share
 equivalent} by calibrating it on the session's own plants: the increase of the estimate when a plant is added at 0.2\%,
 0.5\% and 1\%, per unit of planted share (post hoc; Supplement~\ref{app:sensitivity}).

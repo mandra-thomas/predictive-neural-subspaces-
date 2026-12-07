@@ -26,7 +26,7 @@ sessions (range $-1.07\%$ to $3.19\%$), and with nothing planted its standard de
 target with the slow drift dominates single sessions (post hoc; \texttt{results/audit\_2026-12-07/}). The cross-validated
 estimate z-scores units with whole-session statistics, computes each unit's covariance with the within-half
 standardised prior in the first and last parts of the session (separated by 60 bins), multiplies the two values per unit,
-averages over units and subtracts the mean over 100 pseudo-priors. Its expectation under the null is zero, its median
+averages over units and subtracts the mean over 100 pseudo-priors. Its expectation under the null is zero if chance alignment differs between the halves (persistent non-stationarity shared by both halves is removed only to the extent that the pseudo-prior correction captures it), its median
 within-session null standard deviation is 0.085\% (0.061\% in planted-share units), and it underestimates if the
 prior's loading changes between halves. A first version computed on 7 December standardised each unit within each half,
 which reads planted signals at about 2.5 times their size; it and a single pooled conversion factor (1.29) are superseded
@@ -95,7 +95,7 @@ in 10.6\% of sessions, so 2 or more entries in 16 have probability 0.52 by chanc
 real prior entered in 3 sessions, $p = 0.24$). With entries at the chance rate and a margin built on a noisy estimate,
 A29 neither supports nor refutes the rule.
 
-\begin{figure}[ht]
+\begin{figure}[tp]
   \centering
   \maybefig{figS4_ranksweep.pdf}{width=0.8\linewidth}{2.0in}
   \caption{\textbf{Rank sweep} (pre-specified; the corrected margin is post hoc). Rank at which the prior (\textbf{a})
