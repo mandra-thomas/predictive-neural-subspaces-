@@ -2,9 +2,10 @@
 \label{app:sensitivity}
 
 \paragraph{Variance shares.} Periods of 20\,min and longer explain 22.6\% of the variance of z-scored activity and
-trial-locked responses 8.6\%, while the prior, after pseudo-session correction, explains 0.20\% of pre-stimulus window
-activity (session medians). These shares are measured differently (the slow share in-sample on all bins and not
-null-corrected; the prior's pseudo-corrected, on pre-stimulus windows), so they show an order of magnitude rather than
+trial-locked responses 8.6\%, while the prior, after pseudo-session correction, explains 0.19\% of activity (session
+medians), measured on every valid 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial, so it
+includes responses to the previous trial's stimulus, movement and feedback. These shares are measured differently (the slow share in-sample on all bins and not
+null-corrected; the prior's pseudo-corrected, on bins assigned to trials), so they show an order of magnitude rather than
 a ratio within one budget.
 
 \paragraph{Planting (A41).} The planted variable was the block prior of a pseudo-session, added to each registered
@@ -17,7 +18,10 @@ measured with the same variance function (median 0.19\%; 0.21\% in an earlier ca
 is ``consistent''. Some detection begins below the majority point: 6 of 16 sessions at 0.5\%, and the 50\% crossing
 interpolates to about 0.66\% planted share (about 1.0\% in budget units), roughly five times the prior-associated variance in
 like units. Measured with the budget function, the prior-associated variance was positive in only 9 of 16 sessions (range $-1.07\%$ to
-$3.19\%$). The 30\,s subspace's median
+$3.19\%$; session-bootstrap 95\% interval of the median $-0.03\%$ to 0.55\%). This spread is mostly estimator noise:
+with nothing planted, the estimate's standard deviation across cells was 0.51\%, and the pseudo-correction subtracts
+the null's mean without removing drift, so chance alignment of a block-structured target with the slow drift dominates
+single sessions (post hoc; \texttt{results/audit\_2026-12-07/}). The 30\,s subspace's median
 corrected score at 1\% was higher than the 0.5\,s subspace's and PCA's (0.46 against 0.26 and 0.15), but its detection
 rate was not, and its angle to the planted loading plateaued near $35^\circ$ at large shares, where PCA reached
 $8^\circ$. During the run, after interim results up to the 1\% share had been seen, fitting was switched to a faster
@@ -42,4 +46,5 @@ predicted 5 entries that did not occur. The reliability-corrected margin oversta
 from 131 to 51 for the prior; false entries fell from 8 to 4) and formally met the rule for ``predicts'' for the prior (Spearman 0.35, 0.05 to 0.77),
 but all its agreements within three ranks were sessions in which neither rank was observed, so this reading is an
 artefact of censoring. The null false-positive rate of the entry criterion was not computed, so 2 entries in 16
-sessions may be near chance.
+sessions may be near chance. Because each session's margin is built on its noisy prior-associated variance (two of the
+eight false entries come from sessions whose estimate is inflated by drift), A29 is a weak test of the rule.

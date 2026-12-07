@@ -1,0 +1,99 @@
+# Design and interpretation review, 7 December 2026
+
+After the code-and-numbers audit (`reports/audit_2026-12-07.md`), four further read-only reviewers examined the
+study's design, statistics and interpretation: inferential logic and construct validity; statistical design;
+methodology of the planting analyses and simulations; and a devil's-advocate review of every main conclusion. The
+coordinating session re-checked the premises marked "verified". Reviewer scratch scripts are in the session scratchpad
+(`design_*` folders), not in the repository; numbers marked "scratch" are not yet reproduced by a saved script.
+
+## Findings about the framing (verified premises)
+
+1. **The registered outcome is the one the proposal pre-specified as a negative result.** The proposal's drift probe
+   says "a slow subspace that encodes time but not the null-corrected prior is evidence of drift", and its risk table
+   assigns that case the response "report it as a negative result on long-lag objectives" (verified in the proposal
+   PDF). The drift flag fired in 14 of 16 sessions; the "prior too weak" case (full-population decoding fails) did not
+   occur (gate Fisher p = 1.2e-5). The course report does not cite this rule.
+2. **The registration foresaw that P2 might be null.** `AMENDMENTS.md` (before any data): a simulation of the planned
+   setup "gave equal prior decoding at 0.5 s and 30 s", so P2 "can then be null even when the 30 s subspace is purely
+   slow"; the expected-outcome note assigns a null P2's interpretation to nesting (A3) and complement decoding (A4)
+   (verified). Applying that rule to the registered outputs: nesting 92%, complements do not differ on the prior
+   (p = 0.39), neither subspace carries a detectable prior on its own (Fisher p 0.15 at 0.5 s, 0.12 at 30 s; verified
+   in `results/stats/d5/secondary.csv`). The introduction's "this concern was not part of the original design" is
+   inaccurate, and "the ranking rule that motivated the design" is wrong: the rule was developed after the null.
+3. **The headline answers a question P2 did not ask.** P2 asked whether long-horizon prediction is a route to this
+   variable; the registered gate had already shown the prior is decodable from the full population. The informative
+   reading is a negative result about the method in these recordings. Weak identifiability and the ranking rule's
+   failure are listed in the abstract and conclusion as reasons the null is uninformative, although the discussion
+   itself says identifiability "does not make a null uninformative".
+4. **A21 H1 was not a valid test, more specifically than stated.** Its positive control G0 was specified on raw O-RRR
+   (drift-free prior rises, 0.93 to 1.00), while H1 used O-CCA-nr, under which the same prior gives 0 rejections and a
+   falling slope (verified in `AMENDMENTS.md` and `gate_rates.csv`). Had G0 used the primary objective, H1 and H3
+   would have stopped before the pool. Nuisance removal (event regressors) plausibly removes the fast competitors the
+   hypothesis relies on; the slope window (0.5 to 60 s) also runs past the prior's 67 s timescale.
+
+## Statistical design
+
+5. **Pool-level mouse Wilcoxon on median-corrected scores is miscalibrated** (pseudo-as-real null, 400 replicates;
+   scratch, method checked): false-positive rate 0.14 for H1's rise, 0.13 for H3, 0.015 to 0.018 for H2 (conservative);
+   0.005 to 0.25 across combinations. The registered 13-mouse P2 and P3 are calibrated (0.042, 0.050). The audit's
+   "coding-direction capture falls" is withdrawn as evidence (false-positive rate 0.13 to 0.18 for a fall; a history
+   target falls too); corrected in commit `efaeccb`. Rank scores (A22 onwards) are symmetric and unaffected.
+6. **Pseudo-sessions are drawn per session, but many mice share one real sequence** (crossed design). Registered
+   prior quantities rest on about 3 to 5 independent units; in the pool the registered-style prior score has an
+   intraclass correlation of about 0.13 by sequence (design effect about 3.7). Detrended metrics and side scores show
+   no excess. The gate, P3's direction and A21 H2 survive sequence-level analysis (scratch).
+7. **"Three to eight times" is not established at 95%.** A dose-response fit puts the 30 s subspace's 50% point at
+   0.55% planted share (0.38% to 0.84%); the threshold-to-prior ratio's lower bound is about 1.1 (sessions) or 0.8
+   (sequences) (scratch). A per-session inconsistency (CSHL060: prior V 3.2%, plants of 0.18% detected, real prior
+   not) suggests the in-sample V scale is not validated for the real prior.
+8. **The A21 gate's bootstrap rules are too noisy to decide** (a calibrated test meets G1 in all three conditions with
+   probability 0.13 to 0.18; at true power 0.76 the estimate falls below 0.8 half the time).
+9. FU-B's "less detectable" readings do not survive its 54 comparisons; H2's log-slope summarises a non-monotone
+   profile (falls to about 4 s, then recovers); the registered P2 needed a rise of about twice the full-population
+   prior score for 80% power.
+
+## Planting and simulations
+
+10. **A better-determined size estimate exists.** A cross-validated estimate (per-unit correlations in two halves,
+    inner product) has null mean about 0 and SD about 0.1%: median 0.17%, interval 0.03% to 0.48%, 13 of 16 positive,
+    7 individually significant (scratch). The prior-associated variance is not plausibly zero; the median agrees with
+    0.19%.
+11. **Most of the oracle's advantage is the cost of estimating a direction.** A full-population decode of A41's own
+    plants reaches majority detection at 0.2% planted share (subspace 1%, oracle 0.05%); the real prior with that
+    decoder matches a plant of about 0.05 to 0.1% (scratch). So "lost mainly in the subspace" overstates: the prior is
+    near the limit of any linear decoder here, and the subspace costs a further factor of about 5. Near-silent units
+    inflate per-fold standardised full-population scores; the registered full-population reference (A16, the 1.59
+    outlier) should be rechecked.
+12. **Inverting P2.** Real minus planted P2 at 0.5% planted share: median −0.47, 11 of 13 mice negative, p = 0.001; at
+    0.2%: p = 0.46 (scratch). P2 rules out slow random-loading prior-like signals of 0.5% or more and says nothing below
+    about 0.2%; single-realisation power at 0.5% is partial (2 of 3 replicates significant).
+13. **A29 stage 2's entry rule fires by chance in about 11% of sessions** (pseudo-as-real, ranks 1 to 20; scratch), so
+    2 of 16 prior entries is what chance gives (P(≥2) = 0.52). A29 neither supports nor refutes the rule; "did not
+    work" overstates.
+14. **The prior-associated signal is entangled with the previous trial.** The previous side alone has V about 0.22%
+    (prior 0.21%); partialling previous side and choice out of activity and target alike leaves 0.014% (scratch). The
+    planted slow, task-independent latent is a best-case stand-in for this structure.
+15. Supplement E said the prior-associated variance is measured on pre-stimulus windows; it uses every valid bin
+    before the last stimulus onset, assigned to the upcoming trial (verified in code; corrected).
+16. Simulations: the one regime matching a measured feature of the data (rotating loadings) was not built into the
+    calibrated synthetic; "no unsupervised variant helps" rests on one configuration; the simulations neither explain
+    nor rescue a deficit of the size observed.
+17. Third-round designs: FU-PSID2's corrected-R² comparisons across targets are biased by target-specific null
+    overfitting; its residual arm has essentially no power; FU-B3's unit-level correlations pseudo-replicate. Passed to
+    the running agent as post hoc additions; pre-specified readings unchanged.
+
+## Other interpretive points
+
+18. "Robust to movement covariates" (history association) overstates: halved by video covariates, not significant on
+    the pre-specified pose-complete sample; carry-over of previous-trial events is not excluded (FU-D1's test is
+    biased).
+19. P1 is predicted by "the 30 s fit is noise" alone (30 s split-half at chance; output basis fails; 92% nesting).
+20. The closing lesson is standard practice elsewhere (injection-recovery tests, hybrid ground truth for spike
+    sorting); here it was knowable and partly known before registration.
+
+## What the reviewers judged sound
+
+Registration discipline and honest status labels; pseudo-session nulls with paired nulls shared across horizons;
+covariance-matched random and PCA baselines; planting into real recordings with the pipeline unchanged; FU-B's
+slow-versus-shuffled positive control; the deterministic identifiability calculation; rank scores and sequence-level
+tests from A22 on; Holm under dependence; the simulations' exact covariances and validation gates.
