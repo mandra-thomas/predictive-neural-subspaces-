@@ -1,0 +1,109 @@
+cvV d2918f52 -0.00137
+cvV fb70ebf7 0.00027
+cvV 2e6e179c 0.00898
+cvV 8207abc6 0.00176
+cvV ee8b36de 0.00138
+cvV a4000c2f 0.00172
+cvV aad23144 0.00484
+cvV dfbe628d 0.00698
+cvV 0f77ca5d 0.00626
+cvV ae8787b1 0.00241
+cvV 5ec72172 0.0053
+cvV 4d8c7767 -0.00024
+cvV 1e45d992 0.00019
+cvV f3ce3197 0.00483
+cvV ff4187b5 0.00139
+cvV cb2ad999 -0.00012
+cvV {
+ "median": 0.0017406546908754616,
+ "mean": 0.002786447479456741,
+ "boot95_median": [
+  0.0002721299089886213,
+  0.004840716893475663
+ ],
+ "n_positive": 13,
+ "n_session_p_lt_0.05": 7,
+ "n": 16,
+ "median_null_sd": 0.0011233630494364329
+}
+fullpop d2918f52 0.0443
+fullpop fb70ebf7 0.1659
+fullpop 2e6e179c 0.4273
+fullpop 8207abc6 0.0221
+fullpop ee8b36de 0.0672
+fullpop a4000c2f 0.0788
+fullpop aad23144 0.0419
+fullpop dfbe628d 0.2722
+fullpop 0f77ca5d 0.4795
+fullpop ae8787b1 0.1961
+fullpop 5ec72172 0.1321
+fullpop 4d8c7767 0.3816
+fullpop 1e45d992 0.0856
+fullpop f3ce3197 -0.2334
+fullpop ff4187b5 0.385
+fullpop cb2ad999 -0.6738
+fullpop {
+ "majority_sessions_fullpop": {
+  "0.0": 1,
+  "0.0005": 1,
+  "0.001": 1,
+  "0.002": 4,
+  "0.005": 5,
+  "0.01": 7
+ },
+ "majority_sessions_rrr30s_a41": {
+  "0.0": 0,
+  "0.0005": 0,
+  "0.001": 0,
+  "0.002": 1,
+  "0.005": 6,
+  "0.01": 11,
+  "0.02": 15,
+  "0.05": 16,
+  "0.1": 16
+ },
+ "majority_sessions_oracle_a41": {
+  "0.0": 0,
+  "0.0005": 12,
+  "0.001": 15,
+  "0.002": 16,
+  "0.005": 16,
+  "0.01": 16,
+  "0.02": 16,
+  "0.05": 16,
+  "0.1": 16
+ },
+ "median_corrected_fullpop": {
+  "0.0": -0.08161441387353455,
+  "0.0005": -1.1080519095933357,
+  "0.001": -1.3265727279851858,
+  "0.002": -1.2698610731939157,
+  "0.005": -0.16716501877665996,
+  "0.01": 0.23132904239579838
+ },
+ "real_prior_median_corrected": 0.10883776275556512,
+ "real_prior_sessions_exceeding": 3,
+ "n": 16
+}
+a29null {'eid': 'd2918f52-8280-43c0-924b-029b2317e62c', 'real_entry_rank': 0, 'null_entry_rate': 0.11}
+a29null {'eid': 'fb70ebf7-8175-42b0-9b7a-7c6e8612226e', 'real_entry_rank': 0, 'null_entry_rate': 0.11}
+a29null {'eid': '2e6e179c-fccc-4e8f-9448-ce5b6858a183', 'real_entry_rank': 0, 'null_entry_rate': 0.12}
+a29null {'eid': '8207abc6-6b23-4762-92b4-82e05bed5143', 'real_entry_rank': 0, 'null_entry_rate': 0.12}
+a29null {'eid': 'ee8b36de-779f-4dea-901f-e0141c95722b', 'real_entry_rank': 6, 'null_entry_rate': 0.14}
+a29null {'eid': 'a4000c2f-fa75-4b3e-8f06-a7cf599b87ad', 'real_entry_rank': 0, 'null_entry_rate': 0.08}
+a29null {'eid': 'aad23144-0e52-4eac-80c5-c4ee2decb198', 'real_entry_rank': 0, 'null_entry_rate': 0.08}
+a29null {'eid': 'dfbe628d-365b-461c-a07f-8b9911ba83aa', 'real_entry_rank': 5, 'null_entry_rate': 0.11}
+a29null {'eid': '0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde', 'real_entry_rank': 0, 'null_entry_rate': 0.11}
+a29null {'eid': 'ae8787b1-4229-4d56-b0c2-566b61a25b77', 'real_entry_rank': 8, 'null_entry_rate': 0.12}
+a29null {'eid': '5ec72172-3901-4771-8777-6e9490ca51fc', 'real_entry_rank': 0, 'null_entry_rate': 0.1}
+a29null {'eid': '4d8c7767-981c-4347-8e5e-5d5fffe38534', 'real_entry_rank': 0, 'null_entry_rate': 0.14}
+a29null {'eid': '1e45d992-c356-40e1-9be1-a506d944896f', 'real_entry_rank': 0, 'null_entry_rate': 0.08}
+a29null {'eid': 'f3ce3197-d534-4618-bf81-b687555d1883', 'real_entry_rank': 0, 'null_entry_rate': 0.08}
+a29null {'eid': 'ff4187b5-4176-4e39-8894-53a24b7cf36b', 'real_entry_rank': 0, 'null_entry_rate': 0.1}
+a29null {'eid': 'cb2ad999-a6cb-42ff-bf71-1774c57e5308', 'real_entry_rank': 0, 'null_entry_rate': 0.1}
+a29null {
+ "mean_null_entry_rate": 0.10625,
+ "real_entries": 3,
+ "n": 16,
+ "binom_p_ge_real": 0.2378716024466724
+}

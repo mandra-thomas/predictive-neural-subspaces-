@@ -20,12 +20,11 @@ probe. Mice report the side of a visual grating, and the probability that it app
 decoded from many brain regions \citep{findling2025}. If long-horizon prediction isolates slow cognitive variables,
 this is a variable it should find.
 
-We report a study that began as a test of that hypothesis and became an investigation of why the test could not
-answer it. The original study was pre-registered, in the sense that its analysis was fixed in a timestamped commit
-before the data were analysed. In mouse secondary motor cortex (MOs), it compared predictive subspaces fitted at
-horizons of 0.5 to 30\,s on their geometry (P1), their block-prior content (P2) and their current-side content
-(P3). Two predictions held, the central one (P2) failed, and a redesigned confirmatory test on 74 further mice was
-inconclusive for the prior.
+We report a test of that hypothesis whose result is negative, and analyses of what the negative result covers. The
+original study was pre-registered, in the sense that its analysis was fixed in a timestamped commit before the data
+were analysed. In mouse secondary motor cortex (MOs), it compared predictive subspaces fitted at horizons of 0.5 to
+30\,s on their geometry (P1), their block-prior content (P2) and their current-side content (P3). Two predictions held
+and the central one (P2) failed; a redesigned confirmatory test on 74 further mice could not test the prior.
 
 A predictive objective is indifferent to why a direction is predictable. It ranks directions by how much future
 variance they explain, so slow, high-variance signals of no computational interest, such as electrode drift, arousal
@@ -33,21 +32,25 @@ or a session-long trend in excitability, compete for the same few dimensions as 
 predictability and relevance differ is well established: high-variance principal components can discard the component
 relevant to a response \citep{jolliffe1982}, the weighting chosen in subspace identification determines which states
 survive rank truncation \citep{vanoverschee1995}, and preferential subspace identification uses behaviour to prioritise
-the states it extracts because unsupervised models can miss them \citep{sani2021}. This concern was not part of the
-original design. It became central when P2 failed, and the follow-up analyses reported here asked what that failure
-can and cannot mean. We label each analysis by its status: registered, confirmatory, pre-specified but exploratory, or
-post hoc.
+the states it extracts because unsupervised models can miss them \citep{sani2021}. The design anticipated this
+competition. The proposal named slow drift as the main threat and specified that a long-horizon subspace encoding
+elapsed time but not the corrected prior would be reported as a negative result for long-horizon objectives. Before any
+data were analysed, a simulation of the planned setup showed that P2 could be null even if the 30\,s subspace were
+purely slow, because the short-horizon subspace would contain the same slow mode, so the registration assigned the
+interpretation of a null P2 to two secondary measures: how far the subspaces are nested, and what their complements
+decode. The follow-up analyses ask what the negative result covers. We label each analysis by its status: registered,
+confirmatory, pre-specified but exploratory, or post hoc.
 
 The general observation that predictive relevance differs from behavioural relevance is not new. Our contribution is a
 specific account of how that difference, together with identifiability, signal strength and estimation, bears on one
-computational neuroscience hypothesis. First, we report the registered and confirmatory outcomes as they stand,
-including the inconclusive test of the main hypothesis. Second, we show that the block prior is weakly identifiable
+computational neuroscience hypothesis. First, we report the registered and confirmatory outcomes, read by the rules
+fixed before the data, including why the confirmatory test could not test the main hypothesis. Second, we show that the block prior is weakly identifiable
 from simpler history variables in this task, and that a history signal in pre-stimulus activity is an association
 relative to null histories rather than an improvement in held-out prediction. Third, by planting prior-like signals of
-known size into the recordings and rerunning the registered pipeline, we measure the test's sensitivity to artificial prior-like signals: the median variance associated with the ideal
-prior lies several times below it for every five-dimensional subspace tested, along random loadings and along the
-prior's own estimated loading, so the problem is not specific to temporal prediction, although that median is
-uncertain and ten-dimensional subspaces come closer.
-Fourth, using the population solution of predictive reduced-rank regression and simulations, we show where a simple
-per-latent ranking rule describes which latents a predictive subspace retains and where it fails, and we report that a
-quantitative predictor built on it did not work for the recordings.
+known size into the recordings and rerunning the registered pipeline, we bound the negative result: the registered
+contrast would have detected slow prior-like signals somewhat larger than the upper end of the estimated variance
+associated with the ideal prior, but a signal of the estimated size could have been missed by every five-dimensional
+subspace tested, short-horizon and principal-component subspaces included, so the limitation is not specific to
+temporal prediction. Fourth, using the population solution of predictive reduced-rank regression and simulations, we
+show where a simple per-latent ranking rule, developed after the null to interpret it, describes which latents a
+predictive subspace retains and where it fails; a session-by-session test of it on the recordings was uninformative.

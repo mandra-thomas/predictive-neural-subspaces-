@@ -97,3 +97,26 @@ Registration discipline and honest status labels; pseudo-session nulls with pair
 covariance-matched random and PCA baselines; planting into real recordings with the pipeline unchanged; FU-B's
 slow-versus-shuffled positive control; the deterministic identifiability calculation; rank scores and sequence-level
 tests from A22 on; Holm under dependence; the simulations' exact covariances and validation gates.
+
+## Reproduction of the scratch numbers (same day)
+
+The numbers the course report now cites were recomputed by `scripts/91_design_review_checks.py` (outputs in
+`results/design_review_2026-12-07/`), and the report was reframed accordingly (abstract, introduction, Sections 4.2 and
+4.4, discussion, conclusion, Supplements A, C and E, CLAIMS claims 1, 3 and 4).
+
+- Item 7 reproduced: 50% per-plant detection at 0.55% planted share (0.38% to 0.84%) for the 30 s subspace (0.73% for
+  0.5 s, 0.85% for PCA); ratio to the in-sample median 3.7, lower bound 1.07 (sessions) or 0.76 (sequences); the upper
+  bound is infinite (median estimate at or below zero in 27% to 28% of resamples).
+- Item 10 reproduced: cross-validated median 0.17% (0.03% to 0.48%), 13 of 16 positive, 7 individually significant;
+  0.14% (0.02% to 0.38%) in planted-share units.
+- Item 12 reproduced with one change: at 0.5%, observed minus planted P2 −0.48, 11 of 13 mice, one-sided p = 0.0006,
+  and each of the three plant replicates is significant on its own (p 0.003 to 0.029), not 2 of 3; at 0.2%, one-sided
+  p = 0.21 (the scratch 0.46 was presumably two-sided).
+- Item 13 reproduced: null entry rate 10.6%, P(at least A29's 2 entries in 16) = 0.52. With this check's own null
+  draws the real prior entered in 3 sessions.
+- Item 11 withdrawn. The full-population planting curve could not be reproduced reliably: a plant adds a continuous
+  copy of the target to rarely firing units, and decoders that standardise units within folds (the scratch ridge, and
+  the registered Lasso gate decoder, checked by hand) turn their rare held-out spikes into extreme values, so planted
+  targets score far below their nulls in some sessions; a ridge without that standardisation overfits the slow targets
+  even with nothing planted. The report no longer says the information is "lost mainly in the subspace" and cites no
+  full-population planting number.

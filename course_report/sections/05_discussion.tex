@@ -1,10 +1,13 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The registered test found no preferential long-horizon representation of the block prior, and the confirmatory test on
-new mice was inconclusive; its own gate shows that, under its objective, drift and nuisance removal rather than the
-prior set the sign of the slope it tested. The exploratory follow-ups indicate that this negative result carries little information
-about the hypothesis, and they point to several distinct limitations that call for different remedies.
+The registered result is the negative result for long-horizon objectives that the proposal had specified in advance:
+the long-horizon subspace tracked session time and carried no detectable prior, although the full population did. The
+confirmatory test on new mice could not test the prior, because its positive control was specified under a different
+objective and, under its own objective, drift and nuisance removal set the sign of the slope it tested. The exploratory
+analyses bound this negative result rather than overturn it. It excludes slow prior-like signals of about 0.5\% of
+activity variance or more, but not signals of the size estimated for the ideal prior, and in this task it could not
+have told a belief from a memory of stimuli. The limitations behind it call for different remedies.
 
 \paragraph{Identifiability and computational relevance.} In the IBL task the ideal prior is, to within about 10\% of its
 variance, a linear function of past stimulus sides, and its defining property as a belief, adaptation to the block
@@ -19,8 +22,8 @@ memories rather than on the ideal prior, so the computationally relevant variabl
 quadratic in its variance, and at rank $d$ it must outrank all but $d - 1$ competitors. Lengthening the horizon helps it
 only if it thereby rises above enough competitors, so a single slower nuisance such as the session drift does not by
 itself rule out a long-horizon gain at rank 5. Whether at least five components outrank the prior at every horizon was
-not established for these recordings, and the rule's failures in the simulations, together with the failed rank-sweep
-predictor, caution against computing it from the data. The empirical case instead rests on the planting, which uses the
+not established for these recordings, and the rule's failures in the simulations, together with the uninformative rank-sweep
+test, caution against computing it from the data. The empirical case instead rests on the planting, which uses the
 recordings' own nuisance structure. Finite samples add a further limit: by an illustrative calculation under the
 orthogonal model, a latent with the eigenvalue implied by the prior-associated variance (about 0.005) in a session of about 50 units would
 need on the order of $10^4$ to $3\times10^4$ samples to be recovered by the simulations' empirical
@@ -35,7 +38,8 @@ mice are not independent replicates for the prior, and the mouse-level Wilcoxon 
 may be anti-conservative. The dataset was analysed many times by one analyst, each follow-up chosen after earlier
 results were known; only the registered study and the confirmatory replication are protected from this, and the
 exploratory $p$-values are uncorrected. The prior-associated variance that anchors the sensitivity comparison is
-poorly determined (its interval includes zero), and the main planting used random loadings; its privileged reference
+poorly determined (the pre-specified estimate's interval includes zero; the cross-validated estimate's interval spans a
+factor of about 16), and the main planting used random loadings; its privileged reference
 was added after a pilot. The follow-ups were run in the last days before submission and have had less review than the
 rest of the record. The registered current-side measure cannot separate stimulus from choice and movement. The
 simulations are linear-Gaussian. Whether nonlinear movement terms explain the residual history association
@@ -45,7 +49,7 @@ mode is unresolved, so we do not know how much of the competing variance is neur
 \paragraph{Future directions.} First runs of history-window encoders, finer planted shares and behaviour-prioritised
 subspace identification \citep[PSID;][]{sani2021} are summarised in Supplement~\ref{app:followups}; none changes the
 readings above, and the previous-trial control needs a corrected null before it can be read. Natural next steps are a
-better-determined estimate of the prior-associated variance, past--future objectives with longer windows, controls for
+full-population planting reference that handles rarely firing units, past--future objectives with longer windows, controls for
 engagement states and cross-probe consistency of the session-time mode, and, above all, a design in which the same
 animals face different block statistics, so that a belief can be told apart from a memory.
 
@@ -54,10 +58,13 @@ animals face different block statistics, so that a belief can be told apart from
 
 Predictive reduced-rank subspaces of mouse MOs activity change with the prediction horizon, mainly by losing early
 post-stimulus information, largely about the mouse's choice and movement, and at every horizon they track a slow mode
-of session time. They did not show a preferential long-horizon representation of the block prior. That result does not
-show the prior is absent: artificial prior-like signals of the median size estimated for the prior-associated variance
-lie several times below what any of the tested five-dimensional summaries detects in these recordings, although that
-estimate is uncertain; the prior is weakly identifiable from short memories; and the ranking rule that motivated the
-design describes predictive subspaces only in an idealised case. Before the absence of a hypothesised variable in a
-predictive or other unsupervised representation is treated as evidence, planted signals in the real data should show
-that a variable of that size could have been found.
+of session time. The registered test of the main hypothesis gave the negative result the design had specified in
+advance: the long-horizon subspace carried no detectable block prior. Planting prior-like signals into the recordings
+bounds that result. It excludes slow prior-like signals of 0.5\% of activity variance or more, but the variance
+associated with the ideal prior is estimated at about 0.14\% (interval 0.02\% to 0.38\%), where no five-dimensional
+subspace we tested reliably detects a planted signal, and in this task the prior is nearly indistinguishable from a
+short memory of stimuli. The negative result is therefore informative about long-horizon objectives as a probe in
+these recordings, not about whether the prior is represented. The ranking rule developed to interpret it describes
+predictive subspaces only in an idealised case. Before the absence of a hypothesised variable in a predictive or other
+unsupervised representation is treated as evidence, planted signals in the real data should show that a variable of
+that size could have been found.

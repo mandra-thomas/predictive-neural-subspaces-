@@ -15,13 +15,21 @@ rerun unchanged, and the planted variable was decoded against unplanted pseudo-p
 before the run: the P2 null is ``quantitatively consistent'' with the planting if the prior-associated variance lies below the
 smallest planted share that the 30\,s subspace recovers in at least half of the sessions. The prior-associated variance was
 measured with the same variance function (median 0.19\%; 0.21\% in an earlier calculation). By that rule the reading
-is ``consistent''. Some detection begins below the majority point: 6 of 16 sessions at 0.5\%, and the 50\% crossing
-interpolates to about 0.66\% planted share (about 1.0\% in budget units), roughly five times the prior-associated variance in
-like units. Measured with the budget function, the prior-associated variance was positive in only 9 of 16 sessions (range $-1.07\%$ to
+is ``consistent''. Some detection begins below the majority point: 6 of 16 sessions at 0.5\%. The share at which half of
+the sessions reach majority detection interpolates linearly to about 0.66\%; the share at which half of individual
+plants are detected, from the probit fit in Section~\ref{sec:res-sens}, is 0.55\%. Measured with the budget function, the prior-associated variance was positive in only 9 of 16 sessions (range $-1.07\%$ to
 $3.19\%$; session-bootstrap 95\% interval of the median $-0.03\%$ to 0.55\%). This spread is mostly estimator noise:
 with nothing planted, the estimate's standard deviation across cells was 0.51\%, and the pseudo-correction subtracts
 the null's mean without removing drift, so chance alignment of a block-structured target with the slow drift dominates
-single sessions (post hoc; \texttt{results/audit\_2026-12-07/}). The 30\,s subspace's median
+single sessions (post hoc; \texttt{results/audit\_2026-12-07/}). The cross-validated estimate in
+Section~\ref{sec:res-sens} computes each unit's correlation with the prior in the first and last parts of the session
+(separated by 30 bins), takes the inner product of the two correlation vectors divided by the number of units, and
+subtracts the mean over 100 pseudo-session priors; its null standard deviation is about 0.1\%, against 0.5\% for the
+in-sample estimate. The dose-response fit is a probit regression of per-plant detection on log planted share over all
+sessions and plants; ratios to the prior use the median measured variance per unit of planted share (1.29). The P2
+comparison subtracts each session's mean planted P2 (30\,s minus 0.5\,s corrected score, over its three plants) from
+its registered P2 and tests the mouse means with a one-sided Wilcoxon test (all post hoc;
+\texttt{results/design\_review\_2026-12-07/}, \texttt{scripts/91\_design\_review\_checks.py}). The 30\,s subspace's median
 corrected score at 1\% was higher than the 0.5\,s subspace's and PCA's (0.46 against 0.26 and 0.15), but its detection
 rate was not, and its angle to the planted loading plateaued near $35^\circ$ at large shares, where PCA reached
 $8^\circ$. During the run, after interim results up to the 1\% share had been seen, fitting was switched to a faster
@@ -31,9 +39,13 @@ and recorded as an amendment.
 Three qualifications limit what this shows. The plants were independent of real stimuli, choices and movements,
 whereas a real prior signal would be entangled with previous-trial responses. The loadings were random and dense; the
 simulations show that loading geometry can move recovery either way, so the direction of this bias is unknown. And no
-full-population decode of the plant was run, so the analysis does not show that a realistic full-population decoder
-would detect a latent of the estimated prior-associated size; the planted-direction reference shows only that the decoder can, given the
-direction.
+full-population planting curve is available, so the analysis does not show that a realistic full-population decoder
+would detect a latent of the estimated prior-associated size; the planted-direction reference shows only that the
+decoder can, given the direction. A post hoc attempt was not interpretable: a plant adds a continuous copy of the target
+to units that rarely fire, and decoders that standardise units within folds (ridge, and the registered Lasso gate
+decoder) then turn those units' rare held-out spikes into extreme values, so planted targets scored far below their
+nulls; a ridge decoder without that standardisation overfitted the slow targets even with nothing planted. The
+outputs are kept as a record and not cited.
 
 \paragraph{Variance budget (A29).} Stage 1 used existing fits (16 sessions, four horizons, ranks 3, 5 and 10; 176
 cells): the Spearman correlation between the margin and the decoded prior score was 0.12 (95\% session-bootstrap
@@ -45,6 +57,8 @@ correlation was 0.33 ($-0.13$ to 0.76), also inconclusive; it entered in 5 of 16
 predicted 5 entries that did not occur. The reliability-corrected margin overstated less (positive-margin cells fell
 from 131 to 51 for the prior; false entries fell from 8 to 4) and formally met the rule for ``predicts'' for the prior (Spearman 0.35, 0.05 to 0.77),
 but all its agreements within three ranks were sessions in which neither rank was observed, so this reading is an
-artefact of censoring. The null false-positive rate of the entry criterion was not computed, so 2 entries in 16
-sessions may be near chance. Because each session's margin is built on its noisy prior-associated variance (two of the
-eight false entries come from sessions whose estimate is inflated by drift), A29 is a weak test of the rule.
+artefact of censoring. Post hoc, the entry criterion's null rate was measured by treating each of 100 pseudo-session
+priors in turn as the real one against the other 99, with A29's stored penalties: it fired in 10.6\% of sessions on
+average, so 2 or more entries in 16 sessions have probability 0.52 by chance (with this check's own null draws the
+real prior entered in 3 sessions). Because each session's margin is built on its noisy prior-associated variance (two of the
+eight false entries come from sessions whose estimate is inflated by drift), A29 neither supports nor refutes the rule.
