@@ -1203,3 +1203,8 @@ project's directories.
 | FU-PSID2 | `slurm/fu_psid2.sbatch` | 7605913 (array 0-7) |
 | FU-B3 | `slurm/fu_b3.sbatch` | 7605914 (array 0-3) |
 | Summaries and compression | `slurm/fu_round3_analyse.sbatch` | 7605915 (afterany on both) |
+
+*Amendment (2026-12-07 ~00:35, before any third-round job started; scheduling only).* The cluster's CPU nodes were
+fully allocated and the jobs were pending for priority. The three pending jobs were widened to the partitions
+`coc-cpu,ice-cpu` with `scontrol update`, as other jobs on this account use. This changes only where the jobs may run,
+not what they compute.
