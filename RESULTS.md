@@ -1916,8 +1916,10 @@ Seven read-only reviews (`reports/audit_2026-12-07.md`; checks in `scripts/90_au
   was never significantly positive (rejection 0 for every decoder; medians −0.003 to −0.006); with drift it rose (0.64
   for D1); under raw O-RRR the drift-free prior rose (0.93 to 1.0). H1's sign was set by drift and nuisance removal.
   D1's power (0.64 < 0.8) alone makes H1 "inconclusive". The G1 rule bootstraps 74 pseudo-mice from 64 sessions and
-  fails calibrated decoders often; no condition could show H2 failing. "No horizon dependence" holds for D1 only:
-  coding-direction capture falls with horizon in the pool.
+  fails calibrated decoders often; no condition could show H2 failing. Coding-direction capture falls with horizon in
+  the pool, but this is not interpreted: a later design review found that median-corrected scores tested over 74 mice
+  are miscalibrated at pool size (pseudo-as-real false-positive rates 0.13 to 0.18 for a fall with this decoder, 0.14
+  for D1's H1 rise), and a history target without a prior falls the same way.
 - **Prior-associated variance.** The 0.19% median has a session-bootstrap 95% interval of −0.03% to 0.55%; with nothing
   planted the estimator's SD is 0.51%; single-session values are dominated by chance alignment with drift. Ratios to
   it ("8 times", "4.4 times") need this interval; at its upper end detection thresholds are about 2 to 3 times.
