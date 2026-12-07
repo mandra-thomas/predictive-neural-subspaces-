@@ -100,16 +100,16 @@ To measure what the registered pipeline can detect, we injected artificial prior
 where they compete with the recordings' own drift, noise and task structure (pre-specified, exploratory). Each
 \emph{plant} was the block prior of a pseudo-session, which is slow and block-structured like the real prior but
 independent of the real stimuli, added to the square-root counts along a random unit-norm loading. Its
-\emph{planted share} is the fraction of total activity variance it adds; shares ran from 0.05\% to 10\%, with three
+\emph{planted share} is the fraction of the total variance of the square-root counts it adds; shares ran from 0.05\% to 10\%, with three
 plants per share and session. The registered pipeline, including penalty selection, was rerun unchanged, and each plant
 was decoded against the same 50 unplanted pseudo-priors. A plant is \emph{detected} when its score exceeds their 95th
 percentile; a session \emph{detects} at a share when at least two of its three plants do. The share at which a single
 plant is detected half the time (the \emph{50\% detection share}) was estimated by a probit regression of detection on
 log share over all sessions (post hoc).
 
-The comparison point is the prior's own signal strength, the \emph{prior-associated variance}: the per-unit squared
-correlation of activity with the ideal prior, averaged over units and corrected by subtracting the mean over
-pseudo-priors. It was measured on every 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial,
+The comparison point is the prior's own signal strength, the \emph{prior-associated variance}: the squared
+correlation of each z-scored unit with the ideal prior, averaged over units and corrected by subtracting the mean over
+pseudo-priors, a share of z-scored variance. It was measured on every 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial,
 so it includes responses to the previous trial. The pre-specified estimate correlates units with the prior over the
 whole session. A post hoc \emph{cross-validated} estimate takes the product of each unit's correlations in the first and
 last parts of the session, which removes chance correlation that a single fit absorbs and so is less noisy. Measured

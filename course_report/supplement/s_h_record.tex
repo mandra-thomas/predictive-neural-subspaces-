@@ -18,12 +18,21 @@ faster, verified-identical fitting path was adopted after interim results (Suppl
 and that comparison is withdrawn while the measured gains stand; and an apparent lower limit on recovery in the main
 grid is a property of the grid, not a general floor.
 (vii) A search in the multi-horizon analysis was widened after a narrower search found nothing.
+(viii) A first post hoc estimate of the prior's planted-share equivalent (7 December) used a pooled conversion factor
+and a within-half standardisation that read planted signals at the wrong scale, and an exclusion at 0.5\% based on P2
+was driven by the real prior's fast component; both are superseded by the per-session calibration and the like-for-like
+30\,s comparison (Supplement~\ref{app:sensitivity}).
+(ix) The previous-trial adjustment of the history association (FU-D1) uses a biased null and is not interpreted
+(Supplement~\ref{app:followups}).
 
 \paragraph{Data and code.} All data are public IBL Brain-Wide Map recordings \citep{ibl2025bwm}, accessed through the
 IBL data interface. The code, the full project record (\texttt{AMENDMENTS.md}, \texttt{METHODS\_STUDY.md},
 \texttt{CLAIMS.md}), every result file used here, the comprehensive technical report and the scripts that build this
 report's figures from saved results are in the project repository (branch \texttt{redesign-a21}; the comprehensive
-report is on branch \texttt{manuscript-rewrite}). Analyses were run locally and on the Georgia Tech PACE ICE cluster.
+report is on branch \texttt{manuscript-rewrite}). The registered analysis (decisions D1 to D9 and amendments A1 to
+A11) was committed in \texttt{98a0033} on 16 November 2026, before any real-data fit, and the session list was frozen in
+\texttt{251bf6b}; \texttt{AMENDMENTS.md} lists the date and commit of every later specification, including the
+confirmatory replication's. The post hoc checks of 7 December are in \texttt{scripts/90} to \texttt{93}. Analyses were run locally and on the Georgia Tech PACE ICE cluster.
 Every number in this report is taken from a saved result file in the repository, except the partial check of the
 previous-trial null in Supplement~\ref{app:followups}; the figure manifest
 (\texttt{course\_report/figures/MANIFEST.md}) lists the source of each figure panel, and the claims register

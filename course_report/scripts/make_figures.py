@@ -105,6 +105,50 @@ def null_line(ax, y=0.0, **kw):
     ax.axhline(y, color="black", lw=0.8, ls=(0, (1, 1.5)), zorder=1, **kw)
 
 
+# =============================================================================================== FIG 0 (concept)
+def fig0():
+    """Conceptual summary: three problems between a predictive subspace and a cognitive interpretation. Numbers are
+    read from saved results (scripts/91, 92); no fitting."""
+    print("fig0_concept")
+    rs = json.load(open(ROOT / "results" / "restructure_2026-12-07" / "summary.json"))
+    ed = json.load(open(ROOT / "results" / "design_review_2026-12-07" / "summary.json"))["ed50"]
+    cv = rs["calib"]["cv"]
+    e30, e05, epc = (100 * ed[k]["ed50_share"] for k in ("rrr_30s_exceeds", "rrr_0.5s_exceeds", "pca_exceeds"))
+    lo, hi = (100 * x for x in cv["boot95_eq"])
+    boxes = [
+        ("Representation selection", "Does the population objective keep the variable at rank $d$?",
+         "Ranking rule and exact simulations: variance, persistence, reliability and rank decide; overlapping, "
+         "correlated or rotating latents move recovery either way.",
+         "Illustrated analytically; not established for the recordings."),
+        ("Statistical recovery", "Can the subspace and decoder be estimated from finite, noisy data?",
+         f"Injection-recovery: 50% detection at {e30:.2f}% (30 s), {e05:.2f}% (0.5 s), {epc:.2f}% (PCA); "
+         f"prior about {100 * cv['median_eq']:.2f}% ({lo:.2f}-{hi:.2f}%).",
+         "Shown for the pipeline; where the signal is lost not separated."),
+        ("Computational identifiability", "Does a prior-like signal imply adaptive inference?",
+         "Prior about 90% a linear function of past stimuli; stimulus memory reproduces prior signatures in "
+         "simulation, the redesigned test's gate and supervised PSID.",
+         "Shown for this task and these analyses; varying block statistics is one direct test."),
+    ]
+    fig, axs = plt.subplots(1, 3, figsize=(FULL_W, 1.75), layout="constrained")
+    cols = [BLUE, TEAL, ORANGE]
+    for ax, (title, q, ev, st), c in zip(axs, boxes, cols):
+        ax.axis("off")
+        ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, fill=False, ec=c, lw=1.2))
+        ax.text(0.04, 0.95, title, transform=ax.transAxes, fontsize=8, fontweight="bold", color=INK, va="top")
+        ax.text(0.04, 0.80, q, transform=ax.transAxes, fontsize=6.8, style="italic", color=INK, va="top", wrap=True)
+        ax.text(0.04, 0.56, ev, transform=ax.transAxes, fontsize=6.5, color=INK, va="top", wrap=True)
+        ax.text(0.04, 0.19, st, transform=ax.transAxes, fontsize=6.5, color=c, va="top", wrap=True)
+    for t in axs:
+        for txt in t.texts:
+            txt._get_wrap_line_width = (lambda self=txt, ax=t: ax.get_window_extent().width * 0.92)
+    fig.text(0.5, -0.04, "activity  →  predictive subspace  →  decoded variable  →  computational interpretation",
+             ha="center", fontsize=7, color=INK)
+    fig.savefig(OUT / "fig0_concept.pdf", bbox_inches="tight")
+    fig.savefig(OUT / "fig0_concept.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print("wrote fig0_concept.pdf / .png")
+
+
 # =============================================================================================== FIG 1
 def _schematic(ax):
     ax.set_xlim(-4.0, 100)
@@ -1035,7 +1079,7 @@ def figS3():
     finish(fig, "figS3_rule_errors", [(ax, "")])
 
 
-ALL = ["fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3", "figS4"]
+ALL = ["fig0", "fig1", "fig2", "fig3", "fig4", "fig5", "figS1", "figS2", "figS3", "figS4"]
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

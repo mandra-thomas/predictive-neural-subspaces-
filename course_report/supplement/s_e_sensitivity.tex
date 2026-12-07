@@ -35,9 +35,12 @@ by the calibration below.
 \paragraph{Calibration.} For each session, each of the three plants was added at 0.2\%, 0.5\% and 1\%, and each
 estimator's increase over the same plant at zero share, divided by the share, gave its response per unit planted share;
 the session's factor is the median over plants and shares. The median factors were 1.65 (in-sample; range 1.18 to 3.06
-across sessions) and 1.56 (cross-validated; 1.13 to 2.87). Dividing each session's estimate by its factor gives its
-planted-share equivalent: median 0.14\% (session-bootstrap interval $-0.01\%$ to 0.35\%) in-sample and 0.083\% (0.040\%
-to 0.20\%) cross-validated. The probit fit of per-plant detection on log planted share pools all sessions and plants;
+across sessions) and 1.56 (cross-validated; 1.13 to 2.87). The response falls slightly with share, so at the prior's
+own level the factor would be somewhat larger and the equivalent somewhat smaller; the calibration is conservative. Dividing each session's estimate by its factor gives its
+planted-share equivalent: median 0.14\% (session-bootstrap interval $-0.01\%$ to 0.35\%) in-sample and 0.083\% (0.041\%
+to 0.20\%; sequence bootstrap 0.058\% to 0.19\%) cross-validated. At mouse level the cross-validated estimate is
+positive in 11 of 13 mice (sign test $p = 0.011$; mouse-median equivalent 0.075\%) and in all 5 sequences (sign-flip
+$p = 0.031$). The probit fit of per-plant detection on log planted share pools all sessions and plants;
 the 50\% detection shares and their session-bootstrap intervals are in Section~\ref{sec:res-sens}. The ratio of the 50\% detection share to the median equivalent was bootstrapped jointly over sessions, and over
 the 5 stimulus sequences (cluster sizes 6, 5, 3, 1 and 1, so that interval is crude)
 (\texttt{scripts/92\_restructure\_checks.py}, \texttt{results/restructure\_2026-12-07/}).
@@ -49,11 +52,19 @@ within mice and tested one-sided (observed below planted), against each plant se
 over the 5 sequence means. On the 30\,s score the observed prior was below plants of 1\% (mouse median difference
 $-0.48$, 11 of 13 mice, $p = 0.024$; all 5 sequences, $p = 0.031$), 2\% (13 of 13, $p = 0.0001$) and larger, and not
 below plants of 0.5\% ($-0.02$, 8 of 13, $p = 0.42$) or smaller. With nothing planted the comparison was not significant
-($p = 0.75$). The 0.5\,s score of the real prior exceeded the plants' at every share up to 0.5\% (12 of 13 mice above the
-unplanted case), because the real prior contains fast structure from recent stimuli that the plants lack. That is why
-an earlier comparison based on P2, which subtracts the 0.5\,s score, appeared to exclude 0.5\% ($p = 0.0006$): it
-reflects the fast component, not the absence of a slow one. The P2 comparison also used different null sets for the
-observed and planted values. It is superseded.
+($p = 0.75$). The 0.5\,s score of the real prior exceeded the plants' at every share up to 0.5\% (at 0.5\%, by a median of 0.15, 9 of
+13 mice), plausibly because the real prior contains fast structure from recent stimuli that the plants lack. That is why
+a comparison based on P2, which subtracts the 0.5\,s score, appears to exclude 0.5\% ($p = 0.0006$, 11 of 13 mice, also
+when recomputed with the plants' own null draws and correction): it reflects the fast component, not the absence of a
+slow one. It is superseded as a bound. The comparison subtracts the mean of each session's three plants; because planted
+scores are skewed this gives an upward offset with nothing planted, which makes the bound conservative.
+
+\paragraph{Decoder instability in planted cells.} In 7 sessions some planted cells produced extreme negative corrected
+scores (minimum $-18.0$ for the 30\,s subspace, $-13.3$ for 0.5\,s and $-3.8$ for PCA); below $-0.5$, there were 3 to 7
+of 48 cells per share for the 30\,s subspace (also 3 with nothing planted), up to 12 for the 0.5\,s subspace and up to 5
+for PCA. These count as non-detections. Refitting the probit without those sessions (sensitivity only) gives 50\%
+detection shares of 0.44\%, 0.55\% and 0.82\%. The bound is conservative under this artefact (scripts/93,
+\texttt{results/dependence\_audit\_2026-12-07/}).
 
 \paragraph{Limits of the planting.} The plants were independent of real stimuli, choices and movements, whereas a real
 prior signal would be entangled with previous-trial responses. The loadings were random and dense; the simulations show

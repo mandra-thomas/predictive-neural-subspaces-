@@ -1,0 +1,29 @@
+gatecal d2918f52 mean p shared 0.522 indep 0.502
+gatecal fb70ebf7 mean p shared 0.543 indep 0.503
+gatecal 2e6e179c mean p shared 0.529 indep 0.502
+gatecal 8207abc6 mean p shared 0.477 indep 0.503
+gatecal ee8b36de mean p shared 0.505 indep 0.513
+gatecal a4000c2f mean p shared 0.493 indep 0.503
+gatecal aad23144 mean p shared 0.516 indep 0.503
+gatecal dfbe628d mean p shared 0.510 indep 0.502
+gatecal 0f77ca5d mean p shared 0.490 indep 0.502
+gatecal ae8787b1 mean p shared 0.510 indep 0.502
+gatecal 5ec72172 mean p shared 0.528 indep 0.502
+gatecal 4d8c7767 mean p shared 0.525 indep 0.502
+gatecal 1e45d992 mean p shared 0.514 indep 0.503
+gatecal f3ce3197 mean p shared 0.479 indep 0.503
+gatecal ff4187b5 mean p shared 0.484 indep 0.502
+gatecal cb2ad999 mean p shared 0.484 indep 0.503
+gatecal {
+ "R": 200,
+ "observed_fisher_p_nominal": 1.2266414803038271e-05,
+ "fpr_nominal_0.05_shared": 0.04,
+ "fpr_nominal_0.05_indep": 0.03,
+ "calibrated_p_observed_shared": 0.004975124378109453,
+ "calibrated_p_observed_indep": 0.004975124378109453,
+ "max_chi2_shared": 62.489466288593626,
+ "chi2_observed": 77.44425943807727,
+ "q95_chi2_shared": 45.217646981702046,
+ "q95_chi2_indep": 43.02818497748815,
+ "chi2_crit_nominal": 46.19425952027845
+}

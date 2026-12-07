@@ -204,12 +204,19 @@ Notes on panel b:
 
 ---
 
-## fig4_sensitivity.pdf: empirical sensitivity (5.5 × 2.75 in)
+## fig0_concept.pdf: three problems between a predictive subspace and a cognitive interpretation (5.5 × 1.75 in)
 
-**(a) A41: a prior-like latent planted into the 16 registered sessions.**
-- Sources: `results_sim/a41/plant_summary.csv` and `results_sim/a41/summary.json`.
-- Y axis: the fraction of sessions in which at least 2 of 3 plants exceed the pseudo-prior null's 95th percentile
-  (column `*_share_units_majority`). X axis: planted share (log scale), with share 0 drawn left of an axis break.
+Schematic, no data panels. The numbers printed in it are read from saved results: 50% per-plant detection shares from
+`results/design_review_2026-12-07/summary.json` (`ed50`: 0.55%, 0.73%, 0.85%) and the prior's planted-share equivalent
+from `results/restructure_2026-12-07/summary.json` (`calib.cv`: median 0.083%, 95% session-bootstrap 0.040% to 0.198%).
+
+## fig4_sensitivity.pdf: detection limits (5.5 × 2.6 in; rebuilt 7 December)
+
+**(a) Injected prior-like latent, session-level detection.**
+- Sources: `results_sim/a41/plant_summary.csv` (column `*_share_units_majority`) and, for the band,
+  `results/restructure_2026-12-07/summary.json` (`calib.cv.median_eq`, `calib.cv.boot95_eq`).
+- Y axis: fraction of the 16 sessions in which at least 2 of 3 plants exceed the 95th percentile of 50 unplanted
+  pseudo-priors. X axis: planted share (log), share 0 left of an axis break.
 
 | Planted share | 0.05% | 0.1% | 0.2% | 0.5% | 1% | 2% | 5% | 10% |
 |---|---|---|---|---|---|---|---|---|
@@ -218,48 +225,29 @@ Notes on panel b:
 | PCA | 0 | 0 | 1 | 1 | 10 | 14 | 16 | 16 |
 | planted direction (privileged) | 12 | 15 | 16 | 16 | 16 | 16 | 16 | 16 |
 
-Counts are sessions out of 16. At share 0, every method detects in 0 of 16 sessions.
+- Per-plant null exceedance at share 0 (not drawn; in the caption): 6.25% (30 s), 4.2% (0.5 s), 2.1% (PCA), 10.4%
+  (planted direction).
+- Grey band and tick: the prior's planted-share equivalent from the cross-validated estimate with per-session
+  calibration, 0.040% to 0.198% (median 0.083%). The band used until 7 December (0.125% to 0.140%, from the in-sample
+  estimate's point values) is superseded.
 
-- **Per plant at a 1% share** (fraction of all 48 plants above the null): 30 s RRR 0.729, 0.5 s RRR 0.667, PCA
-  0.604. These are the "73%, 67%, 60%" in the text.
-- **Black dotted line at 10.4%.** This is the planted-direction reference's **per-plant** null exceedance at share 0
-  (5 of 48 plants). It is a per-plant rate drawn on a per-session axis, so the caption must say "per plant". For
-  comparison, the per-plant null rates of the subspaces at share 0 are 6.25% (30 s), 4.2% (0.5 s) and 2.1% (PCA).
-- **Grey band: the recorded prior.** It spans **0.125% to 0.140% of planted share**. This is the recorded prior's
-  0.19% to 0.21% in budget-V units, converted by log-log interpolation of the plants' median budget-V share
-  (`median_V_planted_share`) against planted share. The manuscript's band was 0.12% to 0.14% ("about 0.13%"), so
-  the two agree.
-- **Recovery strength.** It is 1% planted share, which is 1.55% in budget units (`summary.json`).
+**(b) Summary on one planted-share axis.**
+- Rows 1 and 2: the prior's planted-share equivalent, cross-validated (0.083%, 0.040% to 0.198%) and pre-specified
+  in-sample (0.142%, −0.013% to 0.350%; the arrow marks a lower end below the axis), from `calib`.
+- Rows 3 to 6: 50% per-plant detection shares (probit on log share, all sessions and plants) with session-bootstrap
+  intervals, from `results/design_review_2026-12-07/summary.json` `ed50`: planted direction 0.029% (0.012% to
+  0.057%), 30 s 0.55% (0.38% to 0.84%), 0.5 s 0.73% (0.48% to 1.10%), PCA 0.85% (0.66% to 1.08%).
+- Row 7: for each planted share, whether the real prior's 30 s corrected score (recomputed with A41's 50 nulls and
+  correction) is lower than the plants' across mice at p < 0.05 (filled) or not (open); from `bound` in
+  `results/restructure_2026-12-07/summary.json`: filled at 1%, 2%, 5% and 10%.
 
-**(b) A29 stage 2: rank at which each target enters the 30 s subspace, per session.**
-- Sources: `results/a29/stage2_corrected.json` (entry ranks, corrected Spearman) and `results/a29/stage2.json`
-  (pre-specified Spearman).
-- Layout: one row per session (16), with the rank on the x axis. The markers are:
-  - black diamond: observed entry;
-  - filled blue circle: predicted by the pre-specified margin;
-  - open blue triangle: predicted by the decodability-corrected margin (post hoc).
-- "none" is a separated column for sessions with no entry up to rank 20 (coded 21 in the files). Within it, the
-  three markers are offset sideways so that none hides another.
-- **Block prior.**
-  - The prior entered in **2 of 16** sessions, at ranks 6 and 8.
-  - The pre-specified margin predicted entry in 10 of 16, so 8 of its predicted entries never happened. For the two
-    real entries it predicted 7 and 7.
-  - The corrected margin predicted entry in 6 of 16. For the real entries it predicted 16 and 15, that is 10 and 7
-    ranks late.
-  - Spearman correlation between predicted and observed entry: pre-specified 0.21 [−0.08, 0.56]; corrected 0.35
-    [0.05, 0.77].
-- **4-trial stimulus memory.**
-  - It entered in **5 of 16** sessions, at ranks 1, 2, 6, 8 and 8.
-  - The pre-specified margin predicted entry in 10 of 16, the corrected margin in 9 of 16. The corrected margin
-    missed one real entry (session ee8b: observed 6, corrected "none").
-  - Spearman: pre-specified 0.33 [−0.13, 0.76]; corrected 0.37 [−0.17, 0.80].
-- The Spearman values are not printed in the figure; they are for the caption.
-- The legend now reads "predicted, **pre-specified** margin" and "predicted, corrected margin (post hoc)", as you
-  asked.
+## figS4_ranksweep.pdf: rank sweep (A29 stage 2; supplement)
 
----
+Moved from the former Figure 4b without change. Sources `results/a29/stage2_corrected.json` and
+`results/a29/stage2.json`. Prior: 2 of 16 entries (ranks 6 and 8); pre-specified margin predicted 10, corrected 6;
+Spearman 0.21 [−0.08, 0.56] and 0.35 [0.05, 0.77]. Stimulus memory: 5 of 16 entries; Spearman 0.33 and 0.37.
 
-## fig5_simulation.pdf: simulation (5.5 × 2.2 in, three panels)
+## fig5_simulation.pdf: simulation (5.5 × 2.2 in, three panels; in Supplement F since 7 December, panel titles without identifiers)
 
 The A39 panel was moved to Supplementary Figure S3, because the caption draft has three panels.
 
@@ -427,6 +415,10 @@ The panel letter b was moved left so that it no longer overlaps the y-axis label
 
 ## Discrepancies with the numbers quoted in the brief
 
+> Status on 7 December: items about the 2-minute predictability value, the Figure 2b full-population statistic, the
+> Figure 4 band and recovery strength, and the dropped Figure 4b panel are obsolete; see "Changes of 7 December" at the
+> end and the current fig2, fig4 and figS4 sections. Figure 0 and Figure S4 are built by `make_figures.py fig0 figS4`.
+
 1. **ρ² at 2 min.** The plotted median is 0.02. The text's "about 0.01" is the square of the median ρ (figure 1c,
    above).
 2. **P3 mice.** The registered statistic gives 10 of 13 mice. Differencing the plotted per-horizon AUCs gives 11 of
@@ -463,3 +455,13 @@ Everything else matches `CLAIMS.md` and the overnight report:
 | A33 | 0.976 |
 | A32 | 3 of 14 |
 | A21 | H1 +0.0002, 38 of 74, Holm 0.91; H2 −0.0005, 52 of 74, Holm 0.002 |
+
+
+## Changes of 7 December (restructure)
+
+- Figure 2b: the full-population line is now the mean over mice (0.159, from `results/a16/sessions_d5.csv`), matching
+  the markers; the session median (0.108) is given in the caption. P-values in panel titles use two significant figures.
+- Figure 3b: analysis identifiers removed from row labels.
+- Figure 4 rebuilt (above); the former panel b is Figure S4.
+- Figure 5 moved to the supplement; titles "Rule vs exact optimum", "Finite samples", "Multi-horizon objectives".
+- Figure 0 (concept) added.

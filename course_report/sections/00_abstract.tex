@@ -1,20 +1,20 @@
 \begin{abstract}
-Temporal prediction has been proposed as an unsupervised route to slow cognitive variables: the directions of
-population activity that best predict activity far ahead should carry, for example, a belief about a hidden task
-context. We tested this in mouse secondary motor cortex during the International Brain Laboratory decision task (16
-sessions, 13 mice) with pre-specified comparisons of rank-5 predictive reduced-rank regression subspaces at horizons
-from 0.5 to 30\,s. Subspaces at longer horizons did not carry more of the Bayes-optimal block prior (Holm-corrected
-$p = 0.89$), although the prior was decodable from the full population; every subspace, at every horizon, was dominated
-by a slow mode that tracked session time, and longer horizons mainly lost early choice and movement information. A
-redesigned test in 74 further mice could not test the prior, because its positive control had been specified under a
-different objective. Injecting prior-like signals of known size into the recordings (exploratory) bounds this null.
-Under the stated signal assumptions the test would have detected slow, task-independent signals of about 1\% of
-activity variance, but the prior's own signal is estimated at about 0.08\% on that scale (95\% interval 0.04\% to
-0.20\%), below what any five-dimensional subspace we tested, short-horizon or principal-component, reliably detects.
-Specificity was also limited: the ideal prior is about 90\% a linear function of past stimulus sides, and stimulus
-memory reproduced the prior's signatures in simulation, in the redesigned analysis and under supervised subspace
-identification. The result therefore bounds the sensitivity and specificity of low-dimensional unsupervised probes in
-these recordings rather than showing that the prior is absent; distinguishing a belief from a memory would require
-varying the block statistics, and absence from such a probe is evidence only once injected signals of the
-hypothesised size are recovered.
+Temporal prediction has been proposed as an unsupervised route to slowly varying cognitive variables. We tested whether
+lengthening the prediction horizon of predictive reduced-rank regression preferentially recovers the Bayes-optimal block
+prior, an ideal-observer estimate of hidden task context, in mouse secondary motor cortex during the International Brain
+Laboratory decision task (16 sessions, 13 mice; rank-5 subspaces at horizons of 0.5 to 30\,s; pre-specified tests).
+Longer horizons did not carry more prior information (Holm-corrected $p = 0.89$), although the prior was decodable from
+the full population; every subspace, like principal components, strongly tracked elapsed session time, and longer
+horizons carried less early post-stimulus information, mostly related to choice and movement ($p = 0.006$). A redesigned
+confirmatory test in 74 further mice was inconclusive for the prior. We then examined sensitivity and specificity in
+exploratory and post hoc analyses. Prior-like signals injected into the recordings were detected half the time at about
+0.55\% of activity variance, by short-horizon and principal-component subspaces no better than by long-horizon ones, and
+the real prior's long-horizon score was lower than that produced by injected slow signals of 1\% or more. The activity
+variance associated with the ideal prior corresponds to only about 0.08\% on the same scale (95\% interval 0.04\% to
+0.20\%; 0.14\% with the pre-specified estimator), a strength at which recovery was not demonstrated. That variance is not
+by itself evidence of a represented belief: the ideal prior is about 90\% a linear function of past stimulus sides, and
+stimulus memory reproduced prior-like signatures in a calibrated simulation, in the redesigned test's simulation gate and
+under supervised subspace identification targeted at the prior. The results characterise the sensitivity and
+specificity of low-dimensional unsupervised probes in these recordings, and argue for calibrating both before
+interpreting the presence or absence of a hypothesised cognitive variable.
 \end{abstract}
