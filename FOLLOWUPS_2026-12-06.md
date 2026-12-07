@@ -1187,3 +1187,19 @@ Caveats fixed now:
 
 **Jobs.** `slurm/fu_b3.sbatch`: 4 array tasks of 4 sessions each, 16 cores; then the summary job
 `slurm/fu_round3_analyse.sbatch`, which also gzips large tables.
+
+## Third-round submission record
+
+Submitted 2026-12-07 00:15 (PACE clock) from `~/scratch/pns_fu`, fast-forwarded to `ccfd821` (the third-round
+specification commit). Before fast-forwarding, two gzip files were checked and removed: they differed from the
+committed ones only in their gzip headers, with identical decompressed contents.
+
+*Storage before submission* (`pace-quota`): scratch 278.5 of 300 GB (92.8%, WARNING), 404,199 files.
+`~/scratch/pns` is 2.2 GB and `~/scratch/pns_fu` 787 MB. The growth since the second round (275.4 GB) is not in this
+project's directories.
+
+| Experiment | Job script | Job ID |
+|---|---|---|
+| FU-PSID2 | `slurm/fu_psid2.sbatch` | 7605913 (array 0-7) |
+| FU-B3 | `slurm/fu_b3.sbatch` | 7605914 (array 0-3) |
+| Summaries and compression | `slurm/fu_round3_analyse.sbatch` | 7605915 (afterany on both) |
