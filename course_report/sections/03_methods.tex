@@ -32,7 +32,7 @@ RRR at rank $d$ solves
 \end{equation}
 Let $C(h) = \E[\bx_t \bx_{t+h}^\top]$ and $\Cl = C(0) + \lambda I$.
 
-\begin{proposition}[population ridge RRR; classical, ridge variant of \citet{mukherjee2011}; see also \citealp{izenman1975,reinsel1998}]
+\begin{proposition}[population ridge RRR; classical, ridge variant of \citet{mukherjee2011}; see also \citealp{izenman1975}; \citealp{reinsel1998}]
 \label{prop:rrr}
 Let $\bm{v}_1, \dots, \bm{v}_d$ be the leading eigenvectors of $G_h = C(h)^\top \Cl^{-1} C(h)$, with eigenvalues
 $\mu_1 \ge \dots \ge \mu_d$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises
@@ -73,7 +73,7 @@ subspaces \citep{elsayed2016}. For each subspace, the block prior was decoded fr
 window the mouse has usually started to move and is usually correct, so this \emph{current-side score} mixes stimulus,
 choice and movement information, as the proposal noted. Because slow targets can be ``decoded'' from any slow activity
 \citep{harris2020}, every score was compared with the same decoder applied to 200 \emph{pseudo-sessions}, in which
-block sequences and stimulus sides are redrawn from the task's generator; the \emph{corrected} score is the real score
+block sequences and stimulus sides are redrawn from the task's generator \citep{harris2020,findling2025}; the \emph{corrected} score is the real score
 minus the pseudo-session median, so zero is chance (Figure~\ref{fig:design}a).
 
 P1 compared mean principal angles between the 0.5\,s and 30\,s subspaces with the angles between subspaces at the same
@@ -84,7 +84,7 @@ registered gate required the prior to be decodable from the full population with
 A registered \emph{drift probe} flagged a session when a subspace decoded elapsed time better than both PCA and random
 subspaces while its corrected prior score was not significant.
 
-After the registered study and before any of its data were analysed, a redesigned test was specified on the pool. This
+After the registered study, and before any pool data were analysed, a redesigned test was specified on the pool. This
 \emph{confirmatory replication} used a variance-normalised objective (lagged ridge CCA applied after regressing out slow
 trends and task-event responses, which we call nuisance removal), decoders designed for slow targets, and a simulation
 \emph{gate}: before the real data were analysed, the analysis was applied to 384 simulated sessions with known ground
@@ -111,8 +111,9 @@ The comparison point is the prior's own signal strength, the \emph{prior-associa
 correlation of each z-scored unit with the ideal prior, averaged over units and corrected by subtracting the mean over
 pseudo-priors, a share of z-scored variance. It was measured on every 0.5\,s bin before the last stimulus onset, each assigned to the upcoming trial,
 so it includes responses to the previous trial. The pre-specified estimate correlates units with the prior over the
-whole session. A post hoc \emph{cross-validated} estimate takes the product of each unit's correlations in the first and
-last parts of the session, which removes chance correlation that a single fit absorbs and so is less noisy. Measured
+whole session. A post hoc \emph{cross-validated} estimate multiplies each unit's covariance with the prior in the first and
+second halves of the session (units z-scored over the whole session; halves separated by 60 bins); chance alignment does
+not repeat across halves, so its null expectation is zero and it is less noisy. Measured
 variance and planted share are on different scales, so we converted each estimate into a \emph{planted-share
 equivalent} by calibrating it on the session's own plants: the increase of the estimate when a plant is added at 0.2\%,
 0.5\% and 1\%, per unit of planted share (post hoc; Supplement~\ref{app:sensitivity}).

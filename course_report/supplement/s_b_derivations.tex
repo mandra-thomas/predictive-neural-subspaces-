@@ -37,9 +37,10 @@ mix latents, and the rule no longer holds; this is the regime of Section~\ref{se
 recordings by treating the prior as an isolated signal. Suppose a unit-variance target $y_t$ with autocorrelation
 $\rho(h)$ at the horizon enters activity along a loading $\bm a$, so that its summed variance across units is
 $V = \lVert\bm a\rVert^2$. Its contribution to $C(h)$ is $\rho(h)\,\bm a\bm a^\top$. If it does not interact with the rest
-of the spectrum (precisely, if $\bm a^\top \Cl^{-1} C_{\mathrm{rest}}(h) = 0$ for the lagged covariance of everything
-else), its contribution to $G_h$ is the rank-one matrix $\rho(h)^2\,\bm a\,(\bm a^\top \Cl^{-1}\bm a)\,\bm a^\top$, with
-eigenvalue
+of the spectrum (the cross terms vanish when $\bm a^\top \Cl^{-1} C_{\mathrm{rest}}(h) = 0$ for the lagged covariance of
+everything else, and $\bm a$ is then an eigenvector of $G_h$ if also $C_{\mathrm{rest}}(h)^\top \Cl^{-1} C_{\mathrm{rest}}(h)\,\bm a = 0$, as in the
+orthogonal model), its contribution to $G_h$ is the rank-one matrix $\rho(h)^2\,\bm a\,(\bm a^\top \Cl^{-1}\bm a)\,\bm a^\top$,
+with eigenvalue
 \begin{equation*}
   \rho(h)^2\, V\, R^2_\lambda , \qquad R^2_\lambda = \bm a^\top \Cl^{-1}\bm a \le 1 .
 \end{equation*}

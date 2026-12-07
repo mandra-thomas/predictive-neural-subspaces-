@@ -121,30 +121,40 @@ def fig0():
          "correlated or rotating latents move recovery either way.",
          "Illustrated analytically; not established for the recordings."),
         ("Statistical recovery", "Can the subspace and decoder be estimated from finite, noisy data?",
-         f"Injection-recovery: 50% detection at {e30:.2f}% (30 s), {e05:.2f}% (0.5 s), {epc:.2f}% (PCA); "
-         f"prior about {100 * cv['median_eq']:.2f}% ({lo:.2f}-{hi:.2f}%).",
-         "Shown for the pipeline; where the signal is lost not separated."),
+         "Simulations: a latent the population objective keeps can be missed by estimates even at 200,000 samples.",
+         "Illustrated in simulation; not established for the recordings."),
         ("Computational identifiability", "Does a prior-like signal imply adaptive inference?",
-         "Prior about 90% a linear function of past stimuli; stimulus memory reproduces prior signatures in "
-         "simulation, the redesigned test's gate and supervised PSID.",
-         "Shown for this task and these analyses; varying block statistics is one direct test."),
+         "Prior about 90% a linear function of past stimuli; stimulus memory reproduces much of its signature "
+         "(simulation, redesigned test's gate, supervised PSID).",
+         "Shown for this task and analyses; varying block statistics is one direct test."),
     ]
-    fig, axs = plt.subplots(1, 3, figsize=(FULL_W, 1.75), layout="constrained")
-    cols = [BLUE, TEAL, ORANGE]
-    for ax, (title, q, ev, st), c in zip(axs, boxes, cols):
+    fig = plt.figure(figsize=(FULL_W, 2.35))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 0.27], hspace=0.12, wspace=0.08, left=0.01, right=0.99,
+                          top=0.98, bottom=0.12)
+    edge = "#555555"
+    for k, (title, q, ev, st) in enumerate(boxes):
+        ax = fig.add_subplot(gs[0, k])
         ax.axis("off")
-        ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, fill=False, ec=c, lw=1.2))
+        ax.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax.transAxes, fill=False, ec=edge, lw=1.0))
         ax.text(0.04, 0.95, title, transform=ax.transAxes, fontsize=8, fontweight="bold", color=INK, va="top")
-        ax.text(0.04, 0.80, q, transform=ax.transAxes, fontsize=6.8, style="italic", color=INK, va="top", wrap=True)
-        ax.text(0.04, 0.56, ev, transform=ax.transAxes, fontsize=6.5, color=INK, va="top", wrap=True)
-        ax.text(0.04, 0.19, st, transform=ax.transAxes, fontsize=6.5, color=c, va="top", wrap=True)
-    for t in axs:
-        for txt in t.texts:
-            txt._get_wrap_line_width = (lambda self=txt, ax=t: ax.get_window_extent().width * 0.92)
-    fig.text(0.5, -0.04, "activity  →  predictive subspace  →  decoded variable  →  computational interpretation",
+        t1 = ax.text(0.04, 0.80, q, transform=ax.transAxes, fontsize=6.8, style="italic", color=INK, va="top", wrap=True)
+        t2 = ax.text(0.04, 0.56, ev, transform=ax.transAxes, fontsize=6.5, color=INK, va="top", wrap=True)
+        t3 = ax.text(0.04, 0.20, st, transform=ax.transAxes, fontsize=6.5, color="#444444", style="italic", va="top",
+                     wrap=True)
+        for t in (t1, t2, t3):
+            t._get_wrap_line_width = (lambda a=ax: a.get_window_extent().width * 0.92)
+    band = fig.add_subplot(gs[1, 0:2])
+    band.axis("off")
+    band.add_patch(plt.Rectangle((0, 0), 1, 1, transform=band.transAxes, fill=True, fc="#eeeeee", ec=edge, lw=1.0))
+    band.text(0.02, 0.5, f"Injection-recovery measures both together: 50% detection at {e30:.2f}% (30 s), {e05:.2f}% "
+                         f"(0.5 s), {epc:.2f}% (PCA); prior about {100 * cv['median_eq']:.2f}% ({lo:.2f}-{hi:.2f}%). "
+                         "Where the signal is lost is not separated.",
+              transform=band.transAxes, fontsize=6.5, color=INK, va="center", wrap=True)
+    band.texts[0]._get_wrap_line_width = (lambda a=band: a.get_window_extent().width * 0.96)
+    fig.text(0.5, 0.02, "activity  →  predictive subspace  →  decoded variable  →  computational interpretation",
              ha="center", fontsize=7, color=INK)
-    fig.savefig(OUT / "fig0_concept.pdf", bbox_inches="tight")
-    fig.savefig(OUT / "fig0_concept.png", dpi=200, bbox_inches="tight")
+    fig.savefig(OUT / "fig0_concept.pdf")
+    fig.savefig(OUT / "fig0_concept.png", dpi=200)
     plt.close(fig)
     print("wrote fig0_concept.pdf / .png")
 
@@ -703,7 +713,7 @@ def figS4():
     leg_b = fig.add_subplot(gs[1, :])
     leg_b.axis("off")
     axes_b = []
-    for k, (tgt, title) in enumerate((("prior", "Block prior"), ("stim4", "4-trial stimulus memory"))):
+    for k, (tgt, title) in enumerate((("prior", "Block prior"), ("stim4", "   Stimulus memory (4 trials)"))):
         axb = fig.add_subplot(gs[0, k])
         _entry_panel(axb, st[tgt]["entry_ranks"], title)
         if k == 0:

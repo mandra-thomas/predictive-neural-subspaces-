@@ -206,7 +206,9 @@ Notes on panel b:
 
 ## fig0_concept.pdf: three problems between a predictive subspace and a cognitive interpretation (5.5 × 1.75 in)
 
-Schematic, no data panels. The numbers printed in it are read from saved results: 50% per-plant detection shares from
+Schematic, no data panels, neutral colours (not the series colours). Three boxes (representation selection, statistical
+recovery, computational identifiability) and a grey band under the first two stating that injection-recovery measures
+both together and does not separate them. The numbers printed in it are read from saved results: 50% per-plant detection shares from
 `results/design_review_2026-12-07/summary.json` (`ed50`: 0.55%, 0.73%, 0.85%) and the prior's planted-share equivalent
 from `results/restructure_2026-12-07/summary.json` (`calib.cv`: median 0.083%, 95% session-bootstrap 0.040% to 0.198%).
 

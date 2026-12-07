@@ -166,5 +166,16 @@
    "sequences_positive": 5,
    "signflip_p": 0.03125
   }
+ },
+ "gatecal_spread": {
+  "sd_chi2_shared": 9.281273875749882,
+  "sd_chi2_indep": 7.524806987537535,
+  "mean_chi2_shared": 30.560020524675643,
+  "mean_chi2_indep": 31.39222441047649,
+  "fpr_shared_count": 8,
+  "fpr_shared_ci95": [
+   0.0174248089944806,
+   0.07729196822601611
+  ]
  }
 }

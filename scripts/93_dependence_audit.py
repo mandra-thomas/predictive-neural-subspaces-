@@ -241,6 +241,18 @@ def check_extras():
     return out
 
 
+def check_gatecal_spread():
+    """Spread of the replicate Fisher statistics (shared vs independent) and a Clopper-Pearson interval for the
+    shared-sequence false-positive rate; reads gatecal_replicates.csv written by check_gatecal."""
+    r = pd.read_csv(OUT / "gatecal_replicates.csv")
+    df = 2 * len(EIDS)
+    k = int((stats.chi2.sf(r.chi2_shared, df) < 0.05).sum())
+    ci = stats.binomtest(k, len(r)).proportion_ci(method="exact")
+    return {"sd_chi2_shared": float(r.chi2_shared.std()), "sd_chi2_indep": float(r.chi2_indep.std()),
+            "mean_chi2_shared": float(r.chi2_shared.mean()), "mean_chi2_indep": float(r.chi2_indep.mean()),
+            "fpr_shared_count": k, "fpr_shared_ci95": [float(ci.low), float(ci.high)]}
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     which = sys.argv[1:] or ["gatelev", "reglev", "intervals", "gatecal"]
@@ -248,6 +260,7 @@ if __name__ == "__main__":
     res = json.loads(path.read_text()) if path.exists() else {}
     for w in which:
         res[w] = {"gatecal": check_gatecal, "gatelev": check_gatelev, "reglev": check_reglev,
-                  "intervals": check_intervals, "extras": check_extras}[w]()
+                  "intervals": check_intervals, "extras": check_extras,
+                  "gatecal_spread": check_gatecal_spread}[w]()
         path.write_text(json.dumps(res, indent=1, default=float))
         print(w, json.dumps(res[w], indent=1, default=float), flush=True)

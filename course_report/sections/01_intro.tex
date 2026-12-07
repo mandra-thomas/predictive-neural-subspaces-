@@ -38,32 +38,37 @@ the population-level objective keeps the variable at a given rank is a question 
 That predictability or variance differs from relevance is well established in other settings
 \citep{jolliffe1982,husic2019,sani2021}. Even a variable the objective would keep must be estimated from finite, noisy
 recordings, in which slow series also produce nonsense correlations \citep{yule1926,harris2020,meijer2021}; this is a
-question of \emph{statistical recovery}. The second difficulty is \emph{specificity}, or computational identifiability.
+question of \emph{statistical recovery}. The second difficulty is \emph{specificity}: whether a detected signal identifies the computation that produced it
+(computational identifiability).
 In this task the ideal prior is a function of past stimulus sides, cortex represents recent sensory history
 \citep{akrami2018}, and perceptual choices are biased by previous trials in humans and mice
 \citep{urai2019,busse2011,findling2025}, so a prior-like signal may reflect a fixed history filter rather than adaptive
 inference. What distinguishes adaptive inference is that its effective memory length changes with the statistics of the
-environment \citep{glaze2015,ossmy2013}, which a single task cannot reveal.
+environment \citep{glaze2015,ossmy2013}, which a single block structure cannot reveal directly.
 
 The design anticipated part of this. The proposal named slow drift as the main threat and specified that a long-horizon
 subspace encoding elapsed time but not the prior would be reported as a negative result for long-horizon objectives.
 Before any data were analysed, a simulation of the planned setup showed that P2 could be null even if the 30\,s
-subspace were purely slow, because the short-horizon subspace would contain the same slow mode. How weak the prior would
-be, and how closely stimulus memory would mimic it, were not anticipated; they were studied after the registered result.
+subspace were purely slow, because the short-horizon subspace would contain the same slow mode. The proposal anticipated a prior too
+weak to decode even from the full population, which the registered gate excluded, but not one decodable from the
+population yet too weak for a rank-5 subspace, nor how closely stimulus memory would mimic it; both were studied after
+the registered result.
 
 We report four sets of findings, labelled throughout by status: registered (the pre-specified test), confirmatory (a
 redesigned test on 74 further mice, specified before its data were analysed), pre-specified exploratory (written down
 before its own outcome but designed in light of earlier results), and post hoc. First, of the registered predictions P2
 failed, P3 passed but mostly reflects choice and movement, and P1 passed narrowly without showing two stable subspaces;
-every subspace strongly tracked elapsed session time, and the confirmatory test was inconclusive for the prior. Second,
+every subspace strongly tracked elapsed session time, and the confirmatory test, in 74 further mice across 118 regions,
+was inconclusive for the prior. Second,
 by injecting prior-like signals of known size into the recordings and rerunning the registered pipeline, a practice
-standard in other fields \citep{christiansen2013,christiansen2015,rossant2016}, we measure the pipeline's detection
+standard in exoplanet transit searches and spike-sorting validation \citep{christiansen2013,christiansen2015,rossant2016}, we measure the pipeline's detection
 limits: the activity variance associated with the prior lies well below the strength at which injected signals were
 reliably detected, for short-horizon and principal-component subspaces as well as long-horizon ones. Third, stimulus
-memory reproduces much of the signature that would otherwise be read as a prior, including under supervised subspace
-identification targeted at the prior. Fourth, using the population solution of predictive RRR and simulations, we show
-analytically and in simulation how variance, persistence, reliability, loading geometry and sample size determine
-whether a predictive subspace retains a weak latent; the ranking rule we use for this was developed after the
+memory reproduces much of the signature that would otherwise be read as a prior, and supervised subspace identification
+detects a stimulus memory at least as strongly as the prior it can be targeted at. Fourth, using the population solution of predictive RRR and simulations, we show
+analytically (for independent latents) and in simulation how variance, persistence, reliability, loading geometry and
+sample size can determine whether a predictive subspace retains a weak latent; these are possible mechanisms for the
+null, not ones shown to operate in the recordings; the ranking rule we use for this was developed after the
 registered result to interpret it. The empirical results concern one region, one task and linear subspaces; the
 detection limits hold for the injected signals they were measured with, not for every possible slow representation.
 
@@ -71,6 +76,7 @@ detection limits hold for the injected signals they were measured with, not for 
   \centering
   \maybefig{fig0_concept.pdf}{width=\linewidth}{1.6in}
   \caption{\textbf{Three problems between a predictive subspace and a cognitive interpretation}, with the analyses that
-  address each in this report and what they established. Status labels as in the text.}
+  address each in this report and what they established. Injection-recovery measures selection and recovery together
+and does not separate them.}
   \label{fig:concept}
 \end{figure}

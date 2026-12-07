@@ -148,3 +148,19 @@ non-identifiability), the signals the recordings do carry, and the simulations; 
 literature integrated into introduction, methods and discussion; Figure 5 and the rank sweep moved to the supplement.
 The version before restructuring is tagged `course-report-pre-restructure-2026-12-07` and its PDF archived in
 `report_archive/2026-12-07_course_report_pre_restructure/`.
+
+## Third round: final review of the refined report (same day)
+
+Three independent reviewers (claims and chronology; numbers, statistics and mathematics; citations and readability)
+reviewed commit 460b69d; earlier the same day an integrity reviewer and a numbers reviewer had reviewed 772f463. Applied:
+PSID caveats in the main text (raw held-out R² positive in 4 of 16 sessions; corrected values are differences of negative
+R²); the abstract labels the 1% comparison as group-level and conditional, gives the pre-specified estimate's interval,
+and states the confirmatory pool's 118 regions; chronology (the proposal did anticipate a prior too weak for the full
+population); "limitation belongs to low-dimensional summaries" narrowed to "shared by every summary tested"; necessity
+language about block statistics softened (the task's opening unbiased trials noted as an unanalysed contrast); gate
+calibration reworded (sharing widened the null, SD 9.3 vs 7.5; false-positive rate 0.04, 95% CI 0.02 to 0.08); blow-up
+counts corrected and an unsupported "conservative" claim removed; sequence bootstraps described as under-covering;
+citation misattributions fixed (von Bünau 2009; LFADS/TCA not per-latent timescales; Ashwood not linked to arousal;
+pseudo-sessions credited to Harris and Findling); Supplement B margin condition completed; Figure 0 redrawn (neutral
+colours, injection-recovery spanning selection and recovery); Figure S4 title overlap fixed. Not applied: the optional
+previous-side partialling scratch result (unsaved; left out).

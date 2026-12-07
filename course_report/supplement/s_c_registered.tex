@@ -64,10 +64,11 @@ sequences (6, 5, 3, 1 and 1 sessions), so prior-derived quantities can be correl
 sequence. The registered tests are unchanged; these are separate sensitivity analyses
 (\texttt{scripts/93\_dependence\_audit.py}, \texttt{results/dependence\_audit\_2026-12-07/}). \emph{Gate.} In 200
 replicates, one pseudo block sequence per real sequence group was used as the target in every session of that group and
-scored with the gate decoder against 200 fresh per-session pseudo-priors; the Fisher-combined test rejected at a nominal
-0.05 in 4\% of replicates (3\% with independent pseudo-sequences per session), its 95th percentile ($\chi^2 = 45.2$,
-32 degrees of freedom) lay just below the nominal critical value (46.2), and the observed statistic (77.4) exceeded every
-replicate (maximum 62.5). Sequence sharing therefore did not make the gate anti-conservative here. The gate also held at
+scored with the gate decoder against 200 fresh per-session pseudo-priors; sharing widened the null distribution of the Fisher statistic (standard deviation 9.3 against 7.5 with independent
+pseudo-sequences per session), but its false-positive rate at a nominal 0.05 stayed near nominal (8 of 200 replicates,
+0.04, 95\% interval 0.02 to 0.08; 0.03 when independent), and the observed statistic (77.4) exceeded every replicate
+(maximum 62.5; $p = 1/201$, the resolution limit). The replicates are conditional on each session's fixed set of 200
+null draws. The gate also held at
 mouse level (12 of 13 mice positive, one-sided Wilcoxon $p = 0.0004$) and in all 5 sequences (sign-flip $p = 0.031$, the
 smallest attainable), although its 5 individually significant sessions came from 3 sequences (3, 1 and 1).
 \emph{Registered tests at sequence level} (exact one-sided sign-flip over sequence means): P1, all 5 sequences above both
@@ -75,7 +76,9 @@ floors ($p = 0.031$); P2, 1 of 5 in the predicted direction ($p = 0.78$); P3, 4 
 mouse-level inference; with 5 clusters a sequence-level test cannot be significant unless all agree, so its
 non-significance is not evidence against P3. \emph{Intervals.} Resampling sequences rather than sessions gives 0.058\%
 to 0.19\% for the prior's cross-validated planted-share equivalent (sessions: 0.041\% to 0.20\%) and 0.46\% to 0.63\% for
-the 30\,s 50\% detection share (sessions: 0.38\% to 0.84\%); with 5 clusters, sequence-level intervals are crude.
+the 30\,s 50\% detection share (sessions: 0.38\% to 0.84\%). These sequence intervals are narrower, not wider, because a
+bootstrap over 5 clusters, two of them single sessions, under-covers; they are not more reliable than the session
+intervals.
 Per-plant thresholds (probit over all plants) and per-session detection counts are reported separately throughout; the
 probit treats plants within a session as independent, which the session bootstrap corrects. \emph{Information sharing.}
 The subspaces, penalties and z-scoring are fitted on activity alone (no task labels), on whole sessions, before

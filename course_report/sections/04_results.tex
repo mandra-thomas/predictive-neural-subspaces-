@@ -21,17 +21,20 @@
 
 The registered gate passed: the prior was decodable from the full MOs population (median corrected $R^2$ 0.064 with the
 decoder of \citet{findling2025}; 5 of 16 sessions individually significant; Fisher-combined $p = 1.2\times10^{-5}$).
-Because sessions share 5 stimulus sequences, we checked this post hoc: when one pseudo-sequence was shared by all
-sessions of each real sequence, the combined test's false-positive rate at a nominal 0.05 was 0.04, and the observed
-statistic exceeded all 200 such replicates ($p < 0.005$); the gate also held at mouse level (12 of 13 mice,
-$p = 0.0004$) and in all 5 sequences. P2 failed (Table~\ref{tab:primary}).
+A post hoc dependence audit (Supplement~\ref{app:registered}) asked whether this combination is calibrated when
+sessions share stimulus sequences: when one pseudo-sequence was shared by all sessions of each real sequence, the
+sharing widened the null distribution but kept the false-positive rate near nominal (0.04, 95\% interval 0.02 to
+0.08, at a nominal 0.05), and the observed statistic exceeded all 200 such replicates ($p = 1/201$); the corrected gate
+score was also positive in 12 of 13 mice ($p = 0.0004$) and in all 5 sequences, although the 5 individually significant
+sessions came from 3 sequences. P2 failed (Table~\ref{tab:primary}).
 The corrected change in prior $R^2$ from the 0.5\,s to the 30\,s subspace was $-0.099$ (positive in 4 of 13 mice,
 $\holm = 0.89$). Prior scores in the five-dimensional subspaces were small (mouse means 0.054 at 0.5\,s, $-0.046$ at
 30\,s and 0.013 for PCA, where zero is chance), against 0.159 for the full population with the same decoder (mean over
-mice, post hoc; the session median is 0.108, because one session inflates the mean; Figure~\ref{fig:horizons}b). The test had little power: resampling the recorded spread over mice,
+mice, post hoc; one session's corrected $R^2$ of 1.59 inflates it, and the session median is 0.108;
+Figure~\ref{fig:horizons}b). The test had little power: resampling the recorded spread over mice,
 power stayed below 80\% for true rises up to 0.20 corrected $R^2$, larger than the full population's own score (post
 hoc). P2 was non-significant in every registered and post hoc variant (ranks 3 and 10, trial-locked residuals, detrended
-activity), and no horizon up to 4\,min selected the prior. In the residuals the interval lay below zero ($-0.154$ to
+activity), and no horizon up to 4\,min selected the prior. After removing trial-locked responses (the registered residual analysis) the interval lay below zero ($-0.154$ to
 $-0.038$), but no test in that direction was registered, the residualisation was implemented after the primary results
 were seen, and the apparent fall depends on the decoder and on detrending, so no fall is claimed.
 
@@ -77,9 +80,10 @@ with elapsed time at a median of 0.96 (in 30\,s windows). The registered drift p
 time better than PCA and random subspaces while its prior score is not significant, flagged 14 of 16 sessions for the
 30\,s subspace; applied post hoc to the 0.5\,s subspace, it flagged 15. By the proposal's rules this is its ``slow
 subspace is drift'' case, to be reported as a negative result for long-horizon objectives. Its ``no dissociation'' case
-required P1 to show that the subspaces coincide, which P1's pass does not; read post hoc, however, the nesting below,
-the failed output-direction variant of P1 and the chance-level 30\,s floor place the outcome close to that case too.
-The registration's note for a null P2 points the same way. The subspaces were nested, the part
+required P1 to show that the subspaces coincide, which P1's pass does not; read post hoc, however, the nesting described next, the
+failed output-direction variant of P1 and the chance-level 30\,s floor place the outcome close to that case too. The
+registration had noted that one shared slow mode would produce nested subspaces and possibly a null P2, and had assigned
+the interpretation of a null P2 to two secondary measures. The subspaces were nested, the part
 of each subspace outside the other did not differ in prior content (one-sided $p = 0.39$), and at the registered rank
 neither subspace carried a detectable prior on its own (Fisher-combined $p = 0.15$ at 0.5\,s and 0.12 at 30\,s). At rank 10 (12 sessions with enough units), however, the 0.5\,s subspace did ($p = 0.044$), as did the 2\,s and
 8\,s subspaces, and the 30\,s subspace did not ($p = 0.19$). These readings say
@@ -121,11 +125,12 @@ a given size. The 30\,s subspace detected the planted
 prior-like signal in 0, 0, 1, 6, 11 and 15 of 16 sessions at planted shares of 0.05\%, 0.1\%, 0.2\%, 0.5\%, 1\% and
 2\%; with nothing planted, 6\% of plants exceeded the null. The 50\% detection share was 0.55\% for the 30\,s subspace
 (session-bootstrap interval 0.38\% to 0.84\%), 0.73\% for the 0.5\,s subspace (0.48\% to 1.10\%) and 0.85\% for PCA
-(0.66\% to 1.08\%) (post hoc). The intervals overlap, so in full sessions we found no evidence that the insensitivity is
+(0.66\% to 1.08\%) (post hoc). The session-bootstrap intervals overlap (the cruder sequence bootstrap places the 30\,s
+subspace below PCA), so in full sessions we found no evidence that the insensitivity is
 specific to the prediction horizon, although at a 1\% share the 30\,s subspace's median corrected score was higher (0.46,
 against 0.26 and 0.15); in half-sessions the 30\,s subspace was one tested share more sensitive than the 0.5\,s
 subspace, for reasons that follow-ups did not identify (Supplement~\ref{app:followups}). Decoding
-along the exact planted direction, a privileged reference that no real analysis has, reached 50\% detection at 0.03\%
+along the exact planted direction (a privileged reference: it uses the true loading, which no real analysis knows) reached 50\% detection at 0.03\%
 (0.01\% to 0.06\%), so the signal is present in the activity at shares far below the subspaces' thresholds. The
 reference skips estimating a direction from noisy data, which every real decoder must do, and no full-population
 planting comparison could be made reliably (Supplement~\ref{app:sensitivity}). The loss could arise at the population
@@ -148,21 +153,20 @@ contrast itself works when its premise holds: in a pre-specified follow-up, P2 w
 planted latent at 0.5\% (median 0.26, 10 of 13 mice, $p = 0.002$) and distinguished it from the same values shuffled
 across trials (Supplement~\ref{app:followups}).
 
-In 7 sessions some planted cells gave extreme negative held-out scores, an instability of the kind that made the
+In 7 sessions some cells, planted and unplanted, gave extreme negative held-out scores, an instability of the kind that made the
 full-population comparison unusable; they count as non-detections, and excluding those sessions (post hoc, sensitivity
 only) lowers the 50\% detection shares to 0.44\%, 0.55\% and 0.82\% (Supplement~\ref{app:sensitivity}).
 
 How large is the prior's own signal? The pre-specified estimate of the prior-associated variance has a median of 0.19\%
-of activity variance but is dominated by chance correlation: it was positive in only 9 of 16 sessions, and the
+of z-scored activity variance but is noisy in single sessions, because a whole-session fit absorbs chance alignment with slow
+drift: it was positive in only 9 of 16 sessions, and the
 session-bootstrap interval of its median is $-0.03\%$ to 0.55\%. The cross-validated estimate is better determined:
 median 0.15\% (0.08\% to 0.42\%), positive in 13 of 16 sessions (sign test $p = 0.011$), individually significant in 7,
 and positive in 11 of 13 mice and all 5 stimulus sequences (post hoc). It underestimates if the prior's loading changes
 between the two halves of the session. Activity covaries with the ideal prior, weakly; a stimulus memory would produce such covariance too (Section~\ref{sec:res-ident}), so this is not by itself evidence of an explicitly represented belief. Calibrated on each session's own plants (per unit of planted
-share between 0.2\% and 1\%, the estimates rose by a median of 1.65 and 1.56, ranging from 1.1 to 3.1 across sessions),
-the cross-validated estimate corresponds to a planted share of 0.083\% (0.041\% to 0.20\%; sequence bootstrap 0.058\% to
-0.19\%) and the pre-specified one to 0.14\% ($-0.01\%$ to 0.35\%).
-The 50\% detection share of the 30\,s subspace is 6.6 times the cross-validated equivalent (bootstrap interval 2.1 to 17
-over sessions, 2.5 to 10 over sequences), and 3.9 times the pre-specified one (lower bound 1.3, and no upper bound because
+share between 0.2\% and 1\%, the pre-specified and cross-validated estimates rose by medians of 1.65 and 1.56, ranging from 1.1 to 3.1 across sessions),
+the cross-validated estimate corresponds to a planted share of 0.083\% (0.041\% to 0.20\%) and the pre-specified one to 0.14\% ($-0.01\%$ to 0.35\%).
+The 50\% detection share of the 30\,s subspace is 6.6 times the cross-validated equivalent (session-bootstrap interval 2.1 to 17), and 3.9 times the pre-specified one (lower bound 1.3, and no upper bound because
 in a quarter of resamples the median estimate is at or below zero). The exclusion at about 1\% lies about five times above the upper end
 of the cross-validated interval, so the exclusion does not reach the prior's estimated strength.
 
@@ -209,7 +213,7 @@ for an exponential memory of past sides with time constant $\tau$ trials, the id
 four-trial memory (87\% of its variance), and seven memories with $\tau$ from 1 to 64 trials leave about 10\% of its
 variance unexplained (Figure~\ref{fig:ident}a); over 15 block tasks of the same kind with other block probabilities and
 lengths, 2\% to 11\% (post hoc). Pre-specified tests targeting that residual, the only route to level 3, had power of
-about 0.01 at the pool's signal size.
+about 0.01 at the pool's signal size (estimated in simulation).
 
 Stimulus memory reproduced much or all of the prior's signature in the main analyses that compared them. In a
 calibrated simulation with no prior (post hoc), a one-trial stimulus memory matched to the recordings' previous-side
@@ -226,16 +230,21 @@ log-likelihood, and the ideal prior was never combined with a choice memory.
 
 Supervision does not resolve this. Preferential subspace identification extracts the dynamics that predict a chosen
 behavioural or task variable \citep{sani2021}. Targeted at the prior on the registered recordings (pre-specified
-follow-up), it formally detected the prior (median corrected $R^2$ 0.46, 9 of 13 mice, $p = 0.024$), but the same
-procedure targeted at a four-trial stimulus memory detected that at least as strongly (0.59, 12 of 13 mice,
-$p = 0.0006$), and the part of the prior not explained by past stimuli was not detected ($p = 0.85$, an arm with little
-power). Naming a target in the objective selects dynamics correlated with it; it does not establish which computation
+follow-up), it formally detected the prior (median corrected $R^2$ 0.46, 9 of 13 mice, $p = 0.024$), although its raw held-out
+$R^2$ was positive in only 4 of 16 sessions: the corrected value is a difference between two negative $R^2$ values,
+because the refitted pseudo-session null overfits strongly. The same procedure targeted at a four-trial stimulus memory
+detected that at least as strongly (0.59, 12 of 13 mice, $p = 0.0006$; also on a null-percentile scale that corrects
+for target-specific overfitting, post hoc), and the part of the prior not explained by past stimuli was not detected
+($p = 0.85$, an arm with little power). PSID's states integrate activity over many past trials, so they can assemble a
+stimulus memory from past stimulus responses; that this detection would mean no more than prior-correlated history was
+fixed before the run. Naming a target in the objective selects dynamics correlated with it; it does not establish which computation
 produces them. The PSID result therefore reaches level 1 or 2, not 3.
 
 These are limits of the task, the alternative models and the analyses used here, not a demonstration that belief and
 memory cannot be told apart. Within one block structure the Bayes filter is itself a fixed filter of past stimuli, so
 the property that distinguishes adaptive inference, an effective memory length that changes when the statistics of the
-environment change \citep{glaze2015,ossmy2013}, cannot appear. Varying the block statistics for the same animals is one
+environment change \citep{glaze2015,ossmy2013}, cannot appear (the task's 90 opening unbiased trials offer a limited
+within-session contrast that was not analysed). Varying the block statistics for the same animals is one
 direct way to make the accounts predict different signals; this is a prospective implication, not a result.
 
 \subsection{What the recordings do carry}
@@ -252,8 +261,8 @@ activity \citep{musall2019,stringer2019} (Supplement~\ref{app:registered}).
 and in unsorted multi-unit activity, and it decelerates several minutes before the task ends; elapsed time and trial
 number could not be separated, and whether it reflects recording change (probes move relative to tissue during a
 session; \citealp{steinmetz2021,boussard2021,pachitariu2024}) or a neural process such as changes in arousal or
-engagement \citep{mcginley2015,hennig2021,hulsey2024}, which in this task also shifts mice between strategies within a
-session \citep[shown on its unbiased trials;][]{ashwood2022}, remains open (Supplement~\ref{app:sessionmode}).
+engagement \citep{mcginley2015,hennig2021,hulsey2024} remains open; in this task mice also alternate between engaged and
+disengaged strategies within a session \citep[shown on its unbiased trials;][]{ashwood2022} (Supplement~\ref{app:sessionmode}).
 
 \emph{A history association.} A pre-specified joint model selected, for each session, the scalar history latent that best
 predicted the mouse's choices among 352 update rules, and measured how well it predicted held-out pre-stimulus activity
