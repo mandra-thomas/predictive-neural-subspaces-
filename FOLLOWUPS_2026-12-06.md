@@ -1057,3 +1057,133 @@ The FU-A2 note says the best case "stays 3 to 4 times above the real prior's siz
 scale mix-up corrected above: FU-A2's shares are planted shares of total square-root-count variance, on which the
 prior-associated variance is about 0.125% to 0.140%, so 0.7% is about 5 to 5.6 times it (1% is about 7 to 8 times). No
 reading changes. The note is left as written. None of the second-round results is used in the course report.
+
+---
+
+# Third round (specified 2026-12-07, before any third-round run)
+
+Requested by the coordinating session: the two overnight experiments suggested at the end of the second round. Same
+discipline as before.
+- Everything below was committed before any third-round job ran.
+- Local smoke checks (niced, single-threaded BLAS) touched only code paths. The checks were: the generalised ideal
+  prior equals the registered Bayes prior for the IBL block law (largest difference 0); the residualised prior keeps
+  about 10% of the prior's variance on simulated sessions; and one contiguous-quarter unit and one interleaved unit
+  fit and decode a planted latent (output keys only).
+- Units: any comparison of a planted share with the real prior uses the planted-share scale, on which the real prior
+  is 0.125% to 0.140% of the total square-root-count variance (`course_report/figures/MANIFEST.md`), not the budget-V
+  scale.
+
+## FU-PSID2: what does supervised PSID's "detection" of the real prior reflect?
+
+**Question.** In FU-PSID, supervised PSID (refitted for every pseudo-session) reported a group-level association with
+the real block prior (p = 0.024), against a strongly overfitting null. The prior is close to a linear memory of past
+stimulus sides in this task. Is the association specific to the prior, or is it matched or exceeded by plain memory of
+past stimuli?
+
+**Design** (`scripts/82_fu_psid2.py`). The functions of `scripts/80_fu_psid.py` are reused unchanged: FU-A's folds
+and anchors, per-fold z-scoring, PSID with 5 states, 1 relevant state and 5 block rows, the vectorised Kalman filter,
+and the registered ridge decoder. FU-PSID's validation therefore applies. The 16 registered sessions are used, on FU-A's
+prior trials (all have a previous trial). There are four targets, each against the same 200 pseudo-sessions as
+FU-PSID's real prior (FU-A's null seeds). Every pseudo target is computed from that pseudo-session's own sides, the
+same way as the real target:
+- *prior*: the Bayes-optimal block prior (reference; it reruns FU-PSID's analysis);
+- *previous side*: the previous trial's stimulus side (+1 or −1);
+- *4-trial stimulus memory*: the exponential memory of past sides with time constant 4 trials (A22's definition);
+- *residualised prior*: the prior minus its least-squares fit (with intercept) on the seven exponential memories of
+  past sides (time constants 1 to 64 trials), per session. This is note 15's residualisation
+  (`scripts/44_task_identifiability.py`); the remaining share is about 10% of the prior's variance.
+
+Supervised PSID is refitted for every target column, real and pseudo, in every fold. Unsupervised PSID (one fit per
+fold) decodes the same targets as a secondary reference. All targets are scored as continuous (ridge R² pooled over
+folds), the previous side included.
+
+**Reported for every target and method:**
+- the corrected R² (real minus the pseudo median), averaged within mouse, with a one-sided Wilcoxon over 13 mice;
+- the number of sessions above the null 95th percentile;
+- because the refit null overfits strongly, also the raw held-out R² (median over sessions), the number of sessions
+  in which it is positive, and the median of the pseudo medians.
+
+**Readings (primary method: supervised PSID with all 5 states), fixed now.** "Detected" means the group Wilcoxon p is
+below 0.05.
+- If the prior is not detected: "the FU-PSID detection of the prior does not reproduce".
+- "**Specific to the prior**" if the prior is detected, neither the 4-trial memory nor the previous side is detected,
+  and the prior's corrected R² exceeds the 4-trial memory's (paired one-sided Wilcoxon over mice, p < 0.05).
+- "**Matched or exceeded by stimulus memory**" if the prior is detected and either:
+  - the 4-trial memory or the previous side is detected with a mouse-median corrected R² at least as large as the
+    prior's; or
+  - the 4-trial memory is detected and the prior does not exceed it (paired p ≥ 0.05).
+- Otherwise "intermediate".
+- **Beyond memory.** Only a detection of the residualised prior is evidence for prior-related information beyond a
+  linear memory of past sides. If it is detected: "beyond memory: residualised prior detected". If not: "no evidence
+  beyond memory". The residual is about 10% of the prior's variance, so non-detection is not evidence of absence.
+- Whatever the reading, none of these targets separates a represented belief from stimulus-response history in the
+  activity. The pseudo-session null replaces the stimulus sides, so every real target is tied to the real stimuli and
+  every pseudo target is not.
+
+**Jobs.** `slurm/fu_psid2.sbatch`: 8 array tasks of 2 sessions each, 16 cores; then the summary job.
+
+## FU-B3: why does halving the session help the 30 s subspace?
+
+**Question.** In FU-B2 the 30 s subspace beat the 0.5 s subspace and PCA in half-sessions but not in full sessions.
+Halving was necessary, and neither the null-rate difference nor the share definition explained it. Three candidate
+mechanisms:
+- (a) the number of bins (estimation noise);
+- (b) the number of blocks the planted prior traverses;
+- (c) the share of the slow session-time drift within the segment. A random-walk-like nuisance's within-window
+  variance grows with window length (`research/predictive_relevance/`, observation E6), so shorter segments change how
+  strongly the drift competes.
+
+**Design** (`scripts/83_fu_b3_segments.py`). FU-B2's planting is used unchanged: a Gaussian loading in z-scored
+coordinates, z-scored planted shares of 0, 0.2%, 0.5%, 1%, 2% and 5%, 6 plants per share, majority = at least 4 of 6,
+A41's 50 null pseudo-priors, and the registered pipeline refitted on every planted copy. Detection is decoded from the
+30 s and 0.5 s RRR subspaces and PCA at rank 5. Conditions (units per session):
+- **C100**, the full session (1 unit). Identical loadings and plants to FU-B2's full_z.
+- **C75**, the first and the last 75% (2 overlapping units).
+- **C50**, the two registered halves (2 units). Identical to FU-B2's half_z.
+- **C25**, the four quarters (4 units).
+- **I50**, *interleaved halves* (2 units): alternating 4-minute (480-bin) chunks, one unit keeping the even chunks and
+  the other the odd ones. It is implemented by marking the other chunks invalid, so no lagged pair crosses a seam (the
+  chunks are longer than the longest lag). Decoded trials are those whose pre-stimulus window lies in a kept chunk.
+  Each unit has half the bins but spans the whole session's drift and blocks.
+- **F100s**, the full session planted with pseudo-priors whose blocks are half as long (1 unit). Block lengths are 10
+  to 50 trials (scale 30); the planted latent is the ideal prior for that block law, and the null is 50 pseudo-priors
+  of the same law. It uses the same loadings as C100: twice the blocks, the same bins.
+
+**Per-unit covariates** (from the unit's unplanted registered fit):
+- the valid bins and the decoded trials;
+- the slow mode's share of the z-scored variance (the first column of the 30 s basis, as in A41);
+- the slow mode's rank in the unit's principal components;
+- the number of blocks the plants traverse (mean over the 6 plants);
+- descriptively, each plant's autocorrelation at 60 bins.
+
+**Statistics.**
+- *Per condition*: FU-B2's rule for a "horizon-specific advantage" (the 30 s recovery strength at least one step
+  lower than the 0.5 s one, and a one-sided Wilcoxon on per-session plant-level counts with p < 0.05), with standard
+  and null-rate-matched thresholds.
+- *Per unit*: Δ = plant-level detections of the 30 s subspace minus the 0.5 s subspace over the positive shares
+  (30 s minus PCA is reported too).
+- *Per session*: the mean Δ over the session's units in a condition.
+
+**Reproduction check (fixed now).** C100 must agree with FU-B2's full_z, and C50 with FU-B2's half_z, in at least 95%
+of exceedance decisions (same plants, loadings, shares and methods). Otherwise FU-B3 is not compared with FU-B2.
+
+**Mechanism readings, fixed now** (each judged separately; several may hold):
+- **(a) estimation noise (bins) is supported** if I50 shows the advantage, C100 does not, and F100s does not differ
+  from C100 (two-sided paired Wilcoxon on session-mean Δ, p ≥ 0.05). Halving the bins without shortening the drift or
+  the block sequence reproduces the effect.
+- **(b) number of blocks is supported** if F100s has a smaller Δ than C100 (one-sided paired p < 0.05), I50 shows no
+  advantage, and across the units of C25, C50, C75, C100 and I50, Δ falls with the number of blocks traversed
+  (Spearman ρ < 0, p < 0.05).
+- **(c) drift share is supported** if I50 shows no advantage, Δ grows as contiguous segments shorten (Spearman of Δ
+  with the segment fraction across C25 to C100 units, ρ < 0, p < 0.05), Δ falls with the unit's slow-mode share across
+  C25 to C100 and I50 units (ρ < 0, p < 0.05), and F100s does not differ from C100 (p ≥ 0.05).
+- **None**: if no pattern holds, "none of the three mechanisms is supported".
+
+Caveats fixed now:
+- Shorter blocks also lower the plant's own autocorrelation at 30 s, so a smaller Δ in F100s cannot by itself separate
+  (b) from the plant becoming less predictable at the 30 s horizon. The plant autocorrelations are reported.
+- Bins, blocks and drift share all fall together along the contiguous series. I50 and F100s are the conditions that
+  separate them.
+
+**Jobs.** `slurm/fu_b3.sbatch`: 4 array tasks of 4 sessions each, 16 cores; then the summary job
+`slurm/fu_round3_analyse.sbatch`, which also gzips large tables.
