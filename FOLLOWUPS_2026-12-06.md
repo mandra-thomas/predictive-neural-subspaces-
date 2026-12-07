@@ -1208,3 +1208,9 @@ project's directories.
 fully allocated and the jobs were pending for priority. The three pending jobs were widened to the partitions
 `coc-cpu,ice-cpu` with `scontrol update`, as other jobs on this account use. This changes only where the jobs may run,
 not what they compute.
+
+*Amendment (2026-12-07 ~00:55, before any third-round job started; resources only).* The jobs were still pending:
+no node in either partition had 16 idle cores, though many had 6 to 12. The three pending jobs (7605913, 7605914,
+7605915, all this project's) were cancelled and resubmitted at 8 cores and 24 GB per task. FU-PSID2 now runs one
+session per task (16 tasks); FU-B3 keeps 4 tasks of 4 sessions. The worker count follows the allocated cores. Scripts,
+seeds and analyses are unchanged; new job IDs are recorded below.

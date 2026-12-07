@@ -1,7 +1,7 @@
 #!/bin/bash
 # Third-round summaries (submit with --dependency=afterany on the FU-PSID2 and FU-B3 arrays); compresses per-cell JSONs.
 #SBATCH --job-name=pns-fuR3-an
-#SBATCH --partition=coc-cpu
+#SBATCH --partition=coc-cpu,ice-cpu
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:40:00
