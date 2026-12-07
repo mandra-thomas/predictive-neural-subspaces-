@@ -1,0 +1,188 @@
+{
+ "n_sessions": 16,
+ "by_target": {
+  "prev_side|sup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.17285526586434186,
+   "n_mice_pos": 10,
+   "wilcoxon_p_greater": 0.13671875,
+   "detected": false,
+   "n_sessions_exceed_p95": 7,
+   "median_raw_r2": -0.1447447347695504,
+   "n_sessions_raw_r2_pos": 5,
+   "median_null_median_r2": -0.3116853074044662
+  },
+  "prev_side|sup_rel": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.15856837481117791,
+   "n_mice_pos": 10,
+   "wilcoxon_p_greater": 0.1878662109375,
+   "detected": false,
+   "n_sessions_exceed_p95": 7,
+   "median_raw_r2": -0.14936133491852177,
+   "n_sessions_raw_r2_pos": 6,
+   "median_null_median_r2": -0.3013329487518253
+  },
+  "prev_side|unsup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.0012166610025070579,
+   "n_mice_pos": 7,
+   "wilcoxon_p_greater": 0.2708740234375,
+   "detected": false,
+   "n_sessions_exceed_p95": 3,
+   "median_raw_r2": -0.05224994585043352,
+   "n_sessions_raw_r2_pos": 3,
+   "median_null_median_r2": -0.04579642171626369
+  },
+  "prior|sup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.46260040198243707,
+   "n_mice_pos": 9,
+   "wilcoxon_p_greater": 0.02392578125,
+   "detected": true,
+   "n_sessions_exceed_p95": 8,
+   "median_raw_r2": -0.24262525283413494,
+   "n_sessions_raw_r2_pos": 4,
+   "median_null_median_r2": -0.7032807214782384
+  },
+  "prior|sup_rel": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.471897631012589,
+   "n_mice_pos": 9,
+   "wilcoxon_p_greater": 0.0198974609375,
+   "detected": true,
+   "n_sessions_exceed_p95": 7,
+   "median_raw_r2": -0.2519362600692777,
+   "n_sessions_raw_r2_pos": 5,
+   "median_null_median_r2": -0.6790934072427439
+  },
+  "prior|unsup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.0034581743695157874,
+   "n_mice_pos": 7,
+   "wilcoxon_p_greater": 0.36767578125,
+   "detected": false,
+   "n_sessions_exceed_p95": 2,
+   "median_raw_r2": -0.1327288789563913,
+   "n_sessions_raw_r2_pos": 2,
+   "median_null_median_r2": -0.11711896988343823
+  },
+  "prior_resid|sup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": -0.12396735688688043,
+   "n_mice_pos": 4,
+   "wilcoxon_p_greater": 0.8472900390625,
+   "detected": false,
+   "n_sessions_exceed_p95": 0,
+   "median_raw_r2": -0.48371567839257656,
+   "n_sessions_raw_r2_pos": 0,
+   "median_null_median_r2": -0.396362725239512
+  },
+  "prior_resid|sup_rel": {
+   "n_mice": 13,
+   "median_corrected_mouse": -0.11641847255670812,
+   "n_mice_pos": 4,
+   "wilcoxon_p_greater": 0.8472900390625,
+   "detected": false,
+   "n_sessions_exceed_p95": 1,
+   "median_raw_r2": -0.5189083139885245,
+   "n_sessions_raw_r2_pos": 0,
+   "median_null_median_r2": -0.39249752466855814
+  },
+  "prior_resid|unsup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.0052867185406537676,
+   "n_mice_pos": 7,
+   "wilcoxon_p_greater": 0.2708740234375,
+   "detected": false,
+   "n_sessions_exceed_p95": 1,
+   "median_raw_r2": -0.03899793072449509,
+   "n_sessions_raw_r2_pos": 1,
+   "median_null_median_r2": -0.04717077658959257
+  },
+  "stim4|sup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.5929087651609676,
+   "n_mice_pos": 12,
+   "wilcoxon_p_greater": 0.0006103515625,
+   "detected": true,
+   "n_sessions_exceed_p95": 9,
+   "median_raw_r2": -0.14349582463677912,
+   "n_sessions_raw_r2_pos": 5,
+   "median_null_median_r2": -0.6548236473016933
+  },
+  "stim4|sup_rel": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.5993506972307159,
+   "n_mice_pos": 10,
+   "wilcoxon_p_greater": 0.001708984375,
+   "detected": true,
+   "n_sessions_exceed_p95": 9,
+   "median_raw_r2": -0.1398650719107416,
+   "n_sessions_raw_r2_pos": 6,
+   "median_null_median_r2": -0.6251524475246828
+  },
+  "stim4|unsup_all": {
+   "n_mice": 13,
+   "median_corrected_mouse": 0.00984214078188339,
+   "n_mice_pos": 7,
+   "wilcoxon_p_greater": 0.3424072265625,
+   "detected": false,
+   "n_sessions_exceed_p95": 4,
+   "median_raw_r2": -0.13115513940203294,
+   "n_sessions_raw_r2_pos": 4,
+   "median_null_median_r2": -0.11891385579879354
+  }
+ },
+ "prior_vs_others": {
+  "prior_minus_prev_side|sup_all": {
+   "median": 0.2756666664223134,
+   "n_pos": 10,
+   "wilcoxon_p_greater": 0.016357421875
+  },
+  "prior_minus_stim4|sup_all": {
+   "median": -0.08592492380426342,
+   "n_pos": 4,
+   "wilcoxon_p_greater": 0.9713134765625
+  },
+  "prior_minus_prior_resid|sup_all": {
+   "median": 0.4453323089393083,
+   "n_pos": 11,
+   "wilcoxon_p_greater": 0.0008544921875
+  },
+  "prior_minus_prev_side|sup_rel": {
+   "median": 0.32275974100211224,
+   "n_pos": 11,
+   "wilcoxon_p_greater": 0.016357421875
+  },
+  "prior_minus_stim4|sup_rel": {
+   "median": -0.07772024779930442,
+   "n_pos": 5,
+   "wilcoxon_p_greater": 0.9364013671875
+  },
+  "prior_minus_prior_resid|sup_rel": {
+   "median": 0.5138050992974719,
+   "n_pos": 11,
+   "wilcoxon_p_greater": 0.0008544921875
+  },
+  "prior_minus_prev_side|unsup_all": {
+   "median": 0.004338513733685712,
+   "n_pos": 7,
+   "wilcoxon_p_greater": 0.6065673828125
+  },
+  "prior_minus_stim4|unsup_all": {
+   "median": -0.0021313356048822674,
+   "n_pos": 6,
+   "wilcoxon_p_greater": 0.6575927734375
+  },
+  "prior_minus_prior_resid|unsup_all": {
+   "median": -0.008232035316193098,
+   "n_pos": 5,
+   "wilcoxon_p_greater": 0.580322265625
+  }
+ },
+ "readings": [
+  "matched or exceeded by stimulus memory",
+  "no evidence beyond memory: residualised prior not detected"
+ ]
+}

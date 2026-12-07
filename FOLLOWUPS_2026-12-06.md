@@ -1239,3 +1239,146 @@ From `reports/audit_2026-12-07.md`; the notes above are left as written.
   beyond the 60-bin gap; calibration under the exchangeable null is unaffected (share-0 rate 0.104).
 - **Null rule.** "real > 95th percentile of 50 nulls" has a nominal per-plant rate of about 6.6%, not 5%; A41's
   planted-direction 10.4% (5 of 48) is not significantly above it (binomial p 0.22).
+
+## Third-round result notes
+
+All third-round jobs completed with exit code 0 on 2026-12-07 between 00:33 and 01:10 (PACE clock): FU-PSID2 7606393
+(16 tasks), FU-B3 7606394 (4 tasks), summaries 7606395. Fetched summaries: `results_fu/psid2/{summary.json,
+cells.csv.gz}` and `results_fu/b3/{summary.json, units_delta.csv, cells.csv.gz}`. FU-B3's per-cell JSON files were
+compressed on PACE (`results_fu/b3/cell_jsons.tar.gz`, 1.4 MB) and the uncompressed copies removed.
+
+### FU-PSID2 result note
+
+**Pre-specified results** (supervised PSID with all 5 states unless stated; 16 sessions, 13 mice; 200 refitted
+pseudo-sessions per target):
+
+| Target | Median corrected R² over mice | Mice positive | p | Sessions above null 95th pct | Median raw R² | Sessions with raw R² > 0 | Median of pseudo medians |
+|---|---|---|---|---|---|---|---|
+| Prior (reference) | 0.463 | 9 | 0.024 | 8 | −0.24 | 4 | −0.70 |
+| 4-trial stimulus memory | 0.593 | 12 | 0.0006 | 9 | −0.14 | 5 | −0.65 |
+| Previous side | 0.173 | 10 | 0.14 | 7 | −0.14 | 5 | −0.31 |
+| Residualised prior | −0.124 | 4 | 0.85 | 0 | −0.48 | 0 | −0.40 |
+
+With the relevant state alone the pattern is the same (prior p = 0.020, memory p = 0.0017, previous side p = 0.19,
+residual p = 0.85). Unsupervised PSID detects none of the four (p 0.27 to 0.37).
+
+The prior arm gives FU-PSID's values exactly (corrected 0.4626, p 0.0239). This is a computational reproduction (same
+seeds, folds and code), not an independent replication.
+
+Paired comparisons of corrected R² over mice (supervised, 5 states):
+- prior minus memory: median −0.086, 4 of 13 positive, one-sided p = 0.97;
+- prior minus previous side: +0.28, 10 positive, p = 0.016;
+- prior minus residual: +0.45, 11 positive, p = 0.0009.
+
+**Pre-specified readings:**
+- **"Matched or exceeded by stimulus memory".** The prior is detected, and the 4-trial memory is detected with a
+  larger mouse-median corrected R² (0.593 against 0.463); the prior does not exceed it.
+- **"No evidence beyond memory: residualised prior not detected"** (p = 0.85, no session above the null, raw R²
+  negative in every session).
+
+**Post hoc supplements (from the independent design review; computed after the readings).**
+- *Corrected R² is not comparable across targets.* The refitted null medians differ by target (median −0.31 for the
+  previous side, −0.65 to −0.70 for the prior and memory). Slow targets overfit more against drifting activity, so
+  between-target comparisons of corrected R² favour slower targets. On the null-percentile scale (one minus the
+  per-session null p), paired within mouse, the mouse-median percentiles are prior 0.93, memory 0.97, previous side
+  0.84 and residual 0.44.
+  - Prior minus memory: median −0.022, 2 mice higher and 7 lower, two-sided p = 0.055.
+  - Prior minus previous side: +0.005, 7 higher and 5 lower, p = 0.87.
+  So the prior's apparent advantage over the previous side on corrected R² does not survive the percentile scale,
+  while memory stays at least as strong as the prior.
+- *Raw held-out R² is negative in most sessions for every target.* Sessions with raw R² above 0: prior 4, memory 5,
+  previous side 5, residual 0 (relevant state alone: 5, 6, 6, 0). Every "detection" is a less negative R² than the
+  refitted pseudo targets reach.
+- *Power of the residual arm.* The residualised prior carries about 10% of the prior's variance, on the order of 0.01%
+  planted share on the planted-share scale. That is below where even A41's planted-direction reference detects plants
+  (0.05%), and supervised PSID's own null exceedance is 10.4%. Its non-detection carries almost no information about
+  belief-specific content.
+
+**What this means.** Supervised PSID's association with the real prior is matched or exceeded by a plain 4-trial
+memory of past stimuli, and nothing is detected beyond that memory. The FU-PSID "detection" is therefore best read as
+activity history carrying stimulus-memory information (which includes past stimulus responses), not as evidence for a
+represented block belief. The residual test has almost no power, so the question of belief-specific content stays
+open (claim 9).
+
+### FU-B3 result note
+
+**Reproduction check: passes.** C100 agrees with FU-B2's full_z in 1,728 of 1,728 decisions, and C50 with FU-B2's
+half_z in 3,456 of 3,456.
+
+**Null rates** (share 0): from 0.047 to 0.083 across conditions and methods (the 30 s subspace's are the highest in the
+segment conditions: C25 0.081, C50 0.073, C75 0.068, I50 0.068, F100s 0.083).
+
+**Per-condition readings (FU-B2's rule).**
+
+| Condition | Units | Recovery strength 30 s / 0.5 s / PCA | Plant-level 30 s minus 0.5 s: sessions higher, lower, p | Advantage (standard / matched) | Median session Δ |
+|---|---|---|---|---|---|
+| C100 full | 16 | 2% / 2% / 2% | 10, 5, 0.059 | no / no | +2.0 |
+| C75 | 32 | 1% / 2% / 2% | 13, 2, 0.0013 | yes / yes | +3.5 |
+| C50 halves | 32 | 1% / 2% / 2% | 12, 3, 0.0027 | yes / yes | +3.75 |
+| C25 quarters | 64 | 2% / 2% / 2% | 14, 2, 0.0019 | no / no | +1.75 |
+| I50 interleaved | 32 | 2% / 2% / 2% | 11, 2, 0.016 | no / no | +2.75 |
+| F100s short blocks | 16 | 2% / 2% / 2% | 5, 9, 0.91 | no / no | −2.0 |
+
+Other pre-specified statistics:
+- F100s against C100: median session Δ difference −2.5; two-sided p = 0.0057, one-sided (smaller) p = 0.0029.
+- Unit-level Spearman correlations of Δ (C25 to C100 and I50 units):
+  - with segment fraction (contiguous only): ρ = +0.09, p = 0.26;
+  - with log bins: ρ = +0.16, p = 0.037;
+  - with blocks traversed: ρ = +0.07, p = 0.37;
+  - with slow-mode share: ρ = −0.002, p = 0.98.
+
+**Mechanism readings (pre-specified): none of the three mechanisms is supported.**
+- (a) fails: the interleaved halves show no advantage.
+- (b) fails: F100s does have a smaller Δ, but Δ does not fall with the number of blocks traversed (ρ = +0.07).
+- (c) fails: Δ does not grow as segments shorten and does not track the slow-mode share.
+
+The advantage appears at 75% and 50% but not at 25% or 100%, so it is non-monotone in segment length.
+
+**Descriptives** (unit medians): valid bins 7,978 (C100), 5,984 (C75), 3,959 (C50), 1,995 (C25), 4,037 (I50); blocks
+traversed 15.4, 12.4, 8.3, 4.7, 12.3 (F100s 28.4); slow-mode share 0.120, 0.099, 0.075, 0.053, 0.119; slow mode's rank
+among principal components 1, 1, 2, 3, 1. Plant autocorrelation at 60 bins: median 0.76 (IBL blocks), 0.49 (short
+blocks).
+
+**Post hoc supplements (from the independent design review; computed after the readings).**
+- *Each subspace separately* (plant-level detections per unit, out of 30, mean over units):
+
+  | Condition | 30 s | 0.5 s | PCA |
+  |---|---|---|---|
+  | C100 | 14.8 | 12.8 | 12.1 |
+  | C75 | 18.2 | 14.9 | 13.2 |
+  | C50 | 18.1 | 14.8 | 13.5 |
+  | C25 | 15.9 | 14.0 | 12.7 |
+  | I50 | 14.1 | 12.1 | 11.9 |
+  | F100s | 12.5 | 13.9 | 13.8 |
+
+  On a like-for-like z-share scale, the half-session advantage comes mainly from the 30 s subspace *gaining* in 75% and
+  50% segments, while the 0.5 s subspace and PCA change less. This corrects the FU-B2 note's post hoc wording, which
+  compared a z-share in halves with a raw share in full sessions (see the audit correction above).
+- *Per-session slopes* (the unit-level Spearman tests are anti-conservative, because units are nested and overlapping).
+  Slopes of Δ over each session's own units, with sign tests over 16 sessions:
+  - segment fraction: 11 positive, 5 negative, p = 0.21;
+  - log bins: 11 positive, 5 negative, p = 0.21;
+  - blocks: 10 positive, 6 negative, p = 0.45;
+  - slow-mode share: 10 positive, 6 negative, p = 0.45.
+
+  None is consistent across sessions. The nominal unit-level association with log bins (p = 0.037) does not hold at
+  the session level. Per-subspace slopes on log bins are inconsistent too (30 s: 10 of 16 positive; 0.5 s: 7 of 16;
+  PCA: 8 of 16).
+- *The short-block condition changes more than the block count.* It roughly doubles the number of independent blocks
+  (the plant's effective sample size) and lowers the plant's autocorrelation at 60 bins (0.49 against 0.76). The
+  smaller Δ in F100s, driven by the 30 s subspace losing sensitivity (12.5 against 14.8 detections) while the 0.5 s
+  subspace and PCA gain, fits the 30 s subspace favouring slow plants. It does not isolate the block count.
+
+**What this means.** The three candidate mechanisms do not explain the half-session advantage as specified. Halving
+the bins without shortening the drift or the block sequence (I50) does not reproduce it, and neither the number of
+blocks nor the segment's drift share tracks it. The advantage is a modest, non-monotone gain of the 30 s subspace at
+intermediate segment lengths (75% and 50%), absent in full sessions and quarters. The one clear effect is that faster
+plants favour the 0.5 s subspace (F100s), as expected from predictability at the horizon. FU-B's half-session horizon
+advantage should therefore be treated as a setting-specific observation without an identified mechanism.
+
+## Third-round storage after the runs
+
+`pace-quota` after all third-round jobs: scratch 278.6 of 300 GB (92.9%, WARNING), 405,315 files (278.5 GB before
+submission). `~/scratch/pns_fu` is 790 MB (787 MB before) and `~/scratch/pns` 2.2 GB. No models were saved. Per-cell
+outputs are compressed, and FU-B3's uncompressed cell files were removed after compression. Nothing outside this
+project's directories was touched.
