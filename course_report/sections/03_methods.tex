@@ -140,7 +140,7 @@ plants'; the bound holds only for signals like the plants.
 The comparison point is the prior's own signal strength, the \emph{prior-associated variance}: each z-scored
 unit's squared correlation with the prior, averaged over units, minus the same average for pseudo-priors. It is a
 share of z-scored variance, computed on all 0.5\,s bins up to the session's last stimulus onset, each bin assigned to
-the next trial, so it includes responses to the previous trial. The pre-specified \emph{in-sample} estimate correlates units with the prior over the
+the next trial, so it includes responses to the previous trial. The \emph{in-sample} estimate (first computed post hoc; the rule comparing it with the detection share was pre-specified) correlates units with the prior over the
 whole session. A post hoc \emph{cross-validated} estimate multiplies each unit's covariance with the prior in the first and
 second halves of the session (units z-scored over the whole session; halves separated by 60 bins) and subtracts the same
 quantity computed for pseudo-priors. Chance alignment that is independent between the halves cancels in expectation, which removes the
@@ -179,5 +179,5 @@ variance above which recovery reaches 0.5.
  \emph{Registered} analyses were fixed in a timestamped commit
 before the registered data were analysed. The \emph{confirmatory} replication was fixed before any outcome, on data no
 earlier analysis had touched. \emph{Pre-specified} analyses were written down before their own outcome but run on data
-already analysed, and are exploratory. \emph{Post hoc} analyses were not written down before their own outcome was known. All analyses other than the registered and confirmatory ones are exploratory, and their $p$-values are not
+already analysed, and are exploratory. \emph{Post hoc} analyses were designed after their own outcome, or a closely related one, was known; some were written down before they were run, but the project record does not count them as pre-specified. All analyses other than the registered and confirmatory ones are exploratory, and their $p$-values are not
 corrected across analyses. Supplement~\ref{app:map} maps each analysis to its identifier in the project record.

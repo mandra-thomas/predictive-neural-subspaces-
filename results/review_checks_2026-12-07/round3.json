@@ -1,0 +1,88 @@
+{
+  "psid_pct": {
+    "prev_side": {
+      "median_percentile": 0.8358208955223881,
+      "n_mice": 13,
+      "n_above_half": 11,
+      "wilcoxon_p_one_sided": 0.0023193359375
+    },
+    "prior": {
+      "median_percentile": 0.9303482587064678,
+      "n_mice": 13,
+      "n_above_half": 9,
+      "wilcoxon_p_one_sided": 0.0084228515625
+    },
+    "prior_resid": {
+      "median_percentile": 0.43781094527363185,
+      "n_mice": 13,
+      "n_above_half": 4,
+      "wilcoxon_p_one_sided": 0.6575927734375
+    },
+    "stim4": {
+      "median_percentile": 0.9701492537313433,
+      "n_mice": 13,
+      "n_above_half": 12,
+      "wilcoxon_p_one_sided": 0.0006103515625
+    }
+  },
+  "a41_p2": {
+    "0": {
+      "median_over_mice": 0.003585212721056831,
+      "n_mice": 13,
+      "n_positive": 7,
+      "wilcoxon_p_one_sided": 0.5269775390625
+    },
+    "0.0005": {
+      "median_over_mice": 0.00032901891927547555,
+      "n_mice": 13,
+      "n_positive": 7,
+      "wilcoxon_p_one_sided": 0.5
+    },
+    "0.001": {
+      "median_over_mice": 0.006881550151734028,
+      "n_mice": 13,
+      "n_positive": 7,
+      "wilcoxon_p_one_sided": 0.4462890625
+    },
+    "0.002": {
+      "median_over_mice": 0.04277709894754126,
+      "n_mice": 13,
+      "n_positive": 8,
+      "wilcoxon_p_one_sided": 0.2071533203125
+    },
+    "0.005": {
+      "median_over_mice": 0.26392235338355124,
+      "n_mice": 13,
+      "n_positive": 11,
+      "wilcoxon_p_one_sided": 0.0006103515625
+    },
+    "0.01": {
+      "median_over_mice": 0.21505252915562675,
+      "n_mice": 13,
+      "n_positive": 13,
+      "wilcoxon_p_one_sided": 0.0001220703125
+    },
+    "0.02": {
+      "median_over_mice": 0.1034801327526651,
+      "n_mice": 13,
+      "n_positive": 9,
+      "wilcoxon_p_one_sided": 0.0133056640625
+    },
+    "0.05": {
+      "median_over_mice": 0.04998770853691673,
+      "n_mice": 13,
+      "n_positive": 9,
+      "wilcoxon_p_one_sided": 0.016357421875
+    },
+    "0.1": {
+      "median_over_mice": 0.04738051845811168,
+      "n_mice": 13,
+      "n_positive": 10,
+      "wilcoxon_p_one_sided": 0.0107421875
+    }
+  },
+  "a38_grid": {
+    "n_combinations": 181170,
+    "n_hits_saved": 84
+  }
+}

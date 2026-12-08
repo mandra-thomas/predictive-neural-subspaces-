@@ -1039,7 +1039,7 @@ def figS2():
     cs = _a21_corrected(sl).join(info, on="key")
     metric = conf["selected_metric"]
     spec = [("H1", "prior", metric, +1, "block prior", r"$R^2$ slope per horizon doubling"),
-            ("H2", "side", "GAIN", -1, "current side", "AUC-gain slope per horizon doubling")]
+            ("H2", "side", "GAIN", -1, "side beyond choice", "AUC-gain slope per horizon doubling")]
     fig, axs = plt.subplots(1, 2, figsize=(FULL_W, 2.1), layout="constrained")
     for ax, (h, tgt, met, sign, title, ylab) in zip(axs, spec):
         dd = cs[(cs.target == tgt) & (cs.metric == met)].dropna(subset=["cca_nr"])

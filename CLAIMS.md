@@ -132,3 +132,14 @@ contrast for the prior was positive at rank 10 for past-future CCA (one-sided p 
 `results_fu/history/summary.json`), and the registered 0.5 s subspace detects the prior across mice (p 0.040) while
 the 30 s subspace does not (p 0.73). The comparison of the prior's estimated size with the detection thresholds is now
 stated as bounding a slow, plant-like prior signal.
+
+A third pre-submission review (7 December) led to factual corrections, with checks in `scripts/96_round3_checks.py`
+(output `results/review_checks_2026-12-07/round3.json`). The A22 residual target K1 is the prior beyond seven stimulus
+and seven choice memories, not fourteen stimulus memories. On null percentiles, supervised PSID detected the previous
+trial's side (median 0.84, 11 of 13 mice, one-sided p 0.002), although not on corrected R^2 (p 0.14). The in-sample
+prior-associated variance was first computed post hoc (A17); only its comparison with the detection share was
+pre-specified (A41). On the main A41 injections the group P2 test is positive at 0.5% (11 of 13 mice, p 0.0006) but
+not at 0.2% (8 of 13, p 0.21). The A38 search size (181,170) is now counted from the code's grid. The A34 behaviour
+ratios (2.4 to 7.8) are relative to each mouse's stationary behaviour model (real mice 1.03 and 0.62). Post hoc is
+defined by when an analysis was designed, not when it was written down. H2 is labelled as side information beyond choice.
+The abstract's ranking statement names its conditions (independent latents, orthogonal loadings, isotropic noise).

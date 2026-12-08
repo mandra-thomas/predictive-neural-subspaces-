@@ -19,7 +19,7 @@ planted loading plateaued near $35^\circ$, where PCA reached $8^\circ$.
 
 \paragraph{Estimating the prior's signal.} Both estimators use every valid 0.5\,s bin before the last stimulus onset,
 each assigned to the upcoming trial, so they include responses to the previous trial's stimulus, movement and feedback.
-The pre-specified in-sample estimate z-scores each unit over these bins, sums its squared correlations with the prior
+The in-sample estimate (first computed post hoc, in A17; its comparison with the detection share was pre-specified in A41) z-scores each unit over these bins, sums its squared correlations with the prior
 over units, divides by the number of units and subtracts the mean over 40 pseudo-priors. It was positive in 9 of 16
 sessions (median 0.19\%, session-bootstrap interval $-0.03\%$ to 0.55\%; range $-1.07\%$ to $3.19\%$), and with nothing planted its standard deviation across session--plant cells was
 0.51\%: the pseudo-correction subtracts the null's mean without removing drift, so chance alignment of a block-structured
