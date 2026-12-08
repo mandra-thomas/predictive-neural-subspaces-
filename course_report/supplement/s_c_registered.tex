@@ -2,8 +2,7 @@
 \label{app:registered}
 
 \paragraph{Preprocessing.} Units were z-scored with a floor of 0.218 on the standard deviation, the standard deviation
-of the square-root count of a Poisson unit at the 0.1\,Hz inclusion rate. The registered floor of $10^{-3}$ was a bug
-(deviation D10): a unit silent in a training fold but active in its test fold could dominate held-out variance. The fix
+of the square-root count of a Poisson unit at the 0.1\,Hz inclusion rate. The registered floor of $10^{-3}$ was a bug (a recorded deviation from the registration): a unit silent in a training fold but active in its test fold could dominate held-out variance. The fix
 changed the chosen penalty in 2 of 16 sessions at rank 5 and moved some robustness-analysis $p$-values; no primary
 reading changed, and P2 remained far from significance in every variant. The ridge penalty was chosen from 13
 log-spaced values by five contiguous folds separated by 10-bin embargoes, maximising the held-out rank-$d$ $R^2$ averaged
@@ -93,7 +92,8 @@ decoding; decoders are cross-validated over contiguous blocks, and every score i
 to pseudo-sessions, so any advantage the unsupervised fit gains from seeing test-block activity is shared by the null. In
 the injection analysis the plant is added before the subspace is fitted, as intended.
 
-\paragraph{A21: the confirmatory run and the post hoc rerun.} A21 was specified before any outcome, on the pool. Its
+\paragraph{The confirmatory replication and its post hoc rerun.} The confirmatory replication (A21) was specified
+before any outcome, on the pool. Its
 gate simulated 384 sessions copying the task, unit count and firing rates of the 16 registered MOs sessions (median 48
 units, against 33 in the pool), with Poisson activity generated from a log-rate model with calibrated prior, stimulus
 memory, low-rank drift, task-event responses and shared noise. The gate's pre-set rules used two significance levels: false-positive rates
@@ -130,7 +130,7 @@ numerical fragility (an in-fold detrend that extrapolates at session ends) that 
 pool pairs, to which the rank-based tests are robust.
 
 \begin{table}[ht]
-  \caption{A21 on the pool (74 mice, 12 stimulus sequences; slopes of corrected scores per doubling of the horizon;
+  \caption{The confirmatory replication on the pool (74 mice, 12 stimulus sequences; slopes of corrected scores per doubling of the horizon;
   Holm-corrected over three hypotheses; in parentheses, mice with the predicted sign). The rerun is post hoc. Its H1
   sign depends on the decoder: with the fixed version of the originally selected decoder the H1 slope is $-0.0004$
   (34 of 74; recorded in the project record, not in a saved result file).}

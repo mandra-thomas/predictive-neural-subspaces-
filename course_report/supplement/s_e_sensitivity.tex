@@ -53,7 +53,7 @@ the 5 stimulus sequences (cluster sizes 6, 5, 3, 1 and 1, so that interval is cr
 (\texttt{scripts/92\_restructure\_checks.py}, \texttt{results/restructure\_2026-12-07/}).
 
 \paragraph{The conditional exclusion (upper bound) and why P2 cannot set it.} The real prior's corrected score in the registered 30\,s and
-0.5\,s subspaces was recomputed with A41's 50 null draws, decoder and correction, so that it is directly comparable
+0.5\,s subspaces was recomputed with the injection analysis's 50 null draws, decoder and correction, so that it is directly comparable
 with the plants' scores. For each share, each session's observed score minus the mean of its three plants was averaged
 within mice and tested one-sided (observed below planted), against each plant separately, and by an exact sign-flip test
 over the 5 sequence means. On the 30\,s score the observed prior was below plants of 1\% (mouse median difference
@@ -101,10 +101,10 @@ $-0.08$ to 0.56). A reliability-corrected margin (post hoc) halved the false ent
 and 10 ranks too late; it formally met its rule for ``predicts'' (Spearman 0.35, 0.05 to 0.77), but all its agreements
 within three ranks were sessions in which neither rank was observed, an artefact of censoring. The stimulus memory
 entered in 5 of 16 sessions (Spearman 0.33, $-0.13$ to 0.76). Post hoc, the entry criterion's null rate was measured by
-treating each of 100 pseudo-priors in turn as the real one against the other 99, with A29's stored penalties: it fired
+treating each of 100 pseudo-priors in turn as the real one against the other 99, with the rank sweep's stored penalties: it fired
 in 10.6\% of sessions, so 2 or more entries in 16 have probability 0.52 by chance (with this check's own null draws the
 real prior entered in 3 sessions, $p = 0.24$). With entries at the chance rate and a margin built on a noisy estimate,
-A29 neither supports nor refutes the rule.
+the rank sweep neither supports nor refutes the rule.
 
 \begin{figure}[tp]
   \centering
