@@ -143,3 +143,16 @@ not at 0.2% (8 of 13, p 0.21). The A38 search size (181,170) is now counted from
 ratios (2.4 to 7.8) are relative to each mouse's stationary behaviour model (real mice 1.03 and 0.62). Post hoc is
 defined by when an analysis was designed, not when it was written down. H2 is labelled as side information beyond choice.
 The abstract's ranking statement names its conditions (independent latents, orthogonal loadings, isotropic noise).
+
+An errata revision (8 December) followed a further review; new checks are in `scripts/97_errata_checks.py` (output
+`results/review_checks_2026-12-07/errata_2026-12-08.json`). The version submitted on 7 December is preserved at tag
+`course-report-final-2026-12-07`. At the upper ends of the prior-associated variance intervals (0.20% cross-validated,
+0.35% in-sample) the 30 s subspace's fitted per-plant detection probability is 18% and 35% unfloored, 14% and 27%
+floored. As a group test over mice the 30 s subspace's corrected injection score is not significant at 0.5% (10 of 13,
+p 0.25) or below and is from 1% (11 of 13, p 0.020). In the three sessions with the largest cross-validated estimates,
+two (0.44%, 0.36%) detected most 0.5% plants but not the real prior, and one (0.61%) detected the real prior and its 1%
+but not its 0.5% plants: the calibration assumption holds unevenly. H2's median slope (-0.0005 AUC per doubling)
+implies about -0.004 over 0.5 to 60 s. The A34 behaviour ratios are 2.4 to 7.8 for bias states (signed errors) and 2.7
+to 6.5 for lapse states (easy errors), each on the measure the state targets. The conditional exclusion is stated as
+holding under the injection model only, not as a general upper bound. K5 (activity follows the mouse's fitted prior no
+better than the Bayes-optimal prior; power 0.54 to 0.99) is reported in the Discussion.

@@ -6,18 +6,18 @@ this null into evidence that the prior is
 absent; they show what the tested pipeline could and could not detect, and what a detection would and would not have
 meant.
 
-\paragraph{Sensitivity.} The conclusion does not hinge on either estimate of the prior's signal: the in-sample and the cross-validated estimates both lie below every tested subspace's 50\% detection share, and
-both upper bounds lie below the lower end of the most sensitive subspace's threshold interval. The comparison assumes
-that the prior's measured covariance is as detectable as an injected slow signal; some exploratory results suggest that the prior-correlated activity is partly fast rather than slow, so the
-comparison bounds a slow, plant-like prior signal, the kind the
+\paragraph{Sensitivity.} The conclusion does not hinge on either estimate of the prior's signal: the in-sample and the cross-validated estimates both lie below the 50\% detection share of every learned subspace in the main injection analysis, and
+the upper ends of both intervals lie below the lower end of the most sensitive subspace's threshold interval. The comparison assumes
+that the prior's measured covariance is as detectable as an injected slow signal; some exploratory results suggest that the prior-correlated activity is partly fast rather than slow, and in the few sessions where the assumption could be checked it held unevenly, so the
+comparison applies to a slow, plant-like prior signal, the kind the
 hypothesis concerns. The empirical null
-therefore says little about a signal of the prior's estimated size, while the conditional exclusion bounds a plant-like signal below about 1\% of activity variance, under the injection model only. Among the three representations in the main injection analysis, the
+therefore says little about a signal of the prior's estimated size, while the conditional exclusion rules out plant-like signals of 1\% of activity variance or more under the tested injection model only, which is not a general upper bound on the prior-associated variance. Among the three representations in the main injection analysis, the
 30\,s subspace was, if anything, the most sensitive, so the limitation is not specific to long-horizon prediction;
 whether a full-population decoder would detect smaller injected signals is not established. Where the signal is lost is
 also unresolved: the ranking rule and simulations show that a population objective may not select a weak, alternating
 latent at rank 5 and that finite samples may miss one it does select, but without a reliable full-population injection
 benchmark the experiments cannot separate the two. Where predictive subspaces have helped, as with dynamical components
-analysis \citep{clark2019dca}, the decoded variables (cursor kinematics, position) were known to be strongly encoded,
+analysis \citep{clark2019dca}, the decoded variables (cursor kinematics, position) were ones those areas are widely thought to encode,
 unlike a weak, alternating prior. Methods that separate non-stationary from stationary components
 \citep{vonbunau2009} might isolate the session-time mode but were not tried here. Other latent-variable models
 \citep[for methods up to 2014, see the review by][]{cunningham2014}, including models with an explicit timescale per
@@ -38,7 +38,10 @@ inference and a fixed memory differ in whether their effective timescale changes
 \citep{glaze2015,ossmy2013}, so varying the block statistics for the same animals is one direct way to separate them.
 The behavioural analyses add that the computationally relevant variable may not be the Bayes-optimal prior at all,
 since the mice's choices follow short memories of stimuli and choices better than that prior alone (although the prior
-was not tested in combination with a choice memory).
+was not tested in combination with a choice memory). A pre-specified pool test (K5) found no difference in how well
+activity follows the mouse's own fitted prior and the Bayes-optimal one (7 of 12 sequences in the predicted direction,
+Holm-corrected $p = 0.93$); its power at the pool's signal size lay between about 0.54 and 0.99, so a real difference
+could have been missed.
 
 \paragraph{Lessons for testing hidden variables.} First, before the absence of a hypothesised variable from a
 representation is treated as evidence, signals of the hypothesised size should be injected into the real data and
@@ -76,9 +79,10 @@ and fixed history filters make different predictions.
 Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior, and a
 confirmatory test in 74 further mice, recorded in other regions, was inconclusive for it; the two other registered predictions passed only with
 qualifications, and every subspace carried slow, time-correlated activity. The tested rank-5 subspaces detected
-injected prior-like signals half the time only at strengths several times larger than either estimate of the
-prior-associated variance, where fitted detection probabilities were low (near the false-positive rate at one estimate
-and at most about 12\% at the other), so the null says
+injected prior-like signals half the time only at strengths 3.9 and 6.6 times the in-sample and cross-validated point
+estimates of the prior-associated variance (session-bootstrap lower bounds 1.3 and 2.1), where fitted detection
+probabilities were low (near the detection rule's 6.6\% null rate at one estimate and at most about 12\% at the other,
+and at most 35\% at the upper ends of their intervals), so the null says
 little about a signal of the prior's estimated size, and where such a signal is lost could not be determined. A
 prior-associated signal would not by itself have shown a represented belief: in simulation, stimulus memory with drift
 mimicked the confirmatory test's signature, and on the recordings supervised subspace identification could not

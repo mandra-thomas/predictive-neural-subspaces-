@@ -801,7 +801,7 @@ def fig5():
     ax.set_xlim(-0.7, 4.1)
     ax.set_ylim(-1.25, 0.5)
     ax.set_xlabel("rule boundary (log$_{10}$ variance ratio)")
-    ax.set_ylabel("exact minus rule (log$_{10}$ units)")
+    ax.set_ylabel(mn("exact - rule (log$_{10}$ units)"))
     ax.set_title("Rule vs exact optimum", loc="left")
     ax.legend(loc="upper right", fontsize=7, markerscale=2.5, handletextpad=0.2, borderaxespad=0.1, ncol=1,
               labelspacing=0.15)
@@ -892,7 +892,7 @@ def fig5():
                  f"{int((np.isinf(r.multi) & np.isfinite(r.best)).sum())}; single never recovers: "
                  f"{int(np.isinf(r.best).sum())}; multi below best single by > 0.01: "
                  f"{int(((fin.multi - fin.best) < -0.01).sum())}")
-    finish(fig, "fig5_simulation", [(axs[0], "a"), (axs[1], "b"), (axs[2], "c")])
+    finish(fig, "fig5_simulation", [(axs[0], "a"), (axs[1], "b"), (axs[2], "c", -0.016)])
 
 
 # =============================================================================================== FIG S1

@@ -95,8 +95,8 @@ if either bin lay inside the block or within 10 bins (5\,s) of it, so the gap ne
 the indices in all 16 sessions found no shared bin. This prevents shared observations, not statistical dependence: slow
 drift across the gap can still inflate validation $R^2$, affecting only this label-free penalty. The registered
 z-score floor of $10^{-3}$ on the standard deviation was a bug (a unit silent in a training fold could dominate
-held-out variance); its correction to 0.218, a Poisson unit's value at the 0.1\,Hz inclusion rate, changed the penalty
-in 2 of 16 sessions and no primary reading (Supplement~\ref{app:registered}). The subspaces used for decoding were then
+held-out variance); its correction to 0.218, the standard deviation of a square-root Poisson count at the 0.1\,Hz
+inclusion rate, changed the penalty in 2 of 16 sessions in the primary rank-5 analysis and no primary reading (Supplement~\ref{app:registered}). The subspaces used for decoding were then
 refitted on the whole session. Decoding is therefore transductive: the subspace is estimated from all of a
 session's activity, without task labels, and only the decoder is cross-validated, so the pipeline as a whole is not
 evaluated out of sample. The pseudo-session null described below passes through the same steps. Refitting the subspaces without each decoder
@@ -152,10 +152,11 @@ percentile; a session \emph{detects} at a share when at least two of its three p
 plant is detected half the time (the \emph{50\% detection share}) was estimated by a probit regression of detection on
 log share over all sessions (post hoc). Because this probit has no floor, its fitted detection probabilities fall
 below the detection rule's null rate at small shares; a post hoc robustness fit fixed a floor at that rate.
-To bound the prior's signal from above, the real prior's 30\,s score was recomputed with the plants' 50 null draws,
+To ask which plant-like signals the real prior's score excludes, its 30\,s score was recomputed with the plants' 50 null draws,
 decoder and correction and compared, mouse by mouse, with each session's plants at every share (one-sided Wilcoxon
 over mice, post hoc). A share is \emph{conditionally excluded} when the real score lies significantly below the
-plants'; the bound holds only for signals like the plants.
+plants'; the exclusion holds only for signals like the plants and is not a general upper bound on the prior-associated
+variance.
 
 The comparison point is the prior's own signal strength, the \emph{prior-associated variance}: each z-scored
 unit's squared correlation with the prior, averaged over units, minus the same average for pseudo-priors. It is a

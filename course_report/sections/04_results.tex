@@ -22,7 +22,7 @@
 P2 tests \emph{preferential} recovery, not recovery itself: it asks whether the 30\,s subspace carries more prior
 information than the 0.5\,s subspace. It is null if the prior is missed at every horizon, or if it is shared across
 horizons; the registration anticipated the second case, because a simulation of the planned design put the same slow
-mode in both subspaces. The registered decodability prerequisite held: the prior was decodable from the full MOs
+mode in both subspaces. The registered decodability prerequisite held: the prior was decodable, relative to pseudo-session nulls, from the full MOs
 population with the decoder of \citet{findling2025} (median corrected $R^2$ 0.064; 5 of 16 sessions individually
 significant; Fisher-combined $p = 1.2\times10^{-5}$). Because sessions share 5 stimulus sequences, a post hoc audit
 checked this combination with a null in which sessions on the same sequence share a pseudo-sequence: the false-positive
@@ -96,7 +96,7 @@ Figure~\ref{fig:horizons}d). This raw score has no null, its held-out chunks are
 random 5-dimensional subspaces reached 0.64, so it shows that slow, time-correlated activity is present in every
 subspace, not how much of each subspace it occupies. Other evidence points to a specific mode: the leading direction of
 the 30\,s subspace correlates with elapsed time at a median of 0.96 across sessions; it survives refitting on units
-with stable firing rates, in unsorted multi-unit activity and in the original spike sorting; it decelerates before the
+with stable firing rates (the evidence is mixed when spike amplitudes must also be stable), in unsorted multi-unit activity and in the original spike sorting; it decelerates before the
 task ends and does not continue in post-task spontaneous activity (rising in only 3 of 14 sessions). Whether it reflects probe
 motion \citep{steinmetz2021,pachitariu2024} or a slow neural or behavioural process such as changes in arousal or
 engagement \citep{mcginley2015,hulsey2024,ashwood2022} is unresolved (Supplement~\ref{app:sessionmode}). The registered
@@ -107,9 +107,11 @@ long-horizon objectives; that is the outcome observed. The sections below ask ho
 In the confirmatory replication (74 further mice recorded in 118 regions other than MOs, independent in animals and
 recordings but sharing the 5 registered
 stimulus sequences in 121 of its 161 sessions), side information beyond choice fell with horizon, in the same direction
-as P3 (H2: negative slope in 52 of 74 mice, $\holm = 0.002$), but the test was inconclusive for the prior (H1: slope
-$+0.0002$, $\holm = 0.91$; H3 likewise). No decoder passed the simulation gate's pre-set false-positive limit: with
-drift and stimulus memory but no prior, ``prior'' slopes rose in 0.69 to 0.99 of datasets (Section~\ref{sec:res-ident}),
+as P3 (H2: median slope $-0.0005$ AUC per doubling of the horizon, about $-0.004$ over 0.5 to 60\,s, negative in 52 of
+74 mice, $\holm = 0.002$), but the test was inconclusive for the prior (H1: slope
+$+0.0002$, $\holm = 0.91$; H3 likewise). No decoder passed the simulation gate's pre-set false-positive limit: in the
+condition with drift and a six-trial stimulus memory but no prior, ``prior'' slopes rose in 0.69 to 0.99 of datasets
+across the four decoders (Section~\ref{sec:res-ident}),
 so by rule H1 and H3 were capped at ``inconclusive''. Read post hoc, H1 could not have tested the hypothesis: its
 positive control was specified for RRR on raw activity, not for H1's CCA after nuisance removal, under which the same
 drift-free prior never rose significantly (rejection rate 0). Nor could the gate show that H2 can fail, since no
@@ -150,30 +152,39 @@ establish that the two are equally sensitive. With nothing injected, 3, 2 and 1 
 for the three subspaces, consistent with the detection rule's common null rate of 6.6\% (Supplement~\ref{app:sensitivity}).
 The \emph{conditional exclusion} asks how large a plant-like signal the real prior's score rules out: compared like for
 like with the plants, the real prior's 30\,s score was below that of injected signals of 1\% (11 of 13 mice,
-$p = 0.024$; all 5 sequences) and of 2\% or more ($p = 0.0001$), but not of 0.5\% ($p = 0.42$). This upper bound holds
-only under the injection model; a small offset in the comparison makes it, if anything, harder to reach
-(Supplement~\ref{app:sensitivity}). The registered P2 contrast cannot set such a bound: it is blind to a signal shared
+$p = 0.024$; all 5 sequences) and of 2\% or more ($p = 0.0001$), but not of 0.5\% ($p = 0.42$). This is a conditional exclusion under the
+tested injection model, not a general upper bound on the prior-associated variance; a small offset in the comparison makes it, if anything, harder to reach
+(Supplement~\ref{app:sensitivity}). The registered P2 contrast cannot support such an exclusion: it is blind to a signal shared
 across horizons, and at 0.5\% the real prior's 0.5\,s score exceeded the plants' (median 0.15, 9 of 13 mice), plausibly
 through fast structure from recent stimuli that the injected pseudo-priors lack. When its premise holds, the contrast works: as a group test over the 13 mice, P2 was positive for a slow injected
 signal of 0.5\%, the smallest share in that follow-up and still above the upper ends of both estimates of the prior's signal below, and distinguished it from the same values shuffled across trials, although much of that discrimination came from the
-30\,s subspace losing the shuffled plant (Supplement~\ref{app:followups}). On the main injections the same group test was positive at 0.5\% (11 of 13 mice, one-sided $p = 0.0006$) but not at 0.2\% (8 of 13, $p = 0.21$; post hoc).
+30\,s subspace losing the shuffled plant (Supplement~\ref{app:followups}). On the main injections the same group test was positive at 0.5\% (11 of 13 mice, one-sided $p = 0.0006$) but not at 0.2\% (8 of 13, $p = 0.21$; post hoc). Tested the same way, the 30\,s subspace's own corrected
+score for the injections was not significantly positive at 0.5\% (10 of 13 mice, $p = 0.25$) or below, and was from
+1\% (11 of 13, $p = 0.020$); with nothing injected it was negative in 9 of 13 mice, an offset largely absent from the
+P2 contrast (positive in 7 of 13).
 
-The prior's own signal lies below the demonstrated detection range by either estimate. The in-sample estimate of the prior-associated variance corresponds to 0.14\% planted share (session-bootstrap interval $-0.01\%$ to
+The prior's own signal lies below the learned subspaces' demonstrated detection range by either estimate. The in-sample estimate of the prior-associated variance corresponds to 0.14\% planted share (session-bootstrap interval $-0.01\%$ to
 0.35\%); the post hoc cross-validated estimate corresponds to 0.083\% (0.041\% to 0.20\%), positive in 13 of 16
 sessions, 11 of 13 mice and all 5 sequences. Both upper ends lie below 0.38\%, the lower end of the 30\,s subspace's
 threshold interval, and the threshold is 3.9 and 6.6 times the two medians (session-bootstrap lower bounds 1.3 and
 2.1). Injection-recovery therefore indicated very poor sensitivity at the estimated strength of the prior-associated
-signal, with fitted detection probabilities near the nominal false-positive rate at the cross-validated estimate and at most
-about 12\% at the in-sample one, under the tested injection model;
+signal, with fitted detection probabilities at the point estimates near the detection rule's 6.6\% null rate at the
+cross-validated estimate and at most about 12\% at the in-sample one, under the tested injection model;
 consequently, the empirical null provides little evidence against a signal of that strength. The probit fit has no
 floor, so the probabilities it gives at the cross-validated median (5\%, 3\% and 0.2\%) are below the null rate and
 should not be read as estimates of reduced detection. A post hoc robustness fit with the floor fixed at the null rate
 raised the thresholds to 0.63\%, 0.87\% and 0.91\% and gave 7.3\%, 6.7\% and 6.6\% at the cross-validated median and
-14\%, 9\% and 7\% at its upper end; probabilities at a fixed floor are set by that floor and are not separate evidence
-of chance-level sensitivity. This comparison of sizes assumes that a unit of the prior's measured covariance is as detectable as a unit of injected
-signal, that is, that the prior-associated activity is slow and spread like the plants. Activity does covary with the
+14\%, 9\% and 7\% at its upper end (0.20\%); probabilities at a fixed floor are set by that floor and are not separate
+evidence of chance-level sensitivity. At the upper end of the in-sample interval (0.35\%) the 30\,s subspace's fitted
+probability is 35\% unfloored and 27\% floored (18\% unfloored at 0.20\%). This comparison of sizes assumes that a unit of the prior's measured covariance is as detectable as a unit of injected
+signal, that is, that the prior-associated activity is slow and spread like the plants. It can be checked best in the three
+sessions with the largest cross-validated estimates, near the plants' detection range, and there it held unevenly: in
+the sessions at 0.44\% and 0.36\%, all three and two of three plants at 0.5\% were detected but the real prior's
+registered 30\,s score was not, whereas at 0.61\%, where plants were detected at 1\% but not at 0.5\%, the prior was.
+These single-session estimates are noisy, but where the assumption fails the prior is less detectable than plants of
+its estimated size, so sensitivity to it may be lower than the plants indicate. Activity does covary with the
 prior, weakly, but a stimulus memory would produce such covariance too (Section~\ref{sec:res-ident}), and the
-exploratory results below are consistent with much of it being fast. The comparison therefore bounds a slow, plant-like prior
+exploratory results below are consistent with much of it being fast. The comparison therefore applies to a slow, plant-like prior
 signal, which is the kind the hypothesis concerns, rather than every form the prior's correlate might take.
 
 In most of the relevant analyses, prior-correlated activity appeared no stronger at long horizons (post hoc,
@@ -198,12 +209,14 @@ threshold to the prior's estimated strength: injecting along realistic loadings,
 with history, or using PSID (pre-specified follow-ups; Supplement~\ref{app:followups}). With encoders fitted inside
 training folds, which itself cost sensitivity, a 2.5\,s history window, smoothed input, multi-timescale history and
 past--future RRR or CCA left the real prior undetected at rank 5 (smallest one-sided $p$ 0.21). On a finer grid the
-history window reached majority detection at 0.7\% planted share against 1\% for instantaneous RRR ($p = 0.004$), but
+history window reached majority detection (detection in at least half of the sessions) at 0.7\% planted share against 1\% for instantaneous RRR ($p = 0.004$), but
 with a higher null exceedance rate (0.097 against 0.083); at matched false-positive rates the comparison was
 inconclusive, and smoothed input gained as much, pointing to temporal averaging. Plants along seven realistic loading
-structures, including the prior's own, were all detected by the 30\,s subspace at 1\% of z-scored variance. These controls show that the
-thresholds are not artefacts of instantaneous input or random loadings; they say nothing about activity at the prior's
-estimated strength, below every threshold measured. An attempt to predict, session by session from the ranking rule,
+structures, including the prior's own, reached majority detection (of half-sessions) by the 30\,s subspace at 1\% of
+z-scored variance, a different scale from the main injections. Poor sensitivity therefore persisted under the tested
+alternative encoders and loading structures. These controls say nothing about activity at the prior's estimated
+strength, which lies below the learned subspaces' thresholds in the main injection analysis; only decoding along the
+injected direction itself, which no real analysis knows, detected smaller signals. An attempt to predict, session by session from the ranking rule,
 the rank at which the prior first enters the subspace was inconclusive (Supplements~\ref{app:sensitivity}
 and~\ref{app:followups}).
 
