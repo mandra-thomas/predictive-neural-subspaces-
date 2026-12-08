@@ -30,11 +30,13 @@ stimulus sequence share a pseudo-sequence (Supplement~\ref{app:registered}).
 P2 failed (Table~\ref{tab:primary}): the corrected change in prior $R^2$ from the 0.5\,s to the 30\,s subspace had mean
 $-0.099$ and median $-0.041$ over mice (positive in 4 of 13, $\holm = 0.89$). If anything, the long-horizon subspace
 carried less prior information, and after removing trial-locked responses the interval excluded zero on the negative
-side. P2 also had little power: below 80\% for true rises up to 0.20 corrected $R^2$ (post hoc), more than the full
+side. Raw held-out prior $R^2$ was negative in 14 of 16 sessions for the 0.5\,s subspace and 13 of 16 for the 30\,s
+subspace, with real scores at median null percentiles of 0.64 and 0.51, so the corrected scores are null-relative
+rather than measures of predictive accuracy. P2 also had little power: below 80\% for true rises up to 0.20 corrected $R^2$ (post hoc), more than the full
 population's own score (Figure~\ref{fig:horizons}b). It was non-significant in every registered and post hoc variant,
 and neither subspace carried a prior detectable by the registered Fisher-combined test at rank 5 ($p = 0.15$ and 0.12).
-The two subspaces largely overlap: the 0.5\,s subspace contains 92\% of the squared norm of the 30\,s subspace's leading
-direction. Longer horizons did not help either. The prior is still partly predictable at 30\,s (0.59 of its variance)
+The 0.5\,s subspace contains 92\% of the squared norm of the 30\,s subspace's leading direction, and longer horizons
+did not help. The prior is still partly predictable at 30\,s (0.59 of its variance)
 and almost unpredictable by 2\,min (Figure~\ref{fig:design}c); post hoc fits at 60\,s, 2\,min and 4\,min, on raw
 activity and on quadratic- and cosine-detrended copies, found no horizon that selected it (the 60\,s subspace never beat
 both the 0.5\,s subspace and PCA in six tests of a rule written in advance), and after cosine detrending prior content
@@ -78,9 +80,9 @@ Across the 5 stimulus sequences (post hoc sign-flip tests), P1's direction held 
 ($p = 0.0625$; with 5 sequences only unanimity can reach 0.05) and P2's in 1; the registered mouse-level tests stand as
 reported.
 
-Every subspace, including random ones, decoded elapsed session time (Figure~\ref{fig:horizons}d), and one slow mode
-dominates: the leading direction of the 30\,s subspace correlates with elapsed time at a median of 0.96 across
-sessions. It survives refitting on units with stable firing rates (with mixed evidence when spike amplitudes must also
+Under interleaved cross-validation, which has no null, every subspace, including random ones, decoded elapsed session
+time strongly (Figure~\ref{fig:horizons}d), and the leading direction of the 30\,s subspace correlates with elapsed
+time at a median of 0.96 across sessions. It survives refitting on units with stable firing rates (with mixed evidence when spike amplitudes must also
 be stable), in unsorted multi-unit activity and in the original spike sorting; it decelerates before the task ends and
 does not continue in post-task spontaneous activity. Whether it reflects probe motion
 \citep{steinmetz2021,pachitariu2024} or a slow neural or behavioural process such as changes in arousal or engagement
