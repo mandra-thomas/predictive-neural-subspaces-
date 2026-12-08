@@ -1,62 +1,66 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The registered test found no horizon advantage for the block prior in MOs, and every subspace strongly tracked elapsed
-session time. The analyses that followed do not turn this into evidence that the prior is absent; they show what the
-tested pipeline could and could not detect, and what a detection would and would not have meant.
+The registered test found no horizon advantage for the block prior in MOs, and by the proposal's own rule this is a
+negative result for long-horizon objectives. The analyses that followed do not turn it into evidence that the prior is
+absent; they show what the tested pipeline could and could not detect, and what a detection would and would not have
+meant.
 
-\paragraph{Sensitivity.} Injected prior-like signals were detected half the time at 0.55\%, 0.73\% and 0.85\% planted
-share by the 30\,s subspace, the 0.5\,s subspace and PCA respectively, and the real prior's long-horizon score was
-lower, across mice, than that of injected signals of 1\% or more; both estimates of the prior's own signal (0.14\%
-pre-specified, 0.08\% cross-validated) lie below that range, so the pipeline's sensitivity at the prior's strength was
-not established and the null says little about a signal of that size. The 30\,s subspace was, if anything, the most
-sensitive representation tested (though with a higher null exceedance rate than PCA), so the limitation is not specific
-to long-horizon prediction; whether a full-population decoder would detect injected signals at smaller shares is
-untested. Where the signal is lost is also unresolved: the ranking rule and simulations show that a population objective
-may not select a weak, alternating latent at rank 5 and that finite samples may miss one it does select, but without a
-reliable full-population injection benchmark the experiments cannot separate the two. Where predictive subspaces have
-helped, as with dynamical components analysis \citep{clark2019dca}, they decoded behavioural variables known to be
-strongly encoded (cursor kinematics, position), and non-stationary components motivate methods that separate them from
-stationary ones \citep{vonbunau2009}. Other latent-variable models \citep[reviewed by][]{cunningham2014}, such as models
-with an explicit timescale per latent \citep{yu2009gpfa}, with separate within- and across-trial factors
-\citep{williams2018tca}, with nonlinear dynamics \citep{pandarinath2018} or with prioritisation of behaviour
-\citep{sani2021,sani2024}, face the same question; apart from PSID, none was tested on the recordings.
+\paragraph{Sensitivity.} The conclusion does not hinge on either estimate of the prior's signal: the pre-specified
+in-sample and the post hoc cross-validated estimates both lie below every tested subspace's 50\% detection share, and
+both upper bounds lie below the lower end of the most sensitive subspace's threshold interval. The empirical null
+therefore says little about a signal of the prior's estimated size, while the conditional exclusion bounds a plant-like signal below about 1\% of activity variance, under the injection model only. Among the three representations in the main injection analysis, the
+30\,s subspace was, if anything, the most sensitive, so the limitation is not specific to long-horizon prediction;
+whether a full-population decoder would detect smaller injected signals is not established. Where the signal is lost is
+also unresolved: the ranking rule and simulations show that a population objective may not select a weak, alternating
+latent at rank 5 and that finite samples may miss one it does select, but without a reliable full-population injection
+benchmark the experiments cannot separate the two. Where predictive subspaces have helped, as with dynamical components
+analysis \citep{clark2019dca}, the decoded variables (cursor kinematics, position) were known to be strongly encoded,
+unlike a weak, alternating prior. Methods that separate non-stationary from stationary components
+\citep{vonbunau2009} might isolate the session-time mode but were not tried here. Other latent-variable models
+\citep[for methods up to 2014, see the review by][]{cunningham2014}, including models with an explicit timescale per
+latent \citep{yu2009gpfa}, with separate within- and across-trial factors \citep{williams2018tca}, with nonlinear
+dynamics \citep{pandarinath2018} or with prioritisation of behaviour \citep{sani2021,sani2024}, face the same question
+of whether a weak, alternating latent survives competition with slow nuisances; apart from PSID, none was tested on the
+recordings.
 
 \paragraph{Specificity.} Even a detected signal would not have identified adaptive inference, a problem
-\citet{findling2025} also faced with a subjective, choice-based prior. The ideal prior is about 90\% a linear function of
-past stimulus sides; stimulus memory reproduced prior-like signatures in simulation, and supervised PSID detected a
-stimulus memory at least as strongly as the prior. Comparing model fits is not enough when a simpler model can reproduce
-the effect of interest; candidate models have to be simulated and checked for the signatures that would distinguish them
-\citep{palminteri2017,wilson2019}. The demonstrated limit concerns this task, the alternative models considered and these
-analyses; it is not a proof that belief and memory are indistinguishable. Adaptive inference and a fixed memory differ in
-whether their effective timescale changes with the environment \citep{glaze2015,ossmy2013}, so varying the block
-statistics for the same animals is one direct way to separate them. The behavioural analyses add that the
-computationally relevant variable may not be the ideal prior at all, since the mice's choices follow short memories of
-stimuli and choices better than the ideal prior alone (although the ideal prior was not tested in combination with a
-choice memory).
+\citet{findling2025} also faced with a subjective, choice-based prior. In this task a linear function of past stimulus
+sides explains about 90\% of the prior's variance. In the redesigned test's simulation, stimulus memory combined with
+drift produced the signature that test would have read as preferential prior recovery, and on the recordings supervised
+PSID detected a correlated stimulus memory as readily as the prior. Comparing model fits is not enough when a simpler
+model can reproduce the effect of interest; candidate models have to be simulated and checked for the signatures that
+would distinguish them \citep{palminteri2017,wilson2019}. The demonstrated limit concerns this task, the alternative
+models considered and these analyses; it is not a demonstration that belief and memory cannot be told apart. Adaptive
+inference and a fixed memory differ in whether their effective timescale changes with the environment
+\citep{glaze2015,ossmy2013}, so varying the block statistics for the same animals is one direct way to separate them.
+The behavioural analyses add that the computationally relevant variable may not be the Bayes-optimal prior at all,
+since the mice's choices follow short memories of stimuli and choices better than that prior alone (although the prior
+was not tested in combination with a choice memory).
 
 \paragraph{Lessons for testing hidden variables.} First, before the absence of a hypothesised variable from a
 representation is treated as evidence, signals of the hypothesised size should be injected into the real data and
-recovered, as is routine for planet-transit searches \citep{christiansen2015} and in hybrid ground truth for spike sorting
-\citep{rossant2016}; a null is then informative about effects above a stated size \citep{lakens2017}, and only for signals
-like those injected. Second, a positive control must use the same objective and preprocessing as the test: the
-confirmatory test's control passed under plain RRR while the test itself used CCA after nuisance removal, under which the
-same simulated prior never rose significantly. Third, quantities derived from a task's stimulus sequence must be
-replicated over independent sequences, not only animals: the 13 registered mice saw 5 sequences, and the confirmatory
-pool reused all 5.
+recovered, as is routine for planet-transit searches \citep{christiansen2015} and in hybrid ground truth for spike
+sorting \citep{rossant2016}; a null is then informative about effects above a stated size, the logic of equivalence
+testing \citep{lakens2017}, and only for signals like those injected. Second, a positive control must use the same
+objective and preprocessing as the test: the confirmatory test's control passed under plain RRR while the test itself
+used CCA after nuisance removal, under which the same simulated prior never rose significantly. Third, quantities
+derived from a task's stimulus sequence must be replicated over independent sequences, not only animals: the 13
+registered mice saw 5 sequences, and the confirmatory pool reused all 5.
 
 \paragraph{Limitations.} The registered sample is 13 mice in one region with 5 stimulus sequences; sequence-level tests
 can reach significance only if all 5 agree, and small samples limit power \citep{button2013}. The confirmatory pool is
 independent in animals and recordings but not in stimulus sequences. The data were analysed many times by one analyst;
 only the registered study and the confirmatory replication are protected from this, and exploratory $p$-values are
-uncorrected. The detection limits rest on task-independent injected signals with dense random loadings, and no reliable
-full-population injection benchmark exists. The prior-associated variance includes responses to the previous trial; its
-planted-share equivalent depends on a per-session calibration that assumes the prior is spread across units and within
-trials like the plants; and the estimator was revised twice on the day of submission after errors were found in an
-earlier version (whole-session standardisation and per-session calibration), both revisions lowering it
-(Supplement~\ref{app:sensitivity}). The follow-ups have had less review than the rest of the project record. The
-current-side measure mixes stimulus, choice and movement, the simulations are linear-Gaussian, and the origin of the
-session-time mode is unresolved.
+uncorrected. The detection limits rest on task-independent injected signals with dense random loadings, and no
+reliable full-population injection benchmark exists. The prior-associated variance includes responses to the previous
+trial, and its planted-share equivalent depends on a per-session calibration that assumes the prior is spread across
+units and within trials like the plants. The cross-validated estimator was revised twice after errors were found, once
+to standardise units over the whole session rather than within halves and once to calibrate the conversion to planted
+share per session rather than with a pooled factor; both revisions lowered the equivalent, and the conclusions are
+stated against both estimators (Supplement~\ref{app:sensitivity}). The follow-up analyses were reviewed less than the
+rest of the record. The current-side measure mixes stimulus, choice and movement, the simulations are linear-Gaussian,
+and the origin of the session-time mode, including the role of engagement states \citep{ashwood2022}, is unresolved.
 
 \paragraph{Future directions.} The most useful methodological step is a full-population injection benchmark that
 handles rarely firing units, with injections whose population-level selection can be computed, to locate where a weak
@@ -67,12 +71,15 @@ and fixed history filters make different predictions.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior; every subspace
-instead strongly tracked elapsed session time. Injection-recovery shows that the tested rank-5 subspaces detected slow
-prior-like signals half the time only at strengths several times larger than the cross-validated estimate of the
-activity variance associated with the ideal prior, so sensitivity at the prior's estimated strength was not established,
-and where such a signal is lost could not be determined. The prior-associated variance is itself not evidence of a
-represented belief, because stimulus memory reproduces much of the prior's signature in this task. Before the presence or
-absence of a hypothesised cognitive variable in a predictive or other unsupervised representation is interpreted, the
-analysis's sensitivity and specificity should both be calibrated: sensitivity by injection-recovery at the hypothesised
-strength, specificity by checking that simpler computations do not reproduce the same signature.
+Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior, and a
+confirmatory test in 74 further mice was inconclusive for it; the two other registered predictions passed only with
+qualifications, and every subspace carried slow, time-correlated activity. The tested rank-5 subspaces detected
+injected prior-like signals half the time only at strengths several times larger than either estimate of the
+prior-associated variance, where fitted detection probabilities were near the false-positive rate, so the null says
+little about a signal of the prior's estimated size, and where such a signal is lost could not be determined. A
+prior-associated signal would not by itself have shown a represented belief: in simulation, stimulus memory with drift
+mimicked the confirmatory test's signature, and on the recordings supervised subspace identification could not
+distinguish the prior from a correlated stimulus memory. Before the presence or absence of a hypothesised cognitive
+variable in a predictive or other unsupervised representation is interpreted, the analysis's sensitivity should be
+calibrated by injection-recovery at the hypothesised strength, and its specificity by checking that simpler
+computations do not reproduce the same signature.

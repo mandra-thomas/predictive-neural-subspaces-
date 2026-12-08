@@ -4,7 +4,7 @@
 \paragraph{Preprocessing.} Units were z-scored with a floor of 0.218 on the standard deviation, the standard deviation
 of the square-root count of a Poisson unit at the 0.1\,Hz inclusion rate. The registered floor of $10^{-3}$ was a bug
 (deviation D10): a unit silent in a training fold but active in its test fold could dominate held-out variance. The fix
-changed the chosen penalty in 2 of 16 sessions at rank 5 and moved some sensitivity-analysis $p$-values; no primary
+changed the chosen penalty in 2 of 16 sessions at rank 5 and moved some robustness-analysis $p$-values; no primary
 reading changed, and P2 remained far from significance in every variant. The ridge penalty was chosen from 13
 log-spaced values by five contiguous folds separated by 10-bin embargoes, maximising the held-out rank-$d$ $R^2$ averaged
 over horizons so that the penalty could not differ between horizons; it was 0.1 in 9 of 16 sessions.
@@ -13,14 +13,12 @@ over horizons so that the penalty could not differ between horizons; it was 0.1 
 \texttt{pns.rrr.cv\_lagged}, \texttt{pns.pipeline.fit\_session}) and the actual indices in all 16 sessions
 (\texttt{scripts/78\_leakage\_audit.py}, output in \texttt{results/leakage\_audit/}; 320 session--horizon--fold
 combinations). In penalty
-selection, the session is split into five contiguous blocks; a validation pair $(t, t+h)$ must have both bins inside the
-block, and a training pair is excluded if either its input or its target bin lies within 10 bins of the block. Across
-all sessions, horizons (1 to 60 bins) and folds, no bin occurred in both a training and a validation pair, no training
-pair straddled a validation block, and the nearest training bin was 11 bins (5.5\,s) from the block. The 10-bin gap is
-therefore a gap between \emph{bins}, not between inputs and targets, and is not required to exceed the horizon; what it
-does not remove is ordinary temporal dependence across 5.5\,s (for example slow drift), which can make validation $R^2$
-optimistic but affects only the choice of the single, label-free ridge penalty shared across horizons. z-scoring was
-fitted on training bins within each fold. Split-half subspaces for P1 used halves separated by 60 bins (30\,s), with
+selection a validation pair $(t, t+h)$ must lie inside its block, and a training pair is excluded if either bin lies
+within 10 bins of the block; across all sessions, horizons and folds no bin occurred in both a training and a
+validation pair, and the nearest training bin was 11 bins (5.5\,s) from the block. Ordinary temporal dependence across
+that gap (for example slow drift) can make validation $R^2$ optimistic, but affects only the choice of the single,
+label-free ridge penalty shared across horizons. During
+penalty selection, units were z-scored on the training bins of each fold. Split-half subspaces for P1 used halves separated by 60 bins (30\,s), with
 every lagged pair inside one half, but with z-scoring shared across halves (fitted on the whole session). The subspaces used for decoding, and their z-scoring, were fitted once on the whole
 session, including bins of trials that later formed the decoder's test folds. This is a transductive but label-free
 dependence: the fit uses no prior or stimulus information, and the same subspace serves the real and the pseudo-session
@@ -32,7 +30,7 @@ and validation data; the label-free dependencies above do not call for a correct
 \paragraph{P1 in detail.} Mean principal angles between subspaces fitted on session halves were $58.9^\circ$ within the
 0.5\,s horizon, $68.0^\circ$ within 30\,s and $71.6^\circ$ across horizons, against $67.9^\circ$ for covariance-matched
 random subspaces. P1 used an intersection--union test: the cross-horizon angle had to exceed both floors. A registered
-sensitivity analysis repeating P1 in the output basis failed: the cross-horizon angle lay $1.0^\circ$ below the 30\,s floor
+robustness analysis repeating P1 in the output basis failed: the cross-horizon angle lay $1.0^\circ$ below the 30\,s floor
 ($p = 0.96$; \texttt{results/stats/d5/secondary.csv}).
 
 \paragraph{What P3 measures.} The current-side window (0 to 0.5\,s after stimulus onset, nonzero-contrast trials) contains
@@ -48,9 +46,9 @@ confirmatory replication's H2 scores side information gained over a choice-only 
 
 \paragraph{Power of P2.} Resampling the recorded spread of mouse-level P2 values and adding a true rise, a one-sided
 Wilcoxon test stayed below 80\% power for rises up to 0.20 when the values were centred at their median (69\% at
-0.20; 68\% with Hodges--Lehmann centring). A mean-centred version reached 80\% at 0.19, but it rejects 16\% of the time
-with no rise, so it is not used. These rises exceed the full population's own corrected prior score (mouse mean 0.159,
-session median 0.108).
+0.20). A mean-centred version reached 80\% at 0.19, but it rejects 16\% of the time with no rise, so it is not used.
+These rises exceed the full population's own corrected prior score with the same decoder (session median 0.108; the
+mouse mean, 0.159, is raised by one session in which this decoder was unstable).
 
 \paragraph{Horizons beyond 30\,s.} Post hoc, horizons of 60\,s, 2\,min and 4\,min were fitted on raw data and on two
 detrended copies (quadratic and cosine detrending removing periods of 20\,min or more). A rule written in advance would
@@ -64,12 +62,13 @@ subspace (15 for the 0.5\,s subspace, applied post hoc). By the proposal's risk 
 drift'' case, to be reported as a negative result for long-horizon objectives. Its ``no dissociation across lags'' case
 required the geometry analysis (P1) to show that the subspaces coincide, which P1's pass does not; read post hoc, the
 nesting, the failed output-direction variant of P1 and the chance-level 30\,s floor bring the outcome close to that case
-too. The registration assigned the interpretation of a null P2 to the nesting index and to decoding from each
-subspace's complement (Section~\ref{sec:res-horizons}).
+too. The registration assigned the interpretation of a null P2 to the nesting index (the share of the 30\,s
+subspace's leading direction inside the 0.5\,s subspace; 92\%) and to decoding from each subspace's complement
+(Section~\ref{sec:res-horizons}).
 
 \paragraph{Dependence audit (post hoc).} The 16 registered sessions come from 13 mice and use 5 pre-generated stimulus
 sequences (6, 5, 3, 1 and 1 sessions), so prior-derived quantities can be correlated across sessions on the same
-sequence. The registered tests are unchanged; these are separate sensitivity analyses
+sequence. The registered tests are unchanged; these are separate robustness analyses
 (\texttt{scripts/93\_dependence\_audit.py}, \texttt{results/dependence\_audit\_2026-12-07/}). \emph{Gate.} In 200
 replicates, one pseudo block sequence per real sequence group was used as the target in every session of that group and
 scored with the gate decoder against 200 fresh per-session pseudo-priors; sharing widened the null distribution of the Fisher statistic (standard deviation 9.3 against 7.5 with independent
@@ -82,7 +81,13 @@ smallest attainable), although its 5 individually significant sessions came from
 \emph{Registered tests at sequence level} (exact one-sided sign-flip over sequence means): P1, all 5 sequences above both
 floors ($p = 0.031$); P2, 1 of 5 in the predicted direction ($p = 0.78$); P3, 4 of 5 ($p = 0.0625$). P3 therefore rests on
 mouse-level inference; with 5 clusters a sequence-level test cannot be significant unless all agree, so its
-non-significance is not evidence against P3. \emph{Intervals.} Resampling sequences rather than sessions gives 0.058\%
+non-significance is not evidence against P3. \emph{Detection criteria.} The registered secondary test of prior content
+combines session $p$-values by Fisher's method; the mouse-level test used for PSID and the conditional exclusion
+(one-sided Wilcoxon over mouse means of the corrected score) gives, for the registered rank-5 scores, $p = 0.040$ for
+the 0.5\,s subspace (9 of 13 mice positive; 4 of 5 sequences, sign-flip $p = 0.094$), 0.73 for the 30\,s subspace
+and 0.084 for PCA (post hoc, uncorrected; \texttt{scripts/94\_final\_checks.py},
+\texttt{results/final\_checks\_2026-12-07/}). This is consistent with a fast prior-correlated component at short
+horizons and does not change P2. \emph{Intervals.} Resampling sequences rather than sessions gives 0.058\%
 to 0.19\% for the prior's cross-validated planted-share equivalent (sessions: 0.041\% to 0.20\%) and 0.46\% to 0.63\% for
 the 30\,s 50\% detection share (sessions: 0.38\% to 0.84\%). These sequence intervals are narrower, not wider, because a
 bootstrap over 5 clusters, two of them single sessions, under-covers; they are not more reliable than the session
@@ -97,26 +102,34 @@ the injection analysis the plant is added before the subspace is fitted, as inte
 \paragraph{A21: the confirmatory run and the post hoc rerun.} A21 was specified before any outcome, on the pool. Its
 gate simulated 384 sessions copying the task, unit count and firing rates of the 16 registered MOs sessions (median 48
 units, against 33 in the pool), with Poisson activity generated from a log-rate model with calibrated prior, stimulus
-memory, low-rank drift, task-event responses and shared noise. The gate required each decoder's false-positive rate for
-a rising prior to stay below a fixed limit in every no-prior condition. No decoder passed (worst cases 0.99, 0.69, 0.99
-and 0.89 for the four decoders, all in the six-trial stimulus-memory condition), so by the pre-set rule the decoder with
-the lowest worst case was used and H1 and H3 were capped at ``inconclusive''. Every no-prior condition contained the
-calibrated drift; drift with neither prior nor memory produced rises in only 0.00 to 0.07 of datasets. The only drift-free condition had a real prior: under the confirmatory objective its prior slope was
+memory, low-rank drift, task-event responses and shared noise. The gate's pre-set rules used two significance levels: false-positive rates
+at $\alpha = 0.05$ and power at $\alpha = 0.05/3$, each estimated from 1{,}000 resampled datasets of 74 pseudo-mice
+(\texttt{results\_a21\_sim/gate\_rates.csv}). The gate required each decoder's false-positive rate for a rising prior to
+stay below a fixed limit in every no-prior condition. No decoder passed (worst cases 0.994, 0.688, 0.985 and 0.885 for
+the four decoders, all in the six-trial stimulus-memory condition), so by the pre-set rule the decoder with the lowest
+worst case was used and H1 and H3 were capped at ``inconclusive''. Every no-prior condition contained the calibrated
+drift; drift with neither prior nor memory produced rises in 0.003 to 0.072 of datasets across decoders (0.072 for the
+selected one). The only drift-free condition had a real prior: under the confirmatory objective its prior slope was
 never significantly positive (rejection rate 0 for every decoder; median slopes $-0.003$ to $-0.006$ per doubling),
-whereas the same prior with low-rank drift rose (0.64 for the selected decoder; with per-unit drift, 0.00 to 0.15) and, under RRR on raw activity, the drift-free
-prior rose too (0.93 to 1.0). That raw-RRR condition was the pre-specified positive control (G0: a rejection rate of
+whereas the same prior with low-rank drift rose (power 0.64 for the selected decoder at $\alpha = 0.05/3$; with per-unit
+drift, 0.001 to 0.15 across decoders) and, under RRR on raw activity, the drift-free prior rose too (0.93 to 1.0). A post
+hoc recomputation from the same simulated slopes with 10{,}000 resamples per condition (\texttt{scripts/94}) gives, for
+the selected decoder, 0.67 for that power and 0.08 for drift alone, within Monte Carlo error of the saved run, and at a
+common $\alpha = 0.05$ the rates shown in Figure~\ref{fig:ident}b (prior with low-rank drift 0.83; stimulus memory with
+drift 0.66 and 0.69). That raw-RRR condition was the pre-specified positive control (G0: a rejection rate of
 at least 0.9 in the drift-free condition, otherwise H1 and H3 stop before the pool); specified under H1's own
 objective it would have failed (rate 0) and stopped them. The predicted direction of H1 therefore did not follow from
 the generating model under the objective H1 used, and H1 was not a valid test of the hypothesis; this reading of the
 gate is post hoc. Two further design limits: the false-positive rule drew 74
 pseudo-mice with replacement from 64 simulated sessions, so even a calibrated decoder would often exceed the limit; and
-no condition held side information flat across horizons, so the gate could not show that H2 can fail. In the post hoc
-rerun, whose selected decoder was coding-direction capture, the prior fell with horizon ($-0.0037$ per doubling, 24 of
-74 mice in the predicted direction; Table~\ref{tab:a21}); this is not interpreted, because a history target without any
-prior falls in the same way and, at pool size, median-corrected scores tested over mice are miscalibrated for this
-decoder (a later check found false-positive rates of 0.13 to 0.18 at nominal 0.05 for a fall). Table~\ref{tab:a21} gives the confirmatory outcomes. After the confirmatory run, two
-decoder bugs were found and fixed and the whole analysis was rerun. The rerun changed the gate's false-positive rates
-and with them the selected decoder, and it changed no reading. We report the confirmatory run as the result (Figure~\ref{fig:a21}). Two further qualifications: the gate's power
+no condition held side information flat across horizons, so the gate could not show that H2 can fail. After the confirmatory run, two decoder bugs were found and fixed and the whole analysis was rerun (post hoc). The
+rerun changed the gate's false-positive rates and with them the selected decoder, now coding-direction capture (a
+decoder that projects activity onto a direction fitted to the target), and it changed no reading. In the rerun the
+prior fell with horizon ($-0.0037$ per doubling, 24 of 74 mice in the predicted direction; Table~\ref{tab:a21}); this is
+not interpreted, because a history target without any prior falls in the same way and, at pool size, null-corrected
+scores tested over mice are miscalibrated for this decoder (a later check found false-positive rates of 0.13 to 0.18 at
+nominal 0.05 for a fall; its output was not saved, Supplement~\ref{app:record}). We report the confirmatory run as the
+result (Table~\ref{tab:a21}, Figure~\ref{fig:a21}). Two further qualifications: the gate's power (at $\alpha = 0.05/3$)
 was 0.64 for H1 and 0.07 for H3, below the 0.8 the pre-set rule required for an informative null, so both read
 ``inconclusive'' even without the cap; and the selected decoder had an unfixed
 numerical fragility (an in-fold detrend that extrapolates at session ends) that produced extreme corrected scores in 3
@@ -124,8 +137,9 @@ pool pairs, to which the rank-based tests are robust.
 
 \begin{table}[ht]
   \caption{A21 on the pool (74 mice, 12 stimulus sequences; slopes of corrected scores per doubling of the horizon;
-  Holm-corrected over three hypotheses; in brackets, mice with the predicted sign). The rerun is post hoc. Its H1 sign depends on the decoder: with the fixed
-  version of the originally selected decoder the H1 slope is $-0.0004$ (34 of 74).}
+  Holm-corrected over three hypotheses; in parentheses, mice with the predicted sign). The rerun is post hoc. Its H1
+  sign depends on the decoder: with the fixed version of the originally selected decoder the H1 slope is $-0.0004$
+  (34 of 74; recorded in the project record, not in a saved result file).}
   \label{tab:a21}
   \centering\footnotesize
   \begin{tabular}{p{4.6cm}cccc}

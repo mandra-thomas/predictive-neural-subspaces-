@@ -17,8 +17,7 @@ metrics). The \emph{registered sample} is every MOs session meeting an inclusion
 from 13 mice, with 22 to 128 units (median 48.5) and 413 to 700 trials. The \emph{pool} used for the confirmatory
 replication and later analyses contains 456 (session, region) pairs with at least 20 units, from 161 sessions of 74
 other mice, in 118 regions. IBL reuses pre-generated stimulus sequences (identified here from the released stimulus
-sides): the registered sessions use 5 distinct sequences and the pool 12, including all 5 registered ones (122 pool
-sessions). Mice on the same sequence saw identical stimuli and are not independent replicates for any quantity derived
+sides): the registered sessions use 5 distinct sequences and the pool 12, including all 5 registered ones (121 of the 161 pool sessions). Mice on the same sequence saw identical stimuli and are not independent replicates for any quantity derived
 from the stimuli, including the prior, and the pool is independent of the registered sample in animals and recordings
 but not in stimulus sequences.
 
@@ -36,7 +35,7 @@ We treat $\bx_t$ as zero-mean and second-order stationary, so that $C(h) = \E[\b
 $t$ and input and target share the covariance $C(0)$; in the data, $\E$ is the average over valid pairs of a session.
 Let $\Cl = C(0) + \lambda I$, which is invertible for $\lambda > 0$ (or for $\lambda = 0$ if $C(0)$ is).
 
-\begin{proposition}[population ridge RRR; classical, ridge variant of \citet{mukherjee2011}; see also \citealp{izenman1975}; \citealp{reinsel1998}]
+\begin{proposition}[population reduced-rank ridge regression; classical, see \citealp{izenman1975,reinsel1998,mukherjee2011}]
 \label{prop:rrr}
 Let $\mu_1 \ge \mu_2 \ge \dots \ge 0$ be the eigenvalues of $G_h = C(h)^\top \Cl^{-1} C(h)$, with orthonormal eigenvectors
 $\bm{v}_1, \bm v_2, \dots$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises
@@ -57,8 +56,7 @@ $\sigma_\varepsilon^2$), temporally white and independent of the latents, then e
   \underbrace{\frac{\sigma_i^2}{\sigma_i^2 + \sigma_\varepsilon^2 + \lambda}}_{\text{reliability } r_i} .
   \label{eq:rule}
 \end{equation}
-In this case a rank-$d$ subspace contains latent $i$ if and only if $\mu_i(h) > 0$ and is among the $d$ largest (ties broken
-arbitrarily); we call this the \emph{ranking rule}. For two latents with $0 < \rho_i < 1$,
+In this case a rank-$d$ subspace contains latent $i$ if $\mu_i(h) > 0$ and $\mu_i(h) > \mu_{d+1}(h)$, and does not contain it if $\mu_i(h) < \mu_d(h)$; when eigenvalues tie at rank $d$, only the span of the tied block is determined, and the subspace may contain any rotation within it. We call this the \emph{ranking rule}. For two latents with $0 < \rho_i < 1$,
 \begin{equation}
   \log\frac{\mu_1(h)}{\mu_2(h)} = \log\frac{\sigma_1^2 r_1}{\sigma_2^2 r_2} + 2h\,\log\frac{\rho_1}{\rho_2} ,
   \label{eq:pair}
@@ -66,12 +64,10 @@ arbitrarily); we call this the \emph{ranking rule}. For two latents with $0 < \r
 so lengthening the horizon shifts the competition linearly, in favour of the more persistent latent, from a starting
 point set by variance and reliability. A weak but persistent latent overtakes a strong but less persistent one only
 beyond a crossing horizon, and loses ground to any competitor more persistent than itself, such as a session-long drift
-(Figure~\ref{fig:design}c). For a latent much weaker than the noise along its direction, $\mu_i$ is quadratic in its
-variance. CCA with the same ridge $\lambda$ on both sides ranks by the squared canonical correlation $\rho_i^{2h} r_i^2$:
-it caps a strong latent's variance advantage ($r_i \le 1$) but squares the reliability. PCA ranks by variance alone. In the
-variational approach to Markov processes the optimal linear model is likewise a CCA of time-lagged data
-\citep{wu2020vamp}. The rule is the special case with independent latents, and the simulations
-(Section~\ref{sec:res-sim}) test how far it extends.
+(Figure~\ref{fig:design}c). For a latent much weaker than the noise along its direction, $\mu_i \approx \sigma_i^4\rho_i^{2h}/(\sigma_\varepsilon^2 + \lambda)$ is quadratic in its variance. Canonical correlation analysis (CCA) with the same ridge $\lambda$ on both sides ranks by the squared canonical correlation $\rho_i^{2h} r_i^2$:
+it caps a strong latent's variance advantage ($r_i \le 1$) but squares the reliability. Principal component analysis (PCA) ranks by variance alone. (In the variational approach to Markov processes the optimal linear model is likewise a
+CCA of time-lagged data; \citealp{wu2020vamp}.) The rule holds exactly only for independent latents with orthogonal
+loadings and isotropic noise; the simulations (Section~\ref{sec:res-sim}) test how far it extends.
 
 \subsection{Registered analysis and confirmatory replication}
 \label{sec:registered}
@@ -85,7 +81,8 @@ evaluated out of sample. The pseudo-session null described below passes through 
 encoder inside the training folds found no prior detection either (Supplement~\ref{app:followups}). Baselines were the top five principal components and covariance-matched random
 subspaces \citep{elsayed2016}. For each subspace, the block prior was decoded from projected activity in the 0.6 to
 0.1\,s before stimulus onset by cross-validated ridge regression (out-of-fold $R^2$), and the current side from the
-0.5\,s after onset by logistic regression (area under the ROC curve, AUC), on trials with a visible grating. In that
+0.5\,s after onset by logistic regression (area under the receiver operating characteristic curve, AUC), on trials with a visible
+grating. In that
 window the mouse has usually started to move and is usually correct, so this \emph{current-side score} mixes stimulus,
 choice and movement information, as the proposal noted. Because slow targets can be ``decoded'' from any slow activity
 \citep{harris2020}, every score was compared with the same decoder applied to 200 \emph{pseudo-sessions}, in which
@@ -93,22 +90,28 @@ block sequences and stimulus sides are redrawn from the task's generator \citep{
 \emph{corrected} score is the real score minus the pseudo-session median (Figure~\ref{fig:design}a). It is a
 null-relative statistic, not a share of explained variance: held-out $R^2$ for slow targets is often strongly negative,
 so a corrected $R^2$ can exceed one when the null median is far below zero, and a positive corrected score is not by
-itself a detection. Detection means exceeding the null's 95th percentile (per session) or a test over animals.
+itself a detection. Detection means exceeding the null's 95th percentile (per session) or, at group level, a significant test across
+mice; it is a null-relative statement and does not imply that the target is predicted well on held-out data.
+Elapsed time within the session was decoded from each subspace by cross-validated ridge regression over all bins, with
+20 contiguous chunks assigned in rotation to five folds and 10-bin gaps; it has no null and served only as a
+descriptive drift probe.
 
 P1 compared mean principal angles between the 0.5\,s and 30\,s subspaces with the angles between subspaces at the same
 horizon fitted on the two halves of a session (the \emph{split-half floors}); P2 compared the corrected prior $R^2$ of
 the 30\,s and 0.5\,s subspaces; P3 compared their corrected current-side AUC. Session values were averaged within mice,
-the 13 mouse values compared with one-sided Wilcoxon signed-rank tests, and the three $p$-values Holm-corrected. A
-registered gate required the prior to be decodable from the full population with the decoder of \citet{findling2025}.
+the 13 mouse values compared with one-sided Wilcoxon signed-rank tests, and the three $p$-values corrected by Holm's
+procedure \citep{holm1979}. A registered \emph{decodability prerequisite} required the prior to be decodable from the
+full population with the decoder of \citet{findling2025}, combining session $p$-values by Fisher's method
+\citep{fisher1932}.
 A registered \emph{drift probe} flagged a session when a subspace decoded elapsed time better than both PCA and random
 subspaces while its corrected prior score was not significant.
 
 After the registered study, and before any pool data were analysed, a redesigned test was specified on the pool. This
 \emph{confirmatory replication} used a variance-normalised objective (lagged ridge CCA applied after regressing out slow
 trends and task-event responses, which we call nuisance removal), decoders designed for slow targets, and a simulation
-\emph{gate}: before the real data were analysed, the analysis was applied to 384 simulated sessions with known ground
+\emph{gate}: before the pool data were analysed, the analysis was applied to 384 simulated sessions with known ground
 truth, with fixed rules for the false-positive rate each decoder had to meet and a positive control that had to be
-detected. It predicted that the prior's score would rise with horizon (H1), the current-side score would fall (H2), and
+detected. The replication predicted that the prior's score would rise with horizon (H1), the current-side score would fall (H2), and
 the prior's slope would exceed its slope under RRR (H3). Slopes of corrected scores on $\log_2$ horizon from 0.5 to 60\,s
 were averaged within mice, and the three $p$-values Holm-corrected.
 
@@ -124,16 +127,21 @@ plants per share and session. The registered pipeline, including penalty selecti
 was decoded against the same 50 unplanted pseudo-priors. A plant is \emph{detected} when its score exceeds their 95th
 percentile; a session \emph{detects} at a share when at least two of its three plants do. The share at which a single
 plant is detected half the time (the \emph{50\% detection share}) was estimated by a probit regression of detection on
-log share over all sessions (post hoc).
+log share over all sessions (post hoc). Because this probit has no floor, its fitted detection probabilities fall
+below the detection rule's null rate at small shares; a post hoc robustness fit fixed a floor at that rate.
+To bound the prior's signal from above, the real prior's 30\,s score was recomputed with the plants' 50 null draws,
+decoder and correction and compared, mouse by mouse, with each session's plants at every share (one-sided Wilcoxon
+over mice, post hoc). A share is \emph{conditionally excluded} when the real score lies significantly below the
+plants'; the bound holds only for signals like the plants.
 
 The comparison point is the prior's own signal strength, the \emph{prior-associated variance}: each z-scored
-unit's squared correlation with the ideal prior, averaged over units, minus the same average for pseudo-priors. It is a
+unit's squared correlation with the prior, averaged over units, minus the same average for pseudo-priors. It is a
 share of z-scored variance, computed on all 0.5\,s bins up to the session's last stimulus onset, each bin assigned to
-the next trial, so it includes responses to the previous trial. The pre-specified estimate correlates units with the prior over the
+the next trial, so it includes responses to the previous trial. The pre-specified \emph{in-sample} estimate correlates units with the prior over the
 whole session. A post hoc \emph{cross-validated} estimate multiplies each unit's covariance with the prior in the first and
 second halves of the session (units z-scored over the whole session; halves separated by 60 bins) and subtracts the same
-quantity computed for pseudo-priors. Chance alignment that differs between the halves cancels on average, which makes the estimate
-less noisy; persistent non-stationarity shared by both halves does not cancel, so the null expectation is zero only
+quantity computed for pseudo-priors. Chance alignment that is independent between the halves cancels in expectation, which removes the
+upward bias of a squared correlation and made the estimate less variable; persistent non-stationarity shared by both halves does not cancel, so the null expectation is zero only
 insofar as the pseudo-prior correction removes it. Because measured variance and planted share are on different
 scales, each estimate was converted into a \emph{planted-share equivalent} by dividing it by a per-session calibration
 factor: the increase in the estimate per unit of planted share when the session's own plants are added at 0.2\%, 0.5\%
@@ -143,12 +151,16 @@ across units and its time course within trials resemble those of the plants.
 \subsection{Specificity: the prior against stimulus and choice history}
 \label{sec:spec-methods}
 
-Three kinds of analysis asked whether a prior-like signal could be told apart from simpler history variables. Task-only
-calculations measured how much of the ideal prior is a linear function of exponential memories of past stimulus sides.
-Simulations with no prior asked how much of the recorded prior score a stimulus memory produces. In the pool,
-pre-specified analyses decoded history variables and fitted a joint model in which a scalar history latent, selected for
-each session by the mouse's choices, predicts held-out pre-stimulus activity. These pool analyses used exact sign-flip tests over
-the 12 stimulus sequences, because mice on the same sequence share its idiosyncrasies.
+Four kinds of analysis asked whether a prior-like signal could be told apart from simpler history variables.
+Task-only calculations measured how much of the prior is a linear function of exponential memories of past stimulus
+sides. Simulations with no prior, including the confirmatory replication's simulation gate, asked how much of the
+recorded prior score, and of the replication's predicted signature, a stimulus memory produces. On the registered
+recordings, \emph{preferential subspace identification} \citep[PSID;][]{sani2021}, which extracts the latent dynamics
+of activity that best predict a chosen target, was applied with the prior, a four-trial stimulus memory, the part of
+the prior not explained by past stimuli and the previous trial's side as targets, each scored against pseudo-session
+targets refitted in the same way (pre-specified follow-up). In the pool, pre-specified analyses decoded history
+variables and related a choice-selected history latent to held-out activity (Supplement~\ref{app:history}); they used
+exact sign-flip tests over the 12 stimulus sequences, because mice on the same sequence share its idiosyncrasies.
 
 \subsection{Simulations of the predictive objective}
 \label{sec:sim-methods}
@@ -159,5 +171,9 @@ and test alternative objectives (Supplement~\ref{app:sims}). Recovery is the $R^
 encoder output divided by its $R^2$ from all of activity; the \emph{boundary} is the ratio of relevant to nuisance
 variance above which recovery reaches 0.5.
 
-All analyses other than the registered and confirmatory ones are exploratory and their $p$-values are not corrected
-across analyses. Supplement~\ref{app:map} maps each analysis to its identifier in the project record and its status.
+\paragraph{Status of analyses.}\label{sec:status} \emph{Registered} analyses were fixed in a timestamped commit
+before the registered data were analysed. The \emph{confirmatory} replication was fixed before any outcome, on data no
+earlier analysis had touched. \emph{Pre-specified} analyses were written down before their own outcome but run on data
+already analysed, and are exploratory. \emph{Post hoc} analyses were designed after their own or related results were
+known. All analyses other than the registered and confirmatory ones are exploratory, and their $p$-values are not
+corrected across analyses. Supplement~\ref{app:map} maps each analysis to its identifier in the project record.

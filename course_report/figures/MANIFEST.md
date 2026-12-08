@@ -10,6 +10,26 @@ exactly. The whole script runs in under a minute on the laptop with one thread p
 Each figure is saved as a vector PDF and a 200 dpi PNG preview. All PNGs were opened and checked for overlapping
 text, legibility at print size, axis units and colour consistency after the last build.
 
+## Current figure map (authoritative; supersedes the per-figure sections below where they differ)
+
+The per-figure sections below record how each figure was first built and later changed; several describe panels that
+have since moved or been replaced. This map gives the current printed number, file, panels and sources.
+
+| Printed | File | Panels and sources |
+|---|---|---|
+| Figure 1 | `fig1_design.pdf` | a schematic; b task timescales (`results/a17/timescales.json`); c predictable share of the prior (`results/a17`) |
+| Figure 2 | `fig2_horizons.pdf` | a P1 angles (`results/stats/d5/geometry_sessions.csv`; y axis from 25 deg so all 13 mice show); b P2 prior scores (`results/stats/d5/session_scores.csv`), dashed line = full population, session median 0.108 (`results/a16/sessions_d5.csv`); c P3; d elapsed-time R^2 (raw, no null) |
+| Figure 3 | `fig4_sensitivity.pdf` | a A41 detection frequency (`results_sim/a41/plant_summary.csv`); b prior equivalents (`results/restructure_2026-12-07/summary.json` calib), probit thresholds without floor (`results/design_review_2026-12-07/summary.json` ed50), conditional exclusion (restructure `bound`) |
+| Figure 4 | `fig3_identifiability.pdf` | a task-only identifiability (`results_task_kernel/identifiability.csv`); b A21 gate rates at alpha 0.05, 10,000 resamples (`results/final_checks_2026-12-07/summary.json` `gate`, scripts/94); c PSID null percentiles (`results_fu/psid2/cells.csv.gz`, sup_all) |
+| Figure S1 | `figS2_a21_confirmatory.pdf` | A21 confirmatory per-mouse slopes (`results_a21_pool/`) |
+| Figure S2 | `figS5_history.pdf` | history association: raw gains and rank scores with movement controls (`results_a23_pool`, `results_a24`, `results_a26`, `results_a30/nosq`, `results_a31`) |
+| Figure S3 | `figS4_ranksweep.pdf` | A29 stage 2 entry ranks (`results/a29/`) |
+| Figure S4 | `fig5_simulation.pdf` | a A36 exact vs rule; b A37 finite samples; c A38 multi-horizon (`results_sim/a36`, `a37`, `a38`) |
+| Figure S5 | `figS3_rule_errors.pdf` | A39 rule errors by departure (`results_sim/a39`) |
+| Figure S6 | `figS1_session_mode.pdf` | session-time mode: a around task end (offset to 0 over the last 2 min of task), b breakpoints, c sortings, d slopes (`results/a32`, `a33`, `a44`) |
+
+`fig0_concept.pdf` is built but not used in the report.
+
 ## Conventions used in every figure
 
 - **Size and type.** Width is 5.5 in. Text is 7 to 7.5 pt Arial, with 9 pt bold panel letters.
@@ -495,3 +515,24 @@ Everything else matches `CLAIMS.md` and the overnight report:
 - Figure 2a: "chance" label moved; Figure 1b: horizon label raised; Figure S2 (history): legend removed (caption
   explains markers), long row label shortened; Figure S4b: legend moved; Figure S6a: medians drawn only where at least
   5 sessions contribute; Figure S3: title clear of the panel letter.
+
+## Final corrections (7 December, last revision)
+
+- fig2: y axis of panel a starts at 25 deg (one mouse, DY_014, with angles 29 to 44 deg, was previously off the axis);
+  panel b's dashed line is now the full-population session median (0.108), not the mouse mean (0.159, raised by one
+  session in which the decoder was unstable).
+- fig3_identifiability (printed Figure 4): panel b now reads `results/final_checks_2026-12-07/summary.json` (`gate`,
+  scripts/94: 10,000 resamples per condition, alpha 0.05): prior no drift 0.000, prior + per-unit drift 0.081, prior +
+  low-rank drift 0.828, drift only 0.082, one-trial memory + drift 0.659, six-trial memory + drift 0.693 (Monte Carlo
+  SE at most 0.005). The earlier scripts/93 `gate_alpha` values (1,000 resamples) are superseded for the figure. Panel
+  a text shortened (it overlapped the axis); panel c label "block prior"; tick and legend text at 7 pt.
+- fig4_sensitivity (printed Figure 3): 0.05 tick labelled; tick labels at 7 pt; panel b label "prior, in-sample";
+  x label "planted share or prior equivalent (%)".
+- fig1: horizon label moved beside the horizon row (it was struck through by the stimulus-interval tick); white
+  backgrounds behind the panel c labels.
+- fig5: legend of panel b moved below the axes (it overlapped the case 3 curve); y label shortened.
+- figS4_ranksweep: panel titles offset from the panel letters.
+- figS1: x range extended to 23.5 min so the longest spontaneous period is shown; breakpoint label moved right of its
+  line; identifiers removed from panel titles; tick labels at 7 pt.
+- figS2_a21: zero line drawn above the median band. figS5_history: reference lines stop below the legend.
+  figS3_rule_errors: identifier removed from the title.

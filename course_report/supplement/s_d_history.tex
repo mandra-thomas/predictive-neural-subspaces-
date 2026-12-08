@@ -3,17 +3,15 @@
 
 \paragraph{Pool decoding and behaviour.} Relative to pseudo-sessions, pool pre-stimulus activity carried memories of
 past stimuli (decodability peaking at a four-trial time constant, median corrected $R^2$ 0.021, positive in 59 of 74
-mice) and of the mouse's own choices (peaking at two trials, 0.024, 62 of 74), against 0.015 for the ideal prior (57 of
-74). The mice's choices were better predicted by memories of past stimuli and choices than by the ideal prior alone in
-160 of 161 sessions; a stimulus memory alone beat the ideal prior in 132 of 161 sessions, by only 0.006 nats per trial of
-choice log-likelihood (post hoc), and the ideal prior was never combined with a choice memory.
+mice) and of the mouse's own choices (peaking at two trials, 0.024, 62 of 74), against 0.015 for the block prior (57 of
+74). The mice's choices were better predicted by memories of past stimuli and choices than by the block prior alone in
+160 of 161 sessions; a stimulus memory alone beat the block prior in 132 of 161 sessions, by only 0.006 nats per trial of
+choice log-likelihood (post hoc), and the block prior was never combined with a choice memory.
 
-\paragraph{Decoding history variables (A22).} A22 decoded candidate history variables from whole pre-stimulus
-populations in the pool, including residual targets designed to separate accounts (for example the ideal prior beyond
-fourteen stimulus memories, or choice memory beyond stimulus memory). Its gate, run on rotated pool activity before the
-pool analysis, found the planned mouse-level test miscalibrated, because mice on the same stimulus sequence share its
-idiosyncrasies, and forced a sequence-level test fixed before the pool run. The residual targets had power between 0.00
-and 0.36 at realistic amplitudes and were inconclusive.
+\paragraph{Decoding history variables (A22).} Residual targets designed to separate accounts (for example the block
+prior beyond fourteen stimulus memories) had power between 0.00 and 0.36 at realistic amplitudes and were inconclusive.
+A calibration check on rotated pool activity found the planned mouse-level test miscalibrated, because mice on the same
+stimulus sequence share its idiosyncrasies, and forced the sequence-level test used throughout.
 
 \begin{figure}[tp]
   \centering
@@ -23,15 +21,14 @@ and 0.36 at realistic amplitudes and were inconclusive.
   the pseudo-session latents; dashed line, the median real gain. \textbf{b}, Rank score of the choice-selected latent
   against pseudo-session latents under successive movement controls, and two tests of mouse specificity that use other
   mice's choices on the same stimulus sequence (rank score above, a score with null mean zero below); mean over 12
-  stimulus sequences with 95\% interval, sequences positive and uncorrected sign-flip $p$ (the first row's Holm-corrected
-  $p$ is 0.002); open circles, the same pairs without the adjustment. Filled markers, mean with 95\% interval;
-  open circles, the same pairs without the adjustment; solid vertical lines, zero. Panel a: 456 session--region pairs
-  from 74 mice. The pose row uses all 456 pairs; on its pre-specified pose-complete sample the result is $+0.043$,
+  stimulus sequences with 95\% percentile-bootstrap interval over sequences, sequences positive and uncorrected
+  sign-flip $p$ (the first row's Holm-corrected $p$ is 0.002); open circles, the same pairs without the adjustment;
+  solid line (a) and dotted lines (b), zero. Panel a: 456 session--region pairs from 74 mice. The pose row uses all 456 pairs; on its pre-specified pose-complete sample the result is $+0.043$,
   $p = 0.074$.}
   \label{fig:history}
 \end{figure}
 
-\paragraph{The joint model and $J_0$ (A23).} Figure~\ref{fig:history} summarises the results. A scalar history latent was chosen for each session from 352 candidate
+\paragraph{The joint model and $J_0$ (A23).} A scalar history latent was chosen for each session from 352 candidate
 update rules (exponential stimulus and choice memories, their mixtures, 30 two-state block filters and the ideal
 prior) by the mouse's choices, and entered a linear-Gaussian model of each unit's pre-stimulus activity with
 empirical-Bayes-shrunk weights. $J_0$ is the held-out log-likelihood of activity with the choice-selected latent minus
@@ -39,23 +36,28 @@ that without any latent. Each pair's $J_0$ was ranked against 100 pseudo-session
 and to choices simulated from the session's fitted behaviour model, so the null is valid only insofar as that model is
 adequate), the rank scores
 averaged within stimulus sequences, and the 12 sequence means tested by an exact sign-flip test. The
-gate found $J_0$ calibrated and adequately powered (0.70 at the reference amplitude, 0.91 at the pool's amplitude).
+calibration check found $J_0$ calibrated (false-positive rate 0.002), with power 0.70 at the reference amplitude, below
+its 0.8 criterion, and 0.91 at the pool's estimated amplitude. On the pool, the rank score was $+0.097$ (11 of 12
+sequences positive; $\holm = 0.002$ across this analysis's pre-specified tests), but the latent improved held-out
+prediction over a model without it in only 38\% of pairs: a null-relative association, not predictive recovery, and
+valid only insofar as the behaviour model is adequate. Figure~\ref{fig:history} and Table~\ref{tab:j0} summarise the
+results and controls.
 The held-out gain over pseudo-sessions was flat across plausible latents (0.036, 0.033, 0.037 and 0.032 nats per trial
-for the best stimulus memory, choice memory, Bayesian filter and ideal prior), so the model cannot tell the candidates
+for the best stimulus memory, choice memory, Bayesian filter and block prior), so the model cannot tell the candidates
 apart.
 
 \paragraph{Controls.} Table~\ref{tab:j0} collects the pre-specified controls. The video adjustment (A26) used
 left-camera motion energy, pupil diameter, licking and wheel speed, fitted in-fold by least squares. The pre-specified
 fuller model of A30 added DeepLabCut \citep{mathis2018} pose (paw and nose speeds and positions, tongue visibility), the previous trial's
 movement and the square of every covariate. It produced $J_0$ values beyond $\pm5$ nats per trial in 53 of 456 pairs,
-down to $-26{,}000$, while the unadjusted and A26 versions on the same trials had none. A diagnostic traced this to the
-squared covariates, which are heavy-tailed and extrapolate on contiguous held-out blocks. The pre-specified readings are
-therefore invalid and are not interpreted; they remain in the project record. The version without squares was
+down to $-26{,}000$, while the unadjusted and A26 versions on the same trials had none, because the squared covariates
+are heavy-tailed and extrapolate on contiguous held-out blocks; its pre-specified readings are invalid and not
+interpreted. The version without squares was
 specified post hoc before it was run. The drift-removal sweep (A28) recomputed $J_0$ with no drift removal and with
 cosine detrending down to periods of 2.5\,min: the rank fell from about $+0.11$ without detrending to about 0 at
-2.5\,min, but the gate showed that short-period detrending also removes a planted history latent, so the sweep cannot
+2.5\,min, but the calibration check showed that short-period detrending also removes a planted history latent, so the sweep cannot
 distinguish history from drift. The real profile (strongest without detrending) matched neither a planted history latent
-nor the gate's slow-state conditions well, which weakly suggests a drift-aligned contribution.
+nor the slow-state conditions of the calibration check well, which weakly suggests a drift-aligned contribution.
 
 \begin{table}[ht]
   \caption{The null-relative association $J_0$ and its controls (rank score against pseudo-sessions, mean over 12
@@ -84,12 +86,9 @@ nor the gate's slow-state conditions well, which weakly suggests a drift-aligned
   \end{tabular}
 \end{table}
 
-\paragraph{Slow behavioural states (A27, A34).} Semi-synthetic gates replaced the mice's choices with choices simulated
+\paragraph{Slow behavioural states (A27, A34).} Semi-synthetic checks replaced the mice's choices with choices simulated
 from a slow state and no history encoding, and asked how often $J_0$ and the swap tests wrongly rejected. A stationary
-autoregressive bias state rejected only when it gave the mice three to six times the slow choice bias real mice show.
-Ramping or stepped bias, an autoregressive state acting on lapses and a ramping lapse rate produced no rejection at the
-20\,min detrend; without detrending, a bias step rejected in all resamples. The pre-specified question was which
-analyses fail at plausible state strengths, but every simulated state changed the mice's behaviour statistics 2.4 to
-7.8 times more than real mice show, so no condition qualified and the verdict is empty. One condition (a weak lapse ramp
-at a 5\,min detrend) rejected the centred swap score in 58\% of resamples, more than its stronger counterpart; it rests
-on one simulated library per pair and is recorded, not interpreted.
+autoregressive bias state rejected only at three to six times the slow choice bias real mice show; ramping or stepped
+bias and lapse states produced no rejection at the 20\,min detrend, although without detrending a bias step rejected in
+all resamples. Every simulated state changed the mice's behaviour statistics 2.4 to 7.8 times more than real mice show,
+so the pre-specified question of which analyses fail at plausible state strengths has no answer.

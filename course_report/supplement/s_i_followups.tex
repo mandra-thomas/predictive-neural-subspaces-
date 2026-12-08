@@ -1,9 +1,9 @@
-\section{Follow-up analyses completed on 6 December}
+\section{Pre-specified follow-up analyses}
 \label{app:followups}
 
-Two rounds of follow-ups were specified in writing and committed before they ran (\texttt{FOLLOWUPS\_2026-12-06.md}),
-run on the PACE ICE cluster, and read strictly by their pre-specified rules. They are exploratory, they were completed
-in the last days before submission, and they have had less review than the rest of the record. Engagement-state
+Three rounds of follow-ups were specified in writing and committed before they ran (\texttt{FOLLOWUPS\_2026-12-06.md})
+and read strictly by their pre-specified rules. They are exploratory and have had less review than the rest of the
+record. \emph{Majority detection} at a share means that at least half of the sessions (or half-sessions) detect it. Engagement-state
 covariates, a cross-probe comparison of the session-time mode, matched pseudo-termination points and informative
 termination were specified but not run.
 
@@ -12,22 +12,23 @@ inside training folds and separated from test data by gaps longer than the histo
 instantaneous RRR, RRR on a causally smoothed input, RRR on a five-bin (2.5\,s) history window, a multi-timescale history
 input, past--future block RRR and CCA, and PCA, at ranks 2, 5 and 10, using the planted latents of the main analysis.
 At the 30\,s horizon and rank 5 (the primary comparison), the history window reached majority detection at 0.5\% against 1\%
-for instantaneous RRR, but the per-session comparison did not meet the second criterion (7 sessions better, 3 worse, 6
-equal; $p = 0.20$): inconclusive. No encoder changed the majority-detection share by more than one grid step at any rank or
+for instantaneous RRR, but the per-session comparison of detected plants, the rule's second criterion, was not
+significant (7 sessions better, 3 worse, 6 equal; $p = 0.20$): inconclusive. No encoder changed the majority-detection share by more than one grid step at any rank or
 horizon. Fitting inside folds cost sensitivity relative to the registered full-session fits. For the real prior, no
 encoder was significant (instantaneous RRR at 30\,s: median corrected $R^2$ 0.007, 7 of 13 mice positive; history window:
-$-0.0003$, 6 of 13; smallest $p$ over encoders 0.21), and the horizon contrast was null for every encoder. History did
+$-0.0003$, 6 of 13; smallest one-sided $p$ over encoders 0.21 at rank 5, 0.25 at rank 2 and 0.053 at rank 10, the last
+for past--future CCA at 30\,s; uncorrected), and the horizon contrast was null for every encoder. History did
 not change the reading for the real prior. The supervised decoders intended as ceilings were poorly regularised and are
 not interpreted.
 
 \paragraph{Realistic loadings and the horizon contrast (FU-B).} In 32 half-sessions, latents were planted along seven
 loading structures estimated on the other half: random, sparse, dense, the real prior's estimated loading, aligned with
 or orthogonal to the slow mode, and orthogonal to the fitted subspace. At rank 5 the 30\,s subspace reached majority
-detection (at least half of the half-sessions) at a 1\% planted share of z-scored variance for every structure; at rank
+detection (at least half of the half-sessions) at a 1\% planted share of z-scored variance (a different scale from the main planting) for every structure; at rank
 10 it did so one grid step earlier (0.5\%) for random loadings but not for the prior's own loading (1\%). Only sparse
 loadings differed from random by the pre-specified rule, being less detectable for PCA and, at rank 2, for the 0.5\,s
 subspace. For the prior's own loading the pre-specified reading was ``consistent''. Ratios to the prior-associated
-variance quoted on 6 December used an uncalibrated conversion between measured variance and planted share and are
+variance quoted in the first round used an uncalibrated conversion between measured variance and planted share and are
 superseded by Supplement~\ref{app:sensitivity}. In a second part, on full sessions and with raw planted shares as in the main planting, a slow plant (a pseudo-prior; autocorrelation 0.75 at 30\,s) was
 compared with a fast plant (the same values permuted across trials; autocorrelation 0.035) along the random loadings of
 the main planting. The registered P2 statistic was positive for the slow plant at every share from 0.5\% (median over
@@ -36,18 +37,11 @@ mice 0.26 at 0.5\%, 10 of 13 mice, $p = 0.002$; 0.21 at 1\%, 13 of 13), and dist
 of the discrimination came from the 30\,s subspace losing the fast plant.
 
 \paragraph{Why the ranking rule fails (FU-C).} In 1{,}512 exact two-latent population models, every disagreement between
-the exact and the rule's boundary went in the relevant latent's favour (the rule too pessimistic). Orthogonalising the
-loadings restored the rule in every model whose only departure was overlap, and decorrelating the latents restored it in
-every model whose only departure was correlation; with both present, some models needed both. Among grid points where
-rule and exact recovery disagreed, correlated-latent cases were mostly artefacts of the normalised metric (absolute
-$R^2$ below 0.05) or inherited from the nuisance, and overlap cases were mostly genuine eigenvector mixing. No case was
-found in these two-latent families in which the population objective failed where the rule predicted success; with
-three nuisances, however, the main grid has such cells (Table~\ref{tab:sims}), and only the large optimistic
-failure required a rotating loading. Twelve sampled
-overlap models all recovered the latent at 8{,}000 samples. Finally, an analytic multi-horizon construction, in which
-different nuisances dominate different horizons, was verified: the relevant latent was recovered by neither single
-horizon (recovery below $10^{-27}$) and fully by the summed objective, and also in finite samples (median 0.90 at
-$10^4$ samples). Such configurations exist but, as the main grid showed, are rare.
+the exact and the rule's boundary favoured the relevant latent (the rule too pessimistic), and orthogonalising the
+loadings or decorrelating the latents restored the rule; with three nuisances the main grid also has optimistic
+failures (Table~\ref{tab:sims}). An analytic construction in which different nuisances dominate different horizons was
+verified: the latent was recovered by neither single horizon but fully by the summed objective, also in finite samples
+(median 0.90 at $10^4$ samples); such configurations exist but are rare.
 
 \paragraph{Second round.} \emph{Finer grid for history encoders (FU-A2).} With planted shares from 0.1\% to 1\% and nine
 plants per share, the five-bin history window reached majority detection at 0.7\% against 1\% for instantaneous RRR
@@ -55,23 +49,26 @@ plants per share, the five-bin history window reached majority detection at 0.7\
 exceedance rate was higher (0.097 against 0.083), and at matched false-positive thresholds the reading was
 ``inconclusive'', which the pre-set rule attributes to that higher rate. Smoothed input gave the same one-step gain,
 which points to temporal averaging rather than a better subspace.
-\emph{Why half-sessions favour the 30\,s subspace (FU-B2).} In full sessions no method had a horizon-specific
-advantage, whether shares were defined on raw or z-scored activity; in half-sessions the 30\,s subspace did ($p =
-0.003$), also at matched false-positive rates. A third-round factorial (segments of 25\% to 100\% of the session,
+\emph{Why half-sessions favour the 30\,s subspace (FU-B2).} The pre-specified rule required both a lower majority-detection
+share for the 30\,s subspace than for the 0.5\,s subspace, by at least one grid step, and a paired per-session test of
+detected plants. In full sessions the shares were equal, so the rule read no horizon-specific advantage, although the
+paired test favoured the 30\,s subspace with raw shares (11 sessions better, 4 worse, $p = 0.012$; $p = 0.009$ at
+matched false-positive rates) and, at matched rates, with z-scored shares ($p = 0.014$; $p = 0.058$ without matching).
+In half-sessions both criteria were met ($p = 0.003$), also at matched false-positive rates. A third-round factorial (segments of 25\% to 100\% of the session,
 interleaved halves, and full sessions with half-length blocks) supported none of the three candidate mechanisms (number
 of bins, number of blocks, share of slow drift): the advantage appeared in 75\% and 50\% segments but not in quarters,
 interleaved halves or full sessions, and, compared like for like, it came mainly from the 30\,s subspace gaining rather
 than the others losing.
 \emph{Preferential subspace identification (FU-PSID).} After validation on simulated data, neither supervised nor
 unsupervised PSID was more sensitive than instantaneous RRR to planted latents (pre-specified reading ``not more
-sensitive''). Supervised PSID with the prior as its target formally detected the real prior (median corrected $R^2$
+sensitive''). Supervised PSID with the prior as its target detected the real prior relative to its null (median corrected $R^2$
 0.46, 9 of 13 mice, $p = 0.024$), but its held-out $R^2$ was positive in only 4 of 16 sessions and the refitted null
-overfits strongly (null medians $-4.3$ to $-0.36$), so the corrected values are differences between negative numbers;
-it shows at most prior-correlated information in activity history, which stimulus memory could supply. A third-round
-test with the same procedure found a four-trial stimulus memory detected at least as strongly (median corrected $R^2$
-0.59, 12 of 13 mice, $p = 0.0006$) and the part of the prior not explained by past stimuli not detected ($p = 0.85$,
-an arm with little power), so the detection is best read as stimulus memory in the activity history.
+overfits strongly (null medians $-4.3$ to $-0.36$), so the corrected values are differences between negative numbers.
+A third-round test with the same procedure detected a four-trial stimulus memory (median corrected $R^2$ 0.59, 12 of
+13 mice, $p = 0.0006$) but not the previous trial's side ($p = 0.14$) or the part of the prior not explained by past
+stimuli ($p = 0.85$, an arm with little power). Its pre-specified reading was ``matched or exceeded by stimulus
+memory''. Because the prior and the four-trial memory share 87\% of their variance, the analysis cannot tell which one
+activity carries (Section~\ref{sec:res-ident}; percentiles and paired tests in \texttt{results/final\_checks\_2026-12-07/}).
 \emph{Previous-trial covariates (FU-D1).} Adjusting the history association for the previous trial's side, choice,
-feedback and contrast left the rank score at $+0.071$ ($p = 0.011$), but a later review found that the adjustment, which
-regresses the real session's covariates out of real and pseudo-session latents alike, can raise the rank on activity
-with no history signal (by about $+0.04$ in a partial check), so this result is not interpreted until the null is corrected.
+feedback and contrast uses a null that can raise the rank score on activity with no history signal (by about $+0.04$ in
+a partial check), so its result ($+0.071$) is not interpreted.

@@ -18,12 +18,15 @@ faster, verified-identical fitting path was adopted after interim results (Suppl
 and that comparison is withdrawn while the measured gains stand; and an apparent lower limit on recovery in the main
 grid is a property of the grid, not a general floor.
 (vii) A search in the multi-horizon analysis was widened after a narrower search found nothing.
-(viii) A first post hoc estimate of the prior's planted-share equivalent (7 December) used a pooled conversion factor
+(viii) A first post hoc estimate of the prior's planted-share equivalent used a pooled conversion factor
 and a within-half standardisation that read planted signals at the wrong scale, and an exclusion at 0.5\% based on P2
 was driven by the real prior's fast component; both are superseded by the per-session calibration and the like-for-like
 30\,s comparison (Supplement~\ref{app:sensitivity}).
 (ix) The previous-trial adjustment of the history association (FU-D1) uses a biased null and is not interpreted
 (Supplement~\ref{app:followups}).
+(x) The confirmatory gate's decisions used its saved run (1{,}000 resamples; false-positive rates at $\alpha = 0.05$,
+power at $0.05/3$); the rates in Figure~\ref{fig:ident}b are a post hoc recomputation at a common $\alpha$ with
+10{,}000 resamples (Supplement~\ref{app:registered}).
 
 \paragraph{Data and code.} All data are public IBL Brain-Wide Map recordings \citep{ibl2025bwm}, accessed through the
 IBL data interface. The code, the full project record (\texttt{AMENDMENTS.md}, \texttt{METHODS\_STUDY.md},
@@ -34,19 +37,19 @@ from the commit tagged \texttt{course-report-final-2026-12-07}; the comprehensiv
 report is on branch \texttt{manuscript-rewrite}). The registered analysis (decisions D1 to D9 and amendments A1 to
 A11) was committed in \texttt{98a0033} on 16 November 2026, before any real-data fit, and the session list was frozen in
 \texttt{251bf6b}; \texttt{AMENDMENTS.md} lists the date and commit of every later specification, including the
-confirmatory replication's. The post hoc checks of 7 December are in \texttt{scripts/90} to \texttt{93}. Analyses were run locally and on the Georgia Tech PACE ICE cluster.
-Every number in this report is taken from a saved result file in the repository, except the partial check of the
-previous-trial null in Supplement~\ref{app:followups}; the figure manifest
-(\texttt{course\_report/figures/MANIFEST.md}) lists the source of each figure panel, and the claims register
-(\texttt{CLAIMS.md}) states each claim with its evidence. An audit on 7 December
-(\texttt{reports/audit\_2026-12-07.md}; checks in \texttt{scripts/90\_audit\_checks.py}) led to corrections in this
-version, chiefly to what P3 measures, to the reading of the confirmatory gate and to the stated uncertainty of the
-prior-associated variance. A design and interpretation review the same day (\texttt{reports/design\_review\_2026-12-07.md};
-checks in \texttt{scripts/91\_design\_review\_checks.py}) and a second round of review of the resulting draft led to
-the present structure and to corrections of that draft: the conversion between measured variance and planted share is
-calibrated per session, the cross-validated estimate uses whole-session standardisation, and the upper bound is set by
-the 30\,s score compared like for like rather than by P2 (\texttt{scripts/92\_restructure\_checks.py}). The version
-before restructuring is preserved (tag \texttt{course-report-pre-restructure-2026-12-07}).
+confirmatory replication's. The post hoc checks are in \texttt{scripts/90} to \texttt{94}, with outputs under \texttt{results/}. Analyses were run
+locally and on the Georgia Tech PACE ICE cluster. The figure manifest (\texttt{course\_report/figures/MANIFEST.md})
+lists the source of each figure panel, and the claims register (\texttt{CLAIMS.md}) states each claim with its
+evidence. Every number in this report is taken from a saved result file in the repository, with four exceptions,
+which are recorded only in the project record (\texttt{AMENDMENTS.md}, \texttt{FOLLOWUPS\_2026-12-06.md} or the
+simulation commentary): the partial check of the previous-trial null (FU-D1, Supplement~\ref{app:followups}); the
+false-positive rates of 0.13 to 0.18 for the rerun decoder's fall and the H1 slope of the fixed originally selected
+decoder (Supplement~\ref{app:registered}); and the single-window recovery check of the random-walk nuisance (A39,
+Supplement~\ref{app:sims}). Audits and reviews of earlier drafts (\texttt{reports/}; checks in \texttt{scripts/90} to
+\texttt{94}) led to corrections, chiefly to what P3 measures, to the reading of the confirmatory gate, to the
+calibration and stated uncertainty of the prior-associated variance, and to the upper bound, now set by the 30\,s score
+compared like for like rather than by P2. The version before restructuring is preserved (tag
+\texttt{course-report-pre-restructure-2026-12-07}).
 
 \paragraph{Use of AI tools.} AI tools, chiefly Claude Code (Anthropic), assisted with coding, data analysis, literature search, checking of code and
 analyses, and drafting of text and figures, under the author's direction. The author is responsible for the content of

@@ -101,8 +101,8 @@ def mn(t: str) -> str:
     return t.replace("-", "\u2212")
 
 
-def null_line(ax, y=0.0, **kw):
-    ax.axhline(y, color="black", lw=0.8, ls=(0, (1, 1.5)), zorder=1, **kw)
+def null_line(ax, y=0.0, zorder=1, **kw):
+    ax.axhline(y, color="black", lw=0.8, ls=(0, (1, 1.5)), zorder=zorder, **kw)
 
 
 # =============================================================================================== FIG 0 (concept)
@@ -264,7 +264,7 @@ def fig1():
     ax.plot([0.5, 30], [y, y], color=INK2, lw=0.8, zorder=2)
     for h, c in zip(hs, [TEAL, INK2, INK2, BLUE]):
         ax.plot(h, y, "o", ms=4, color=c, mec="white", mew=0.4, zorder=3)
-    ax.text(np.sqrt(0.5 * 30), y + 0.55, "0.5, 2, 8, 30 s", fontsize=7, ha="center", va="bottom", color=INK)
+    ax.text(42, y, "0.5, 2, 8, 30 s", fontsize=7, ha="left", va="center", color=INK)
     ax.set_xscale("log")
     ax.set_xlim(0.3, 9000)
     ax.set_xticks([1, 10, 60, 600, 3600], ["1 s", "10 s", "1 min", "10 min", "1 h"])
@@ -290,13 +290,15 @@ def fig1():
     ax.fill_between(lag, q1, q3, color=MOUSE, alpha=0.6, lw=0, zorder=2)
     ax.plot(lag, med, color=INK, lw=1.3, zorder=3, label="block prior (median, IQR)")
     ax.axhline(1.0, color=INK, lw=1.0, ls=(0, (4, 2)), zorder=3)
-    ax.text(0.6, 1.03, "session-long ramp", fontsize=7, color=INK, va="bottom")
+    ax.text(0.6, 1.03, "session-long ramp", fontsize=7, color=INK, va="bottom",
+            bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     for t, dy in ((30, 6), (60, 6), (120, 6)):
         v = float(np.interp(t, lag, med))
         ax.plot(t, v, "o", color=INK, ms=3, zorder=4)
         ax.annotate(f"{v:.2f}", (t, v), xytext=(3, dy), textcoords="offset points", fontsize=7, color=INK)
         note("fig1", f"c: median over 16 sessions of rho^2 at {t} s = {v:.3f}")
-    ax.text(0.6, 0.55, "block prior\n(median, IQR)", fontsize=7, color=INK, va="top")
+    ax.text(0.6, 0.55, "block prior\n(median, IQR)", fontsize=7, color=INK, va="top",
+            bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
     ax.set_xscale("log")
     ax.set_xlim(0.4, 1300)
     ax.set_ylim(0, 1.15)
@@ -353,7 +355,7 @@ def fig2():
     note("fig2", f"a: mice with cross above both floors {nboth}/13")
     ax.set_xticks([0, 1, 2], ["0.5 s vs 0.5 s\n(split halves)", "0.5 s vs 30 s", "30 s vs 30 s\n(split halves)"])
     ax.set_xlim(-0.4, 2.75)
-    ax.set_ylim(45, 86)
+    ax.set_ylim(25, 86)
     ax.set_ylabel("mean principal angle (°)")
     ax.set_title(f"Geometry · P1 Holm p = {p1.p_holm:.2g}", loc="left")
 
@@ -387,15 +389,15 @@ def fig2():
         if var == "prior":
             a16 = pd.read_csv(ROOT / "results" / "a16" / "sessions_d5.csv")
             a16["subject"] = a16.eid.map(subj)
-            full = float(a16.groupby("subject").ridge_full_corr.mean().mean())
+            full = float(a16.ridge_full_corr.median())
             ax.axhline(full, color=ORANGE, lw=1.0, ls=(0, (4, 2)), zorder=2)
-            ax.text(5.95, full + 0.012, "full population (mouse mean)", fontsize=7, color=INK, ha="right",
+            ax.text(5.95, full + 0.012, "full population (session median)", fontsize=7, color=INK, ha="right",
                     va="bottom")
             p2 = prim[prim.test.str.startswith("P2")].iloc[0]
             ax.set_title(f"Block prior · P2 Holm p = {p2.p_holm:.2f}", loc="left")
             ax.set_ylim(-0.5, 0.3)
-            note("fig2", f"b: full population (same decoder, post hoc A19) mean over 13 mice {full:.3f}; session "
-                         f"median {float(a16.ridge_full_corr.median()):.3f}")
+            note("fig2", f"b: full population (same decoder, post hoc A19) session median {full:.3f} (drawn); mean "
+                         f"over 13 mice {float(a16.groupby('subject').ridge_full_corr.mean().mean()):.3f}")
             note("fig2", f"b: P2 paired-null difference mean {p2['mean']:.3f}, median {p2['median']:.3f} "
                          f"[{p2.ci_lo:.3f}, {p2.ci_hi:.3f}], Holm p {p2.p_holm:.3f}; mice with 30 s > 0.5 s "
                          f"(difference of plotted means) {int(((am.rrr_60 - am.rrr_1) > 0).sum())}/13")
@@ -503,13 +505,13 @@ def fig3():
               zorder=3)
     ax_a.axvline(0.8, color="#999999", lw=0.6, zorder=0)
     ibl = g[np.isclose(g.gamma, 0.8)].iloc[0]
-    ax_a.text(0.795, 62, f"IBL: {100 * ibl.best_corr ** 2:.0f}% ({ibl.best_tau:.0f}-trial)\n"
-                            f"{100 * (1 - ibl.resid_share):.0f}% (seven)", fontsize=7, color=INK, va="bottom", ha="right")
+    ax_a.text(0.79, 62, f"IBL:\n{100 * ibl.best_corr ** 2:.0f}% (one)\n"
+                           f"{100 * (1 - ibl.resid_share):.0f}% (seven)", fontsize=7, color=INK, va="bottom", ha="right")
     ax_a.legend(handles=[Line2D([], [], color=INK, marker="o", ms=3, label="seven memories (1–64 trials)"),
                          Line2D([], [], color=INK, ls=(0, (3, 1.5)), marker="o", ms=3, mfc="white",
                                 label="best single memory"),
                          Line2D([], [], color=MOUSE, label="other block lengths")],
-                loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=6, handlelength=1.6, labelspacing=0.15,
+                loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=7, handlelength=1.6, labelspacing=0.15,
                 borderaxespad=0.0, frameon=False)
     ax_a.set_xlim(0.54, 0.92)
     ax_a.set_ylim(58, 104)
@@ -528,17 +530,18 @@ def fig3():
     # (b) redesigned test's simulation gate: rate of a significantly rising "prior" slope (selected decoder D1,
     # CCA after nuisance removal), by simulated condition
     ax_b = fig.add_subplot(gs[0, 1])
-    ga = json.load(open(ROOT / "results" / "dependence_audit_2026-12-07" / "summary.json"))["gate_alpha"]
+    ga = json.load(open(ROOT / "results" / "final_checks_2026-12-07" / "summary.json"))["gate"]
     conds = [("nodrift", "prior, no drift", "#9a9a9a"), ("perunit_x1", "prior + per-unit drift", "#9a9a9a"),
              ("lowrank_x1", "prior + low-rank drift", "#9a9a9a"), ("null", "drift only", "#4d4d4d"),
              ("mem1_strong", "1-trial memory + drift", "#4d4d4d"), ("mem6", "6-trial memory + drift", "#4d4d4d")]
     for k, (cell, lab, c) in enumerate(conds):
-        v = float(ga[cell]["0.05"])
+        v = float(ga[cell]["alpha_0.05"])
         ax_b.barh(-k, v, color=c, height=0.62, zorder=2)
-        ax_b.text(max(v, 0.06) + 0.03, -k, f"{v:.2f}", va="center", fontsize=6.5, color=INK)
-        note("fig3", f"b: {lab}: rejection rate {v:.3f} at alpha 0.05 (CCA-nr, D1; scripts/93 gate_alpha)")
+        ax_b.text(max(v, 0.06) + 0.03, -k, f"{v:.2f}", va="center", fontsize=7, color=INK)
+        note("fig3", f"b: {lab}: rejection rate {v:.3f} at alpha 0.05 (CCA-nr, D1; 10,000 resamples, MC SE "
+                     f"{ga[cell]['alpha_0.05_mc_se']:.3f}; scripts/94 gate)")
     ax_b.axvline(0.05, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=3)
-    ax_b.set_yticks([-k for k in range(len(conds))], [c[1] for c in conds], fontsize=6.5)
+    ax_b.set_yticks([-k for k in range(len(conds))], [c[1] for c in conds], fontsize=7)
     ax_b.set_xlim(0, 1.0)
     ax_b.set_xlabel("rate of a rising ``prior'' slope".replace("``", '"').replace("''", '"'))
     ax_b.set_title("Redesigned test, simulated", loc="right")
@@ -548,7 +551,7 @@ def fig3():
     c = pd.read_csv(ROOT / "results_fu" / "psid2" / "cells.csv.gz")
     c = c[c.method == "sup_all"].copy()
     c["pct"] = 1 - c.p
-    tg = [("prior", "ideal prior"), ("stim4", "4-trial memory"), ("prior_resid", "prior beyond\npast stimuli"),
+    tg = [("prior", "block prior"), ("stim4", "4-trial memory"), ("prior_resid", "prior beyond\npast stimuli"),
           ("prev_side", "previous side")]
     rng = np.random.default_rng(3)
     for k, (t, lab) in enumerate(tg):
@@ -557,7 +560,7 @@ def fig3():
         ax_c.plot([m.median()] * 2, [-k - 0.3, -k + 0.3], color=INK, lw=1.6, zorder=3)
         note("fig3", f"c: {t}: median over 13 mice of mean session null percentile {m.median():.3f}")
     ax_c.axvline(0.5, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=1)
-    ax_c.set_yticks([-k for k in range(len(tg))], [t[1] for t in tg], fontsize=6.5)
+    ax_c.set_yticks([-k for k in range(len(tg))], [t[1] for t in tg], fontsize=7)
     ax_c.set_xlim(0, 1.02)
     ax_c.set_xlabel("null percentile")
     ax_c.set_title("Supervised PSID", loc="right")
@@ -599,9 +602,9 @@ def figS5():
     ax_c.hist(real, bins=bins, color=INK, alpha=0.55, lw=0, label="choice-selected latent", zorder=2)
     ax_c.hist(nullm, bins=bins, histtype="step", color="black", lw=0.9, ls=(0, (1, 1.2)),
               label="pseudo-session latents (median)", zorder=3)
-    ax_c.axvline(0, color=INK2, lw=0.7, zorder=1)
+    ax_c.axvline(0, color=INK2, lw=0.7, zorder=1, ymax=0.72)
     med = float(j.real.median())
-    ax_c.axvline(med, color=INK, lw=1.1, ls=(0, (3, 1.5)), zorder=4)
+    ax_c.axvline(med, color=INK, lw=1.1, ls=(0, (3, 1.5)), zorder=4, ymax=0.72)
     frac = float((j.real > 0).mean())
     ax_c.text(0.98, 0.62, mn(f"{100 * frac:.0f}% of pairs > 0\nmedian {med:+.3f}\n(dashed line)"), transform=ax_c.transAxes,
               fontsize=7, ha="right", va="top", color=INK)
@@ -651,7 +654,7 @@ def _entry_panel(ax, entries, title):
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("entry rank")
-    ax.set_title(title, loc="left")
+    ax.set_title(title, loc="left", x=0.07)
     return e
 
 
@@ -691,9 +694,9 @@ def fig4():
                      f"{zero[f'{key}_share_all']:.4f}")
     ax.set_xscale("log")
     ax.set_xlim(0.018, 14)
-    ax.set_xticks([X0, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ["0", "", "0.1", "0.2", "0.5", "1", "2", "5", "10"])
+    ax.set_xticks([X0, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ["0", ".05", "0.1", "0.2", "0.5", "1", "2", "5", "10"])
     ax.minorticks_off()
-    ax.tick_params(axis="x", labelsize=6.5)
+    ax.tick_params(axis="x", labelsize=7)
     for xb in (0.033, 0.036):
         ax.plot([xb, xb + 0.002], [-0.04, 0.0], transform=blended_transform_factory(ax.transData, ax.transAxes),
                 color="#444444", lw=0.6, clip_on=False)
@@ -710,7 +713,7 @@ def fig4():
     axb = fig.add_subplot(gs[:, 1])
     XMIN = 0.006
     rows = [("prior, cross-validated", cv["median_eq"], cv["boot95_eq"], INK, "o"),
-            ("prior, pre-specified", rs["calib"]["ins"]["median_eq"], rs["calib"]["ins"]["boot95_eq"], "#888888", "o"),
+            ("prior, in-sample", rs["calib"]["ins"]["median_eq"], rs["calib"]["ins"]["boot95_eq"], "#888888", "o"),
             ("50%: planted direction", ed["oracle_dir_exceeds"]["ed50_share"], ed["oracle_dir_exceeds"]["boot95"],
              ORANGE, "D"),
             ("50%: 30 s RRR", ed["rrr_30s_exceeds"]["ed50_share"], ed["rrr_30s_exceeds"]["boot95"], BLUE, "o"),
@@ -743,7 +746,7 @@ def fig4():
     axb.set_ylim(yb - 0.7, 0.7)
     axb.spines["left"].set_visible(False)
     axb.tick_params(axis="y", length=0)
-    axb.set_xlabel("planted-share equivalent (%)")
+    axb.set_xlabel("planted share or prior equivalent (%)")
     axb.set_title("Prior signal against detection limits", loc="left")
     finish(fig, "fig4_sensitivity", [(ax_a, "a"), (axb, "b")])
 
@@ -847,9 +850,9 @@ def fig5():
     ax.set_xscale("log")
     ax.set_ylim(-0.02, 1.12)
     ax.set_xlabel("samples N (one trajectory)")
-    ax.set_ylabel("recovery of the relevant latent")
+    ax.set_ylabel("latent recovery")
     ax.set_title("Finite samples", loc="left")
-    ax.legend(loc="upper left", fontsize=7, bbox_to_anchor=(0.0, 0.88), handlelength=1.6, labelspacing=0.25, frameon=False)
+    ax.legend(loc="upper center", fontsize=7, bbox_to_anchor=(0.5, -0.28), handlelength=1.6, labelspacing=0.2, frameon=False)
 
     # (c) A38 multi-horizon vs best single horizon at matched rank
     ax = axs[2]
@@ -910,7 +913,7 @@ def figS1():
     w = w[w.t_min_from_task_end >= -30].copy()
     ref = w[(w.phase == "task") & (w.t_min_from_task_end > -2)].groupby("eid").mode_sd.mean()
     w["y"] = w.mode_sd - w.eid.map(ref)
-    ax.axvspan(0, 16, color=BAND, lw=0, zorder=0)
+    ax.axvspan(0, 23.5, color=BAND, lw=0, zorder=0)
     for eid, g in w.groupby("eid"):
         for ph in ("task", "spont"):
             gg = g[g.phase == ph].sort_values("t_min_from_task_end")
@@ -927,15 +930,15 @@ def figS1():
     bp = float(np.median(s44.breakpoint_min))
     ax.axvline(0, color=INK, lw=0.8, zorder=2)
     ax.axvline(bp, color=INK, lw=0.8, ls=(0, (3, 1.5)), zorder=2)
-    ax.text(bp - 0.4, 1.35, mn(f"median\nbreakpoint\n{bp:.2f} min"), fontsize=7, ha="right", va="top", color=INK)
+    ax.text(bp + 0.4, 1.35, mn(f"median\nbreakpoint\n{bp:.2f} min"), fontsize=7, ha="left", va="top", color=INK)
     ax.text(0.5, 1.35, "task end", fontsize=7, ha="left", va="top", color=INK)
-    ax.text(8, -2.9, "spontaneous activity\n(after a gap)", fontsize=7, ha="center", va="bottom", color=INK)
+    ax.text(11.5, -2.9, "spontaneous activity\n(after a gap)", fontsize=7, ha="center", va="bottom", color=INK)
     ax.legend(loc="upper left", fontsize=7, handlelength=2.2, labelspacing=0.2, borderaxespad=0.1)
-    ax.set_xlim(-30, 16)
+    ax.set_xlim(-30, 23.5)
     ax.set_ylim(-3.0, 1.5)
     ax.set_xlabel("time from task end (min)")
     ax.set_ylabel("slow mode (task SD)")
-    ax.set_title("Session-time mode around the end of the task (A44)", loc="left")
+    ax.set_title("Session-time mode around the end of the task", loc="left")
     ax_a = ax
     note("figS1", f"a: {w.eid.nunique()} sessions; per-session lines (light grey) offset so the last 2 min of task = 0; "
                   f"blue = median over sessions per 1-min bin")
@@ -979,7 +982,7 @@ def figS1():
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("correlation of slow-mode time courses")
-    ax.set_title("Original vs 2024 sorting (A33)", loc="left")
+    ax.set_title("Original vs 2024 sorting", loc="left")
     ax_c = ax
     note("figS1", f"c: {len(c)} sessions (1 without usable original-sorting units); median {mc:.4f} "
                   f"(summary {j33['median_slow_mode_corr']:.4f}); >= 0.9 in {int((c >= 0.9).sum())}/{len(c)}; min {c.min():.3f}")
@@ -999,10 +1002,10 @@ def figS1():
         if m in dup:
             seen[m] = seen.get(m, 0) + 1
             labs[i] = f"{m} ({seen[m]})"
-    ax.set_xticks(x, labs, rotation=60, ha="right", fontsize=6.5)
+    ax.set_xticks(x, labs, rotation=60, ha="right", fontsize=7)
     ax.set_xlim(-0.6, len(s32) - 0.4)
     ax.set_ylabel("slope (task SD/min)")
-    ax.set_title("Slope during the task and at rest (A32)", loc="left")
+    ax.set_title("Slope during the task and at rest", loc="left")
     ax.legend(loc="lower left", fontsize=7, handletextpad=0.2, borderaxespad=0.1)
     ax_d = ax
     note("figS1", f"d: {len(s32)} sessions, {s32.subject.nunique()} mice; spontaneous slope positive in "
@@ -1063,7 +1066,7 @@ def figS2():
                 clip_on=False)
         ax.axhspan(lo, hi, color=PURPLE, alpha=0.18, lw=0, zorder=1)
         ax.axhline(m, color=PURPLE, lw=1.3, zorder=3)
-        null_line(ax, 0.0)
+        null_line(ax, 0.0, zorder=4)
         ax.set_ylim(ylo, yhi)
         n_clip = int((~inside).sum())
         ax.text(0.03, 0.97, mn(f"median {m:+.4f} [{lo:+.4f}, {hi:+.4f}]\n{int((sign * mouse > 0).sum())}/74 mice in "
@@ -1130,7 +1133,7 @@ def figS3():
             color=INK)
     ax.set_ylim(-0.6, top + 0.75)
     ax.set_xlabel("exact minus rule boundary (log$_{10}$ variance ratio); arrows: infinite, n cells")
-    ax.set_title("Where the ranking rule fails (A39; population optimum)", loc="left")
+    ax.set_title("Where the ranking rule fails (population optimum)", loc="left")
     ax.legend(handles=[Line2D([], [], marker=mk, color=c, ls="none", ms=4, label=l) for c, mk, l in cols.values()],
               loc="lower right", fontsize=7, ncol=3, handletextpad=0.1, columnspacing=0.8)
     finish(fig, "figS3_rule_errors", [(ax, "")])

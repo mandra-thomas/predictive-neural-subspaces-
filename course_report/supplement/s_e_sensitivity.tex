@@ -2,8 +2,8 @@
 \label{app:sensitivity}
 
 \paragraph{Variance shares.} For orientation: periods of 20\,min and longer explain 22.6\% of the variance of z-scored
-activity and trial-locked responses 8.6\%, while the prior-associated variance is about 0.15\% to 0.19\% (session
-medians, below). These shares are measured differently (the slow share in-sample on all bins and not null-corrected;
+activity and trial-locked responses 8.6\%, while the measured prior-associated variance has session medians of 0.19\% (in-sample) and 0.15\%
+(cross-validated) before conversion to planted share (below). These shares are measured differently (the slow share in-sample on all bins and not null-corrected;
 the prior's pseudo-corrected, on bins assigned to trials), so they show an order of magnitude, not a ratio.
 
 \paragraph{Planting design and pre-set reading (A41).} The planted variable was the block prior of a pseudo-session,
@@ -19,18 +19,18 @@ planted loading plateaued near $35^\circ$, where PCA reached $8^\circ$.
 
 \paragraph{Estimating the prior's signal.} Both estimators use every valid 0.5\,s bin before the last stimulus onset,
 each assigned to the upcoming trial, so they include responses to the previous trial's stimulus, movement and feedback.
-The pre-specified (in-sample) estimate z-scores each unit over these bins, sums its squared correlations with the prior
+The pre-specified in-sample estimate z-scores each unit over these bins, sums its squared correlations with the prior
 over units, divides by the number of units and subtracts the mean over 40 pseudo-priors. It was positive in 9 of 16
-sessions (range $-1.07\%$ to $3.19\%$), and with nothing planted its standard deviation across session--plant cells was
+sessions (median 0.19\%, session-bootstrap interval $-0.03\%$ to 0.55\%; range $-1.07\%$ to $3.19\%$), and with nothing planted its standard deviation across session--plant cells was
 0.51\%: the pseudo-correction subtracts the null's mean without removing drift, so chance alignment of a block-structured
 target with the slow drift dominates single sessions (post hoc; \texttt{results/audit\_2026-12-07/}). The cross-validated
 estimate z-scores units with whole-session statistics, computes each unit's covariance with the within-half
 standardised prior in the first and last parts of the session (separated by 60 bins), multiplies the two values per unit,
-averages over units and subtracts the mean over 100 pseudo-priors. Its expectation under the null is zero if chance alignment differs between the halves (persistent non-stationarity shared by both halves is removed only to the extent that the pseudo-prior correction captures it), its median
+averages over units and subtracts the mean over 100 pseudo-priors (median 0.15\%, 0.08\% to 0.42\%). Its expectation
+under the null is zero if chance alignment is independent between the halves (persistent non-stationarity shared by both halves is removed only to the extent that the pseudo-prior correction captures it), its median
 within-session null standard deviation is 0.085\% (0.061\% in planted-share units), and it underestimates if the
-prior's loading changes between halves. A first version computed on 7 December standardised each unit within each half,
-which reads planted signals at a different, larger scale; it and a single pooled conversion factor (1.29) are superseded
-by the calibration below.
+prior's loading changes between halves. A first version standardised each unit within each half, which reads planted signals at a different,
+larger scale; it and a single pooled conversion factor (1.29) are superseded by the calibration below.
 
 \paragraph{Calibration.} For each session, each of the three plants was added at 0.2\%, 0.5\% and 1\%, and each
 estimator's increase over the same plant at zero share, divided by the share, gave its response per unit planted share;
@@ -40,7 +40,15 @@ planted-share equivalent: median 0.14\% (session-bootstrap interval $-0.01\%$ to
 to 0.20\%; sequence bootstrap 0.058\% to 0.19\%) cross-validated. At mouse level the cross-validated estimate is
 positive in 11 of 13 mice (sign test $p = 0.011$; mouse-median equivalent 0.075\%) and in all 5 sequences (sign-flip
 $p = 0.031$). The probit fit of per-plant detection on log planted share pools all sessions and plants;
-the 50\% detection shares and their session-bootstrap intervals are in Section~\ref{sec:res-sens}. The ratio of the 50\% detection share to the median equivalent was bootstrapped jointly over sessions, and over
+the 50\% detection shares and their session-bootstrap intervals are in Section~\ref{sec:res-sens}. \emph{Floored fit
+(post hoc robustness).} Because the probit has no floor, it assigns detection probabilities below the detection rule's
+null rate at small shares. Refitting with $P = g + (1 - g)\,\Phi(a + b\log_{10} s)$ and $g$ fixed at that rate
+(0.066) by maximum likelihood gives 50\% detection shares of 0.63\% (session bootstrap 0.44\% to 0.92\%) for the 30\,s
+subspace, 0.87\% (0.65\% to 1.24\%) for the 0.5\,s subspace and 0.91\% (0.73\% to 1.16\%) for PCA, against 0.55\%,
+0.73\% and 0.85\% without the floor. The original thresholds are the ones reported; this fit changes no conclusion.
+Its probabilities at the prior's equivalents (7.3\%, 6.7\% and 6.6\% at the cross-validated median) are close to the
+fixed floor by construction and are not separate evidence of chance-level sensitivity
+(\texttt{scripts/94\_final\_checks.py}, \texttt{results/final\_checks\_2026-12-07/}). The ratio of the 50\% detection share to the median equivalent was bootstrapped jointly over sessions, and over
 the 5 stimulus sequences (cluster sizes 6, 5, 3, 1 and 1, so that interval is crude)
 (\texttt{scripts/92\_restructure\_checks.py}, \texttt{results/restructure\_2026-12-07/}).
 
@@ -55,20 +63,24 @@ below plants of 0.5\% ($-0.02$, 8 of 13, $p = 0.42$) or smaller. With nothing pl
 13 mice), plausibly because the real prior contains fast structure from recent stimuli that the plants lack. That is why
 a comparison based on P2, which subtracts the 0.5\,s score, appears to exclude 0.5\% ($p = 0.0006$, 11 of 13 mice, also
 when recomputed with the plants' own null draws and correction): it reflects the fast component, not the absence of a
-slow one. It is superseded as a bound. The comparison subtracts the mean of each session's three plants; because planted
-scores are skewed this gives an upward offset with nothing planted, which makes the bound conservative.
+slow one. It is superseded as a bound. With nothing planted, the real prior's 30\,s score was 0.11 above the mean of each
+session's three plants (one-sided test for below, $p = 0.75$), partly because averaging three skewed plant scores
+lowers the reference; with the median of three the offset is 0.07 and the 1\% exclusion holds ($p = 0.020$). An offset
+in this direction makes the exclusion harder to reach, so the bound is conservative.
 
 \paragraph{Decoder instability in planted cells.} In 7 sessions some planted cells produced extreme negative corrected
 scores (minimum $-18.0$ for the 30\,s subspace, $-13.3$ for 0.5\,s and $-3.8$ for PCA); below $-0.5$, there were up to 7 of 48 cells per share for the 30\,s subspace (none at 5\% and 10\%; 3 with nothing
-planted), up to 12 for the 0.5\,s subspace and up to 5 for PCA. These count as non-detections. Refitting the probit without those sessions (sensitivity only) gives 50\%
-detection shares of 0.44\%, 0.55\% and 0.82\%. The real prior's own scores pass through the same decoder; with nothing planted, the real prior's 30\,s score was 0.11 above the plants' (one-sided test for below, $p = 0.75$),
-an offset that makes the exclusion harder to reach rather than easier
-(\texttt{scripts/93}, \texttt{results/dependence\_audit\_2026-12-07/}).
+planted), up to 12 for the 0.5\,s subspace and up to 5 for PCA. These count as non-detections. Refitting the probit without those sessions (robustness only) gives 50\%
+detection shares of 0.44\%, 0.55\% and 0.82\% (\texttt{scripts/93}, \texttt{results/dependence\_audit\_2026-12-07/}).
 
 \paragraph{Null rate of the detection rule.} A plant is detected when its score exceeds the 95th percentile of 50 null
 draws. Under exchangeability this rule fires with probability about 6.6\%, not 5\%, because the percentile is estimated
-from 50 draws (\texttt{results/audit\_2026-12-07/summary.json}); the planted-direction reference's 10.4\% (5 of 48
-plants) is not significantly above it (binomial $p = 0.22$).
+from 50 draws (\texttt{results/audit\_2026-12-07/summary.json}). Exchangeability holds by construction: with nothing
+injected, each plant is the block prior of a fresh pseudo-session, scored by the same decoder against 50 pseudo-priors
+from the same generator (\texttt{scripts/69}), so the expected rate is the same for every method. The observed rates,
+3, 2, 1 and 5 of 48 plants (6.3\%, 4.2\%, 2.1\% and 10.4\%) for the 30\,s and 0.5\,s subspaces, PCA and the planted
+direction, do not differ from 6.6\% (exact binomial $p \ge 0.24$) or between the 30\,s subspace and PCA (Fisher's exact
+$p = 0.62$; \texttt{scripts/94}); their differences are not evidence of differences in calibration.
 
 \paragraph{Limits of the planting.} The plants were independent of real stimuli, choices and movements, whereas a real
 prior signal would be entangled with previous-trial responses. The loadings were random and dense; the simulations show
@@ -78,10 +90,9 @@ standardise units within folds (ridge, and the registered Lasso gate decoder) th
 into extreme values, so planted targets scored far below their nulls; a ridge decoder without that standardisation
 overfitted the slow targets even with nothing planted. Those outputs are kept as a record and not cited.
 
-\paragraph{Rank sweep (A29).} Stage 1 used existing fits (16 sessions, four horizons, ranks 3, 5 and 10; 176 cells): the
+\paragraph{Rank sweep (A29).} Stage 1 used existing fits (176 cells): the
 Spearman correlation between a margin derived from the ranking rule and the decoded prior score was 0.12 (95\%
-session-bootstrap interval $-0.21$ to 0.46), inconclusive; in 6 of 16 sessions the pseudo-corrected prior variance was
-zero or negative and the margin was set by a numerical floor. Stage 2 refitted the 30\,s subspace at ranks 1 to 20 in
+session-bootstrap interval $-0.21$ to 0.46), inconclusive. Stage 2 refitted the 30\,s subspace at ranks 1 to 20 in
 every session (320 fits) and decoded the prior and a four-trial stimulus memory (Figure~\ref{fig:ranksweep}). ``Entry''
 was the first rank at which the score exceeded the pseudo-session 95th percentile at three consecutive ranks. The prior
 entered in 2 of 16 sessions; the pre-specified margin, which omitted the reliability factor of
