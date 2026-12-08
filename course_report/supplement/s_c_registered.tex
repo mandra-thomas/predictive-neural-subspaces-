@@ -43,6 +43,17 @@ Wilcoxon test stayed below 80\% power for rises up to 0.20 when the values were 
 These rises exceed the full population's own corrected prior score with the same decoder (session median 0.108; the
 mouse mean, 0.159, is raised by one session in which this decoder was unstable).
 
+\paragraph{Secondary registered measures.} Raw held-out prior $R^2$ was negative in 14 of 16 sessions for the 0.5\,s
+subspace and 13 of 16 for the 30\,s subspace (medians $-0.10$ and $-0.21$), because slow targets decoded across contiguous
+folds are poorly predicted, and the real scores sat at median null percentiles of 0.64 and 0.51; the full-population
+decoder's raw $R^2$ was negative in 15 of 16 sessions. The part of each subspace outside the other did not differ in
+prior content ($p = 0.39$). At rank 10 (12 sessions) the registered Fisher-combined test detected the prior in the
+0.5\,s subspace ($p = 0.044$) but not in the 30\,s subspace ($p = 0.19$). Elapsed time was decoded by cross-validated
+ridge regression over all bins, with 20 contiguous chunks assigned in rotation to five folds and 10-bin gaps; every
+subspace reached $R^2$ 0.82 to 0.84 (PCA 0.80, random 5-dimensional subspaces 0.64). This raw score has no null and its
+held-out chunks are interleaved with training chunks, so it shows that slow, time-correlated activity is present in
+every subspace, not how much of each subspace it occupies.
+
 \paragraph{Horizons beyond 30\,s.} Post hoc, horizons of 60\,s, 2\,min and 4\,min were fitted on raw data and on two
 detrended copies (quadratic and cosine detrending removing periods of 20\,min or more). A rule written in advance would
 have read ``band selection'' if the 60\,s subspace beat both the 0.5\,s subspace and PCA on the prior; all six tests

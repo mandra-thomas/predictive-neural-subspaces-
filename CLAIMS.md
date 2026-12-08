@@ -156,3 +156,9 @@ implies about -0.004 over 0.5 to 60 s. The A34 behaviour ratios are 2.4 to 7.8 f
 to 6.5 for lapse states (easy errors), each on the measure the state targets. The conditional exclusion is stated as
 holding under the injection model only, not as a general upper bound. K5 (activity follows the mouse's fitted prior no
 better than the Bayes-optimal prior; power 0.54 to 0.99) is reported in the Discussion.
+
+An editorial compression (8 December) shortened the main text by about 22% without new analyses or claims. Details
+removed from the main text were moved to the supplements where they were not already there: the per-method detection
+probabilities, the 30 s group detection test and the three-session calibration check (Supplement E), and the raw
+held-out R^2, complement test, rank-10 Fisher test and elapsed-time scores (Supplement C). The uncompressed version is
+preserved at tag `course-report-final-2026-12-08`.

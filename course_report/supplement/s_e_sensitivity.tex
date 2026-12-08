@@ -52,6 +52,29 @@ fixed floor by construction and are not separate evidence of chance-level sensit
 the 5 stimulus sequences (cluster sizes 6, 5, 3, 1 and 1, so that interval is crude)
 (\texttt{scripts/92\_restructure\_checks.py}, \texttt{results/restructure\_2026-12-07/}).
 
+\paragraph{Detection probabilities at the prior's estimates.} Without a floor, the probit gives 5\%, 3\% and 0.2\% at
+the cross-validated median for the 30\,s subspace, the 0.5\,s subspace and PCA; these lie below the null rate and should
+not be read as estimates of reduced detection. The floored fit gives 14\%, 9\% and 7\% at the upper end of the
+cross-validated interval (0.20\%). For the 30\,s subspace the fitted probability is 12\% unfloored and 9.8\% floored at
+the in-sample median, 18\% and 14\% at the upper end of the cross-validated interval, and 35\% and 27\% at the upper end
+of the in-sample interval (0.35\%) (\texttt{scripts/94} and~\texttt{97}, \texttt{results/final\_checks\_2026-12-07/} and
+\texttt{results/review\_checks\_2026-12-07/}).
+
+\paragraph{Group-level detection and the P2 statistic on the injections.} As group tests over the 13 mice (mean over
+sessions and plants within each mouse; one-sided Wilcoxon), the 30\,s subspace's corrected score for the injections was
+not significantly positive at 0.5\% (10 of 13 mice, $p = 0.25$) or below, and was from 1\% (11 of 13, $p = 0.020$); with
+nothing injected it was negative in 9 of 13 mice. The registered P2 statistic on the same injections, which compares the
+two subspaces within each plant, was positive at 0.5\% (11 of 13, $p = 0.0006$) but not at 0.2\% (8 of 13, $p = 0.21$),
+and with nothing injected it was positive in 7 of 13 (\texttt{scripts/96} and~\texttt{97}).
+
+\paragraph{Checking the calibration assumption.} The size comparison assumes that a unit of the prior's measured
+covariance is as detectable as a unit of injected signal. It can be checked best in the three sessions with the largest
+cross-validated equivalents, near the plants' detection range. In the sessions at 0.44\% and 0.36\%, all three and two of
+three plants at 0.5\% were detected but the real prior's registered 30\,s score was not (null percentiles 0.26 and
+0.23); in the session at 0.61\%, where plants were detected at 1\% but not at 0.5\%, the prior was (0.97). These
+single-session estimates are noisy, but where the assumption fails the prior is less detectable than plants of its
+estimated size, so sensitivity to it may be lower than the plants indicate (\texttt{scripts/97}).
+
 \paragraph{The conditional exclusion and why P2 cannot set it.} The real prior's corrected score in the registered 30\,s and
 0.5\,s subspaces was recomputed with the injection analysis's 50 null draws, decoder and correction, so that it is directly comparable
 with the plants' scores. For each share, each session's observed score minus the mean of its three plants was averaged
