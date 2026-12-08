@@ -100,8 +100,7 @@ Elapsed time within the session was decoded from each subspace by cross-validate
 descriptive drift probe.
 
 P1 compared mean principal angles between the 0.5\,s and 30\,s subspaces with the angles between subspaces at the same
-horizon fitted on the two halves of a session (the \emph{split-half floors}); P2 compared the corrected prior $R^2$ of
-the 30\,s and 0.5\,s subspaces; P3 compared their corrected current-side AUC. Session values were averaged within mice,
+horizon fitted on the two halves of a session (the \emph{split-half floors}); P2 took each session's difference in prior $R^2$ between the 30\,s and 0.5\,s subspaces and corrected it by the median of the same difference over pseudo-sessions; P3 did the same for the fall in current-side AUC from 0.5\,s to 30\,s. Session values were averaged within mice,
 the 13 mouse values compared with one-sided Wilcoxon signed-rank tests, and the three $p$-values corrected by Holm's
 procedure \citep{holm1979}. A registered \emph{decodability prerequisite} required the prior to be decodable from the
 full population with the decoder of \citet{findling2025}, combining session $p$-values by Fisher's method

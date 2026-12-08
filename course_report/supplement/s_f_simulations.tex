@@ -6,8 +6,7 @@ $\bx_t = L\bs_t + \bm\varepsilon_t$, with one latent designated relevant and one
 otherwise $A$ is diagonal with entries $e^{-1/\tau_i}$, innovations are scaled so each latent has its stated variance,
 loadings have unit norm and the noise is white. Population covariances are exact: the latent covariance solves the
 discrete Lyapunov equation, and $C(h) = L\Sigma_s(A^h)^\top L^\top$ for $h \ge 1$. Each method returns an encoder: RRR
-and CCA at horizon $h$ as in Proposition~\ref{prop:rrr} (CCA whitened on both sides), PCA, multi-horizon sums
-$\sum_h w_h G_h$, and nuisance-aware variants. Normalised recovery is the population $R^2$ of the relevant latent from
+and CCA at horizon $h$ as in Proposition~\ref{prop:rrr} (CCA whitened on both sides), PCA, multi-horizon objectives, and nuisance-aware variants. A multi-horizon encoder is $\Cl^{-1/2}$ applied to the top eigenvectors of $\sum_h w_h \Cl^{-1/2} C(h) C(h)^\top \Cl^{-1/2}$; for one horizon this gives the encoder of Proposition~\ref{prop:rrr}, but for several it is not the same as summing the $G_h$. Normalised recovery is the population $R^2$ of the relevant latent from
 the encoder output divided by its $R^2$ from all of $\bx$; chance is computed for random subspaces of the same
 dimension, and ``recovered'' means normalised recovery of at least 0.5 and above the chance 95th percentile. Finite-sample
 versions evaluate the learned encoder on independent test trajectories. Four validation checks were run before any
