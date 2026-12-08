@@ -1,11 +1,12 @@
 # Predictive neural subspaces
 
 **Course report.** The final course report is `course_report/main.pdf` (sources in `course_report/`; build
-instructions in `course_report/README.md`), built from tag `course-report-final-v3-2026-12-08`:
-[final report PDF at that tag](https://github.com/mandra-thomas/predictive-neural-subspaces-/blob/course-report-final-v3-2026-12-08/course_report/main.pdf).
-Earlier versions are preserved at tags `course-report-final-2026-12-07` (first submission) and
-`course-report-final-2026-12-08` (uncompressed 35-page revision) and
-`course-report-final-v2-2026-12-08` (compressed version before the last wording corrections). The folder `report/` holds an earlier version of the report and is
+instructions in `course_report/README.md`), built from tag `course-report-final-v4-2026-12-08`:
+[final report PDF at that tag](https://github.com/mandra-thomas/predictive-neural-subspaces-/blob/course-report-final-v4-2026-12-08/course_report/main.pdf).
+Earlier versions are preserved at tags `course-report-final-2026-12-07` (first submission),
+`course-report-final-2026-12-08` (uncompressed 35-page revision),
+`course-report-final-v2-2026-12-08` (compressed version before the wording corrections) and
+`course-report-final-v3-2026-12-08` (before the last ten wording fixes). The folder `report/` holds an earlier version of the report and is
 superseded. The rest of this README describes the project record as it developed.
 
 Does the prediction horizon of an objective determine what a neural population subspace encodes?

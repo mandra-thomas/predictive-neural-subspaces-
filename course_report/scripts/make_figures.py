@@ -561,7 +561,7 @@ def fig3():
         note("fig3", f"c: {t}: median over 13 mice of mean session null percentile {m.median():.3f}")
     ax_c.axvline(0.5, color="black", lw=0.7, ls=(0, (1, 1.5)), zorder=1)
     ax_c.set_yticks([-k for k in range(len(tg))], [t[1] for t in tg], fontsize=7)
-    ax_c.set_xlim(0, 1.02)
+    ax_c.set_xlim(-0.03, 1.04)
     ax_c.set_xlabel("null percentile")
     ax_c.set_title("Supervised PSID", loc="right")
     finish(fig, "fig3_identifiability", [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")])

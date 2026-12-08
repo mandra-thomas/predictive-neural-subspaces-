@@ -8,7 +8,7 @@
   fitted by reduced-rank regression of activity $\Delta$ ahead on current MOs activity, and the encoder subspace is
   evaluated by linear decoders of the block prior, the current side and elapsed time, with prior and side scores
   corrected by pseudo-session nulls. \textbf{b}, The task's timescales on one axis (medians as bars; sessions or blocks
-  as dots). \textbf{c}, Share of the block prior's variance that is predictable $\Delta$ ahead (squared autocorrelation; median and interquartile range over sessions). It falls to 0.59 at 30\,s and to about 0.02
+  as dots; prior timescale, the prior's integrated autocorrelation time). \textbf{c}, Share of the block prior's variance that is predictable $\Delta$ ahead (squared autocorrelation; median and interquartile range over sessions). It falls to 0.59 at 30\,s and to about 0.02
   at 2\,min because blocks alternate, whereas a session-long ramp stays fully predictable. Vertical lines mark the
   tested horizons.}
   \label{fig:design}
@@ -33,7 +33,7 @@ carried less prior information, and after removing trial-locked responses the in
 side. Raw held-out prior $R^2$ was negative in 14 of 16 sessions for the 0.5\,s subspace and 13 of 16 for the 30\,s
 subspace, with real scores at median null percentiles of 0.64 and 0.51, so the corrected scores are null-relative
 rather than measures of predictive accuracy. P2 also had little power: below 80\% for true rises up to 0.20 corrected $R^2$ (post hoc), more than the full
-population's own score (Figure~\ref{fig:horizons}b). It was non-significant in every registered and post hoc variant,
+population's score with the same decoder (session median 0.108; Figure~\ref{fig:horizons}b). It was non-significant in every registered and post hoc variant,
 and neither subspace carried a prior detectable by the registered Fisher-combined test at rank 5 ($p = 0.15$ and 0.12).
 The 0.5\,s subspace contains 92\% of the squared norm of the 30\,s subspace's leading direction, and longer horizons
 did not help. The prior is still partly predictable at 30\,s (0.59 of its variance)
@@ -71,7 +71,7 @@ Figure~\ref{fig:horizons}a), and that floor ($68.0^\circ$) equals the angle betw
 ($67.9^\circ$): 30\,s subspaces fitted on two halves of a session are no more alike than chance, so P1's pass reflects
 reproducibility more than geometry, and it failed when repeated on the regression's output directions ($p = 0.96$).
 P3's corrected current-side AUC fell from 0.218 at 0.5\,s to between 0.144 and 0.161 at 2 to 30\,s
-(Figure~\ref{fig:horizons}c), but not at rank 3 or after quadratic detrending, and a random subspace scored as well as
+(Figure~\ref{fig:horizons}c), but the test failed at rank 3 and after quadratic detrending, and a random subspace scored as well as
 the 0.5\,s subspace. Movement began inside the decoding window in a median 90\% of trials and 90\% of trials were
 correct, so side and choice nearly coincide: post hoc, choice was decoded as well as side and lost as much with horizon,
 and on error trials the side decoder was at chance. Much of what longer horizons lose is therefore shared with choice
@@ -87,8 +87,8 @@ be stable), in unsorted multi-unit activity and in the original spike sorting; i
 does not continue in post-task spontaneous activity. Whether it reflects probe motion
 \citep{steinmetz2021,pachitariu2024} or a slow neural or behavioural process such as changes in arousal or engagement
 \citep{mcginley2015,hulsey2024,ashwood2022} is unresolved (Supplement~\ref{app:sessionmode}). The registered drift probe
-flagged 14 of 16 sessions for the 30\,s subspace; by the proposal's pre-set rule, this is a negative result for
-long-horizon objectives. The sections below ask how far it extends.
+flagged 14 of 16 sessions for the 30\,s subspace, by the proposal's pre-set rule a negative result for long-horizon
+objectives, but applied post hoc it also flagged 15 of 16 for the 0.5\,s subspace, so the problem is not specific to long horizons.
 
 In the confirmatory replication (74 further mice recorded in 118 regions other than MOs; independent in animals and
 recordings, but 121 of its 161 sessions shared the registered stimulus sequences), side information beyond choice fell
@@ -137,16 +137,16 @@ corresponds to 0.14\% planted share (session-bootstrap interval $-0.01\%$ to 0.3
 estimate to 0.083\% (0.041\% to 0.20\%; positive in 13 of 16 sessions, 11 of 13 mice and all 5 sequences). Both upper
 ends lie below 0.38\%, the lower end of the 30\,s subspace's threshold interval, and the threshold is 3.9 and 6.6 times
 the two point estimates (session-bootstrap lower bounds 1.3 and 2.1). At the point estimates the fitted detection
-probability was near the rule's 6.6\% null rate at the cross-validated estimate and at most about 12\% at the in-sample
+probability was at or below the rule's 6.6\% null rate at the cross-validated estimate and at most about 12\% at the in-sample
 one; at the upper ends of the two intervals it was at most 35\% for the 30\,s subspace, with or without a floor at the
 null rate (each fit in Supplement~\ref{app:sensitivity}). Under the tested injection model, the empirical null therefore
 provides little evidence against a signal of the prior's estimated strength.
 
 This comparison of sizes assumes that a unit of the prior's measured covariance is as detectable as a unit of injected
 signal, that is, that the prior-associated activity is slow and spread like the plants. Where this can be checked, in
-the three sessions with the largest estimates, it held unevenly (Supplement~\ref{app:sensitivity}); a stimulus memory
-would also produce such covariance (Section~\ref{sec:res-ident}), and the exploratory results below suggest that much of
-it is fast. The comparison therefore applies to a slow, plant-like prior signal, the kind the hypothesis concerns,
+the three sessions with the largest cross-validated estimates, it held unevenly (Supplement~\ref{app:sensitivity}); a stimulus memory
+would also produce such covariance (Section~\ref{sec:res-ident}), and the exploratory results below are consistent with much of
+it being fast. The comparison therefore applies to a slow, plant-like prior signal, the kind the hypothesis concerns,
 rather than to every form the prior's correlate might take.
 
 The \emph{conditional exclusion} asks how large a plant-like signal the real prior's score rules out. Compared like for
@@ -155,15 +155,15 @@ $p = 0.024$; all 5 sequences) and of 2\% or more ($p = 0.0001$), but not of 0.5\
 injection model, plant-like signals of 1\% or more are excluded. The registered P2 contrast cannot support such an
 exclusion, because it is blind to a signal shared across horizons, and at 0.5\% the real prior's 0.5\,s score exceeded
 the plants', plausibly through fast structure from recent stimuli that the injected pseudo-priors lack. When its premise
-holds, the contrast works: across mice, P2 was positive for injected slow signals of 0.5\% (11 of 13 mice,
+holds, the contrast works: across mice (post hoc), P2 was positive for injected slow signals of 0.5\% (11 of 13 mice,
 $p = 0.0006$) but not 0.2\% ($p = 0.21$), and in a follow-up it distinguished a slow plant from the same values shuffled
-across trials (Supplements~\ref{app:sensitivity} and~\ref{app:followups}).
+across trials, mostly because the 30\,s subspace lost the shuffled one (Supplements~\ref{app:sensitivity} and~\ref{app:followups}).
 
 In most of the relevant analyses, prior-correlated activity appeared no stronger at long horizons (post hoc,
 uncorrected): across mice, the registered 0.5\,s subspace's corrected prior score was positive (9 of 13 mice,
 $p = 0.040$) and the 30\,s subspace's was not ($p = 0.73$). One follow-up pointed the other way: with encoders refitted
 inside the training folds, past--future CCA at rank 10 favoured the 30\,s subspace ($p = 0.0068$, uncorrected over 21
-encoder--rank combinations; Supplement~\ref{app:followups}). Neither establishes a reliable reversal of the hypothesis.
+encoder--rank combinations; Supplement~\ref{app:followups}). This exploratory evidence points both ways, and neither direction is reliable.
 
 Where the injected signal is lost was not determined. Decoding along the exact injected direction, which no real
 analysis knows, detected it in 12 of 16 sessions at 0.05\%, the smallest share tested (extrapolated 50\% point 0.03\%),
@@ -173,7 +173,7 @@ preprocessing and evaluation. A full-population injection benchmark that would s
 reliably, because the decoders became unstable on injected data (Supplement~\ref{app:sensitivity}). Pre-specified
 follow-ups addressed the main methodological objections (Supplement~\ref{app:followups}). Fitted inside training folds,
 encoders with a 2.5\,s history window, smoothed input, multi-timescale history or past--future RRR and CCA all left the
-real prior undetected at rank 5; the history window reached majority detection (in at least half of the sessions) at
+real prior undetected at rank 5; the history window reached majority detection (in at least half of the sessions or half-sessions) at
 0.7\% planted share against 1\% for instantaneous RRR, but with a higher null exceedance rate, and at matched
 false-positive rates the comparison was inconclusive, while smoothed input gained as much. Plants along seven realistic
 loading structures, including the prior's own, reached majority detection at 1\% of z-scored variance (a different
@@ -194,7 +194,8 @@ subspaces' thresholds.
   equivalent from the cross-validated estimate (95\% interval and median). \textbf{b}, On one planted-share
   axis: the prior's estimated signal (cross-validated and in-sample estimates, medians with 95\%
   session-bootstrap intervals; arrow, interval extends below the axis); the 50\% detection threshold of single plants
-  for each method (probit fit without a floor; 95\% session-bootstrap intervals); and the conditional exclusion: for
+  for each method (probit fit without a floor; 95\% session-bootstrap intervals; the planted direction's is extrapolated
+  below the smallest share tested); and the conditional exclusion: for
   each injected share, whether the real prior's 30\,s score lies below that of the plants across mice ($p < 0.05$,
   filled) or not (open).}
   \label{fig:sens}
@@ -243,14 +244,15 @@ a one-trial stimulus memory strong enough to reproduce the recordings' previous-
 the recordings' median corrected prior score. In the redesigned test's simulation gate (Figure~\ref{fig:ident}b), a
 significantly rising ``prior'' slope never appeared for a drift-free prior; with low-rank drift it appeared for a prior
 (0.83) and also, in most datasets, for a stimulus memory without one (0.66 to 0.69), against 0.08 for drift alone. Under
-that objective, stimulus memory combined with drift produces the signature the test would have read as preferential
+that objective, simulated stimulus memory combined with drift produced the signature the test would have read as preferential
 prior recovery: a failure of the analysis's specificity, not evidence that a memory reproduces a belief representation.
 
 Supervision did not resolve this. PSID targeted at the prior (pre-specified follow-up) detected it relative to its null
 (median corrected $R^2$ 0.46, 9 of 13 mice, $p = 0.024$), but its raw held-out $R^2$ was positive in only 4 of 16
-sessions: statistical detection, not predictive recovery. It detected a four-trial stimulus memory, which shares 87\% of
-the prior's variance, at least as readily (0.59, 12 of 13 mice, $p = 0.0006$; on null percentiles, a common but not
-necessarily equally sensitive scale, mouse medians 0.93 for the prior and 0.97 for the memory, paired $p = 0.055$). On
+sessions: statistical detection, not predictive recovery. It also detected a four-trial stimulus memory, which shares 87\% of
+the prior's variance (0.59, 12 of 13 mice, $p = 0.0006$; on null percentiles, a common but not
+necessarily equally sensitive scale, mouse medians 0.93 for the prior and 0.97 for the memory, two-sided paired
+$p = 0.055$, post hoc), which shows neither that one is carried better nor that both are carried equally. On
 null percentiles it also detected the previous trial's side (11 of 13 mice, $p = 0.002$, post hoc), whereas the part of
 the prior not explained by past stimuli was not detected ($p = 0.85$, an arm with little power;
 Figure~\ref{fig:ident}c, Supplement~\ref{app:followups}). The analysis therefore cannot tell which of these correlated

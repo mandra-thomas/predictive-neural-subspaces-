@@ -162,3 +162,13 @@ removed from the main text were moved to the supplements where they were not alr
 probabilities, the 30 s group detection test and the three-session calibration check (Supplement E), and the raw
 held-out R^2, complement test, rank-10 Fisher test and elapsed-time scores (Supplement C). The uncompressed version is
 preserved at tag `course-report-final-2026-12-08`.
+
+Wording fixes after the review of `course-report-final-v3-2026-12-08` (8 December; no new analyses). The 90% is what a
+linear function of past stimuli explains of the prior. Stimulus memory with drift reproduces the confirmatory signature
+only in simulation. PSID detects both the prior and a correlated four-trial memory (two-sided paired p 0.055 on null
+percentiles, post hoc) without showing that either is carried better, equally or by the same computation. The drift
+probe also flags 15 of 16 sessions for the 0.5 s subspace (post hoc), so it is not specific to long horizons. The
+injection thresholds are post hoc fits; P2 on the main injections is post hoc, and its slow-versus-shuffled
+discrimination comes mostly from the 30 s subspace losing the shuffled plant. The behavioural memories' time constants
+are selected on the same cross-validated likelihood used to compare them with the parameter-free prior, so their
+0.006-nat advantage may partly be selection. The A27 bias-state ratios were 1.54 to 5.82 (real 0.99).

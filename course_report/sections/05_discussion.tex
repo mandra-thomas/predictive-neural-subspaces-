@@ -11,8 +11,9 @@ analysis, where fitted detection probabilities were low, and the conditional exc
 of 1\% of activity variance or more under the tested injection model, which is not a general upper bound on the
 prior-associated variance. The limitation is not specific to long horizons: the 30\,s subspace was, if anything, the most
 sensitive of the three representations, and alternative encoders, ranks and loading structures did not close the gap.
-Specificity was limited independently of sensitivity: past stimuli explain most of the prior, stimulus memory with drift
-produced the confirmatory test's signature, and PSID detected a correlated memory as readily as the prior. This limit
+Specificity was limited independently of sensitivity: a linear function of past stimuli explains most of the prior,
+stimulus memory with drift produced the confirmatory test's signature in simulation, and PSID detected both the prior
+and a correlated memory without distinguishing them. This limit
 concerns this task, the alternative models considered and these analyses; it is not a demonstration that belief and
 memory cannot be told apart. Under idealized assumptions, the population analysis shows that a weak latent is doubly
 disadvantaged and that lengthening the horizon favours the most persistent competitor, here session-scale drift rather
@@ -25,7 +26,8 @@ held unevenly where it could be checked; it therefore applies to a slow, plant-l
 concerns. The origin of the session-time mode, including the role of
 engagement states \citep{ashwood2022}, is unresolved. Finally, the computationally relevant variable may not be the
 Bayes-optimal prior at all: the mice's choices follow short memories of stimuli and choices better than that prior alone
-(although the prior was not tested in combination with a choice memory), and a pre-specified pool test (K5) found no
+(although the memories' time constants were tuned on the likelihood used for the comparison, which may favour them,
+and the prior was not combined with a choice memory), and a pre-specified test in the 74-mouse pool found no
 difference in how well activity follows the mouse's own fitted prior and the Bayes-optimal one (7 of 12 sequences in the
 predicted direction, Holm-corrected $p = 0.93$), with power at the pool's signal size between about 0.54 and 0.99, so a
 real difference could have been missed.
@@ -44,8 +46,8 @@ independent in animals and recordings but not in stimulus sequences, and contain
 analysed many times by one analyst; only the registered study and the confirmatory replication are protected from this,
 exploratory $p$-values are uncorrected, and the follow-ups were reviewed less than the rest of the record. The detection
 limits rest on task-independent injected signals with dense random loadings. The prior-associated variance includes
-responses to the previous trial, and its cross-validated estimator was revised twice after errors were found; both
-revisions lowered it, and the conclusions are stated against both estimators (Supplement~\ref{app:sensitivity}). The
+responses to the previous trial, and its cross-validated planted-share equivalent was revised twice after errors were found, in the estimator and in its
+calibration; both revisions lowered it, and the conclusions are stated against both estimators (Supplement~\ref{app:sensitivity}). The
 current-side measure mixes stimulus, choice and movement, and the simulations are linear-Gaussian.
 
 \paragraph{Implications for design.} Before the absence of a hypothesised variable from a representation is treated as
@@ -68,9 +70,9 @@ entangled with task variables and sparser loadings, to locate where a weak signa
 Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior, and a
 confirmatory test in 74 further mice, recorded in other regions, was inconclusive for it. Injection-recovery showed that the
 null provides little evidence against a signal of the prior's estimated strength, which lies below the strengths the tested subspaces
-detected half the time, and a detected signal would not by itself have shown a represented belief, because stimulus
-memory with drift mimicked the confirmatory signature and supervised subspace identification could not distinguish the
-prior from a correlated memory. Before the presence or absence of a hypothesised cognitive variable in a
+detected half the time, and a detected signal would not by itself have shown a represented belief, because in simulation stimulus
+memory with drift mimicked the confirmatory signature, and supervised subspace identification detected the prior and a
+correlated memory without distinguishing them. Before the presence or absence of a hypothesised cognitive variable in a
 predictive or other unsupervised representation is interpreted, its sensitivity should be calibrated by
 injection-recovery at the hypothesised strength, and its specificity by checking that simpler computations do not
 reproduce the same signature.
