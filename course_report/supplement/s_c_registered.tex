@@ -9,23 +9,17 @@ reading changed, and P2 remained far from significance in every variant. The rid
 log-spaced values by five contiguous folds separated by 10-bin embargoes, maximising the held-out rank-$d$ $R^2$ averaged
 over horizons so that the penalty could not differ between horizons; it was 0.1 in 9 of 16 sessions.
 
-\paragraph{Temporal leakage audit.} We inspected the implementation (\texttt{pns.lagged.purged\_folds},
-\texttt{pns.rrr.cv\_lagged}, \texttt{pns.pipeline.fit\_session}) and the actual indices in all 16 sessions
-(\texttt{scripts/78\_leakage\_audit.py}, output in \texttt{results/leakage\_audit/}; 320 session--horizon--fold
-combinations). In penalty
-selection a validation pair $(t, t+h)$ must lie inside its block, and a training pair is excluded if either bin lies
-within 10 bins of the block; across all sessions, horizons and folds no bin occurred in both a training and a
-validation pair, and the nearest training bin was 11 bins (5.5\,s) from the block. Ordinary temporal dependence across
-that gap (for example slow drift) can make validation $R^2$ optimistic, but affects only the choice of the single,
-label-free ridge penalty shared across horizons. During
-penalty selection, units were z-scored on the training bins of each fold. Split-half subspaces for P1 used halves separated by 60 bins (30\,s), with
-every lagged pair inside one half, but with z-scoring shared across halves (fitted on the whole session). The subspaces used for decoding, and their z-scoring, were fitted once on the whole
-session, including bins of trials that later formed the decoder's test folds. This is a transductive but label-free
-dependence: the fit uses no prior or stimulus information, and the same subspace serves the real and the pseudo-session
-decoders. A post hoc check refitted the subspaces without each decoder test fold; the P2 change remained negative
-($-0.212$, interval $-0.509$ to $-0.029$, 4 of 13 mice; the mean is driven by one mouse, and the session median is
-$-0.070$). We found no leakage of observations or targets between training
-and validation data; the label-free dependencies above do not call for a corrected analysis.
+\paragraph{Temporal dependence between training and test data.} In penalty selection, a validation pair $(t, t+h)$
+had to lie inside its block, and training pairs with a bin within 10 bins of the block were excluded; a check of the
+actual indices in all 16 sessions (\texttt{scripts/78\_leakage\_audit.py}, output in \texttt{results/leakage\_audit/})
+found no bin shared between training and validation pairs. Slow drift across the gap can still make validation $R^2$
+optimistic, but it affects only the single, label-free penalty shared across horizons. The subspaces used for decoding,
+and their z-scoring, were fitted once on the whole session, including the trials that later formed the decoder's test
+folds. This dependence is transductive but label-free: the fit uses no prior or stimulus information, and the same
+subspace serves the real and the pseudo-session decoders. A post hoc refit without each decoder test fold left the P2
+change negative ($-0.212$, interval $-0.509$ to $-0.029$, 4 of 13 mice; the mean is driven by one mouse, and the session
+median is $-0.070$). P1's split halves were separated by 60 bins, with every lagged pair inside one half, but shared
+z-scoring fitted on the whole session.
 
 \paragraph{P1 in detail.} Mean principal angles between subspaces fitted on session halves were $58.9^\circ$ within the
 0.5\,s horizon, $68.0^\circ$ within 30\,s and $71.6^\circ$ across horizons, against $67.9^\circ$ for covariance-matched
