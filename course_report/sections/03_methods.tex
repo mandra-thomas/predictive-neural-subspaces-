@@ -35,7 +35,7 @@ We treat $\bx_t$ as zero-mean and second-order stationary, so that $C(h) = \E[\b
 $t$ and input and target share the covariance $C(0)$; in the data, $\E$ is the average over valid pairs of a session.
 Let $\Cl = C(0) + \lambda I$, which is invertible for $\lambda > 0$ (or for $\lambda = 0$ if $C(0)$ is).
 
-\begin{proposition}[population reduced-rank ridge regression; classical, see \citealp{izenman1975,reinsel1998,mukherjee2011}]
+\begin{proposition}[population reduced-rank ridge regression; adapted from \citealp{izenman1975,reinsel1998,mukherjee2011}]
 \label{prop:rrr}
 Let $\mu_1 \ge \mu_2 \ge \dots \ge 0$ be the eigenvalues of $G_h = C(h)^\top \Cl^{-1} C(h)$, with orthonormal eigenvectors
 $\bm{v}_1, \bm v_2, \dots$, and $V_d = [\bm v_1, \dots, \bm v_d]$. Then $B_d = \Cl^{-1} C(h) V_d V_d^\top$ minimises

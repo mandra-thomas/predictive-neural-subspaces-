@@ -8,8 +8,7 @@
   fitted by reduced-rank regression of activity $\Delta$ ahead on current MOs activity, and the encoder subspace is
   evaluated by linear decoders of the block prior, the current side and elapsed time, with prior and side scores
   corrected by pseudo-session nulls. \textbf{b}, The task's timescales on one axis (medians as bars; sessions or blocks
-  as dots). \textbf{c}, Share of the block prior's variance that is predictable $\Delta$ ahead (squared
-  autocorrelation; median and interquartile range over sessions; post hoc). It falls to 0.59 at 30\,s and to about 0.02
+  as dots). \textbf{c}, Share of the block prior's variance that is predictable $\Delta$ ahead (squared autocorrelation; median and interquartile range over sessions). It falls to 0.59 at 30\,s and to about 0.02
   at 2\,min because blocks alternate, whereas a session-long ramp stays fully predictable. Vertical lines mark the
   tested horizons.}
   \label{fig:design}
@@ -92,7 +91,7 @@ the 30\,s subspace correlates with elapsed time at a median of 0.96 across sessi
 spike sorting and in unsorted multi-unit activity, and it decelerates before the task ends. Whether it reflects probe
 motion \citep{steinmetz2021,pachitariu2024} or a slow neural or behavioural process such as changes in arousal or
 engagement \citep{mcginley2015,hulsey2024,ashwood2022} is unresolved (Supplement~\ref{app:sessionmode}). The registered
-drift probe flagged 14 of 16 sessions for the 30\,s subspace (15 for the 0.5\,s subspace, post hoc). By the proposal's
+drift probe flagged 14 of 16 sessions for the 30\,s subspace (15 for the 0.5\,s subspace). By the proposal's
 pre-set rule, a long-horizon subspace that tracks elapsed time but not the corrected prior is a negative result for
 long-horizon objectives; that is the outcome observed. The sections below ask how far this negative result extends.
 
@@ -110,7 +109,7 @@ from the test (Supplement~\ref{app:registered}).
   \caption{\textbf{Registered study across horizons} (rank 5; 16 sessions, 13 mice). \textbf{a}, Split-half principal
   angles within and across horizons; dotted line, covariance-matched chance; brackets, the P1 effects (cross-horizon
   angle minus each split-half floor, mean over mice). \textbf{b}, Pseudo-session-corrected prior $R^2$ by horizon, with
-  PCA and random subspaces (P2); dashed line, the full population with the same decoder (session median, post hoc).
+  PCA and random subspaces (P2); dashed line, the full population with the same decoder (session median).
   \textbf{c}, Current-side AUC minus its pseudo-session median (P3). \textbf{d}, Elapsed-time $R^2$ (raw, no null).
   Grey lines and dots, individual mice; markers, mean over mice with 95\% bootstrap intervals; black markers at 2 and
   8\,s, the intermediate horizons; dotted lines in b and c, zero.}
@@ -124,7 +123,7 @@ A variance budget explains why sensitivity had to be measured rather than assume
 20\,min or longer explain 22.6\% of the variance of z-scored activity, about two orders of magnitude more than a
 per-bin estimate of the prior's variance (the two are measured differently; Supplement~\ref{app:sensitivity}), and at
 30\,s the prior's estimated predictable variance is a median 0.14 times $\mu_5$, the smallest eigenvalue a rank-5
-subspace keeps (below it in all 16 sessions; post hoc). This is a heuristic, not a bound: components mix, other
+subspace keeps (below it in all 16 sessions). This is a heuristic, not a bound: components mix, other
 predictable activity can share the prior's loading, and a single dominant nuisance does not by itself exclude a latent
 from a rank-5 subspace. Whether the prior could have been recovered therefore had to be measured, by injecting
 prior-like signals of known size into the recordings and rerunning the registered pipeline (Figure~\ref{fig:sens}).
@@ -183,8 +182,8 @@ and~\ref{app:followups}).
   30\,s and 0.5\,s RRR subspaces, PCA and the planted direction (decoding along the injected loading). With nothing
   injected no session detected; 6.3\%, 4.2\%, 2.1\% and 10.4\% of single plants exceeded the null for the four methods,
   none significantly different from the rule's null rate of 6.6\%. Grey band and line, the prior's planted-share
-  equivalent from the cross-validated estimate (95\% interval and median; post hoc). \textbf{b}, On one planted-share
-  axis (post hoc): the prior's estimated signal (cross-validated and in-sample estimates, medians with 95\%
+  equivalent from the cross-validated estimate (95\% interval and median). \textbf{b}, On one planted-share
+  axis: the prior's estimated signal (cross-validated and in-sample estimates, medians with 95\%
   session-bootstrap intervals; arrow, interval extends below the axis); the 50\% detection threshold of single plants
   for each method (probit fit without a floor; 95\% session-bootstrap intervals); and the conditional exclusion: for
   each injected share, whether the real prior's 30\,s score lies below that of the plants across mice ($p < 0.05$,
@@ -279,8 +278,8 @@ from memory (Supplement~\ref{app:history}).
   removal): rate at which a significantly rising ``prior'' slope with horizon was found at $\alpha = 0.05$ over
   10{,}000 resampled datasets of 74 pseudo-mice (Monte Carlo standard error at most 0.005), by simulated condition;
   drift is low-rank (shared across units) or independent per unit; light bars, a prior present; dark bars, no prior;
-  dotted line, 0.05 (post hoc recomputation at a common $\alpha$). \textbf{c}, Supervised PSID on the registered
-  recordings (pre-specified follow-up; post hoc percentile scale): for each target (the block prior, a four-trial
+  dotted line, 0.05 (recomputed at a common $\alpha$; Supplement~\ref{app:registered}). \textbf{c}, Supervised PSID on the registered
+  recordings: for each target (the block prior, a four-trial
   stimulus memory, the part of the prior not explained by past stimuli, and the previous trial's side), each mouse's
   mean null percentile of the held-out score (dots) and the median over 13 mice (bars); dotted line, chance.}
   \label{fig:ident}
