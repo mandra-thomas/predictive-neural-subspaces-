@@ -8,7 +8,10 @@ meant.
 
 \paragraph{Sensitivity.} The conclusion does not hinge on either estimate of the prior's signal: the pre-specified
 in-sample and the post hoc cross-validated estimates both lie below every tested subspace's 50\% detection share, and
-both upper bounds lie below the lower end of the most sensitive subspace's threshold interval. The empirical null
+both upper bounds lie below the lower end of the most sensitive subspace's threshold interval. The comparison assumes
+that the prior's measured covariance is as detectable as an injected slow signal; the prior-correlated activity that
+was found looked fast rather than slow, so the comparison bounds a slow, plant-like prior signal, the kind the
+hypothesis concerns. The empirical null
 therefore says little about a signal of the prior's estimated size, while the conditional exclusion bounds a plant-like signal below about 1\% of activity variance, under the injection model only. Among the three representations in the main injection analysis, the
 30\,s subspace was, if anything, the most sensitive, so the limitation is not specific to long-horizon prediction;
 whether a full-population decoder would detect smaller injected signals is not established. Where the signal is lost is
@@ -49,8 +52,8 @@ derived from a task's stimulus sequence must be replicated over independent sequ
 registered mice saw 5 sequences, and the confirmatory pool reused all 5.
 
 \paragraph{Limitations.} The registered sample is 13 mice in one region with 5 stimulus sequences; sequence-level tests
-can reach significance only if all 5 agree, and small samples limit power \citep{button2013}. The confirmatory pool is
-independent in animals and recordings but not in stimulus sequences. The data were analysed many times by one analyst;
+can reach significance only if all 5 agree, and small samples limit power \citep{button2013}. The confirmatory pool is independent in animals and recordings but not in stimulus sequences, and it contains no MOs
+recordings, so the replication tested other regions rather than repeating the MOs test. The data were analysed many times by one analyst;
 only the registered study and the confirmatory replication are protected from this, and exploratory $p$-values are
 uncorrected. The detection limits rest on task-independent injected signals with dense random loadings, and no
 reliable full-population injection benchmark exists. The prior-associated variance includes responses to the previous
@@ -72,10 +75,11 @@ and fixed history filters make different predictions.
 \label{sec:conclusion}
 
 Long-horizon predictive subspaces of mouse MOs activity did not preferentially recover the block prior, and a
-confirmatory test in 74 further mice was inconclusive for it; the two other registered predictions passed only with
+confirmatory test in 74 further mice, recorded in other regions, was inconclusive for it; the two other registered predictions passed only with
 qualifications, and every subspace carried slow, time-correlated activity. The tested rank-5 subspaces detected
 injected prior-like signals half the time only at strengths several times larger than either estimate of the
-prior-associated variance, where fitted detection probabilities were near the false-positive rate, so the null says
+prior-associated variance, where fitted detection probabilities were low (near the false-positive rate at one estimate
+and at most about 12\% at the other), so the null says
 little about a signal of the prior's estimated size, and where such a signal is lost could not be determined. A
 prior-associated signal would not by itself have shown a represented belief: in simulation, stimulus memory with drift
 mimicked the confirmatory test's signature, and on the recordings supervised subspace identification could not
@@ -83,3 +87,7 @@ distinguish the prior from a correlated stimulus memory. Before the presence or 
 variable in a predictive or other unsupervised representation is interpreted, the analysis's sensitivity should be
 calibrated by injection-recovery at the hypothesised strength, and its specificity by checking that simpler
 computations do not reproduce the same signature.
+
+\paragraph{Use of AI tools.} AI tools, chiefly Claude Code (Anthropic), assisted with coding, data analysis, literature search, checking of code and
+analyses, and drafting of text and figures, under the author's direction. The author is responsible for the content of
+this report.

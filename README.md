@@ -1,5 +1,9 @@
 # Predictive neural subspaces
 
+**Course report.** The submitted course report is `course_report/main.pdf` (sources in `course_report/`; build
+instructions in `course_report/README.md`). The folder `report/` holds an earlier version of the report and is
+superseded. The rest of this README describes the project record as it developed.
+
 Does the prediction horizon of an objective determine what a neural population subspace encodes?
 
 This project (CSE 8803, Georgia Tech, Fall 2026) fits lagged reduced-rank ridge regression to IBL Brain-Wide Map
@@ -89,7 +93,8 @@ post-talk slides.
 | `RESULTS.md` | Every reported number, with its source file, the averaging used, and the interpretation |
 | `AMENDMENTS.md` | The dated pre-registration record: deviations from the proposal (D1 to D10), additions (A1 to A20), the post hoc robustness check (P1h) and dated correction notes. An index at the top gives each entry's date and status |
 | `ANALYSIS_LOG.md` | Append-only log; every script run adds a row |
-| `report/` | Final report (`main.tex`, `main.pdf`) |
+| `course_report/` | Submitted course report (`main.tex`, `main.pdf`, sections, supplements, figures) |
+| `report/` | Earlier report (`main.tex`, `main.pdf`), superseded by `course_report/` |
 | `slides/` | Final presentation (`slides.tex`, `slides.pdf`, `slides_notes.pdf`; the post-talk section after "Takeaways" was added on 4 December), the frozen submission copy as presented (`presentation_andra-thomas.pdf`), corrections to the presented slides (`ERRATA.md`) and the office-hours notes of 24 November (`office_hours_2026-11-24.md`) |
 | `reports/` | Literature review on slow neural modes; `math_walkthrough/` (a mathematical explainer) and `project_briefing_2026-11-24.md` (a working briefing). Both were prepared by Claude (an AI assistant) for the author and are not part of the course report |
 | `research_notes/` | Literature notes |
@@ -415,4 +420,5 @@ On a laptop this takes about 3 minutes.
 | `config_a17_longlag.yaml` | A17 part 2: `config.yaml` with lags extended to 0.5 s to 4 min and `model.alpha_lags` fixed to the registered four lags. Pass it with `--config`; never export `PNS_CONFIG` |
 | `tests/` | Unit tests and synthetic positive and negative controls. `tests/reference/` holds the original `optimal_Bayesian` (MIT licence, IBL) for comparison |
 | `slurm/` | PACE ICE batch files |
-| `report/`, `slides/` | Final report and presentation |
+| `course_report/` | Submitted course report |
+| `report/`, `slides/` | Earlier report (superseded) and presentation |

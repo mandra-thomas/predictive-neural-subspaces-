@@ -120,3 +120,15 @@ for every condition at both alpha levels with 10,000 resamples (the gate's own d
 PSID null-percentile comparisons, fit the floored detection curve, test the zero-share exceedance rates, apply the
 mouse-level test to the registered prior scores, and save the A31 eight-sequence rows and the follow-up values quoted
 in the report.
+
+A last pre-submission review (7 December) led to further corrections in the report, with new checks in
+`scripts/95_review_checks.py` (outputs in `results/review_checks_2026-12-07/`). The confirmatory pool contains no MOs
+recordings (456 pairs in 118 other regions), so A21 tested the predictions in other regions rather than repeating the
+MOs test; the report now says so wherever the 74 mice appear. The detection probability at the prior's estimated
+strength is near the false-positive rate only at the cross-validated estimate (4.7% unfloored); at the in-sample
+estimate it is 11.5% (9.8% floored; `results/final_checks_2026-12-07/summary.json`). The detection rule's
+false-positive rate is 6.6% for normal or exponential scores and 3.45/51 (6.8%) for uniform scores. The FU-A horizon
+contrast for the prior was positive at rank 10 for past-future CCA (one-sided p 0.0068, uncorrected;
+`results_fu/history/summary.json`), and the registered 0.5 s subspace detects the prior across mice (p 0.040) while
+the 30 s subspace does not (p 0.73). The comparison of the prior's estimated size with the detection thresholds is now
+stated as bounding a slow, plant-like prior signal.

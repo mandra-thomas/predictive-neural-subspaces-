@@ -13,7 +13,7 @@ project's implementation.
 Only the last term depends on $B$. Since $\Cl^{1/2}$ is invertible, $\rank(\Cl^{1/2}B) = \rank(B)$, and by the
 Eckart--Young theorem the best rank-$d$ approximation of $M = \Cl^{-1/2}C(h)$ is $M V_d V_d^\top$, where $V_d$ holds the
 top $d$ right singular vectors of $M$, that is, the top eigenvectors of $M^\top M = G_h$. Hence
-$B_d = \Cl^{-1} C(h) V_d V_d^\top$, the minimum is $\tr C(0) - \sum_{i\le d}\mu_i$, and the column span of $B_d$, the
+$B_d = \Cl^{-1} C(h) V_d V_d^\top$, the minimum is $\tr C(0) - \sum_{i\le d}\gamma_i$, and the column span of $B_d$, the
 encoder subspace, is that of $\Cl^{-1}C(h)V_d$. The empirical estimator, which computes the full-rank ridge solution
 $\hat B_R$ and projects it onto the top eigenvectors of $\hat B_R^\top(X^\top X + n\lambda I)\hat B_R$
 \citep{mukherjee2011}, has this population limit because $\hat B_R^\top (X^\top X + n\lambda I) \hat B_R =
@@ -34,8 +34,9 @@ proportional to $\bl_i$ and the rule can fail. When loadings overlap or latents 
 mix latents, and the rule no longer holds; this is the regime of Section~\ref{sec:res-sim}.
 
 \paragraph{The rank-sweep margin and its reliability correction.} The variance budget applied the rule to the
-recordings by treating the prior as an isolated signal. Suppose a unit-variance target $y_t$ with autocorrelation
-$\rho(h)$ at the horizon enters activity along a loading $\bm a$, so that its summed variance across units is
+recordings by treating the prior as an isolated signal. Suppose a unit-variance target $y_t$ with autocorrelation $\rho(h)$ at the horizon enters activity along a loading
+$\bm a$, $\bx_t = \bm a\,y_t + \bx_t^{\mathrm{rest}}$, and is uncorrelated with the rest of activity at lag 0 and at
+lags $\pm h$, so that its summed variance across units is
 $V = \lVert\bm a\rVert^2$. Its contribution to $C(h)$ is $\rho(h)\,\bm a\bm a^\top$. If it does not interact with the rest
 of the spectrum (the cross terms vanish when $\bm a^\top \Cl^{-1} C_{\mathrm{rest}}(h) = 0$ for the lagged covariance of
 everything else, and $\bm a$ is then an eigenvector of $G_h$ if also $C_{\mathrm{rest}}(h)^\top \Cl^{-1} C_{\mathrm{rest}}(h)\,\bm a = 0$, as in the
@@ -47,7 +48,7 @@ with eigenvalue
 $R^2_\lambda$ is the population $R^2$ of $y_t$ from $\bx_t$ when $\lambda = 0$ and a ridge-shrunk version of it otherwise.
 For an orthogonal latent, $\bm a = \sigma_i\bl_i$, it equals the reliability $r_i$ of equation~\eqref{eq:rule}, so this
 is the rule written for a general loading. The pre-specified rank-sweep margin was
-$m = \log\big(\rho(h)^2 V / \hat\mu_d\big)$, with $\hat\mu_d$ the $d$-th eigenvalue of the fitted objective; it omits
+$m = \log\big(\rho(h)^2 V / \hat\gamma_d\big)$, with $\hat\gamma_d$ the $d$-th eigenvalue of the fitted objective; it omits
 $R^2_\lambda$ and so overstates the signal by $\log(1/R^2_\lambda)$, a median of 2.7 nats for the prior. The corrected
 margin $m^* = m + \log R^2_\lambda$ was specified post hoc, before its outputs were read. Both forms assume the signal
 does not mix with other components, which the simulations show is a strong assumption.

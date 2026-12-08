@@ -1,0 +1,31 @@
+{
+  "pool": {
+    "n_pairs": 456,
+    "n_sessions": 161,
+    "n_mice": 74,
+    "n_regions": 118,
+    "n_pairs_MOs": 0,
+    "regions_starting_MO": [
+      "MOp"
+    ]
+  },
+  "fpr": {
+    "uniform_exact": 0.06764705882352942,
+    "uniform_mc": {
+      "rate": 0.0675305,
+      "n_rows": 2000000,
+      "mc_se": 0.00017744031612030846
+    },
+    "normal_mc": {
+      "rate": 0.066253,
+      "n_rows": 2000000,
+      "mc_se": 0.00017587430169157744
+    },
+    "exponential_mc": {
+      "rate": 0.0662235,
+      "n_rows": 2000000,
+      "mc_se": 0.00017583791975531046
+    },
+    "earlier_audit_value": 0.06612
+  }
+}

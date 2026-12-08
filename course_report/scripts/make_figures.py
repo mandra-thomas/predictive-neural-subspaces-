@@ -37,7 +37,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
 from matplotlib.transforms import blended_transform_factory  # noqa: E402
 
-ROOT = Path("/Users/gunnarmisha/Documents/school-ms/fall-2026/predictive-neural-subspaces")
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "course_report" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 

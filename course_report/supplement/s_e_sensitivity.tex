@@ -80,7 +80,10 @@ injected, each plant is the block prior of a fresh pseudo-session, scored by the
 from the same generator (\texttt{scripts/69}), so the expected rate is the same for every method. The observed rates,
 3, 2, 1 and 5 of 48 plants (6.3\%, 4.2\%, 2.1\% and 10.4\%) for the 30\,s and 0.5\,s subspaces, PCA and the planted
 direction, do not differ from 6.6\% (exact binomial $p \ge 0.24$) or between the 30\,s subspace and PCA (Fisher's exact
-$p = 0.62$; \texttt{scripts/94}); their differences are not evidence of differences in calibration.
+$p = 0.62$; \texttt{scripts/94}); their differences are not evidence of differences in calibration. The exact rate depends slightly on the distribution
+of scores, because the percentile interpolates between the 47th and 48th of the 50 draws: it is $3.45/51 \approx 6.8\%$
+for uniformly distributed scores and 6.6\% for normal or exponential ones (Monte Carlo, 2 million replicates;
+\texttt{scripts/95\_review\_checks.py}); the difference changes no conclusion.
 
 \paragraph{Limits of the planting.} The plants were independent of real stimuli, choices and movements, whereas a real
 prior signal would be entangled with previous-trial responses. The loadings were random and dense; the simulations show
